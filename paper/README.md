@@ -8,7 +8,9 @@ The [manuscript (PDF)](main.pdf) opens with the self-adjoint diagonal operator a
 | The passage from a one-sided prime estimate to a positive Weil form | [Arithmetic estimate](../research/01_alpoge_grh_architecture/section_alpoge_architecture.tex) · [Positivity](../research/02_positivity_transfer_functor/section_positivity_transfer.tex) |
 | The finite Dirac model and its spectral measure | [Canonical systems](../research/06_canonical_dirac_hamiltonians/section_canonical_systems.tex) · [Dirac gauge](../research/16_concrete_l2_dirac_schrodinger/section_concrete_l2_hamiltonians.tex) |
 | What the finite matrices recover | [Prime-derived Ritz values](../research/09_prime_only_spectral_numerics/section_prime_numerics.tex) · [Numerical methods](../research/12_computer_certificates/section_certificates.tex) |
-| The outstanding spectral identification | [Conclusion](sections/sec13_conclusion.tex) |
+| The spectral identification for the Dirac candidate | [Conclusion](sections/sec13_conclusion.tex) |
+
+A companion note develops a different inverse spectral construction for zeta. It recovers a self-adjoint Jacobi model from Euler-product moments using the critical-line theorem for positivity. It also proves part of the required positivity directly and gives a certified first ordinate. [Jacobi construction](../research/09_prime_only_spectral_numerics/prime_moment_operator.md) · [Direct positivity estimates](../research/09_prime_only_spectral_numerics/prime_positivity_region.md)
 
 To typeset the paper from the repository root with pdfLaTeX, run
 

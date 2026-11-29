@@ -2,7 +2,7 @@
 
 **The standalone Lean development constructs a self-adjoint operator whose eigenvalues are exactly the ordinates of the nontrivial zeros of the Riemann zeta function. Each zero contributes its analytic multiplicity.** The same construction works for every Dirichlet character, with zeros taken in the open critical strip. The arithmetic input is the Alpöge–Claude proof of Dirichlet GRH included in the repository. [Theorem](lean/src/Main.lean) · [Operator and proof](lean/src/HilbertPolya.lean) · [Technical writeup](WRITEUP.md) · [Manuscript (PDF)](paper/main.pdf)
 
-**Can the operator itself explain why all the zeros lie on the critical line?** The proved operator uses the zeros to define its coordinates. The second part of the project starts from the primes and asks whether the same spectrum emerges. A finite prime sum already produces matrices whose eigenvalues approximate individual zero ordinates. The outstanding problem is to identify the spectrum of a single self-adjoint arithmetic operator, with its domain and multiplicities, over the whole critical strip. [Prime-side construction](research/09_prime_only_spectral_numerics/section_prime_numerics.tex) · [Positivity argument](research/02_positivity_transfer_functor/section_positivity_transfer.tex) · [Proof obligations](WRITEUP.md#where-the-proposed-arithmetic-explanation-needs-a-proof)
+**For zeta, the Euler product also determines an exact operator.** Derivatives at a single real point determine a sequence of moments. Orthogonalizing polynomials gives a tridiagonal matrix, and subtracting its traces recovers the extra eigenvectors at a multiple zero. The definition takes prime powers and the gamma factor as inputs. The proof that the construction works in every degree uses positivity equivalent to RH, supplied here by the repository’s arithmetic theorem. A direct proof of positivity from the prime sums would give an independent spectral explanation. [Construction and determinant](research/09_prime_only_spectral_numerics/prime_moment_operator.md) · [Proved positivity ranges](research/09_prime_only_spectral_numerics/prime_positivity_region.md)
 
 ## The operator
 
@@ -39,7 +39,11 @@ generalizedHilbertPolya_iff_dirichletGRH :
 | Put every zero on the line | The arithmetic development proves nonvanishing to the right of the critical line. The functional equation gives the statement for zeros throughout the open strip. [Arithmetic theorem](lean/src/New/Main.lean) |
 | Build the operator and recover multiplicity | The index contains one copy of an ordinate per unit of analytic order. The full domain gives both resolvent ranges, and restriction to a coordinate block computes the dimension of each eigenspace. [Construction](lean/src/HilbertPolya.lean) |
 | Derive RH from a spectral realization | Given a nontrivial zero $s=1/2+iz$, the spectral correspondence gives an eigenvector with eigenvalue $z$. Symmetry forces $z$ to be real. This direction starts from a realization accounting for **every** zero. [Converse and equivalence](lean/src/HilbertPolya.lean) |
-| Locate the missing arithmetic step | The Weil pairing exists on test functions before one knows its sign. Section 17 takes a positive spectral measure as input. An independent operator proof would have to obtain positivity for that very pairing from the prime-side arithmetic and establish spectral completeness. [Positive measure in Lean](research/17_lean4_formalization/HilbertPolyaAlpoge/AlpogeThetaPositivity.lean) · [Growth-bound hypotheses](research/17_lean4_formalization/HilbertPolyaAlpoge/MainTheorems.lean) |
+| Prove positivity directly from primes | For the zeta Jacobi model, positivity at every degree of one fixed moment sequence suffices. The explicit formula controls an infinite range. For the Weil pairing, the existing theta-lift argument still takes a positive measure as input. [Moment inequalities](research/09_prime_only_spectral_numerics/prime_positivity_region.md) · [Theta-lift hypotheses](research/17_lean4_formalization/HilbertPolyaAlpoge/AlpogeThetaPositivity.lean) |
+
+## What twelve prime moments recover
+
+At $s=16$, a sum over 604 prime powers through 4096 and a bound on its tail certify twelve moments. They determine a six-point quadrature and, using critical-line verification through height 1000, place the first positive zeta ordinate in **$(14.134722,14.134802)$** and prove it is simple. The calculation uses no tabulated ordinates. A separate theta-kernel count checks the identification. [Moment calculation](research/09_prime_only_spectral_numerics/prime_moment_operator.md#a-six-point-quadrature-and-the-first-zeta-ordinate) · [Independent zero count](research/09_prime_only_spectral_numerics/first_zero_rouche.md)
 
 ## What the primes recover numerically
 
@@ -58,6 +62,8 @@ Both Lean projects pin Lean 4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801a
 ```sh
 (cd lean && python3 verify_standalone.py)
 (cd research/17_lean4_formalization && python3 verify_lean_proofs.py)
+python3 -I research/09_prime_only_spectral_numerics/certify_euler_moments.py
+python3 -I research/09_prime_only_spectral_numerics/first_zero_rouche.py
 python3 research/12_computer_certificates/run_all_certificates.py --diagnostics-only
 python3 research/14_referee_audit/independent_hp_audit.py
 ```
