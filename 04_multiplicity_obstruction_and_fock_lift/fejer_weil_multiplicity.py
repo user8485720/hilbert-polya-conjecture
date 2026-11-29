@@ -1025,7 +1025,7 @@ def post_hoc_validation_against_reference_zeros(
       (a) evaluate m_chi(lambda; T) at exact benchmark ordinates gamma_1, gamma_2
           (and gamma_{-1} = -4.132904 for complex chi_5_1),
       (b) verify accuracy of the prime-only extracted peaks against reference zeros,
-      (c) verify synthetic rank-2 convergence m -> 2.0 at exact reference zeros,
+      (c) compare finite-window synthetic rank-2 estimates with mass 2 at reference heights,
       (d) cross-check T_chi(k^{Hann}_{T, lam}) against sum_{|gamma|<=60} hat{k}^{Hann}(gamma).
     """
     ref_path = SHARED_SPEC_DIR / "reference_zeros_for_validation_only.json"
@@ -1035,7 +1035,7 @@ def post_hoc_validation_against_reference_zeros(
     N_max_10 = int(math.floor(math.exp(10.0)))
     vm_10 = von_mangoldt_table(N_max_10)
 
-    # (a) Convergence table at exact reference zeros + off-zero points for zeta, chi_m4, chi_5_1
+    # (a) Convergence table at reference heights + off-zero points for zeta, chi_m4, chi_5_1
     convergence_tables: Dict[str, object] = {}
     for cname in ["zeta", "chi_m4", "chi_5_1"]:
         spec = CHARACTERS[cname]
@@ -1218,6 +1218,7 @@ def main() -> None:
     }
 
     out_path = out_dir / "multiplicity_results.json"
+    full_output["numerical_scope"] = "Finite-window Fejer and Hann peak and mass estimates. Integer atomic masses in the graded construction are infinite-window limits."
     out_path.write_text(json.dumps(full_output, indent=2))
 
     # Print clean summary table to stdout

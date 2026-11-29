@@ -1,27 +1,4 @@
-"""
-Module 11: Conditional GL_d Automorphic Hilbert-Polya Functor & Arithmetic Obstruction Analysis.
-
-Provides an exact 40+-digit (working at 55-65 dps) verification suite for:
-  1. The GL_2 Ramanujan Delta cusp-form L-function L(s, Delta) = sum_{n>=1} tau(n) n^{-(s+11/2)},
-     analytic continuation via fast-convergent (rotated) incomplete-gamma series,
-     exact functional equation Lambda(s, Delta) = +Lambda(1-s, Delta) with eps(Delta) = i^12 = +1,
-     and cross-checks against the Dirichlet series and numerical Mellin integral.
-  2. First 6+ critical zeros (gamma_1 ~ 9.222379...), reality identity xi_Delta^# = xi_Delta,
-     and strict Hermite-Biehler positivity |E_Delta(z)|^2 - |E_Delta^#(z)|^2 > 0 on C_+.
-  3. Purely arithmetic GL_2 Guinand-Weil explicit formula T_Delta(h) (built strictly from
-     primes p^r <= exp(T) and Gamma'/Gamma; NO zeros used) and positive-definiteness of its
-     6x6 Weil Gram matrix G_{Delta, T} > 0, validated post-hoc against critical zeros.
-  4. Non-self-dual GL_3 & mock structural checks:
-       (a) Isobaric non-self-dual GL_3 representation Pi = Delta boxplus chi_5^(1) (asymmetric real
-           spectrum, xi_Pi^# = xi_Pi, Hermite-Biehler positivity, G_{Pi,T} > 0);
-       (b) Cuspidal non-self-dual GL_3 representation Pi_3 = Sym^2(Delta) x chi_5^(1) (genuinely
-           complex non-self-dual Satake traces and positive-definite Hermitian Weil Gram matrix);
-       (c) Mock off-line non-self-dual GL_3 functional-equation counterexample xi_off showing that
-           xi_off^# = xi_off survives off-line zeros while both Hermite-Biehler positivity and
-           Weil positivity W_off(h_neg, h_neg) >= 0 fail explicitly.
-  5. Exact structural taxonomy of where Alpoge's abelian CM theta-lift chain stops at general
-     GL_d (d >= 2).
-"""
+"""Finite arithmetic and analytic checks at selected points. Gaussian windows have truncated tails, and their centers are informed by known ordinates. No higher-rank GRH or uniform positivity conclusion follows."""
 
 from __future__ import annotations
 
@@ -83,6 +60,8 @@ def compute_ramanujan_tau(n_max: int) -> List[int]:
 
 def sieve_primes(n_max: int) -> List[int]:
     """Return sorted primes <= n_max."""
+    if n_max < 2:
+        return []
     is_prime = [True] * (n_max + 1)
     if n_max >= 0:
         is_prime[0] = False
@@ -308,10 +287,10 @@ def A_inf_delta_xspace(h: Callable[[mp.mpf], mp.mpc], T_supp: float) -> mp.mpc:
                 h0_hi = h(mp.mpf(0))
                 val = (
                     2 * h0_hi * mp.exp(-t_hi) / t_hi
-                    - (h(t_hi) + h(-t_hi)) * mp.exp(-6 * t_hi) / (1 - mp.exp(-t_hi))
+                    - (h(t_hi) + h(-t_hi)) * mp.exp(-6 * t_hi) / (-mp.expm1(-t_hi))
                 )
             return +val
-        return 2 * h0 * mp.exp(-t) / t - (h(t) + h(-t)) * mp.exp(-6 * t) / (1 - mp.exp(-t))
+        return 2 * h0 * mp.exp(-t) / t - (h(t) + h(-t)) * mp.exp(-6 * t) / (-mp.expm1(-t))
 
     pts = [mp.mpf(0), mp.mpf("0.01"), mp.mpf("0.2"), mp.mpf("1.5")]
     pts = [pt for pt in pts if pt < T_supp] + [mp.mpf(T_supp)]
@@ -350,7 +329,8 @@ def T_delta_arithmetic(
     if use_xspace_arch:
         val += A_inf_delta_xspace(h, T_supp=T_supp)
     else:
-        assert h_hat is not None
+        if h_hat is None:
+            raise ValueError("frequency-space evaluation requires h_hat")
         val += A_inf_delta_freq(h_hat, w_bounds=w_bounds)
 
     prime_sum = mp.mpc(0)
@@ -467,7 +447,7 @@ def T_sym2delta_chi5_arithmetic(
     """
     Purely arithmetic Guinand-Weil distribution for the cuspidal non-self-dual GL_3 representation
       Pi_3 = Sym^2(Delta) x chi_5^(1)
-    with analytic conductor Q = 5^3 = 125 and archimedean factor Gamma_R(s) * Gamma_C(s + 11).
+    with finite arithmetic conductor Q = 5^3 = 125 and archimedean factor Gamma_R(s) * Gamma_C(s + 11).
     """
     h0 = h(mp.mpf(0))
     const_term = h0 * mp.log(mp.mpf(125) / (4 * (mp.pi ** 3)))
@@ -494,64 +474,13 @@ def T_sym2delta_chi5_arithmetic(
 # ---------------------------------------------------------------------------
 
 def build_gln_obstruction_taxonomy() -> Dict[str, Dict[str, object]]:
-    """Structured mathematical taxonomy comparing GL_1 vs GL_2 / GL_d under Alpoge's chain."""
+    """Record which arithmetic inputs are provided by the cited Dirichlet proof."""
     return {
-        "GL1_Dirichlet": {
-            "representative": "zeta(s) and primitive Dirichlet L(s, chi)",
-            "grh_status_via_alpoge": "PROVED (RH + Dirichlet GRH)",
-            "conditional_equivalence_thm_m11": "HOLDS UNCONDITIONALLY",
-            "obstructions_hit": [],
-            "explanation": (
-                "Abelian CM periods obey Chowla-Selberg / Shimura algebraicity; single cyclotomic "
-                "Satake parameter chi(p) embeds directly at the base of the iterated definite "
-                "unitary theta-lift tower U(X_0) -> ... -> U(X_m) of length m ~ sqrt(X)."
-            ),
-        },
-        "GL2_CM_Modular": {
-            "representative": "CM newforms f = Ind_K^Q(psi) (K imaginary quadratic)",
-            "grh_status_via_alpoge": "REDUCES TO ABELIAN HECKE / CM GRH",
-            "conditional_equivalence_thm_m11": "HOLDS",
-            "obstructions_hit": ["Extension from Q to quadratic CM base K for general psi"],
-            "explanation": (
-                "Automorphic induction equates L(s, f) = L(s, psi) with a GL_1 Hecke L-function "
-                "over K; period algebraicity remains governed by CM theory and Chowla-Selberg."
-            ),
-        },
-        "GL2_NonCM_Holomorphic": {
-            "representative": "Ramanujan Delta (weight 12, level 1, non-CM)",
-            "grh_status_via_alpoge": "OPEN (verified numerically here to 45+ digits)",
-            "conditional_equivalence_thm_m11": "HOLDS",
-            "obstructions_hit": ["Obstruction I (CM period loss)", "Obstruction II (Sato-Tate / Howe rank)", "Obstruction IV (conductor & Sym^k tower)"],
-            "explanation": (
-                "Although Deligne proved Ramanujan-Petersson |alpha_p|=1 and Newton-Thorne proved Sym^k "
-                "automorphy over Q, Delta has Zariski-dense GL_2 Galois image: no CM field K exists, "
-                "Deligne periods Omega_+/Omega_- are non-CM transcendental, and Satake parameters follow "
-                "continuous Sato-Tate rather than roots of unity, blocking CM theta-chain seeding."
-            ),
-        },
-        "GL2_Maass": {
-            "representative": "SL_2(Z) Maass cusp forms (non-holomorphic)",
-            "grh_status_via_alpoge": "OPEN",
-            "conditional_equivalence_thm_m11": "HOLDS",
-            "obstructions_hit": ["Obstruction I (non-algebraic eigenvalues)", "Obstruction II (no definite U(n) theta lift)", "Obstruction III (Ramanujan-Petersson open)", "Obstruction IV (Sym^k open for k>=5)"],
-            "explanation": (
-                "Non-holomorphic archimedean parameters mu_j in i*R annihilate theta lifts to compact "
-                "totally definite unitary groups U(n), Hecke eigenvalues are transcendental, and "
-                "Ramanujan-Petersson remains open beyond Kim-Sarnak 7/64."
-            ),
-        },
-        "GLd_General_Cuspidal_d_ge_3": {
-            "representative": "General cuspidal pi on GL_d(A_Q), d >= 3 (including non-self-dual pi != tilde{pi})",
-            "grh_status_via_alpoge": "OPEN",
-            "conditional_equivalence_thm_m11": "HOLDS (including xi_pi^# = xi_pi and strict HB equivalence)",
-            "obstructions_hit": ["Obstruction I (non-CM periods)", "Obstruction II (no GL_d -> U(n) functorial seed)", "Obstruction III (Ramanujan-Petersson open)", "Obstruction IV (Sym^k & Rankin-Selberg tower open)"],
-            "explanation": (
-                "Godement-Jacquet gives analytic continuation, functional equation, and unconditional "
-                "xi_pi^# = xi_pi (even for non-self-dual pi), so Theorem thm:m11-gln-equiv holds cleanly; "
-                "however all four obstructions block unconditional derivation of Inequality (M) via "
-                "abelian CM theta lifts."
-            ),
-        },
+        "GL1_Dirichlet": {"scope": "The cited theorem supplies Dirichlet zero location."},
+        "GL2_CM": {"scope": "Automorphic induction relates the standard L-function to a Hecke L-function. The required Hecke theorem needs a separate input."},
+        "GL2_Holomorphic_NonCM": {"scope": "No one-sided and twist-selection theorem for Delta is supplied here."},
+        "GL2_Maass": {"scope": "No corresponding arithmetic zero-location input is supplied here."},
+        "GLd_General_Cuspidal_d_ge_3": {"scope": "Weil positivity follows from real ordinates via the explicit formula under the stated analytic hypotheses."},
     }
 
 
@@ -906,6 +835,7 @@ def run_full_verification() -> Dict[str, object]:
     elapsed = round(time.time() - t_start, 2)
 
     report = {
+        "scope": "Finite arithmetic and analytic checks at selected points. Gaussian windows have truncated tails, and their centers are informed by known ordinates. No higher-rank GRH or uniform positivity conclusion follows.",
         "precision_dps": 55,
         "elapsed_seconds": elapsed,
         "ramanujan_delta": {
@@ -962,7 +892,7 @@ def run_full_verification() -> Dict[str, object]:
                 "strictly_positive_definite": bool(eigs_pi[-1] > 0.0),
             },
             "cuspidal_Sym2Delta_twist_chi_5_1": {
-                "analytic_conductor_Q": 125,
+                "arithmetic_conductor_Q": 125,
                 "satake_trace_at_p2": [float(mp.re(tr_sym2_p2)), float(mp.im(tr_sym2_p2))],
                 "hermiticity_error": sym2_herm_err,
                 "weil_gram_6x6_eigenvalues_desc": eigs_sym2,

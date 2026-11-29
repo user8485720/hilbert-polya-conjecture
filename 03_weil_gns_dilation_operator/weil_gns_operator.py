@@ -124,7 +124,7 @@ def compute_convolution_at_x(
     wg_conv: Sequence[mp.mpf],
 ) -> Tuple[List[List[mp.mpf]], List[List[mp.mpf]]]:
     """
-    Compute exact convolution matrices at x >= 0:
+    Approximate convolution matrices at x >= 0 by fixed quadrature:
       C_{jk}(x) = (phi_j * phi_k^*)(x) = int_{-T/2 + x}^{T/2} phi_j(y) phi_k(y - x) dy
       D_{jk}(x) = (phi'_j * phi_k^*)(x) = int_{-T/2 + x}^{T/2} phi'_j(y) phi_k(y - x) dy
     Note that (+i phi'_j * phi_k^*)(x) = +i * D_{jk}(x).
@@ -550,6 +550,7 @@ def run_benchmark_suite(
 if __name__ == "__main__":
     out_path = Path(__file__).resolve().parent / "weil_matrix_results.json"
     payload = run_benchmark_suite(T_values=(4.0, 5.5), N_values=(10, 16), dps=70)
+    payload["numerical_scope"] = "Finite Gram and Rayleigh–Ritz diagnostics computed by quadrature. Eigenvalue and positivity checks concern the displayed finite matrices."
     out_path.write_text(json.dumps(payload, indent=2))
     print(f"\nSaved {out_path}")
     print(json.dumps(payload["summary_checks"], indent=2))

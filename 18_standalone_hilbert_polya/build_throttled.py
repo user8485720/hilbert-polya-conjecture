@@ -25,10 +25,6 @@ from typing import Dict, List, Optional, Set, Tuple
 
 HERE = Path(__file__).resolve().parent
 LAKEFILE_PATH = HERE / "lakefile.toml"
-DEFAULT_LAKE_BIN = Path("/tmp/lean_extract/lean-4.35.0-darwin_aarch64/bin/lake")
-DEFAULT_LEAN_BIN_DIR = DEFAULT_LAKE_BIN.parent
-DEFAULT_ELAN_HOME = Path("/tmp/elan_hp")
-
 IMPORT_RE = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)")
 
 
@@ -274,19 +270,11 @@ def find_stale_modules(
 def build_lake_env(threads: int) -> Tuple[str, Dict[str, str]]:
     """Resolve `lake` executable and construct the throttled build environment."""
     env = os.environ.copy()
-    env["ELAN_HOME"] = str(DEFAULT_ELAN_HOME)
     env["LEAN_NUM_THREADS"] = str(threads)
-
-    existing_path = env.get("PATH", "/usr/bin:/bin")
-    path_parts = [p for p in existing_path.split(os.pathsep) if p and p != str(DEFAULT_LEAN_BIN_DIR)]
-    env["PATH"] = os.pathsep.join([str(DEFAULT_LEAN_BIN_DIR), *path_parts])
-
-    if DEFAULT_LAKE_BIN.exists():
-        return str(DEFAULT_LAKE_BIN), env
-    fallback = shutil.which("lake", path=env["PATH"])
-    if fallback:
-        return fallback, env
-    raise FileNotFoundError(f"Could not find `lake` at {DEFAULT_LAKE_BIN} or on PATH.")
+    lake = shutil.which("lake", path=env.get("PATH"))
+    if lake is None:
+        raise FileNotFoundError("Lake is missing from PATH.")
+    return lake, env
 
 
 def run_lake(

@@ -1,29 +1,12 @@
 #!/usr/bin/env python3
 """
-Certificate C7: Concrete L^2 Dirac Gauge, Symplectic Invariance, Witten SUSY, and WKB Action
-=============================================================================================
-
-Self-contained 65-digit interval-arithmetic certificate (`mp.iv.dps = 65`,
-guaranteeing >50 decimal digits of precision in every certified enclosure) for:
-  1. Exact SL_2(R) Iwasawa symplectic invariance:
-     R_chi^T R_chi - M_tilde in 0, det(R_chi) - 1 in 0, (R_chi^T)^{-1} J R_chi^{-1} - J in 0,
-     and R_chi^T J R_chi - J in 0 across narrow (1e-60) character-calibrated regimes
-     (zeta, chi_m4, chi_5_1) AND genuine wide interval boxes in SL_2(R).
-  2. Exact SO(2) gauge-rotated Dirac potential V_chi(s) = exp(theta J)(V_0 - 1/2 tr(V_0) I) exp(-theta J):
-     strict interval certification of tracelessness tr(V_chi) in 0, symmetry V_chi - V_chi^T in 0,
-     and Pauli decomposition V_chi - (v_1 sigma_z + v_2 sigma_x) in 0 (with v_1 === 0 for real
-     characters and chiral mass v_1 != 0 for complex characters).
-  3. Exact Witten supersymmetry identity H_Dirac^2 = diag(-d_s^2 + w^2 + w', -d_s^2 + w^2 - w')
-     when v_1 === 0, contrasted against the chiral-breaking anticommutator
-     {H_Dirac, sigma_z} = 2 v_1(s) I_2 when v_1 != 0, certified on arbitrary C^2 spinor jets.
-  4. Exact WKB phase-space action integral:
-       Phi_WKB(gamma; q) = (1/pi) int_0^{s_*(gamma)} sqrt(gamma^2 - 16*pi^2*q^{-2}*e^{4s}) ds
-     certified via turning-point-desingularized multi-panel interval Gauss-Legendre (n=80)
-     against its closed form and against (gamma/(2*pi)) log(q*gamma/(2*pi*e)) + R_WKB
-     across (q, gamma) in {1, 4} x {14.134725, 25, 50, 100, 500} to >60 decimal digits.
+Finite gauge and spinor-jet residuals and WKB test values. The quadrature comparison is numerical. Its independent analytic closed-form evaluation and the sample remainder inequalities are separate checks.
 """
 
 from __future__ import annotations
+
+from iv_hp_core import iv_gauss_legendre_nodes_weights as iv_leggauss
+from interval_reporting import iv_lo_str, iv_hi_str, iv_lo_float, iv_hi_float
 
 import math
 import time
@@ -51,91 +34,8 @@ def iv_midpoint_mpf(x: Any) -> Any:
     return (mp.iv.mpf(x.a) + mp.iv.mpf(x.b)) / 2
 
 
-def iv_lo_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(iv_lo_mpf(x), digits)
-
-
-def iv_hi_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(iv_hi_mpf(x), digits)
-
-
-def iv_lo_float(x: Any) -> float:
-    return float(iv_lo_mpf(x))
-
-
-def iv_hi_float(x: Any) -> float:
-    return float(iv_hi_mpf(x))
-
-
 def iv_contains_zero(x: Any) -> bool:
     return bool(iv_lo_mpf(x) <= 0 <= iv_hi_mpf(x))
-
-
-def iv_leggauss(n: int) -> Tuple[List[Any], List[Any]]:
-    """Verified interval Gauss-Legendre nodes and weights on [-1, 1] at active mp.iv.dps."""
-    gl_dps = max(WORK_DPS + 25, n + 35)
-    old_dps = mp.iv.dps
-    mp.iv.dps = gl_dps
-    try:
-        m = (n + 1) // 2
-        with mp.workdps(gl_dps + 8):
-            pi_mp = mp.pi
-            tol = mp.mpf(10) ** (-(gl_dps - 5))
-            seeds = []
-            for k in range(1, m + 1):
-                x = mp.cos(pi_mp * (k - mp.mpf("0.25")) / (n + mp.mpf("0.5")))
-                for _ in range(28):
-                    p0, p1 = mp.mpf(1), x
-                    for j in range(1, n):
-                        p0, p1 = p1, ((2 * j + 1) * x * p1 - j * p0) / (j + 1)
-                    dp = n * (x * p1 - p0) / (x * x - 1)
-                    dx = p1 / dp
-                    x -= dx
-                    if abs(dx) < tol:
-                        break
-                seeds.append(x)
-
-        rad0 = mp.mpf(10) ** (-(gl_dps - 10))
-        nodes_pos: List[Any] = []
-        weights_pos: List[Any] = []
-        for x_seed in seeds:
-            x0_iv = mp.iv.mpf(x_seed)
-            X_box = x0_iv + mp.iv.mpf([-rad0, rad0])
-            for _ in range(2):
-                p0, p1 = mp.iv.mpf(1), x0_iv
-                p0b, p1b = mp.iv.mpf(1), X_box
-                for j in range(1, n):
-                    p0, p1 = p1, ((2 * j + 1) * x0_iv * p1 - j * p0) / (j + 1)
-                    p0b, p1b = p1b, ((2 * j + 1) * X_box * p1b - j * p0b) / (j + 1)
-                dpb = n * (X_box * p1b - p0b) / (X_box * X_box - 1)
-                N_box = x0_iv - p1 / dpb
-                lo = max(iv_lo_mpf(X_box), iv_lo_mpf(N_box))
-                hi = min(iv_hi_mpf(X_box), iv_hi_mpf(N_box))
-                assert lo <= hi
-                X_box = mp.iv.mpf([lo, hi])
-                x0_iv = iv_midpoint_mpf(X_box)
-
-            p0, p1 = mp.iv.mpf(1), X_box
-            for j in range(1, n):
-                p0, p1 = p1, ((2 * j + 1) * X_box * p1 - j * p0) / (j + 1)
-            dp = n * (X_box * p1 - p0) / (X_box * X_box - 1)
-            w_iv = 2 / ((1 - X_box * X_box) * dp * dp)
-            nodes_pos.append(X_box)
-            weights_pos.append(w_iv)
-
-        pairs: List[Tuple[Any, Any]] = []
-        for x, w in zip(nodes_pos, weights_pos):
-            pairs.append((-x, w))
-            if not (iv_lo_mpf(x) <= 0 <= iv_hi_mpf(x)):
-                pairs.append((x, w))
-        pairs.sort(key=lambda pr: iv_lo_mpf(pr[0]))
-        nodes = [+pr[0] for pr in pairs]
-        weights = [+pr[1] for pr in pairs]
-    finally:
-        mp.iv.dps = old_dps
-    return [+x for x in nodes], [+w for w in weights]
 
 
 # ---------------------------------------------------------------------------
@@ -368,7 +268,7 @@ def verify_witten_susy_and_chiral_breaking() -> Dict[str, Any]:
         if is_real_case:
             assert iv_contains_zero(susy_res_1) and iv_contains_zero(susy_res_2)
             susy_w = max(iv_hi_float(susy_res_1.delta), iv_hi_float(susy_res_2.delta))
-            chiral_status = "exact_SUSY_anticomm_0"
+            chiral_status = "zero_contained_in_real_case_residuals"
         else:
             # Verify chiral breaking strictly violates Witten SUSY identity and {H, sigma_z} != 0
             assert not iv_contains_zero(v1)
@@ -379,9 +279,9 @@ def verify_witten_susy_and_chiral_breaking() -> Dict[str, Any]:
             "case": label,
             "v1_is_zero": is_real_case,
             "is_wide_box": bool(iv_hi_mpf(hw) > 0),
-            "witten_susy_holds": bool(is_real_case and iv_contains_zero(susy_res_1) and iv_contains_zero(susy_res_2)),
+            "real_case_susy_residuals_contain_zero": bool(is_real_case and iv_contains_zero(susy_res_1) and iv_contains_zero(susy_res_2)),
             "susy_residual_width": susy_w,
-            "anticomm_identity_holds": True,
+            "anticomm_residuals_contain_zero": True,
             "anticomm_residual_width": ac_max_w,
             "status": chiral_status,
         })
@@ -459,8 +359,18 @@ def verify_wkb_action_integrals() -> Dict[str, Any]:
                         w_arg = 4 * ss_w * tw * tw
                         kernel = iv_exp_neg_minus_1_over_x(w_arg)
                         q_acc += trad * (+wi) * (tw * tw) * mp.iv.sqrt(kernel)
-                # Bernstein ellipse truncation bound on 4 subpanels with n=80: < 1e-120 << 1e-75
-                rem_quad = mp.mpf("1e-75")
+                # The analytic integrand is z^2 sqrt(H(4s*z^2)), H(w)=int_0^1 exp(-v*w)dv.
+                # Its nearest possible square-root singularities have |Im z|=sqrt(pi/(4s)).
+                # On radius-R disks about [0,1], |z|<=1+R and |sqrt(H)|<=exp(2s*R^2).
+                # Combine Cauchy's derivative bound with the classical order-n GL remainder.
+                R = mp.iv.mpf(1) / 4
+                if ss_w.a <= 0 or (4 * ss_w * R ** 2).b >= pi_w.a:
+                    raise ArithmeticError("Cannot certify an analytic disk for WKB quadrature")
+                h = mp.iv.mpf(1) / 8
+                n = len(xg80)
+                M = (1 + R) ** 2 * mp.iv.exp(2 * ss_w * R ** 2)
+                rem_quad = (4 * 2 * h * M * (2 * h / R) ** (2 * n)
+                            / ((2 * n + 1) * math.comb(2 * n, n) ** 2)).b
                 phi_quad = pref * (q_acc + mp.iv.mpf([-rem_quad, rem_quad]))
             finally:
                 mp.iv.dps = old_dps
@@ -483,6 +393,7 @@ def verify_wkb_action_integrals() -> Dict[str, Any]:
                 "s_star_hi": iv_hi_str(s_star, 60),
                 "phi_wkb_exact_lo": iv_lo_str(phi_exact, 60),
                 "phi_wkb_exact_hi": iv_hi_str(phi_exact, 60),
+                "unscaled_quadrature_remainder_hi": iv_hi_str(rem_quad, 60),
                 "phi_wkb_quad_lo": iv_lo_str(phi_quad, 60),
                 "phi_wkb_quad_hi": iv_hi_str(phi_quad, 60),
                 "zero_in_exact_minus_quad": True,
@@ -495,7 +406,7 @@ def verify_wkb_action_integrals() -> Dict[str, Any]:
             })
 
     max_diff_w = max(r["diff_width"] for r in rows)
-    print(f"  [C7-WKB]   10 (q, gamma) action integrals certified to 65 digits (max diff_w={max_diff_w:.2e})")
+    print(f"  [C7-WKB]   10 (q, gamma) sample action comparisons passed (max diff_w={max_diff_w:.2e})")
     return {"wkb_rows": rows, "max_diff_width": max_diff_w}
 
 
@@ -512,7 +423,7 @@ def run_certificate_c7() -> Dict[str, Any]:
         "iv_dps": TARGET_DPS,
         "work_dps": WORK_DPS,
         "elapsed_seconds": elapsed,
-        "all_passed": True,
+        "checks_passed": True,
         "symplectic_and_gauge": symp_gauge,
         "witten_susy": susy,
         "wkb_action": wkb,
@@ -520,5 +431,6 @@ def run_certificate_c7() -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    res = run_certificate_c7()
-    print(f"[C7] PASSED all 65-digit interval checks in {res['elapsed_seconds']}s.")
+    result = run_certificate_c7()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

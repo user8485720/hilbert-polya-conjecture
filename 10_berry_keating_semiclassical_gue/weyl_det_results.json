@@ -1,4 +1,10 @@
 {
+  "archive": {
+    "source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf",
+    "source_blob": "cac09f1d867d1a300fa30adfa792f447e5dfc953",
+    "numerical_values": "Historical values preserved without recalculation in this audit."
+  },
+  "scope": "L-function root scans, numerical phase counts and Hadamard consistency checks use the target completion, including its Cauchy-circle samples. The separate right-half-plane Euler-product ratio uses truncated prime powers. Spacing statistics are descriptive.",
   "module": "10_berry_keating_semiclassical_gue",
   "weyl_counting": {
     "zeta": {

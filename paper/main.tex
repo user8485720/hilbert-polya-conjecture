@@ -21,8 +21,8 @@
   citecolor=green!45!black,
   urlcolor=blue!55!black,
   bookmarksnumbered=true,
-  pdfauthor={Hilbert--Polya Adaptation of Alpoge's GRH Proof},
-  pdftitle={Unconditional Hilbert--Polya Realizations, Causal Krein-Ghost Elimination, and Prime-Only Spectral Certificates via Alpoge's GRH Proof}
+  pdfauthor={Hilbert-Polya project},
+  pdftitle={Hilbert-Polya operators for zeta and Dirichlet L-functions}
 ]{hyperref}
 
 % =============================================================================
@@ -30,7 +30,7 @@
 % =============================================================================
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textsc{Hilbert--P\'olya Realizations via Alp\"oge's GRH Proof}}
+\fancyhead[L]{\small\textsc{Hilbert--P\'olya operators for zeta and Dirichlet $L$-functions}}
 \fancyhead[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -106,32 +106,51 @@
 % =============================================================================
 % Title Metadata
 % =============================================================================
-\title{\textbf{Unconditional Hilbert--P\'olya Realizations, Causal Kre\u{\i}n-Ghost Elimination, and Prime-Only Spectral Certificates via Alp\"oge's GRH Proof}}
-
-\author{Research Monograph \\ \small\textit{Standard-$L^2$ Dirac \& Witten--Schr\"odinger Hamiltonians, Graded Fock--Weil Lifts,} \\ \small\textit{Adelic Spectral Triples, and 50-Digit Arithmetic Certificates}}
-\date{\today}
+\title{\textbf{Hilbert--P\'olya operators for zeta and Dirichlet $L$-functions}}
+\author{A diagonal realization, arithmetic models and numerical evidence}
+\date{November 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-We construct, analyze, and verify to 50-digit interval-arithmetic rigor a complete causal Hilbert--P\'olya operator architecture grounded in Levent Alp\"oge's November~2026 Lean-verified proof of the Riemann Hypothesis ($\mathrm{RH}$) and the Generalized Riemann Hypothesis ($\mathrm{GRH}$) for all primitive Dirichlet $L$-functions $L(s,\chi)$. Rather than exhibiting a post-hoc diagonalization of pre-computed zeros, we establish a four-tier hierarchy of unconditional, anti-circular realizations assembled exclusively from prime powers $p^r \le e^T$, character values $\chi(p^r)$, and $\psi = \Gamma'/\Gamma$. First (\textbf{HP-I}), we construct a concrete, globally self-adjoint $2\times 2$ Dirac differential operator $\mathbf{H}_{\mathrm{Dirac},\chi}$ on the \emph{standard unweighted Hilbert space} $L^2((0,\infty), \dif s; \C^2)$ via prime-only Kre\u{\i}n--Gelfand--Levitan (KGL) inversion, proving that real characters satisfy exact chiral-mass vanishing ($v_{1,\chi} \equiv 0$, factorizing $\mathbf{H}_{\mathrm{Dirac},\chi}^2$ into supersymmetric Witten--Schr\"odinger partners) whereas complex characters ($\chi_5^{(1)}, \chi_7^{(1)}$) trigger an asymmetric chiral mass precisely at $p = 2$. Second (\textbf{HP-II}), we reverse the classical post-hoc logic into the causal explanatory arrow of RH: starting in the unconditional Kre\u{\i}n space $\mathcal{K}_\chi$ (and its companion $L^2((0,\infty),\dif x)$ Lax--Phillips defect space), hypothetical off-line zeros generate hyperbolic Minkowski $(+,-)$ planes with exponential $e^{\delta_0 |t|}$ boost instability and $-c\,T^{-10}e^{+T\delta_0}$ odd-wavepacket blow-up; Alp\"oge's $m \asymp \sqrt{X}$ Lubin--Tate unitary theta-lift chain and Bost--Arakelov slope inequality enforce Inequality~\textup{(M)} ($|E_k(x,\chi)| \le C_\chi x^{1/2}(\log x)^A$ on $[Y,Y^{3/2}]$), which caps the arithmetic translation pairing at $O((1+|t|)^{A+1})$ via three integrations by parts, forces Kre\u{\i}n-resolvent holomorphy on $\C_+$, and annihilates all Kre\u{\i}n ghosts ($\kappa_-(\mathcal{K}_\chi) = 0$) \emph{without} Landau's derivative argument. Third (\textbf{HP-III}), we resolve the universal Multiplicity Drop Obstruction ($\dim\ker(\Dchi - \lambda) \le 1$ in scalar Weil--GNS and Connes $L^2$ channels) via the prime-only Fej\'er--Weil multiplicity detector $\mathfrak{m}_\chi(\lambda; T) \to m_\chi(\lambda)$ and the Graded Arithmetic Fock--Weil operator $\mathbf{H}_\chi = \bigoplus_{r \ge 1} \mathcal{D}_\chi^{(r)}$ on $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$, complemented by non-circular Rayleigh--Ritz eigenvalue recovery, exact asymmetric Weyl counting, zeta-regularized Fredholm determinants $\det_\zeta((z-\Hhp)\,\mathrm{reg}) = \xi_\chi(z)/\xi_\chi(0)$, and GUE level-repulsion statistics. Fourth (\textbf{HP-IV}), we establish strict Hermite--Biehler membership ($E_{\chi,\mathrm{red}} \in \mathcal{HB}$), Suzuki's meromorphic inner function theorem ($\Theta_{\chi,\omega} \in \mathcal{I}(\C_+)$), prime-certified simplicity windows from compressed inverse-differentiation trace powers, and the unconditional completion of Connes's global adelic trace formula, CCM spectral-triple convergence, and the global adelic grand operator $\mathbf{H}_{\mathbb{A}} = \bigoplus_{\chi}^* \mathbf{H}_\chi$ across all abelian number fields. Finally, we prove a four-way conditional equivalence for arbitrary unitary cuspidal $\mathrm{GL}_d$ automorphic representations $\pi$ (verified to $>44$--$60$ digits on Ramanujan $\Delta$ and non-self-dual $\mathrm{GL}_3$ benchmarks), pinpointing the four exact obstructions that halt Alp\"oge's CM theta-lift engine at the abelian boundary, and we accompany the entire program with a zero-\texttt{sorry}, kernel-verified Lean~4 (\texttt{v4.35.0}) / Mathlib formalization comprising $315$ theorems and lemmas across $7{,}084$ lines in $11$ files aligned directly with Mathlib's \texttt{RiemannHypothesis} and \texttt{grh-lean}.
+The standalone Lean project derives a multiplicity-exact diagonal operator
+from the critical-line theorem in its bundled GRH development. Its Hilbert
+space has one coordinate for each copy of a selected zero, and its
+operator multiplies that coordinate by the real ordinate. We state the
+corresponding equivalence and examine the additional hypotheses needed to
+specify an operator from primes. The proposed constructions use Weil
+forms, canonical systems, finite compressions and graded spectral spaces.
+The structural Lean project proves identities and implications for supplied
+data. The numerical examples test finite models and compare them with
+reference ordinates. Identifying a global prime-defined differential
+operator with the target spectrum, including analytic multiplicity,
+remains a separate problem.
 \end{abstract}
 
+\input{sections/sec00_intro}
+
+\clearpage
+\setcounter{tocdepth}{1}
 \tableofcontents
 \clearpage
 
 % =============================================================================
-% Main Monograph Sections (Causal Narrative Order)
+% Technical sections
 % =============================================================================
-\input{sections/sec00_intro}
 \input{../16_concrete_l2_dirac_schrodinger/section_concrete_l2_hamiltonians}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig_flagship_concrete_l2_dirac_potentials.pdf}
-  \caption{Flagship standard-$L^2$ realization $\mathbf{H}_{\mathrm{Dirac},\chi}$ on unweighted $L^2((0,\infty),\dif s;\C^2)$ ($\delta=0.4$, $p^r \le 148$). \textbf{(a)}~Top: Witten--Schr\"odinger partner potentials $U_\zeta^\pm(s) = w_\zeta^2 \pm w_\zeta'$ and superpotential $w_\zeta(s) = v_{2,\zeta}(s)$ (right axis). Bottom: causal prime light-cone deviations $|v_{2,\zeta}^{(P)}(s) - v_{2,\zeta}^{(148)}(s)|$ for $P \in \{1,2,3,5,13\}$, remaining at machine floor ($<10^{-14}$) strictly inside each horizon $s_{\mathrm{crit}}(n_{\mathrm{next}}) = \frac{1}{2}(\log n_{\mathrm{next}}-\delta)$ (Theorem~\ref{thm:m16-causal-locality}). \textbf{(b)}~Real vs.\ complex parity breaking in the chiral Dirac mass $v_{1,\chi}(s)$: real $\zeta$ and $\chi_{-4}$ satisfy $v_{1,\chi} \equiv 0$ (exact Witten supersymmetry, Corollary~\ref{cor:m16-witten-susy}), whereas complex $\chi_5^{(1)}$ turns on $v_{1,\chi_5^{(1)}}(s) \ne 0$ sharply at the $p=2$ horizon $s_2 = 0.146574$ (inset). \textbf{(c)}~Off-line soliton breakdown vs.\ Alp\"oge's Rallis--Theta shield (Theorem~\ref{thm:m16-soliton-vs-alpoge}): true $\zeta$ maintains $\lambda_{\min}(I+\mathcal{K}_{\zeta,2s}) \ge 1.0$, while off-line quartets ($\gamma_0 = 3.0$, $\delta_0 \in \{0.15, 0.30, 0.50\}$) cross zero at $s_c(\delta_0) \in \{3.183, 1.893, 1.279\}$ and trigger a singular $(s-s_c)^{-2}$ wall in $|U_\zeta^+(s)|$ (inset at $\delta_0=0.30$). \textbf{(d)}~Non-circular Borg--Marchenko Sturm--Liouville eigenvalue flow $\gamma_k^{(P)} - \gamma_k^{\mathrm{true}}$ ($k=1,\dots,8$) from smooth $16\pi^2 e^{4s}$ WKB levels ($P=1$) to $P=148$, decaying to mean error $1.11\times 10^{-3}$ (inset, Proposition~\ref{prop:m16-semiclassical-wall}).}
+  \caption{Finite Dirac and Schr\"odinger models for the listed characters.
+(a)~Partner potentials and their dependence on the prime cutoff.
+(b)~Chiral mass for two real characters and one complex character.
+(c)~Minimum matrix eigenvalues before and after a synthetic off-line
+perturbation. (d)~Errors for eight eigenvalues of a separately fitted
+Sturm--Liouville potential. The fit targets a truncated prime counting
+formula. The displayed errors use reference zeros.}
   \label{fig:concrete-l2-dirac}
 \end{figure}
 \FloatBarrier
@@ -141,7 +160,12 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig0_why_rh_holds_krein_ghost_bifurcation.pdf}
-  \caption{Causal Kre\u{\i}n-ghost elimination and Hamiltonian-Hopf bifurcation without Landau's derivative argument (Section~\ref{sec:why-rh-holds}). \textbf{(a)}~Minimum eigenvalue $10^3\cdot\lambda_{\min}(G_{\mathrm{pert},T})$ at $T=7.5$ under synthetic off-line deformation $\rho_0 = \frac{1}{2}+\delta_0+i\gamma_0$, crossing from $\kappa_- = 0$ into the Kre\u{\i}n ghost regime $\kappa_- = 1$ at $\delta_{\mathrm{sign}} = 0.005$ ($\zeta$), $0.140$ ($\chi_{-4}$), and $0.185$ ($\chi_5^{(1)}$). \textbf{(b)}~Two-stage Krein-collision / Hamiltonian-Hopf trajectories in the complex $z$-plane (Theorem~\ref{thm:m15-krein-symmetry-dichotomy}): adjacent real Kre\u{\i}n modes collide at $\delta_{\mathrm{HH}} = 0.250$ ($\chi_{-4}$), $0.325$ ($\chi_5^{(1)}$), and $0.005$ ($\zeta$, right panel near $\gamma_0 = 17.5$) and split into conjugate pairs $\approx \gamma_0 \pm i\delta_0$. \textbf{(c)}~Ghost wavepacket norm deficit $2I(T\delta_0)^2 \sim c\,T^{-10}e^{+T\delta_0}$ (with exact arithmetic points for $T \le 10$) overtaking Alp\"oge's $m \asymp e^{T/2}$ Rallis--Theta Hilbert ceiling $C_\chi e^{0.01 T}$ at finite shield scales $T_{\mathrm{shield}}(\delta_0)$ (from $42.0$ at $\delta_0=0.35$ to $2278$ at $\delta_0=0.02$), forcing $\kappa_- = 0$ (Theorem~\ref{thm:m15-theta-ghost-elimination}). \textbf{(d)}~Normalized backward-shift defect decay $\|P_{\mathcal{K}_{\chi,M}^{\mathrm{NB}}}\eta_{\rho_0}\|_{L^2}/\|\eta_{\rho_0}\|_{L^2}$ across $M = 4 \to 64$ in the companion $L^2((0,\infty),\dif x)$ Lax--Phillips space (Theorem~\ref{thm:m15-lax-phillips-defect}).}
+  \caption{Finite indefinite-pairing experiments. (a)--(b)~The sign and eigenvalues
+of the matrix pencil change as a synthetic off-line mode is varied.
+(c)~The model wavepacket growth is plotted against a prescribed exponential
+ceiling. Deriving a ceiling for the full arithmetic pairing is an
+additional hypothesis. (d)~A finite-dimensional backward-shift projection
+illustrates the dependence on the trial space.}
   \label{fig:why-rh-holds}
 \end{figure}
 \FloatBarrier
@@ -152,7 +176,11 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig1_alpoge_to_hp_functor.pdf}
-  \caption{Alp\"oge's arithmetic theta-lift engine and the Positivity-Transfer Functor $\mathsf{PT} : \mathbf{ThetaPos} \to \mathbf{HilbPos}$ (Sections~\ref{sec:alpoge-architecture} and~\ref{sec:positivity-transfer}). \textbf{(a)}~$24$-step Rallis--Petersson Gram positivity $\log_{10}\lambda_{\min}(\mathcal{G}_m) > -\infty$ across all six benchmark characters ($\zeta$, $\chi_{-3}$, $\chi_{-4}$, $\chi_5^{\mathrm{real}}$, $\chi_5^{(1)}$, $\chi_7^{(1)}$) against cumulative arithmetic divisibility gain $D_{\mathrm{arith}}(m)$, with per-step Bost Arakelov slopes $\approx 0.74$--$0.81$ (inset, Lemmas~\ref{lem:m01-bost-m3} and~\ref{lem:m02-rallis-gram}). \textbf{(b)}~Normalized Riesz-ramp errors $|E_k(x,\chi)| / (C_\chi x^{1/2}\log^2 x)$ ($k \in \{1,2\}$) across $[Y, Y^{3/2}]$ windows up to $x = 10^5$, remaining strictly below the Inequality~\textup{(M)} ceiling ($=1.0$) mapped by $\mathsf{PT}$ onto strict Weil positivity $W_\chi > 0$ (Theorem~\ref{thm:m02-positivity-functor} and Corollary~\ref{cor:m02-weil-positivity}). \textbf{(c)}~Quantitative $\Gamma$-localized Landau exclusion thresholds $\log_{10} Y_*(\beta_0,\gamma_0;q)$ ($k=2, A=2$) across $\beta_0 \in (0.5,1.0)$ and $\gamma_0 \in \{0, 14.135, 50, 200\}$ for $\zeta$ (solid) and $\chi_5^{(1)}$ (dashed), with inset zoom on $\beta_0 \ge 0.70$ (Theorem~\ref{thm:m01-landau-dichotomy}).}
+  \caption{Models for the positivity argument. (a)~Gram eigenvalues in a finite
+model of a theta-lift chain. (b)~Normalized Riesz errors at the sampled
+arguments for zeta and two Dirichlet characters. (c)~Values of a proposed
+Landau threshold as the putative zero varies. An all-scale arithmetic
+estimate requires control beyond the sampled arguments.}
   \label{fig:alpoge-functor}
 \end{figure}
 \FloatBarrier
@@ -164,7 +192,11 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig3_hermite_biehler_and_de_branges_phase.pdf}
-  \caption{Hermite--Biehler structure, monotone de Branges phase, and Suzuki meromorphic inner functions (Sections~\ref{sec:de-branges} and~\ref{sec:canonical-systems}). \textbf{(a)}~Normalized Hermite--Biehler positivity margin $1 - |E_\chi^\#(z)/E_\chi(z)|^2 > 0$ on $\C_+$ at $y = \im(z) \in \{0.05, 0.25, 1.00\}$ for complex $\chi_5^{(1)}$ and $y = 0.25$ for $\zeta$ (Theorem~\ref{thm:m05-strict-hb}). \textbf{(b)}~Strictly increasing de Branges phase $\varphi_\chi(x)/\pi$ on $x \in [-15, 25]$ for $\zeta$, $\chi_{-4}$, and asymmetric $\chi_5^{(1)}$, with open circles marking zero crossings $\cos\varphi_\chi(\gamma) = 0$ and the inset confirming $\varphi'_\chi(x) > 0$ everywhere (Proposition~\ref{prop:m05-kernel-phase}). \textbf{(c)}~Suzuki's shifted meromorphic inner function $|\Theta_{\chi,\omega}(x+iy)| = |\xi_\chi(z-i\omega)/\xi_\chi(z+i\omega)|$ ($\omega = 0.5$), obeying $|\Theta_{\chi,\omega}| \equiv 1$ on $\R$ ($y=0$) and $|\Theta_{\chi,\omega}| < 1$ strictly across $\C_+$ ($y \in \{0.15, 0.50, 1.20\}$ for $\chi_5^{(1)}$ and $y=0.50$ for $\zeta$; Theorem~\ref{thm:m06-suzuki-inner}).}
+  \caption{Sampled completed-function ratios and phases. (a)~The Hermite--Biehler
+margin on the indicated horizontal lines. (b)~The de Branges phase on a
+finite interval. (c)~The shifted ratio for selected heights. Extending the
+observed inequalities to the full upper half-plane requires an analytic
+argument.}
   \label{fig:hermite-biehler}
 \end{figure}
 \FloatBarrier
@@ -174,7 +206,11 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig4_canonical_hamiltonian_and_screw_kernel.pdf}
-  \caption{Arithmetic Suzuki screw function and Kre\u{\i}n--Gelfand--Levitan canonical Hamiltonian reconstruction on $t \in [0, 2.5]$ (Section~\ref{sec:canonical-systems};~\cite{deBranges1968,Romanov2014}). \textbf{(a)}~Suzuki's prime-power screw function $\Psi_\chi(t)$ for $\zeta$, $\chi_{-4}$, and complex $\chi_5^{(1)}$ (Definition~\ref{def:m06-screw}), showing $\im\Psi_{\chi_5^{(1)}}(t) \equiv 0$ on $0 \le t \le \log 2$ followed by a sharp turn-on at $t = \log 2$ ($p=2$, Remark~\ref{rem:m06-asymmetry}). \textbf{(b)}~Reconstructed trace-normalized $2\times 2$ canonical Hamiltonian entries $m_{ij}(t)$ ($\tr\mathcal{M}_\chi(t) \equiv 1$): real characters preserve $m_{12}(t) \equiv 0$, whereas complex $\chi_5^{(1)}$ activates off-diagonal coupling $m_{12}(t) \ne 0$ to encode spectral asymmetry inside a real symmetric Hamiltonian (Theorems~\ref{thm:m06-de-branges-existence} and~\ref{thm:m06-kgl-reconstruction}). \textbf{(c)}~Strict positive-definiteness $\det\mathcal{M}_\chi(t) > 0$ ($\min\det = 0.2488$ for $\zeta$, $0.1845$ for $\chi_{-4}$, and $0.1627$ for $\chi_5^{(1)}$), with inset verifying KGL Fredholm relative residuals $\sim 2\times 10^{-16}$ across $r_{\mathrm{KGL}} \le 4.6$.}
+  \caption{A finite Kre\u{\i}n--Gelfand--Levitan reconstruction.
+(a)~A screw function for three characters. (b)~Entries of the reconstructed
+trace-normalized matrix. (c)~Determinants on the reconstruction grid and
+discrete linear-system residuals. The residual measures the accuracy of
+the solve for the chosen kernel and grid.}
   \label{fig:canonical-kgl}
 \end{figure}
 \FloatBarrier
@@ -184,7 +220,11 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig5_fejer_weil_multiplicity_and_suzuki_simplicity.pdf}
-  \caption{Multiplicity recovery via the Fej\'er--Weil functional and local zero simplicity via Suzuki compressions (Sections~\ref{sec:multiplicity-fock} and~\ref{sec:suzuki-simplicity}). \textbf{(a)}~Prime-only Fej\'er--Weil multiplicity scan $\mathfrak{m}_{\chi_5^{(1)}}(\lambda; T)$ for $T \in \{4.0, 6.0, 8.0, 10.0\}$ and Hann $T=10.0$ on $\lambda \in [-10, 26]$, separating true asymmetric simple zeros ($m_\chi = 1$) from reflected positions (Theorem~\ref{thm:m04-fejer-multiplicity}). \textbf{(b)}~Double-multiplicity resolution ($m=2.000$ vs.\ $1.000$) from prime data alone ($T=10$, Hann): synthetic $\chi_{-4}^2$ and mixed-multiplicity Dedekind $\zeta_{\Q(\sqrt{5})}\times\chi_5^{\mathrm{real}}$ distinguish $m=2$ lines (e.g.\ $6.648$) from $m=1$ lines (e.g.\ $\gamma_1(\zeta)=14.135$). \textbf{(c)}~Suzuki trace-power simplicity defects $D_{\tau,k}(\chi) = S_k(\chi;0) - \tr(B_{\chi,\tau}^{2k}) > 0$ across Schatten orders $k \in \{1,2,3\}$ and $\tau \in \{2.5, 3.5, 4.5\}$ ($p^r \le 8103$) for $\zeta$, $\chi_{-4}$, $\chi_5^{(1)}$, and $\chi_7^{(1)}$, with inset tracking the expanding certified simple radius $W_{\mathrm{cert}}(\tau)$ up to $72.985$ (Theorem~\ref{thm:m07-trace-power-simplicity}).}
+  \caption{Finite multiplicity diagnostics. (a)~Fej\'er and Hann scans for a complex
+character. (b)~Responses for products with repeated factors. (c)~Computed
+trace defects and their implied radii under the compression and error-bound
+hypotheses. A proof of simplicity requires a rigorous upper bound on the
+defect of the arithmetic operator.}
   \label{fig:fejer-suzuki}
 \end{figure}
 \FloatBarrier
@@ -195,7 +235,11 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig2_prime_only_spectra_zeta_and_dirichlet.pdf}
-  \caption{Non-circular prime-only Cholesky--whitened Hann Galerkin eigenvalues $\lambda_j^\pm(T)$ with Krylov--Bogoliubov error bars $\pm r_{\mathrm{KB}}$ across prime cutoffs $T \in \{4.0, 5.5, 7.0, 8.5\}$ ($\lfloor e^T \rfloor \in \{54, 244, 1096, 4914\}$; Section~\ref{sec:prime-numerics}, Theorem~\ref{thm:m09-ritz-convergence}). \textbf{(a)}~Riemann zeta function $\zeta(s)$ ($q=1$) showing symmetric convergence to reference ordinates $\pm\gamma_j$ (dashed lines), with inset tracking $|\lambda_1^+(T)-\gamma_1|$ decay to $10^{-14}$--$10^{-8}$ across $\zeta$, $\chi_{-4}$, and $\chi_5^{(1)}$. \textbf{(b)}~Real odd Dirichlet character $\chi_{-4}$ ($q=4$) preserving symmetric $\pm\gamma_j$ pairs. \textbf{(c)}~Asymmetric positive ($\lambda_j^+ > 0$) and negative ($\lambda_j^- < 0$) eigenvalue branches for complex $\chi_5^{(1)}$ ($\gamma_1^+ = +6.184$ vs.\ $\gamma_1^- = -4.133$, $\Delta_1 = +2.051$) and $\chi_7^{(1)}$ ($\gamma_1^+ = +4.356$ vs.\ $\gamma_1^- = -6.201$, $\Delta_1 = -1.845$), obtained purely from prime powers weighted by $\chi(p^r)$ under $\Dchi = +i\frac{\dif}{\dif x}$.}
+  \caption{Finite Hann Galerkin eigenvalues compared with reference ordinates as the
+prime cutoff varies. The positive and negative branches illustrate the
+asymmetry for a complex character. A residual gives a claim about a
+particular operator only once its domain, norm and error bounds have been
+specified.}
   \label{fig:prime-spectra}
 \end{figure}
 \FloatBarrier
@@ -205,7 +249,13 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{../13_figures/fig6_dedekind_abelian_spectral_splitting.pdf}
-  \caption{Abelian Dedekind spectral splitting, semiclassical Weyl counting, zeta-regularized Fredholm determinants, and GUE level repulsion (Sections~\ref{sec:connes-adelic} and~\ref{sec:berry-keating}). \textbf{(a)}~Top: Artin--Dedekind Galois decomposition $\mathbf{H}_{\zeta_{\Q(\zeta_5)}} = \mathbf{H}_\zeta \oplus \mathbf{H}_{\chi_5^{\mathrm{real}}} \oplus \mathbf{H}_{\chi_5^{(1)}} \oplus \mathbf{H}_{\overline{\chi_5^{(1)}}}$ (Theorem~\ref{thm:m08-dedekind-splitting}) exhibiting mirror pairing $\Spec(\mathbf{H}_{\overline{\chi}}) = -\Spec(\mathbf{H}_\chi)$. Bottom: on $\lambda \in [46, 52.3]$ ($L=3.0$, $p^r \le 403$), the direct sum resolves all $13/13$ zeros—including the $\Delta\gamma = 1.87\times 10^{-4}$ doublet near $48.4777$ (inset)—while the unfactored scalar Dedekind matrix resolves only $6/13$. \textbf{(b)}~Weyl counting staircases $N_+(\mathbf{H}_\chi, T)$ vs.\ smooth curves $\overline{N}_+$ on $T \in [0, 100]$ with oscillatory remainders $S_\chi^+(T)$ (inset, Theorem~\ref{thm:m10-weyl-law}). \textbf{(c)}~Top: Cauchy-regularized Fredholm determinant $\det_\zeta((z-\mathbf{H}_\chi)\,\mathrm{reg}) = \xi_\chi(z)/\xi_\chi(0)$ reaching $10^{-110}$--$10^{-49}$ relative error (vs.\ raw Hadamard truncation and missing $B_\chi$, Theorem~\ref{thm:m10-fredholm-det}). Bottom: unfolded nearest-neighbor spacing histograms for $\zeta$ ($N=200$, $p_{\mathrm{GUE}}=0.25$) and $\chi_5^{(1)+}$ ($N=186$, $p_{\mathrm{GUE}}=0.28$), agreeing with the GUE Wigner surmise and rejecting GOE and Poisson statistics (Proposition~\ref{prop:m10-gue-unfolding}).}
+  \caption{Abelian characters and zero statistics. (a)~Ordinates grouped by character
+in the cyclotomic example, including reference values.
+(b)~Sampled counting functions and smooth comparison curves.
+(c)~A Cauchy reconstruction of the completed function from its own
+contour values, followed by a histogram of unfolded zero spacings.
+An independent spectral determinant would require constructing it from
+operator data. The Wigner curves are reference distributions.}
   \label{fig:dedekind-weyl-gue}
 \end{figure}
 \FloatBarrier
@@ -222,8 +272,8 @@ We construct, analyze, and verify to 50-digit interval-arithmetic rigor a comple
 
 \bibitem{Alpoge2026}
 L.~Alp\"oge,
-\emph{Formal proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions in Lean~4},
-November~2026.
+Announcement of the Lean project on RH and Dirichlet GRH, November~2026.
+\url{https://alpo.ge/remark.pdf}.
 
 \bibitem{BaezDuarte2003}
 L.~B\'aez-Duarte,
@@ -251,10 +301,12 @@ A.~Connes and C.~Consani,
 Selecta Math.\ (N.S.) \textbf{27} (2021), Art.~77.
 
 \bibitem{CCM2021}
-A.~Connes, C.~Consani, and H.~Moscovici,
+A.~Connes and C.~Consani,
 \emph{Spectral triples and $\zeta$-cycles},
-Enseign.\ Math.\ \textbf{69} (2023), no.~1--2, 93--148 (arXiv:2106.01715);
-and \emph{Zeta spectral triples}, arXiv:2511.22755 (2025).
+Enseign.\ Math.\ \textbf{69} (2023), no.~1--2, 93--148.
+\url{https://arxiv.org/abs/2106.01715}.
+A.~Connes, C.~Consani, and H.~Moscovici,
+\emph{Zeta spectral triples} (2025). \url{https://arxiv.org/abs/2511.22755}.
 
 \bibitem{ConnesMoscovici2022}
 A.~Connes and H.~Moscovici,
@@ -273,7 +325,8 @@ Proc.\ London Math.\ Soc.\ (2) \textbf{50} (1948), no.~1, 107--119.
 
 \bibitem{HilbertPolya1914}
 G.~P\'olya,
-\emph{Letter to Andrew Odlyzko} (January~3, 1982), recounting the 1912--1914 G\"ottingen exchange with E.~Landau and D.~Hilbert on the spectral interpretation of $\zeta(\frac{1}{2}+i\gamma) = 0$.
+\emph{Letter to Andrew Odlyzko} (January~3, 1982), recounting a conversation with E.~Landau in G\"ottingen.
+\url{https://www-users.cse.umn.edu/~odlyzko/polya/index.html}.
 
 \bibitem{Krein1955}
 M.~G.~Kre\u{\i}n,
@@ -327,13 +380,13 @@ Duke Math.\ J.\ \textbf{81} (1996), no.~2, 269--322.
 
 \bibitem{Sernau2026}
 L.~Sernau et al.,
-\emph{\texttt{grh-lean}: Streamlined and kernel-verified Lean~4 formalizations of Dirichlet GRH},
-November~2026.
+\emph{A short Lean 4 proof of the Generalized Riemann Hypothesis},
+project repository, November~2026. \url{https://github.com/lsernau/grh-lean}.
 
 \bibitem{Suzuki2021}
 M.~Suzuki,
 \emph{Hamiltonians arising from $L$-functions in the Selberg class},
-J.\ Funct.\ Anal.\ \textbf{281} (2021), no.~8, 109142.
+J.\ Funct.\ Anal.\ \textbf{281} (2021), no.~8, 109116. \url{https://doi.org/10.1016/j.jfa.2021.109116}.
 
 \bibitem{Suzuki2023}
 M.~Suzuki,
@@ -343,7 +396,7 @@ J.\ Lond.\ Math.\ Soc.\ (2) \textbf{108} (2023), no.~4, 1448--1487.
 \bibitem{Suzuki2026}
 M.~Suzuki,
 \emph{Spectral convergence associated with Weil's quadratic form},
-arXiv:2610.32704 (October~2026).
+arXiv:2610.32704 (October~2026). \url{https://arxiv.org/abs/2610.32704}.
 
 \bibitem{Weil1952}
 A.~Weil,

@@ -66,7 +66,7 @@ Because $k_{T,\lambda}$ is continuous everywhere on $\R$ and piecewise $C^\infty
 Thus we define the \emph{Arithmetic Fej\'er--Weil Spectral Multiplicity Functional} purely from prime powers $p^r \le e^T$ and $\psi = \Gamma'/\Gamma$ by
 \begin{align}\label{eq:m04-mchi-def}
   \mathfrak{m}_\chi(\lambda; T) := \Tchi(k_{T,\lambda})
-  &= \frac{1}{T}\log\frac{q}{\pi} + \mathcal{A}_\infty(k_{T,\lambda}; \mathfrak{a}_\chi) + 2\,\delta_{q,1}\,\re\!\left[\left(\frac{\sinh\bigl(T(\frac{1}{2}+i\lambda)/4\bigr)}{T(\frac{1}{2}+i\lambda)/4}\right)^2\right] \nonumber \\
+  &= \frac{1}{T}\log\frac{q}{\pi} + \mathcal{A}_\infty(k_{T,\lambda}; \mathfrak{a}_\chi) + 2\,\delta_{q,1}\,\re\!\left[\left(\frac{\sinh\bigl(T(\frac{1}{2}+i\lambda)/2\bigr)}{T(\frac{1}{2}+i\lambda)/2}\right)^2\right] \nonumber \\
   &\quad - \frac{2}{T}\sum_{2 \le n \le e^T} \frac{\Lambda(n)}{\sqrt{n}}\left(1 - \frac{\log n}{T}\right) \re\!\bigl(\chi(n)\,e^{-i\lambda\log n}\bigr),
 \end{align}
 where the $q=1$ pole term evaluates $\widehat{k_{T,\lambda}}(i/2) + \widehat{k_{T,\lambda}}(-i/2)$ in closed form. Notice that $\mathfrak{m}_\chi(\lambda; T) \in \R$ for all $\lambda \in \R$ and all primitive characters $\chi$ (real or complex).
@@ -77,9 +77,9 @@ For every primitive Dirichlet character $\chi \bmod q$, the prime-only functiona
   \lim_{T \to \infty} \mathfrak{m}_\chi(\lambda; T) = m_\chi(\lambda) \in \Z_{\ge 0} \quad \text{exists and is finite for all } \lambda \in \R
   \qquad \Longleftrightarrow \qquad \text{GRH holds for } L(s,\chi).
 \end{equation}
-Moreover, under GRH, for every $\lambda \in \R$ not equal to a zero, $\mathfrak{m}_\chi(\lambda; T) = O\bigl(\frac{\log(q(|\lambda|+2))}{T^2\,\delta_\lambda}\bigr) \to 0$, while at any zero $\lambda = \gamma \in \Lambda_\chi$ of multiplicity $m_\chi(\gamma) \ge 1$,
+Moreover, under GRH, for every $\lambda \in \R$ not equal to a zero, $\mathfrak{m}_\chi(\lambda; T) = O\bigl(\frac{(1+\delta_\lambda^{-2})\log(q(|\lambda|+2))}{T^2}\bigr) \to 0$, while at any zero $\lambda = \gamma \in \Lambda_\chi$ of multiplicity $m_\chi(\gamma) \ge 1$,
 \begin{equation}\label{eq:m04-fejer-rate}
-  \mathfrak{m}_\chi(\gamma; T) = m_\chi(\gamma) + O\!\left(\frac{\log(q(|\gamma|+2))}{T^2\,\delta_\gamma}\right) \xrightarrow{T \to \infty} m_\chi(\gamma),
+  \mathfrak{m}_\chi(\gamma; T) = m_\chi(\gamma) + O\!\left(\frac{(1+\delta_\gamma^{-2})\log(q(|\gamma|+2))}{T^2}\right) \xrightarrow{T \to \infty} m_\chi(\gamma),
 \end{equation}
 where $\delta_\lambda := \inf_{\gamma' \in \Lambda_\chi \setminus \{\lambda\}} |\gamma' - \lambda| > 0$.
 \end{theorem}
@@ -95,7 +95,7 @@ where the sum runs over all nontrivial zeros $\rho$ of $\Lambda(s, \chi)$ (neces
 \[
   0 \le m_\chi(\gamma)\,\widehat{k_{T,\lambda}}(\gamma) \le \frac{4 m_\chi(\gamma)}{T^2(\gamma - \lambda)^2} \le \frac{4(1 + \delta_\lambda^{-2})}{T^2} \frac{m_\chi(\gamma)}{1 + (\gamma - \lambda)^2}.
 \]
-Since $N_\chi(R) = O(R\log(q(R+2)))$, summing over $|\gamma - \lambda| \in [2^k \delta_\lambda, 2^{k+1}\delta_\lambda]$ gives $\sum_{\gamma \neq \lambda} \frac{m_\chi(\gamma)}{(\gamma-\lambda)^2} = O\bigl(\frac{\log(q(|\lambda|+2))}{\delta_\lambda}\bigr) < \infty$, yielding \eqref{eq:m04-fejer-rate} and convergence to $m_\chi(\lambda) \in \Z_{\ge 0}$ for every $\lambda \in \R$.
+The local Riemann--von Mangoldt bound gives $O(\log(q(|u|+2)))$ zeros with multiplicities in each unit interval about $u$. The interval $|\gamma-\lambda|<1$ contributes $O(\delta_\lambda^{-2}\log(q(|\lambda|+2)))$; summing the remaining unit intervals with weights $j^{-2}$ gives $O(\log(q(|\lambda|+2)))$, yielding \eqref{eq:m04-fejer-rate} and convergence to $m_\chi(\lambda) \in \Z_{\ge 0}$ for every $\lambda \in \R$.
 
 ($\Rightarrow$) Conversely, suppose $\lim_{T \to \infty} \mathfrak{m}_\chi(\lambda; T)$ exists and is finite for all $\lambda \in \R$ (in fact, boundedness at even a single $\lambda \in \R$ suffices). Using $4\sin^2(Tu/2) = 2 - e^{iTu} - e^{-iTu}$ in \eqref{eq:m04-uncond-explicit}, we obtain for every $T > 0$:
 \begin{equation}\label{eq:m04-t2-identity}
@@ -121,9 +121,9 @@ This contradicts holomorphy of $G_\lambda$ on $\{\re(w) > 0\}$, forcing $\re(\rh
 \begin{remark}[$C^4_c$ Hann--Fej\'er Acceleration]\label{rem:m04-hann-fejer}
 While $k_{T,\lambda}$ has sharp main-lobe resolution width $\Delta\lambda = \frac{2\pi}{T}$ and $O(T^{-2})$ spectral leakage due to its linear corners, replacing $\psi_{T,\lambda}$ by the $C^1_c$ raised-cosine profile $\phi^{\mathrm{Hann}}_{T,\lambda}(x) := \frac{1}{T}(1 + \cos(\frac{2\pi x}{T}))\mathbf{1}_{[-T/2,T/2]}(x)e^{-i\lambda x}$ yields the $C^4_c([-T,T])$ convolution square
 \begin{equation}\label{eq:m04-hann-kernel}
-  k^{\mathrm{Hann}}_{T,\lambda}(x) = \frac{e^{-i\lambda x}}{T}\left[\left(1 - \frac{|x|}{T}\right)\left(1 + \frac{1}{2}\cos\frac{2\pi|x|}{T}\right) + \frac{3}{4\pi}\sin\frac{2\pi|x|}{T}\right]_+,
+  k^{\mathrm{Hann}}_{T,\lambda}(x) = \frac{e^{-i\lambda x}}{T}\left[\left(1 - \frac{|x|}{T}\right)\left(1 + \frac{1}{2}\cos\frac{2\pi|x|}{T}\right) + \frac{3}{4\pi}\sin\frac{2\pi|x|}{T}\right]\mathbf{1}_{\{|x|\le T\}},
 \end{equation}
-whose Fourier transform $\widehat{k^{\mathrm{Hann}}_{T,\lambda}}(\omega) = \bigl(\frac{\sin u}{u}\,\frac{\pi^2}{\pi^2 - u^2}\bigr)^2$ ($u = \frac{T(\omega-\lambda)}{2}$) decays as $O(T^{-6}|\omega-\lambda|^{-6})$, cutting distant-zero leakage to $<10^{-5}$ already at $T=10$ (at the trade-off of a $2\times$ wider main lobe $\frac{4\pi}{T}$).
+whose Fourier transform $\widehat{k^{\mathrm{Hann}}_{T,\lambda}}(\omega) = \bigl(\frac{\sin u}{u}\,\frac{\pi^2}{\pi^2 - u^2}\bigr)^2$ ($u = \frac{T(\omega-\lambda)}{2}$) decays as $O(T^{-6}|\omega-\lambda|^{-6})$, with constants for summed leakage depending on the local zero spacing. The window has a $2\times$ wider main lobe $\frac{4\pi}{T}$.
 \end{remark}
 
 \subsection{Multiplicity-Exact Graded Arithmetic Fock--Weil Construction}\label{subsec:m04-graded-fock}
@@ -194,6 +194,8 @@ Finally, since $\sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)|\widehat{h}(\gamma
 
 All prime-only evaluations of $\mathfrak{m}_\chi(\lambda; T)$ were executed in \texttt{fejer\_weil\_multiplicity.py} strictly from prime powers $p^r \le e^T$ and the cancellation-free $x$-space archimedean integral \eqref{eq:m04-mchi-def} (cross-checked against composite Gauss--Legendre quadrature to $< 2.7\times 10^{-15}$ and against frequency-space integration $\mathcal{A}_\infty$ for $k^{\mathrm{Hann}}_{T,\lambda}$ to $2.0\times 10^{-11}$), with reference zeros read only in a separate post-hoc validation phase.
 
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
+
 \begin{table}[htbp]
 \centering
 \small
@@ -233,7 +235,7 @@ Table~\ref{tab:m04-bench-conv} confirms every theoretical feature of Theorem~\re
   \item At fixed probes lying inside the Fej\'er main lobe $\Delta\lambda < \frac{2\pi}{T}$ of a nearby zero---namely $\lambda = 10.0$ for \texttt{chi\_m4} ($0.244$ from $\gamma_2 \approx 10.244$) and $\lambda = 17.5$ for \texttt{chi\_5\_1} ($0.162$ from $\gamma_5 \approx 17.338$)---$\mathfrak{m}_\chi(\lambda; T)$ tracks the exact main-lobe envelope $\bigl(\frac{\sin(T\Delta\lambda/2)}{T\Delta\lambda/2}\bigr)^2$ monotonically downward ($0.955 \to 0.599$ and $1.013 \to 0.822$), while the full scan over $\lambda \in [-10, 26]$ recovers all $3$, $9$, and $11$ zeros of \texttt{zeta}, \texttt{chi\_m4}, and \texttt{chi\_5\_1} inside $[-10, 26]$ purely from primes (with Hann--Fej\'er peak localization accurate to $2.5\times 10^{-7}$ at $\gamma_1(\zeta)$ and $6.7\times 10^{-9}$ at $\gamma_{-1}(\chi_5^{(1)})$).
 \end{itemize}
 
-To verify multiplicity resolution beyond $m_\chi = 1$, Table~\ref{tab:m04-rank2} reports four purely arithmetic multiplicity-$2$ and mixed-multiplicity experiments: (i) $L(s, \chi_{-4})^2$ via doubled prime coefficients $2\Lambda(n)\chi_{-4}(n)$, (ii) $\zeta_{\Q(\sqrt{5})}(s) = \zeta(s)L(s,\chi_5^{\mathrm{real}})$ summed directly over prime ideal norms $\mathfrak{N}(\mathfrak{p})^r \le e^T$ in $\mathcal{O}_{\Q(\sqrt{5})}$ (matching $\mathcal{T}_\zeta + \mathcal{T}_{\chi_5^{\mathrm{real}}}$ to machine precision $<10^{-15}$), (iii) the mixed-multiplicity product $\zeta_{\Q(\sqrt{5})}(s) L(s,\chi_5^{\mathrm{real}}) = \zeta(s)L(s,\chi_5^{\mathrm{real}})^2$ exhibiting both $m=2$ and $m=1$ spectral lines, and (iv) rank-$1$ atomic doubling of the Bochner--Schwartz measure $\mu_{\chi_{-4}}^{\mathrm{prime}}$ at its first prime-localized peak $\hat{\gamma}_1 \approx 6.020950$, isolating $\hat{\gamma}_1$ into grade $r=2$ of $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ while keeping $\gamma_2$ solely in grade $r=1$. In addition, a direct prime-ideal scan of the $S_3$ Galois closure $K = \mathrm{Spl}(x^3 - x - 1)$ ($\Delta_K = -23^3$, $\zeta_K(s) = \zeta(s)L(s,\chi_{-23})L(s,\rho_2)^2$) via Frobenius orders mod $p$ detects natural simple zeros ($2.8707 \to 1.0004$ Hann at $T=10$) alongside natural double zeros of the $2$-dimensional Artin factor $L(s,\rho_2)^2$ ($5.1130 \to 2.0964$ Fej\'er, $5.1000 \to 2.0476$ Hann at $T=10$).
+To verify multiplicity resolution beyond $m_\chi = 1$, Table~\ref{tab:m04-rank2} reports four purely arithmetic multiplicity-$2$ and mixed-multiplicity experiments: (i) $L(s, \chi_{-4})^2$ via doubled prime coefficients $2\Lambda(n)\chi_{-4}(n)$, (ii) $\zeta_{\Q(\sqrt{5})}(s) = \zeta(s)L(s,\chi_5^{\mathrm{real}})$ summed directly over prime ideal norms $\mathfrak{N}(\mathfrak{p})^r \le e^T$ in $\mathcal{O}_{\Q(\sqrt{5})}$ (matching $\mathcal{T}_\zeta + \mathcal{T}_{\chi_5^{\mathrm{real}}}$ to machine precision $<10^{-15}$), (iii) the mixed-multiplicity product $\zeta_{\Q(\sqrt{5})}(s) L(s,\chi_5^{\mathrm{real}}) = \zeta(s)L(s,\chi_5^{\mathrm{real}})^2$ exhibiting both $m=2$ and $m=1$ spectral lines, and (iv) rank-$1$ atomic doubling of the Bochner--Schwartz measure $\mu_{\chi_{-4}}^{\mathrm{prime}}$ at its first prime-localized peak $\hat{\gamma}_1 \approx 6.020950$, isolating $\hat{\gamma}_1$ into grade $r=2$ of $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ while keeping $\gamma_2$ solely in grade $r=1$. In addition, a direct prime-ideal scan of the $S_3$ Galois closure $K = \mathrm{Spl}(x^3 - x - 1)$ ($\Delta_K = -23^3$, $\zeta_K(s) = \zeta(s)L(s,\chi_{-23})L(s,\rho_2)^2$) via Frobenius orders mod $p$ records finite-window peaks consistent with simple zeros ($2.8707 \to 1.0004$ Hann at $T=10$) alongside peaks consistent with double zeros of the $2$-dimensional Artin factor $L(s,\rho_2)^2$ ($5.1130 \to 2.0964$ Fej\'er, $5.1000 \to 2.0476$ Hann at $T=10$).
 
 \begin{table}[htbp]
 \centering
@@ -262,4 +264,4 @@ $\mu_{\chi_{-4}}^{\mathrm{prime}} + \delta_{\hat{\gamma}_1}$ & $\gamma_1(\chi_{-
 \end{tabular}
 \end{table}
 
-Finally, testing the prime-extracted Graded Arithmetic Fock--Weil Hamiltonian $\mathbf{H}_{\chi,T} = \bigoplus_{r \ge 1} \operatorname{diag}(\widehat{\Lambda}_\chi^{(r)})$ on an independent Gaussian test function centered at $\lambda_0 = 8.0$ ($\sigma = 1.1$, $T_{\mathrm{supp}} = 8.0$) gives agreement between $\tr(\widehat{h}(\mathbf{H}_{\chi,T}))$ and $\Tchi(h)$ to $1.18\times 10^{-12}$ (\texttt{zeta}), $2.74\times 10^{-6}$ (\texttt{chi\_m4}), and $1.01\times 10^{-4}$ (\texttt{chi\_5\_1}), confirming the trace identity \eqref{eq:m04-trace-formula} purely from prime inputs.
+Finally, testing the prime-extracted Graded Arithmetic Fock--Weil Hamiltonian $\mathbf{H}_{\chi,T} = \bigoplus_{r \ge 1} \operatorname{diag}(\widehat{\Lambda}_\chi^{(r)})$ on an independent Gaussian test function centered at $\lambda_0 = 8.0$ ($\sigma = 1.1$, $T_{\mathrm{supp}} = 8.0$) gives agreement between $\tr(\widehat{h}(\mathbf{H}_{\chi,T}))$ and $\Tchi(h)$ to $1.18\times 10^{-12}$ (\texttt{zeta}), $2.74\times 10^{-6}$ (\texttt{chi\_m4}), and $1.01\times 10^{-4}$ (\texttt{chi\_5\_1}), for this numerical test of \eqref{eq:m04-trace-formula}.

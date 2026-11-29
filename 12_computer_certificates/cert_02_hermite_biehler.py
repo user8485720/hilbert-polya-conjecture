@@ -1,27 +1,10 @@
 #!/usr/bin/env python3
 """
-12_computer_certificates/cert_02_hermite_biehler.py
-
-50+ Digit Interval Certificate 02: Hermite-Biehler Positivity, Reproducing
-Kernel K_chi(z, z) > 0, Reality Identity, and de Branges Phase Monotonicity.
-
-At mpmath.iv.dps = 65 across all 5 primary primitive Dirichlet characters
-(zeta, chi_m3, chi_m4, chi_5_1, chi_7_1), rigorously certifies:
-  1. Reality identity: Im(xi_chi(x)) encloses 0 (as well as Im(xi'_chi(x)),
-     Im(xi''_chi(x))) on the real test grid x in [-10, 15], and Schwarz
-     reflection conj(xi_chi(conj(z))) = xi_chi(z), conj(E_chi(conj(z))) = E_chi^#(z).
-  2. Strict Hermite-Biehler positivity:
-       inf(|E_chi(z)|^2 - |E_chi^#(z)|^2) > 0  and  inf K_chi(z, z) > 0
-     on sample C_+ points y in {0.1, 0.5, 1.5}, x in {-8, 0, 5, 14}, with
-     >50 certified decimal digits.
-  3. Strict de Branges phase monotonicity:
-       inf phi'_chi(x) = inf (xi'_chi(x)^2 - xi_chi(x) * xi''_chi(x)) / |E_chi(x)|^2 > 0
-     on the real test grid x in [-10, 15], with >50 certified decimal digits.
+Finite interval diagnostics for the Hermite--Biehler, reflection and phase expressions at specified sample points. An interval containing zero is an identity-consistency check.
 """
 
 from __future__ import annotations
 
-import json
 import sys
 import time
 from pathlib import Path
@@ -98,7 +81,7 @@ def certify_character_hb(spec: CharacterSpec) -> Dict[str, Any]:
 
         pp_enc = core.format_enclosure(phi_prime, sig_digits=54)
         kxx_enc = core.format_enclosure(K_xx, sig_digits=54)
-        min_real_cert_digits = min(min_real_cert_digits, pp_enc["certified_digits"], kxx_enc["certified_digits"])
+        min_real_cert_digits = min(min_real_cert_digits, pp_enc["width_digits"], kxx_enc["width_digits"])
 
         if min_phi_prime_iv is None or phi_prime.a < min_phi_prime_iv.a:
             min_phi_prime_iv = phi_prime
@@ -177,9 +160,9 @@ def certify_character_hb(spec: CharacterSpec) -> Dict[str, Any]:
             nhb_enc = core.format_enclosure(norm_hb, sig_digits=54)
             min_cplus_cert_digits = min(
                 min_cplus_cert_digits,
-                hb_enc["certified_digits"],
-                K_enc["certified_digits"],
-                nhb_enc["certified_digits"],
+                hb_enc["width_digits"],
+                K_enc["width_digits"],
+                nhb_enc["width_digits"],
             )
 
             if min_hb_iv is None or hb_margin.a < min_hb_iv.a:
@@ -204,8 +187,8 @@ def certify_character_hb(spec: CharacterSpec) -> Dict[str, Any]:
     assert all_schwarz_enclose_zero, f"Schwarz reflection check failed for {spec.name}"
     assert all_hb_pos, f"Strict HB positivity failed for {spec.name}"
 
-    min_cert_digits = min(min_real_cert_digits, min_cplus_cert_digits)
-    assert min_cert_digits >= 50.0, f"Sub-50 digit enclosure for {spec.name}: {min_cert_digits}"
+    min_width_digits = min(min_real_cert_digits, min_cplus_cert_digits)
+    assert min_width_digits >= 50.0, f"Sub-50 digit enclosure for {spec.name}: {min_width_digits}"
 
     return {
         "character": spec.name,
@@ -241,9 +224,9 @@ def certify_character_hb(spec: CharacterSpec) -> Dict[str, Any]:
             "max_phi_prime": core.format_enclosure(max_phi_prime_iv, sig_digits=54),
             "samples": real_rows,
         },
-        "min_certified_digits": round(min_cert_digits, 2),
+        "min_width_digits": round(min_width_digits, 2),
         "passed": bool(
-            all_real_imag_enclose_zero and all_schwarz_enclose_zero and all_hb_pos and all_phi_prime_pos and min_cert_digits >= 50.0
+            all_real_imag_enclose_zero and all_schwarz_enclose_zero and all_hb_pos and all_phi_prime_pos and min_width_digits >= 50.0
         ),
     }
 
@@ -267,7 +250,7 @@ def certify_hermite_biehler() -> Dict[str, Any]:
             f"min_HB>={hb['min_hb_margin']['lo_bound']:.3e}, "
             f"min_K>={hb['min_K_zz']['lo_bound']:.3e}, "
             f"min_phi'>={pm['min_phi_prime']['lo_bound']:.4f}, "
-            f"min_digits={rec['min_certified_digits']:.1f}",
+            f"min_digits={rec['min_width_digits']:.1f}",
             flush=True,
         )
 
@@ -286,34 +269,18 @@ def certify_hermite_biehler() -> Dict[str, Any]:
             "all_schwarz_enclose_zero": all(r["reality_identity"]["all_schwarz_enclose_zero"] for r in results.values()),
             "all_hb_strictly_positive": all(r["hermite_biehler_positivity"]["all_strictly_positive"] for r in results.values()),
             "all_phi_prime_strictly_positive": all(r["phase_monotonicity"]["all_phi_prime_strictly_positive"] for r in results.values()),
-            "min_certified_digits_overall": min(r["min_certified_digits"] for r in results.values()),
+            "min_width_digits_overall": min(r["min_width_digits"] for r in results.values()),
             "max_im_xi_ub_overall": max(r["reality_identity"]["max_im_xi_ub"] for r in results.values()),
             "min_hb_margin_lo_overall": min(r["hermite_biehler_positivity"]["min_hb_margin"]["lo_bound"] for r in results.values()),
             "min_K_zz_lo_overall": min(r["hermite_biehler_positivity"]["min_K_zz"]["lo_bound"] for r in results.values()),
             "min_phi_prime_lo_overall": min(r["phase_monotonicity"]["min_phi_prime"]["lo_bound"] for r in results.values()),
         },
-        "all_passed": all_passed,
+        "checks_passed": all_passed,
         "results": results,
     }
 
 
-def update_partA_json(cert_key: str, cert_payload: Dict[str, Any]) -> Path:
-    out_path = MODULE_DIR / "cert_partA.json"
-    if out_path.exists():
-        data = json.loads(out_path.read_text())
-    else:
-        data = {"metadata": {"part": "A", "dps": core.IV_DPS, "characters": list(TARGET_CHARACTERS)}}
-    data[cert_key] = cert_payload
-    c1_ok = bool(data.get("cert_01_weil_cholesky", {}).get("all_passed", False))
-    c2_ok = bool(data.get("cert_02_hermite_biehler", {}).get("all_passed", False))
-    data["metadata"]["dps"] = core.IV_DPS
-    data["all_passed"] = c1_ok and c2_ok
-    out_path.write_text(json.dumps(data, indent=2) + "\n")
-    return out_path
-
-
 if __name__ == "__main__":
-    payload = certify_hermite_biehler()
-    out_file = update_partA_json("cert_02_hermite_biehler", payload)
-    print(f"[Cert 02] Finished in {payload['runtime_seconds']}s; all_passed={payload['all_passed']}; saved {out_file}")
-    assert payload["all_passed"], "Cert 02 failed!"
+    result = certify_hermite_biehler()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

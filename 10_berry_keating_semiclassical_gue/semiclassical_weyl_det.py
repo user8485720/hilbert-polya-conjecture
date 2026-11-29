@@ -1,21 +1,4 @@
-"""
-Module 10: Berry-Keating Semiclassical Weyl Law, Zeta-Regularized Spectral
-Determinants, and GUE Nearest-Neighbor Spacing Statistics.
-
-Computes and verifies for the Hilbert-Polya operator H_chi:
-1. Semiclassical Weyl counting law N_+(H_chi, T) and N_-(H_chi, T) vs the
-   Riemann-von Mangoldt asymptotic (and exact argument-principle remainder
-   S_chi^+(T), S_chi^-(T), plus N_+ - N_- asymmetry) up to T = 100 for
-   zeta, chi_m4, chi_5_1, and chi_7_1.
-2. 40+ digit verification of the zeta-regularized spectral determinant
-   det_zeta((z - H_chi)_reg) = exp(B_chi * z) * prod_gamma (1 - z/gamma)*exp(z/gamma)
-   = xi_chi(z) / xi_chi(0) for zeta, chi_m4, and chi_5_1 across complex test
-   points z (plus Deninger's spectral-zeta representation and exact verification
-   of B_chi = xi'_chi(0)/xi_chi(0) = -Im(L'(1/2, chi)/L(1/2, chi))).
-3. Unfolded GUE nearest-neighbor eigenvalue spacing statistics for the first
-   200 positive zeros of zeta and chi_5_1 (plus negative branch of chi_5_1)
-   compared against Wigner surmise GUE, GOE, and Poisson distributions.
-"""
+"""L-function root scans, numerical phase counts and Hadamard consistency checks use the target completion, including its Cauchy-circle samples. The separate right-half-plane Euler-product ratio uses truncated prime powers. Spacing statistics are descriptive."""
 
 from __future__ import annotations
 
@@ -39,7 +22,7 @@ OUT_DIR = Path(__file__).resolve().parent
 
 
 # ---------------------------------------------------------------------------
-# Fast two-stage root finding + exact argument-principle certification
+# Fast two-stage root finding and numerical argument-count comparison
 # ---------------------------------------------------------------------------
 
 def _unwrapped_arg_along_points(vals: Sequence[mp.mpc]) -> Tuple[mp.mpf, mp.mpf]:
@@ -82,7 +65,7 @@ def _adaptive_arg_delta_L(
 
 def compute_weyl_branch_constants(spec: conv.CharacterSpec, dps: int = 55) -> Dict[str, mp.mpf]:
     """
-    Compute exact constants c_+(chi), c_-(chi) in:
+    Approximate the constants c_+(chi), c_-(chi) in:
       N_pm(H_chi, T) = (T / 2pi) * log(q*T / (2pi*e)) + c_pm(chi) + S_chi^pm(T) + O(1/T).
     Here:
       c_arch = 7/8 for q=1; (2*a - 1)/8 for q>1.
@@ -120,8 +103,8 @@ def exact_weyl_and_S(
     dps: int = 35,
 ) -> Dict[str, mp.mpf]:
     """
-    Compute exact argument-principle zero count N_+^{exact}(T), N_-^{exact}(T),
-    smooth Weyl predictions, and exact S_chi^+(T), S_chi^-(T) via contour
+    Approximate the argument-principle counts N_+^{exact}(T), N_-^{exact}(T),
+    smooth Weyl predictions, and approximate S_chi^+(T), S_chi^-(T) via contour
     1/2 -> 2 -> 2 +- iT -> 1/2 +- iT.
     """
     with mp.workdps(dps):
@@ -197,7 +180,7 @@ def _Z_real_mp(spec: conv.CharacterSpec, t: mp.mpf, u_arg: mp.mpf) -> mp.mpf:
     return mp.re(mp.exp(1j * theta) * conv.dirichlet_L_mp(spec, s))
 
 
-def find_zeros_certified(
+def find_sampled_zeros(
     spec: conv.CharacterSpec,
     t_min: float,
     t_max: float,
@@ -211,6 +194,10 @@ def find_zeros_certified(
     2. Progressive secant/Anderson refinement in mpmath up to target_dps.
     Returns (pos_zeros, neg_zeros) sorted ascending (pos) and descending (neg).
     """
+    if not all(map(math.isfinite, (t_min, t_max, step))) or step <= 0 or t_min > t_max:
+        raise ValueError("require finite ordered endpoints and a positive step")
+    if t_min == t_max:
+        return [], []
     with mp.workdps(30):
         u_arg_hp = mp.arg(conv._eps_inv_sqrt_mp(spec))
         u_arg_f = float(u_arg_hp)
@@ -257,7 +244,7 @@ def find_zeros_certified(
             cur = nxt
         with mp.workdps(target_dps + 15):
             for r in cur:
-                if not roots or abs(r - roots[-1]) > mp.mpf("1e-7"):
+                if not roots or r != roots[-1]:
                     roots.append(r)
         return roots
 
@@ -271,8 +258,8 @@ def find_zeros_certified(
             neg_zeros.sort(reverse=True)
         return pos_zeros, neg_zeros
 
-    br_pos = scan_brackets(0.0, max(0.0, t_max), step) if t_max > 0 else []
-    br_neg = scan_brackets(min(0.0, t_min), 0.0, step) if t_min < 0 else []
+    br_pos = scan_brackets(max(0.0, t_min), t_max, step) if t_max > 0 else []
+    br_neg = scan_brackets(t_min, min(0.0, t_max), step) if t_min < 0 else []
     pos_zeros = [r for r in refine_brackets(br_pos) if r > 0]
     neg_zeros = [r for r in refine_brackets(br_neg) if r < 0]
     neg_zeros.sort(reverse=True)
@@ -294,7 +281,7 @@ def verify_spectral_determinant_40d(
       det_zeta((z - H_chi)_reg) = exp(B_chi * z) * prod_gamma (1 - z/gamma)*exp(z/gamma)
                                 = xi_chi(z) / xi_chi(0).
     Uses:
-    1. All exact eigenvalues |gamma| <= T_zeros refined to >120 digits.
+    1. Sampled critical-line zeros refined in multiprecision.
     2. Spectral moments sigma_k = sum_gamma gamma^{-k} (2 <= k <= K_tail) via
        Cauchy's integral formula on |z| = r_circle inside the zero-free disk
        around z=0, giving the tail sum_{|\gamma| > T_zeros} (log(1-z/\gamma) + z/\gamma)
@@ -303,10 +290,10 @@ def verify_spectral_determinant_40d(
     4. Independent Deninger spectral-zeta verification at Im(z) = 16 using
        only prime powers <= 1200 + Hurwitz zeta.
     """
-    pos_z, neg_z = find_zeros_certified(spec, -T_zeros, T_zeros, step=0.07, target_dps=work_dps - 15)
+    pos_z, neg_z = find_sampled_zeros(spec, -T_zeros, T_zeros, step=0.07, target_dps=work_dps - 15)
     all_zeros = sorted(pos_z + neg_z)
 
-    # Check exact count against Argument Principle at T_zeros
+    # Compare with the numerically unwrapped argument count at T_zeros
     bconsts = compute_weyl_branch_constants(spec, dps=55)
     ap_chk = exact_weyl_and_S(spec, T_zeros, bconsts, dps=35)
     expected_pos = int(round(float(ap_chk["N_plus_exact"])))
@@ -317,14 +304,13 @@ def verify_spectral_determinant_40d(
             f"pos={len(pos_z)} vs {expected_pos}, neg={len(neg_z)} vs {expected_neg}"
         )
 
-    test_points = [
-        ("z_inside_1", mp.mpc("1.2", "0.7")),
-        ("z_inside_2", mp.mpc("-2.3", "1.5")),
-        ("z_outside_1", mp.mpc("7.5", "1.8")),
-        ("z_outside_2", mp.mpc("15.0", "-2.0")),
-    ]
-
     with mp.workdps(work_dps):
+        test_points = [
+            ("z_inside_1", mp.mpc("1.2", "0.7")),
+            ("z_inside_2", mp.mpc("-2.3", "1.5")),
+            ("z_outside_1", mp.mpc("7.5", "1.8")),
+            ("z_outside_2", mp.mpc("15.0", "-2.0")),
+        ]
         u = conv._eps_inv_sqrt_mp(spec)
         xi0 = u * conv.completed_Lambda_mp(spec, mp.mpf("0.5"))
 
@@ -547,6 +533,7 @@ def compute_gue_spacing_stats(
 def main() -> None:
     t_start = time.time()
     results: Dict[str, object] = {
+        "scope": "L-function root scans, numerical phase counts and Hadamard consistency checks use the target completion, including its Cauchy-circle samples. The separate right-half-plane Euler-product ratio uses truncated prime powers. Spacing statistics are descriptive.",
         "module": "10_berry_keating_semiclassical_gue",
         "weyl_counting": {},
         "spectral_determinant": {},
@@ -559,7 +546,7 @@ def main() -> None:
     for name in weyl_chars:
         spec = conv.CHARACTERS[name]
         bconsts = compute_weyl_branch_constants(spec, dps=55)
-        pos_100, neg_100 = find_zeros_certified(spec, -100.0, 100.0, step=0.08, target_dps=25)
+        pos_100, neg_100 = find_sampled_zeros(spec, -100.0, 100.0, step=0.08, target_dps=25)
 
         t_rows = []
         for T in T_grid:
@@ -604,7 +591,7 @@ def main() -> None:
             "c_minus_str": mp.nstr(bconsts["c_minus"], 30),
             "T_grid": t_rows,
         }
-        print(f"[Weyl] {name}: certified N+(100)={len(pos_100)}, N-(100)={len(neg_100)}, "
+        print(f"[Weyl] {name}: sampled N+(100)={len(pos_100)}, N-(100)={len(neg_100)}, "
               f"c_+={float(bconsts['c_plus']):.6f}, c_-={float(bconsts['c_minus']):.6f}")
 
     # 2. 40+ Digit Zeta-Regularized Spectral Determinant Identity
@@ -641,13 +628,13 @@ def main() -> None:
         spec = conv.CHARACTERS[name]
         bconsts = compute_weyl_branch_constants(spec, dps=40)
         if br == "positive":
-            pos_z, _ = find_zeros_certified(spec, 0.0, T_span, step=0.07, target_dps=20)
+            pos_z, _ = find_sampled_zeros(spec, 0.0, T_span, step=0.07, target_dps=20)
             ap = exact_weyl_and_S(spec, T_span, bconsts, dps=30)
             assert len(pos_z) == int(round(float(ap["N_plus_exact"])))
             use_z = pos_z[:200]
             key = f"{name}_pos_200"
         else:
-            _, neg_z = find_zeros_certified(spec, -T_span, 0.0, step=0.07, target_dps=20)
+            _, neg_z = find_sampled_zeros(spec, -T_span, 0.0, step=0.07, target_dps=20)
             ap = exact_weyl_and_S(spec, T_span, bconsts, dps=30)
             assert len(neg_z) == int(round(float(ap["N_minus_exact"])))
             use_z = neg_z[:200]

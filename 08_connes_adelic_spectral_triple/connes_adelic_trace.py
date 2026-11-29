@@ -1,15 +1,4 @@
-"""
-Worker 08: Connes's Global Adelic Trace Formula, Zeta Spectral Triples,
-and Artin-Dedekind Spectral Factorization.
-
-Strictly obeys 00_shared_spec/CONVENTIONS.md and anti-circularity discipline:
-- All Dedekind zeta explicit-formula evaluations T_{zeta_K}(h) and finite-cutoff
-  Connes-Consani-Moscovici scaling/Toeplitz matrices D_log^{(Lambda, N)} are
-  constructed PURELY from prime ideals / prime powers, ideal splitting laws,
-  conductor/discriminant invariants, and digamma Gamma'/Gamma (NO zeros used).
-- Root finding (find_l_zeros / mp.zetazero) is used strictly POST-HOC for
-  validation, close-zero cataloging, and spectral error diagnostics.
-"""
+"""The matrices use arithmetic data. The close-pair windows and spectral comparisons use reference zeros. Finite experiments do not establish a global adelic geometric trace identity or convergence of a CCM operator."""
 
 from __future__ import annotations
 
@@ -70,22 +59,13 @@ def dirichlet_L_ext_mp(spec: conv.CharacterSpec, s: mp.mpc) -> mp.mpc:
     """Exact analytic continuation of L(s, chi) via Hurwitz zeta for extended catalog."""
     if spec.name != "chi_5_1_bar":
         return conv.dirichlet_L_mp(spec, s)
-    s = mp.mpc(s)
-    q = spec.q
-    total = mp.mpc(0)
-    for r in range(1, q):
-        c = mp_chi_val_ext(spec, r)
-        if c != 0:
-            total += c * mp.zeta(s, mp.mpf(r) / q)
-    return total * (mp.mpf(q) ** (-s))
+    return mp.conj(conv.dirichlet_L_mp(conv.CHARACTERS["chi_5_1"], mp.conj(s)))
 
 
 def completed_Lambda_ext_mp(spec: conv.CharacterSpec, s: mp.mpc) -> mp.mpc:
     if spec.name != "chi_5_1_bar":
         return conv.completed_Lambda_mp(spec, s)
-    s = mp.mpc(s)
-    a = spec.a
-    return ((mp.mpf(spec.q) / mp.pi) ** ((s + a) / 2)) * mp.gamma((s + a) / 2) * dirichlet_L_ext_mp(spec, s)
+    return mp.conj(conv.completed_Lambda_mp(conv.CHARACTERS["chi_5_1"], mp.conj(s)))
 
 
 def root_number_ext_mp(spec: conv.CharacterSpec) -> mp.mpc:
@@ -124,7 +104,8 @@ def T_chi_arithmetic_ext(
     if use_xspace_arch:
         val += conv.A_inf_xspace(spec, h, T_max=T_supp)
     else:
-        assert h_hat is not None
+        if h_hat is None:
+            raise ValueError("frequency-space evaluation requires h_hat")
         val += conv.A_inf_freq(spec, h_hat)
     N_max = int(math.floor(math.exp(T_supp)))
     vm = conv.von_mangoldt_table(N_max)
@@ -222,6 +203,8 @@ FIELDS: Dict[str, NumberFieldSpec] = {
 
 
 def sieve_primes(limit: int) -> List[int]:
+    if limit < 2:
+        return []
     is_p = [True] * (limit + 1)
     is_p[0] = is_p[1] = False
     for p in range(2, int(math.isqrt(limit)) + 1):
@@ -552,7 +535,8 @@ def T_dedekind_ideal_arithmetic(
         if field.r2 > 0:
             val += field.r2 * A_inf_complex_xspace_exact(h, T_max=T_supp)
     else:
-        assert h_hat is not None
+        if h_hat is None:
+            raise ValueError("frequency-space evaluation requires h_hat")
         val += A_inf_dedekind_freq(field, h_hat)
 
     # Pole term from s=0,1 of zeta_K(s)
@@ -773,10 +757,14 @@ def build_windowed_fourier_gm(
     on [-L, L] (cutoff Lambda = e^L, primes p^r <= Lambda^2 = e^{2L}) in the
     smooth compactly-supported windowed Fourier basis:
       phi_j(x) = cos^2(pi*x/(2L)) * exp(-i * omega_j * x)   for |x| <= L.
-    Uses D_log = +i d/dx (matching CONVENTIONS.md) and exact small-y Taylor expansion
-    on [0, 1e-3] to eliminate 1/y cancellation.
+    Uses D_log = +i d/dx (matching CONVENTIONS.md) and a short Taylor expansion
+    at the origin to reduce cancellation in the digamma integral.
     Zero zetazero / L-root calls occur here.
     """
+    if not math.isfinite(L) or L <= 0:
+        raise ValueError("L must be finite and positive")
+    if len(omegas) == 0 or not np.all(np.isfinite(omegas)):
+        raise ValueError("require at least one finite frequency and no nonfinite frequencies")
     N_max = int(math.floor(math.exp(2.0 * L)))
     vm = conv.von_mangoldt_table(N_max)
     N = len(omegas)
@@ -848,18 +836,21 @@ def build_windowed_fourier_gm(
     b_par = 0.5 + spec.a
     c0 = spec.a - 2.5
     c1 = 5.0 / 3.0 + b_par - 0.5 * (b_par ** 2)
-    y0 = 1e-4
+    y0 = min(1e-4, 1e-4 * L)
     G += (y0 * c0 + 0.5 * (y0 ** 2) * c1) * H0 - 0.25 * (y0 ** 2) * H2_0
     M += (y0 * c0 + 0.5 * (y0 ** 2) * c1) * M0 - 0.25 * (y0 ** 2) * M2_0
 
     for a_p, b_p, nq in [(y0, 0.02, 48), (0.02, 0.4, 64), (0.4, 2.0 * L, n_quad_arch_hi)]:
+        b_p = min(b_p, 2.0 * L)
+        if a_p >= b_p:
+            continue
         gx, gw = np.polynomial.legendre.leggauss(nq)
         ys = 0.5 * (b_p - a_p) * gx + 0.5 * (b_p + a_p)
         wys = 0.5 * (b_p - a_p) * gw
         for y, wy in zip(ys, wys):
             Hp, Mp = conv_pair(float(y))
             t1 = math.exp(-2.0 * y) / y
-            t2 = math.exp(-b_par * y) / (1.0 - math.exp(-2.0 * y))
+            t2 = math.exp(-b_par * y) / (-math.expm1(-2.0 * y))
             G += wy * (t1 * H0 - t2 * (Hp + np.conj(Hp.T)))
             M += wy * (t1 * M0 - t2 * (Mp + np.conj(Mp.T)))
 
@@ -877,10 +868,12 @@ def gns_quotient_eigenvalues(
     Compute eigenvalues of the Weil-GNS quotient operator G_eps^{-1/2} M_eps G_eps^{-1/2}
     keeping eigenspace of G with lambda(G) > rel_thresh * lambda_max(G).
     """
+    if not math.isfinite(rel_thresh) or rel_thresh < 0:
+        raise ValueError("rel_thresh must be finite and nonnegative")
     evG, Vg = np.linalg.eigh(G)
     lam_min = float(evG[0])
     lam_max = float(evG[-1])
-    idx = evG > rel_thresh * lam_max
+    idx = evG > max(0.0, rel_thresh * lam_max)
     rank = int(np.sum(idx))
     if rank == 0:
         return np.array([], dtype=float), 0, lam_min, lam_max
@@ -1055,6 +1048,8 @@ def build_shift_toeplitz_gm(
     for zeta(s) purely from primes p^r <= exp(2L) and Gamma'/Gamma using shifts psi_j = U_{t_j} psi_0
     of a single compactly-supported smooth bump psi_0(x) = cos^2(pi*x/(2*delta)) on [-delta, delta].
     """
+    if not all(map(math.isfinite, (L, delta, dt))) or not 0 < delta <= L or dt <= 0:
+        raise ValueError("require finite 0 < delta <= L and dt > 0")
     M_half = int(math.floor((L - delta) / dt))
     shifts = np.arange(-2 * M_half, 2 * M_half + 1) * dt
     T_supp = 2.0 * L
@@ -1132,7 +1127,7 @@ def build_shift_toeplitz_gm(
         m_row -= wn * (dfp + dfm)
 
     # Small-y exact Taylor series on [0, y0] with y0 = 1e-3 (a=0, b=0.5)
-    y0 = 1e-3
+    y0 = min(1e-3, 0.01 * delta, 2.0 * L)
     b_par = 0.5
     c0 = -2.5
     c1 = 5.0 / 3.0 + b_par - 0.5 * (b_par ** 2)
@@ -1140,6 +1135,9 @@ def build_shift_toeplitz_gm(
     m_row += (y0 * c0 + 0.5 * (y0 ** 2) * c1) * df0 - 0.25 * (y0 ** 2) * df2_0
 
     for a_p, b_p, nq in [(y0, 0.05, 48), (0.05, 0.5, 64), (0.5, 2.0 * L, 256)]:
+        b_p = min(b_p, 2.0 * L)
+        if a_p >= b_p:
+            continue
         gx, gw = np.polynomial.legendre.leggauss(nq)
         ys = 0.5 * (b_p - a_p) * gx + 0.5 * (b_p + a_p)
         wys = 0.5 * (b_p - a_p) * gw
@@ -1147,7 +1145,7 @@ def build_shift_toeplitz_gm(
             fp, dfp, _, _ = conv_val_deriv_2nd(float(y) - shifts)
             fm, dfm, _, _ = conv_val_deriv_2nd(-float(y) - shifts)
             t1 = math.exp(-2.0 * y) / y
-            t2 = math.exp(-0.5 * y) / (1.0 - math.exp(-2.0 * y))
+            t2 = math.exp(-0.5 * y) / (-math.expm1(-2.0 * y))
             g_row += wy * (t1 * f0 - t2 * (fp + fm))
             m_row += wy * (t1 * df0 - t2 * (dfp + dfm))
 
@@ -1168,7 +1166,7 @@ def verify_ccm_spectral_triple_convergence() -> Dict[str, object]:
     """
     1) Finite-cutoff Fourier-windowed CCM scaling matrix D_log^{(Lambda, N)} across
        cutoffs L in {2.0, 2.5, 3.0, 3.5} (Lambda = e^L in [7.39, 33.12], primes <= 1096),
-       demonstrating PSD positivity (Alpoge GRH) and rapid convergence to zeta zeros.
+       sampling Gram eigenvalues and discrepancies from the reference ordinates.
     2) Genuine Shift-Toeplitz matrix (G_Toep, M_Toep) illustrating parasitic low-lying
        eigenvalues in under-regularized near-null subspaces vs clean elimination via
        the Weil-GNS quotient projection.
@@ -1176,7 +1174,7 @@ def verify_ccm_spectral_triple_convergence() -> Dict[str, object]:
        Alpoge's positivity destroys G >= 0 and injects negative-norm / parasitic modes.
     """
     mp.mp.dps = 30
-    ref_zeros = [float(mp.im(mp.zetazero(k))) for k in range(1, 7)]  # Post-hoc validation only!
+    ref_zeros = [float(mp.im(mp.zetazero(k))) for k in range(1, 7)]  # Used for matching; never passed to the matrix constructors.
 
     # Part A: Fourier-windowed D_log^{(Lambda, N)} convergence sweep
     sweep_configs = [
@@ -1209,7 +1207,7 @@ def verify_ccm_spectral_triple_convergence() -> Dict[str, object]:
             "max_eig_G": lmax,
             "first_6_pos_eigs": pos_eigs[:6],
             "abs_errs_first_5_zeros": matched_errs,
-            "max_err_first_5": max(matched_errs) if matched_errs else None,
+            "max_err_first_5": max(matched_errs) if len(matched_errs) == 5 else None,
             "parasitic_in_0_14": parasitic_below_gamma1,
         })
 
@@ -1249,7 +1247,7 @@ def verify_ccm_spectral_triple_convergence() -> Dict[str, object]:
     def hat_eta_c(w: complex) -> complex:
         if abs(w) < 1e-9:
             return L_cf
-        if abs(abs(w) - math.pi / L_cf) < 1e-9:
+        if min(abs(w - math.pi / L_cf), abs(w + math.pi / L_cf)) < 1e-9:
             return 0.5 * L_cf
         return np.sin(w * L_cf) * (math.pi ** 2) / (w * (math.pi ** 2 - (w * L_cf) ** 2))
 
@@ -1297,11 +1295,12 @@ def main() -> None:
     print("[Worker 08] Step 3/4: Analyzing Q(zeta_5) asymmetric pairing, close zeros & Artin multiplicity...")
     qzeta5_split = analyze_qzeta5_spectral_splitting(zero_cache)
 
-    print("[Worker 08] Step 4/4: Running Connes-Consani-Moscovici D_log^{(Lambda, N)} convergence & Toeplitz checks...")
+    print("[Worker 08] Step 4/4: Comparing finite dilation matrices and Toeplitz cutoffs...")
     ccm_check = verify_ccm_spectral_triple_convergence()
 
     elapsed = time.perf_counter() - t0
     results = {
+        "scope": "The matrices use arithmetic data. The close-pair windows and spectral comparisons use reference zeros. Finite experiments do not establish a global adelic geometric trace identity or convergence of a CCM operator.",
         "module": "08_connes_adelic_spectral_triple",
         "elapsed_seconds": round(elapsed, 2),
         "dedekind_factorization_50digits": dedekind_fact,
@@ -1330,9 +1329,11 @@ def main() -> None:
 
     print("  Q(zeta_5) closest pairs:", qzeta5_split["closest_inter_character_pairs_in_0_100"][:3])
     for row in ccm_check["fourier_windowed_convergence"]:
+        max_err = row["max_err_first_5"]
+        err_text = f"{max_err:.2e}" if max_err is not None else "n/a"
         print(
-            f"  CCM D_log L={row['L']} (primes<={row['primes_up_to']:4d}, rank={row['gns_rank']:2d}): "
-            f"min_evG={row['min_eig_G']:.2e}, max_err_first5={row['max_err_first_5']:.2e}, "
+            f"  Finite dilation L={row['L']} (primes<={row['primes_up_to']:4d}, rank={row['gns_rank']:2d}): "
+            f"min_evG={row['min_eig_G']:.2e}, max_err_first5={err_text}, "
             f"parasitic_in_(0,14)={len(row['parasitic_in_0_14'])}"
         )
 

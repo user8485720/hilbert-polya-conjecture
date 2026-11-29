@@ -37,7 +37,7 @@ Because $(h_1 * h_2^*)^* = h_2 * h_1^*$ and $\Tchi(f^*) = \overline{\Tchi(f)}$ d
 \end{equation}
 which converges absolutely because $\widehat{h_1}, \widehat{h_2}$ decay faster than $|\gamma|^{-M}$ for every $M > 0$ on $\R$ while the Riemann--von Mangoldt zero count satisfies $N(T,\chi) = \frac{T}{\pi}\log\frac{qT}{2\pi e} + O(\log(qT))$. In particular, $\langle h, h\rangle_{\mathrm{Weil},\chi} = \sum_{\gamma \in Z_\chi} m_\chi(\gamma)|\widehat{h}(\gamma)|^2 \ge 0$ for all $h \in \mathcal{C}_c^\infty(\R)$.
 
-To prove that the null radical $\mathcal{N}_\chi := \{h \in \mathcal{C}_c^\infty(\R) : \Tchi(h * h^*) = 0\}$ is trivial, we first extract an unconditional sublogarithmic multiplicity bound directly from $\Tchi$.
+For fixed conductor, the sharper denominator $\log\log(q(|\gamma_0|+10))$ in the proof below gives a uniform bound on the maximum for $|\gamma_0|\le r$. To prove that the null radical $\mathcal{N}_\chi := \{h \in \mathcal{C}_c^\infty(\R) : \Tchi(h * h^*) = 0\}$ is trivial, we first extract an unconditional sublogarithmic multiplicity bound directly from $\Tchi$.
 
 \begin{lemma}[Sublogarithmic Multiplicity Bound from $\Tchi$]\label{lem:m03-mult-bound}
 There exists an absolute constant $C > 0$ such that for every primitive character $\chi \bmod q$ and every $\gamma_0 \in \R$,
@@ -56,7 +56,7 @@ Now bound $\Tchi(h_\ell * h_\ell^*)$ directly via \eqref{eq:m03-tchi-arith}: sin
 \[
 \sum_{2 \le n \le e^\ell} \frac{\Lambda(n)}{\sqrt{n}} |(h_\ell * h_\ell^*)(\pm \log n)| \ll \frac{e^{\ell/2}}{\ell}.
 \]
-Choosing $\ell := \log\log(|\gamma_0|+10)$ yields $e^{\ell/2} = (\log(|\gamma_0|+10))^{1/2} = o(\log(|\gamma_0|+10))$, proving \eqref{eq:m03-mult-bound}. Dividing the unconditional Riemann--von Mangoldt count $\sum_{\gamma \in Z_\chi \cap [-r,r]} m_\chi(\gamma) = \frac{2r}{\pi}\log\frac{qr}{2\pi e} + O(\log(qr))$ by $\max_{|\gamma| \le r} m_\chi(\gamma)$ gives $\#(Z_\chi \cap [-r,r]) \ge c\, r\log\log r$ for large $r$.
+Choosing $\ell := \max\{1,\log\log(q(|\gamma_0|+10))\}$ yields $e^{\ell/2}\ll\sqrt{\log(q(|\gamma_0|+10))}$, proving \eqref{eq:m03-mult-bound}. Dividing the unconditional Riemann--von Mangoldt count $\sum_{\gamma \in Z_\chi \cap [-r,r]} m_\chi(\gamma) = \frac{r}{\pi}\log\frac{qr}{2\pi e} + O(\log(qr))$ by $\max_{|\gamma| \le r} m_\chi(\gamma)$ gives $\#(Z_\chi \cap [-r,r]) \ge c\, r\log\log r$ for large $r$.
 \end{proof}
 
 \begin{theorem}[Non-Degeneracy and GNS Hilbert Space Completion]\label{thm:m03-nondeg}
@@ -138,11 +138,11 @@ is supported in $[-R-1, R+1]$ and converges to $0$ in $\mathcal{C}_c^\infty([-R-
 \emph{2. Non-circular Nelson analytic vector verification.}
 To confirm essential self-adjointness via Nelson's analytic vector theorem without assuming any knowledge of $Z_\chi$, let $h \in \mathcal{C}_c^\infty(\R)$ and $\eps > 0$, and define the Gaussian $U_t$-mollified vector
 \begin{equation}\label{eq:m03-garding}
-h_\eps := \frac{1}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty e^{-t^2/(2\eps)} U_t h\,\dif t \in \mathcal{S}(\R) \subset \Hilb_{\mathrm{Weil},\chi},
+h_\eps := \frac{1}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty e^{-t^2/(2\eps)} U_t h\,\dif t \in \Hilb_{\mathrm{Weil},\chi},
 \end{equation}
-where the Bochner integral converges in $\Hilb_{\mathrm{Weil},\chi}$ because $t \mapsto U_t h$ is continuous with constant norm $\|h\|_{\mathrm{Weil},\chi}$. By strong continuity, $\|h_\eps - h\|_{\mathrm{Weil},\chi} \to 0$ as $\eps \to 0^+$, so $\{h_\eps : h \in \mathcal{C}_c^\infty(\R),\,\eps > 0\}$ is dense in $\Hilb_{\mathrm{Weil},\chi}$. Using $U_s h_\eps = (2\pi\eps)^{-1/2}\int_\R e^{-(t-s)^2/(2\eps)} U_t h\,\dif t$ and differentiating under the integral sign $n$ times gives $h_\eps \in \bigcap_{n \ge 1}\operatorname{Dom}(S^n)$ with
+where a Schwartz representative is given by convolution with the Gaussian. The Bochner integral converges in $\Hilb_{\mathrm{Weil},\chi}$ because $t \mapsto U_t h$ is continuous with constant norm $\|h\|_{\mathrm{Weil},\chi}$. By strong continuity, $\|h_\eps - h\|_{\mathrm{Weil},\chi} \to 0$ as $\eps \to 0^+$, so $\{h_\eps : h \in \mathcal{C}_c^\infty(\R),\,\eps > 0\}$ is dense in $\Hilb_{\mathrm{Weil},\chi}$. Using $U_s h_\eps = (2\pi\eps)^{-1/2}\int_\R e^{-(t-s)^2/(2\eps)} U_t h\,\dif t$ and differentiating under the integral sign $n$ times gives $h_\eps \in \bigcap_{n \ge 1}\operatorname{Dom}(S^n)$ with
 \[
-S^n h_\eps = \frac{(-i)^n}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty \left(\frac{\dif^n}{\dif t^n} e^{-t^2/(2\eps)}\right) U_t h\,\dif t.
+S^n h_\eps = \frac{i^n}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty \left(\frac{\dif^n}{\dif t^n} e^{-t^2/(2\eps)}\right) U_t h\,\dif t.
 \]
 Writing $\frac{\dif^n}{\dif t^n}e^{-t^2/(2\eps)} = (-1)^n (2\eps)^{-n/2} H_n(t/\sqrt{2\eps})e^{-t^2/(2\eps)}$ via the physicists' Hermite polynomials $H_n$ and applying Cauchy--Schwarz with $\int_\R H_n(u)^2 e^{-u^2}\,\dif u = 2^n n!\sqrt{\pi}$ gives the unconditional $L^1$ bound
 \[
@@ -151,7 +151,7 @@ Writing $\frac{\dif^n}{\dif t^n}e^{-t^2/(2\eps)} = (-1)^n (2\eps)^{-n/2} H_n(t/\
 &= \frac{\sqrt{n!}}{\eps^{n/2}}.
 \end{aligned}
 \]
-Consequently, $\|S^n h_\eps\|_{\mathrm{Weil},\chi} \le \frac{\sqrt{n!}}{\eps^{n/2}}\|h\|_{\mathrm{Weil},\chi}$, so $\sum_{n=0}^\infty \frac{r^n}{n!} \|S^n h_\eps\|_{\mathrm{Weil},\chi} < \infty$ for every $r > 0$: each $h_\eps$ is an entire analytic vector constructed solely from $U_t$ and $\Tchi$. Moreover, choosing $\theta \in \mathcal{C}_c^\infty(\R)$ with $\theta \equiv 1$ near $0$ and setting $h_{\eps,R}(x) := \theta(x/R)h_\eps(x) \in \mathcal{C}_c^\infty(\R)$, we have $h_{\eps,R} \to h_\eps$ in $\mathcal{S}(\R)$ as $R \to \infty$, hence in every Sobolev--Schwartz seminorm and in particular $\|\Dchi^n h_{\eps,R} - S^n h_\eps\|_{\mathrm{Weil},\chi} \to 0$. Thus $h_\eps \in \operatorname{Dom}(\overline{\Dchi}^n)$ for all $n$, and Nelson's analytic vector theorem independently concludes that $\Dchi|_{\mathcal{C}_c^\infty(\R)}$ is essentially self-adjoint.
+Consequently, $\|S^n h_\eps\|_{\mathrm{Weil},\chi} \le \frac{\sqrt{n!}}{\eps^{n/2}}\|h\|_{\mathrm{Weil},\chi}$, so $\sum_{n=0}^\infty \frac{r^n}{n!} \|S^n h_\eps\|_{\mathrm{Weil},\chi} < \infty$ for every $r > 0$: each $h_\eps$ is an entire analytic vector constructed solely from $U_t$ and $\Tchi$. Moreover, choosing $\theta \in \mathcal{C}_c^\infty(\R)$ with $\theta \equiv 1$ near $0$ and setting $h_{\eps,R}(x) := \theta(x/R)h_\eps(x) \in \mathcal{C}_c^\infty(\R)$, we have $h_{\eps,R} \to h_\eps$ in $\mathcal{S}(\R)$ as $R \to \infty$, hence in every Sobolev--Schwartz seminorm and in particular $\|\Dchi^n h_{\eps,R} - S^n h_\eps\|_{\mathrm{Weil},\chi} \to 0$. Thus $h_\eps \in \operatorname{Dom}(\overline{\Dchi}^n)$ for all $n$, and these vectors are analytic for $\overline{\Dchi}$. Nelson's theorem applied to that closed symmetric operator gives self-adjointness.
 \end{proof}
 
 \subsection{Pure-Point Spectral Identification}\label{subsec:m03-spec}
@@ -179,7 +179,7 @@ For each $\gamma_0 \in Z_\chi$, the normalized Kronecker vector $e_{\gamma_0}(\g
 
 \subsection{Prime-Only Rayleigh--Ritz Discretization and Matrix Validation}\label{subsec:m03-numerics}
 
-To verify positivity, Hermiticity, and spectral reconstruction unconditionally without invoking any $L$-function roots, we compress $\Dchi$ onto the $N$-dimensional subspace $V_{T,N} = \operatorname{span}\{\phi_1, \dots, \phi_N\} \subset \mathcal{C}_c^2([-T/2, T/2])$ spanned by the cosine-tapered Legendre basis
+To test the finite compressions numerically without invoking any $L$-function roots, we compress $\Dchi$ onto the $N$-dimensional subspace $V_{T,N} = \operatorname{span}\{\phi_1, \dots, \phi_N\} \subset \mathcal{C}_c^2([-T/2, T/2])$ spanned by the cosine-tapered Legendre basis
 \begin{equation}\label{eq:m03-basis}
 \phi_j(x) :=
 \begin{cases}
@@ -206,6 +206,8 @@ Across all $24$ benchmark runs (the $6$ primitive characters at $T \in \{4.0, 5.
 \item $\|H - H^*\|_\infty \le 3.90\times 10^{-63}$, general non-Hermitian solver eigenvalues satisfy $\max |\im \lambda_k(H)| \le 4.16\times 10^{-96}$, and generalized eigenpair residuals satisfy $\max \|Av_k - \lambda_k G v_k\|_2 / (\|A\|_F \|v_k\|_2) \le 2.31\times 10^{-70}$;
 \item Real characters exhibit exact $\pm\lambda$ spectral pairing ($\max |\lambda_k^+ + \lambda_k^-| \le 4.06\times 10^{-69}$), whereas complex characters $\chi_5^{(1)}$ and $\chi_7^{(1)}$ display genuine asymmetry ($\lambda_1^+ + \lambda_1^- = +2.05067$ for $\chi_5^{(1)}$ and $-1.84483$ for $\chi_7^{(1)}$).
 \end{itemize}
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
 
 \begin{table}[t]
 \centering
@@ -246,7 +248,7 @@ $\chi$ & $(T,N)$ & $\|G-G^*\|_\infty$ & $\|A-A^*\|_\infty$ & $\lambda_{\min}(G)$
 \texttt{chi\_7\_1}  & $(5.5,16)$ & $3.45\!\cdot\!10^{-70}$ & $1.27\!\cdot\!10^{-40}$ & $5.50\!\cdot\!10^{-17}$ & $8.42\!\cdot\!10^{16}$ & $4.35640,\, 8.78556$ & $-6.20123,\, -7.92743$ \\
 \hline
 \end{tabular}
-\caption{Exact prime-only Rayleigh--Ritz matrix diagnostics from \texttt{weil\_matrix\_results.json} on the $C_c^2([-T/2,T/2])$ cosine-tapered Legendre basis (\texttt{dps=70}). Asterisks ($^*$) mark transient interior gap eigenvalues (spectral pollution of the indefinite operator $\overline{\Dchi}$) that disappear upon refinement or second-order squaring.}
+\caption{Floating-point prime-only Rayleigh--Ritz matrix diagnostics from \texttt{weil\_matrix\_results.json} on the $C_c^2([-T/2,T/2])$ cosine-tapered Legendre basis (\texttt{dps=70}). Asterisks ($^*$) mark transient interior gap eigenvalues (spectral pollution of the indefinite operator $\overline{\Dchi}$) that disappear upon refinement or second-order squaring.}
 \label{tab:m03-rayleigh-ritz}
 \end{table}
 

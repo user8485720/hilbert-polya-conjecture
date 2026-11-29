@@ -1,31 +1,12 @@
 #!/usr/bin/env python3
 """
-Certificate C3: Suzuki Screw-Function Positivity and Finite Arithmetic Simplicity Windows
-=========================================================================================
-
-Self-contained 65-digit interval-arithmetic certificate (`mp.iv.dps = 65`,
-guaranteeing >50 decimal digits of precision in every certified enclosure) for:
-  1. Suzuki screw-function Hermiticity Psi_chi(-t) = conj(Psi_chi(t)) and
-     positive-semidefiniteness / strict LDL^* positivity of the screw-increment
-     Gram matrix G_screw(u_j, u_k) = Psi_chi(u_j) + conj(Psi_chi(u_k)) - Psi_chi(u_j - u_k)
-     on sample grids in [-2.5, 2.5] for `zeta`, `chi_m4`, and `chi_5_1`.
-  2. Rigorous interval Taylor moments S_k(chi; 0) (k = 1, 2, 3) via Euler-Maclaurin
-     Hurwitz zeta and shifted Stirling LogGamma Taylor jets (degree 8), paired against
-     prime-only compressed inverse-differentiation trace powers Tr(B_{chi, tau}^{2k})
-     at tau = 2.5 (p^r <= 148) via interval Cholesky, Rump/Ostrowski orthogonal
-     similarity, and interval Gershgorin / trace-power enclosures.
-  3. Certified simplicity defect intervals D_{tau, k} = S_k - Tr(B^{2k}) with inf D_{tau, k} > 0
-     and simplicity windows [-W_cert, W_cert] with inf W_cert > gamma_1(chi),
-     rigorously certifying m_chi(gamma) = 1 on [-W_cert, W_cert] (plus purely
-     prime-only codimension-1 compression B_sub without Taylor input).
-
-Anti-circularity: All screw matrices, Gram matrices G_{tau}, and compressed inverse
-matrices M_{tau} (except the single rank-1 entry M_{0,0} for complex chi_5_1,
-which uses c_0 = xi'(0)/xi(0), and completely zero Taylor data in B_sub) are
-assembled purely from prime powers p^r <= exp(2*tau), chi(p^r), and Gamma'/Gamma.
+Finite screw Gram and compressed trace diagnostics. The complex-character full compression uses a Taylor input. The interpretation of trace differences as simplicity windows has additional spectral hypotheses.
 """
 
 from __future__ import annotations
+
+from iv_hp_core import iv_gauss_legendre_nodes_weights as iv_leggauss
+from interval_reporting import iv_lo_str, iv_hi_str, iv_lo_float, iv_hi_float
 
 import json
 import math
@@ -36,7 +17,6 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Sequence, Tuple
 
 import mpmath as mp
-import numpy as np
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SHARED_DIR = ROOT_DIR / "00_shared_spec"
@@ -78,24 +58,6 @@ def iv_mpf_from_frac(f: Fraction) -> Any:
 def iv_midpoint_mpf(iv_val: Any) -> Any:
     """Midpoint at active mp.iv.dps without truncating to mp.mp.dps."""
     return (mp.iv.mpf(iv_val.a) + mp.iv.mpf(iv_val.b)) / 2
-
-
-def iv_lo_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(mp.make_mpf(x._mpi_[0]), digits)
-
-
-def iv_hi_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(mp.make_mpf(x._mpi_[1]), digits)
-
-
-def iv_lo_float(x: Any) -> float:
-    return float(mp.make_mpf(x._mpi_[0]))
-
-
-def iv_hi_float(x: Any) -> float:
-    return float(mp.make_mpf(x._mpi_[1]))
 
 
 def iv_conj(z: Any) -> Any:
@@ -182,73 +144,6 @@ def iv_gammainc_0(A: Any) -> Any:
     finally:
         mp.iv.dps = old
     return +total
-
-
-def iv_leggauss(n: int) -> Tuple[List[Any], List[Any]]:
-    """
-    Compute n-point Gauss-Legendre nodes and weights on [-1, 1] rigorously
-    certified via interval Newton steps on P_n(x) = 0 at high working precision.
-    """
-    newton_dps = max(WORK_DPS + 25, 110)
-    with mp.workdps(newton_dps):
-        x0, _ = np.polynomial.legendre.leggauss(n)
-        roots_mp = []
-        for k in range(n):
-            x = mp.mpf(float(x0[k]))
-            for _ in range(10):
-                p0, p1 = mp.mpf(1), x
-                for j in range(2, n + 1):
-                    p0, p1 = p1, ((2 * j - 1) * x * p1 - (j - 1) * p0) / j
-                dp = n * (x * p1 - p0) / (x * x - 1)
-                x -= p1 / dp
-            roots_mp.append(x)
-        roots_mp.sort()
-        root_strs = [mp.nstr(x, newton_dps - 2) for x in roots_mp]
-
-    old = mp.iv.dps
-    mp.iv.dps = newton_dps
-    try:
-        xs_raw: List[Any] = []
-        ws_raw: List[Any] = []
-        rad = mp.iv.mpf("1e-70")
-
-        def eval_pn_dpn(xv: Any) -> Tuple[Any, Any]:
-            p0, p1 = mp.iv.mpf(1), xv
-            for j in range(2, n + 1):
-                p0, p1 = p1, ((2 * j - 1) * xv * p1 - (j - 1) * p0) / j
-            dp = n * (xv * p1 - p0) / (xv * xv - 1)
-            return p1, dp
-
-        for rs in root_strs:
-            xm = mp.iv.mpf(rs)
-            xb = xm + mp.iv.mpf([-rad, rad])
-            pm, _ = eval_pn_dpn(xm)
-            _, dpb = eval_pn_dpn(xb)
-            x1 = xm - pm / dpb
-            assert x1 in xb, f"Interval Newton failed to contract GL root {rs}"
-            xm2 = iv_midpoint_mpf(x1)
-            pm2, _ = eval_pn_dpn(xm2)
-            _, dpx1 = eval_pn_dpn(x1)
-            x2 = xm2 - pm2 / dpx1
-            lo = max(x1.a, x2.a)
-            hi = min(x1.b, x2.b)
-            assert lo <= hi, f"Disjoint Newton iterates for GL root {rs}"
-            x_fin = mp.iv.mpf([lo, hi])
-            _, dpx2 = eval_pn_dpn(x_fin)
-            w_fin = 2 / ((1 - x_fin * x_fin) * dpx2 * dpx2)
-            xs_raw.append(x_fin)
-            ws_raw.append(w_fin)
-    finally:
-        mp.iv.dps = old
-
-    old2 = mp.iv.dps
-    mp.iv.dps = WORK_DPS
-    try:
-        xs_iv = [+x for x in xs_raw]
-        ws_iv = [+w for w in ws_raw]
-    finally:
-        mp.iv.dps = old2
-    return xs_iv, ws_iv
 
 
 def iv_quad_bernstein_err(
@@ -1433,15 +1328,15 @@ def run_certificate_c3() -> Dict[str, Any]:
             "N_basis": len(ms_grid),
             "prime_power_cutoff": 148,
             "c_chi": c_chi,
-            "gamma_1_exact_lo": iv_lo_str(gamma1_iv, 60),
-            "gamma_1_exact_hi": iv_hi_str(gamma1_iv, 60),
+            "seeded_root_lo": iv_lo_str(gamma1_iv, 60),
+            "seeded_root_hi": iv_hi_str(gamma1_iv, 60),
             "eps_Q_orth": cert_full["eps_Q_orth"],
             "best_k": best_k,
             "W_cert_best_lo": iv_lo_str(best_W_lo, 60),
             "W_cert_best_float": iv_lo_float(best_W_lo),
             "W_prime_only_best_float": float(W_sub_best_lo),
-            "certifies_gamma1_simple": bool(best_W_lo.a > gamma1_iv.b),
-            "prime_only_certifies_gamma1_simple": bool(W_sub_best_lo > gamma1_iv.b),
+            "bound_exceeds_seeded_root": bool(best_W_lo.a > gamma1_iv.b),
+            "prime_only_bound_exceeds_seeded_root": bool(W_sub_best_lo > gamma1_iv.b),
             "by_k": k_records,
         }
         print(
@@ -1455,12 +1350,13 @@ def run_certificate_c3() -> Dict[str, Any]:
         "iv_dps": TARGET_DPS,
         "work_dps": WORK_DPS,
         "elapsed_seconds": elapsed,
-        "all_passed": True,
+        "checks_passed": True,
         "screw_function": screw_results,
         "trace_power_simplicity": simplicity_results,
     }
 
 
 if __name__ == "__main__":
-    res = run_certificate_c3()
-    print(f"[C3] PASSED all 65-digit interval checks in {res['elapsed_seconds']}s.")
+    result = run_certificate_c3()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

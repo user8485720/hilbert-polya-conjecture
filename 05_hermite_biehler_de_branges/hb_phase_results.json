@@ -1,4 +1,6 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "f02ccef09e7c26b67e18c08a0800f709501ced9a9481aefe06613e378c3c0dff", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Floating-point Hermite–Biehler and kernel values on the sampled grid. The reference comparison uses a sign scan of the same completed L-function.",
   "module": "05_hermite_biehler_de_branges",
   "dps": 50,
   "grid_spec": {

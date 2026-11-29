@@ -1,32 +1,14 @@
 #!/usr/bin/env python3
 """
-12_computer_certificates/iv_hp_core.py
-
-Rigorous >=50-digit interval arithmetic core (mpmath.iv.dps = 65) for
-computer-assisted proof certificates in the Hilbert-Polya adaptation of
-Alpoge's GRH proof.
-
-Design invariants:
-  1. Active interval precision is fixed at mp.iv.dps = 65 throughout (with
-     temporary boosted precision only inside exact convergent series where
-     alternating cancellation is accounted for, rounded outward back to dps=65).
-  2. Zero binary-float leaks: all exact rationals enter via sympy.Rational and
-     exact integer division in mp.iv.
-  3. Zero-trust oracle discipline: mp.mp (at 80 dps) is used strictly to suggest
-     initial root brackets or candidate shifts; every theorem assertion is
-     verified strictly inside mp.iv (interval Newton, Cauchy remainder bounds,
-     Euler-Maclaurin remainder bounds, and complex Hermitian LDL* pivots).
-  4. Workaround for mpmath 1.3.0 ctx_iv gaps: implements rigorous complex
-     interval conjugation, square root, digamma/trigamma, Hurwitz-zeta jets up
-     to 2nd order, and incomplete Gamma(0, a) directly on top of mp.iv
-     elementary primitives.
+Shared interval-arithmetic routines for the finite C1 and C2 diagnostics. Working precision and recorded interval widths describe the numerical calculation. The validity of each analytic truncation and input requires an independent argument.
 """
 
 from __future__ import annotations
 
 import math
 import sys
-from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, getcontext
+from decimal import Decimal, localcontext
+from interval_reporting import iv_lo_str, iv_hi_str, iv_lo_float, iv_hi_float
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -44,7 +26,7 @@ IV_DPS = 65
 MP_ORACLE_DPS = 80
 mp.iv.dps = IV_DPS
 mp.mp.dps = MP_ORACLE_DPS
-getcontext().prec = 100
+
 
 IvReal = Any  # mpmath.ctx_iv.ivmpf
 IvComplex = Any  # mpmath.ctx_iv.ivmpc
@@ -262,55 +244,20 @@ def format_enclosure(x: IvReal, sig_digits: int = 54) -> Dict[str, Any]:
     significant figures, formally verified to enclose x in mp.iv.
     """
     assert iv_is_finite(x), f"Cannot format non-finite interval {x}"
-    with mp.workdps(MP_ORACLE_DPS):
-        a_mp = mp.mpf(x.a)
-        b_mp = mp.mpf(x.b)
-        scale_mp = max(abs(a_mp), abs(b_mp))
-        if scale_mp == 0 and a_mp == 0 and b_mp == 0:
-            lo_str = "0"
-            hi_str = "0"
+    lo_str, hi_str = iv_lo_str(x, sig_digits), iv_hi_str(x, sig_digits)
+    lo, hi = Decimal(lo_str), Decimal(hi_str)
+    with localcontext() as context:
+        context.prec = max(IV_DPS, sig_digits + 10)
+        width = hi - lo
+        midpoint = (lo + hi) / 2
+        if width == 0:
+            width_digits = float(sig_digits)
         else:
-            eps_safe = mp.mpf("1e-74") * max(mp.mpf(1), scale_mp)
-            a_dec = Decimal(mp.nstr(a_mp - eps_safe, 78))
-            b_dec = Decimal(mp.nstr(b_mp + eps_safe, 78))
-            max_dec = max(abs(a_dec), abs(b_dec))
-            exp10 = max_dec.adjusted()
-            quant = Decimal(10) ** (exp10 - sig_digits + 1)
-            lo_dec = a_dec.quantize(quant, rounding=ROUND_FLOOR)
-            hi_dec = b_dec.quantize(quant, rounding=ROUND_CEILING)
-            lo_str = str(lo_dec)
-            hi_str = str(hi_dec)
-
-    lo_iv = iv_rat(lo_str)
-    hi_iv = iv_rat(hi_str)
-    assert lo_iv.a <= x.a and x.b <= hi_iv.b, (
-        f"Outward rounding verification failed: [{lo_str}, {hi_str}] vs [{x.a}, {x.b}]"
-    )
-
-    lo_f = float(x.a)
-    while mp.mpf(lo_f) > mp.mpf(x.a):
-        lo_f = math.nextafter(lo_f, -math.inf)
-    hi_f = float(x.b)
-    while mp.mpf(hi_f) < mp.mpf(x.b):
-        hi_f = math.nextafter(hi_f, math.inf)
-
-    width = float(x.delta)
-    mid_abs = float(abs(x.mid))
-    if width == 0.0:
-        cert_digits = float(IV_DPS)
-    elif mid_abs > 0.0 and not iv_contains_zero(x):
-        cert_digits = max(0.0, -math.log10(width / mid_abs))
-    else:
-        cert_digits = max(0.0, -math.log10(width))
-
+            scale = abs(midpoint) if lo * hi > 0 else Decimal(1)
+            width_digits = max(0.0, float(-(width / scale).log10()))
     return {
-        "lo": lo_str,
-        "hi": hi_str,
-        "lo_bound": lo_f,
-        "hi_bound": hi_f,
-        "mid": float(x.mid),
-        "width": width,
-        "certified_digits": round(cert_digits, 2),
+        "lo": lo_str, "hi": hi_str, "lo_bound": iv_lo_float(x), "hi_bound": iv_hi_float(x),
+        "mid": float(midpoint), "width": float(width), "width_digits": width_digits,
     }
 
 
@@ -384,10 +331,10 @@ def iv_gauss_legendre_nodes_weights(order: int) -> Tuple[List[IvReal], List[IvRe
 
         for k in range(1, half_n + 1):
             x_mid = _legendre_oracle_root(order, k, dps=work_iv_dps + 15)
-            rad = mp.mpf("1e-70")
             certified = False
             X = None
             with mp.workdps(work_iv_dps + 15):
+                rad = mp.power(10, -work_iv_dps + (order + 1) // 2 + 8)
                 for _ in range(35):
                     lo = max(mp.mpf("0"), x_mid - rad)
                     hi = min(mp.mpf("1") - mp.mpf("1e-30"), x_mid + rad)

@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """
-Publication-Grade Scientific Figure Suite for the Hilbert-Polya Adaptation
-of Alpoge's GRH Proof.
-===========================================================================
-Generates 8 dual-format figures (.pdf vector + .png at 300 DPI) strictly
-inside 13_figures/, reading verified data from modules 01-10, 15, and 16
-(plus caching dense helper evaluations verified against those JSONs):
+Render eight figures from module JSON and dense plotting arrays. The default
+replays the released cache. Use --recompute for numerical regeneration.
+See README.md for panel provenance, scope and isolated output commands.
 
   1. fig_flagship_concrete_l2_dirac_potentials.{pdf,png}
   2. fig0_why_rh_holds_krein_ghost_bifurcation.{pdf,png}
@@ -25,9 +22,10 @@ import os
 os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ["MPLCONFIGDIR"] = "/tmp/mpl"
 
 import argparse
+import hashlib
+from importlib.metadata import version
 import json
 import math
 import sys
@@ -51,6 +49,7 @@ from scipy.linalg import toeplitz
 FIG_DIR = Path(__file__).resolve().parent
 ROOT_DIR = FIG_DIR.parent
 CACHE_PATH = FIG_DIR / "hp_figures_cache.json"
+OUTPUT_DIR = FIG_DIR
 
 JSON_PATHS = {
     "01": ROOT_DIR / "01_alpoge_grh_architecture" / "landau_dichotomy_results.json",
@@ -147,8 +146,8 @@ def load_json(key: str) -> Dict[str, Any]:
 
 
 def save_figure(fig: plt.Figure, stem: str) -> None:
-    pdf_path = FIG_DIR / f"{stem}.pdf"
-    png_path = FIG_DIR / f"{stem}.png"
+    pdf_path = OUTPUT_DIR / f"{stem}.pdf"
+    png_path = OUTPUT_DIR / f"{stem}.png"
     fig.savefig(pdf_path, format="pdf")
     fig.savefig(png_path, format="png", dpi=300)
     print(f"[saved] {pdf_path.name} + {png_path.name}")
@@ -191,7 +190,8 @@ def _find_zeros_fp(spec: Any, t_min: float, t_max: float, step: float = 0.06) ->
 
 
 def build_or_load_cache(force_recompute: bool = False) -> Dict[str, Any]:
-    if CACHE_PATH.exists() and not force_recompute:
+    if not force_recompute:
+        print(f"[cache] Replaying released arrays from {CACHE_PATH.name}")
         with open(CACHE_PATH, "r", encoding="utf-8") as fp:
             return json.load(fp)
 
@@ -586,9 +586,9 @@ def build_or_load_cache(force_recompute: bool = False) -> Dict[str, Any]:
         "chi_5_1_neg_200": sp_c5n,
     }
 
-    with open(CACHE_PATH, "w", encoding="utf-8") as fp:
-        json.dump(cache, fp, allow_nan=False)
-    print(f"[cache] Saved dense plotting cache to {CACHE_PATH.name} in {time.time() - t0:.2f}s")
+    out_cache = OUTPUT_DIR / CACHE_PATH.name
+    out_cache.write_text(json.dumps(cache, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"[cache] Saved recomputed arrays to {out_cache} in {time.time() - t0:.2f}s")
     return cache
 
 
@@ -714,7 +714,7 @@ def make_fig_flagship(cache: Dict[str, Any]) -> None:
     axc.axhspan(-1.35, 0.0, color=PAL["pale_red"], alpha=0.35, zorder=0)
     axc.axhline(0.0, color=PAL["crimson"], lw=1.05, ls="--", zorder=2)
     axc.axhline(1.0, color=PAL["teal"], lw=0.9, ls=":", alpha=0.75, zorder=2)
-    axc.plot(s_tr, e_tr, color=PAL["teal"], lw=2.2, label=r"True primes $\zeta$: Alpöge shield ($\lambda_{\min} \geq 1.0$)", zorder=5)
+    axc.plot(s_tr, e_tr, color=PAL["teal"], lw=2.2, label=r"Unperturbed $\zeta$ finite sections", zorder=5)
 
     q_styles = [
         (0.15, PAL["sky"], "-", (1.8, -0.35)),
@@ -730,16 +730,16 @@ def make_fig_flagship(cache: Dict[str, Any]) -> None:
                  label=rf"Off-line quartet $\delta_0={d0:.2f}$ ($s_c={sc_val:.3f}$)", zorder=4)
         axc.scatter([sc_val], [0.0], s=42, facecolor="white", edgecolor=col, lw=1.3, zorder=6)
 
-    axc.text(0.12, 1.07, r"Positive-definite shield $\lambda_{\min}(I+\mathcal{K}_{\zeta,2s})\geq 1$",
+    axc.text(0.12, 1.07, r"Positive sampled minimum eigenvalues",
              fontsize=7.4, color=PAL["teal"], fontweight="bold")
-    axc.text(0.12, -1.12, r"Negative Krein instability $\Rightarrow$ soliton pole blow-up $U_\zeta^\pm \sim 2/(s-s_c)^2$",
+    axc.text(0.12, -1.12, r"Injected quartet produces a negative matrix eigenvalue",
              fontsize=7.3, color=PAL["crimson"], fontweight="bold")
 
     axc.set_xlim(0.0, 3.80)
     axc.set_ylim(-1.28, 1.25)
     axc.set_xlabel(r"Optical-depth coordinate $s$")
     axc.set_ylabel(r"$\lambda_{\min}(I + \mathcal{K}_{\zeta, 2s})$")
-    axc.set_title(r"(c) Off-Line Soliton Breakdown at $s_c(\delta_0)$ vs. Alpöge Shield", pad=6)
+    axc.set_title(r"(c) Sampled Finite Sections with an Injected Quartet", pad=6)
     axc.legend(loc="lower left", bbox_to_anchor=(0.01, 0.14), fontsize=7.2)
     axc.grid(True)
 
@@ -777,7 +777,7 @@ def make_fig_flagship(cache: Dict[str, Any]) -> None:
     axd.set_ylim(-0.78, 0.80)
     axd.set_xlabel(r"Prime-power cutoff $P$ (from $16\pi^2 e^{4s}$ smooth WKB at $P=1$ to $P=148$)")
     axd.set_ylabel(r"Eigenvalue offset $\gamma_k^{(P)} - \gamma_k^{\mathrm{true}}$")
-    axd.set_title(r"(d) Sturm–Liouville Eigenvalue Flow on $L^2((0,\infty),ds)$ ($P = 1 \to 148$)", pad=6)
+    axd.set_title(r"(d) Eight Fitted Levels on $[0,1.35]$ ($P = 1 \to 148$)", pad=6)
     axd.legend(loc="upper right", ncol=2, fontsize=6.7, columnspacing=0.65, handlelength=1.35)
     axd.grid(True)
 
@@ -927,18 +927,19 @@ def make_fig0_krein_ghost(cache: Dict[str, Any]) -> None:
     t_sw = [r["T"] for r in ow["zeta"]["T_sweep_delta0_0p20"]]
     h_sw = [abs(r["h_pert"]) for r in ow["zeta"]["T_sweep_delta0_0p20"]]
     axc.scatter(t_sw, h_sw, s=26, facecolor="white", edgecolor=PAL["orange"], lw=1.1, zorder=6,
-                label=r"Exact $|[h_T,h_T]_{\mathrm{pert}}|$ ($T\leq 10$)")
+                label=r"Computed $|[h_T,h_T]_{\mathrm{pert}}|$ ($T\leq 10$)")
 
     # Rallis-Theta Hilbert ceilings C_chi * exp(eps * T), eps = 0.01
-    ceil_z = 1.0 * np.exp(0.01 * Ts)
-    ceil_c5 = shield["chi_5_1"]["C_chi"] * np.exp(0.01 * Ts)
-    axc.loglog(Ts, ceil_z, color=PAL["teal"], ls="--", lw=1.9, label=r"Rallis ceiling $C_\zeta e^{0.01 T}$")
-    axc.loglog(Ts, ceil_c5, color=PAL["teal"], ls=":", lw=1.7, label=r"Rallis ceiling $C_{\chi_5^{(1)}} e^{0.01 T}$")
+    for cname, tag, style in (("zeta", r"\zeta", "--"), ("chi_5_1", r"\chi_5^{(1)}", ":")):
+        params = shield[cname]
+        ceiling = params["C_chi"] * np.exp(params["eps"] * Ts)
+        axc.loglog(Ts, ceiling, color=PAL["teal"], ls=style, lw=1.8,
+                   label=rf"Assumed $C_{{{tag}}}e^{{{params['eps']}T}}$")
 
     # Mark exact T_shield intersections from JSON
     for sc_row in shield["zeta"]["scales"]:
         Ts_val = sc_row["T_shield"]
-        c_val = 1.0 * math.exp(0.01 * Ts_val)
+        c_val = shield["zeta"]["C_chi"] * math.exp(shield["zeta"]["eps"] * Ts_val)
         axc.scatter([Ts_val], [c_val], s=44, marker="*", facecolor=PAL["teal"], edgecolor="white", lw=0.5, zorder=7)
     axc.annotate(r"$T_{\mathrm{shield}}(0.35)=42.0$", xy=(42.04, math.exp(0.4204)), xytext=(8.5, 4e3),
                  fontsize=7.2, color=PAL["teal"], fontweight="bold",
@@ -951,7 +952,7 @@ def make_fig0_krein_ghost(cache: Dict[str, Any]) -> None:
     axc.set_ylim(1e-7, 1e15)
     axc.set_xlabel(r"Cutoff scale $T$")
     axc.set_ylabel(r"Ghost norm deficit $2I(T\delta_0)^2$ / Ceiling")
-    axc.set_title(r"(c) Ghost Wavepacket Blow-Up vs. Rallis–Theta Hilbert Ceiling", pad=6)
+    axc.set_title(r"(c) Ghost Deficit and Assumed Exponential Bound", pad=6)
     axc.legend(loc="lower right", ncol=2, fontsize=6.7, columnspacing=0.6, handlelength=1.4)
     axc.grid(True, which="major")
 
@@ -1016,7 +1017,7 @@ def make_fig1_alpoge_functor(cache: Dict[str, Any]) -> None:
 
     axa.set_xlabel(r"Cumulative arithmetic divisibility gain $D_{\mathrm{arith}}(m)$")
     axa.set_ylabel(r"$\log_{10}\lambda_{\min}(\mathcal{G}_m)$ (strictly $> -\infty$, $\mathcal{G}_m \succ 0$)")
-    axa.set_title(r"(a) 24-Step Rallis–Petersson Gram Positivity", pad=6)
+    axa.set_title(r"(a) Finite Lattice Model, 24 Gram Matrices", pad=6)
     axa.legend(loc="lower left", ncol=2, fontsize=6.8, columnspacing=0.65, handlelength=1.4)
     axa.grid(True)
 
@@ -1039,7 +1040,7 @@ def make_fig1_alpoge_functor(cache: Dict[str, Any]) -> None:
     # --- Panel (b): Normalized Riesz-ramp errors vs Inequality (M) ceiling ---
     axb = axes[1]
     xs = np.array(r_dense["x"])
-    axb.axhline(1.0, color=PAL["crimson"], ls="--", lw=1.6, label=r"Inequality (M) ceiling ($=1.0$)", zorder=5)
+    axb.axhline(1.0, color=PAL["crimson"], ls="--", lw=1.6, label=r"Chosen envelope ($C_0=1$)", zorder=5)
     axb.axhspan(1.0, 2.2, color=PAL["pale_red"], alpha=0.45, zorder=0)
 
     r_specs = [
@@ -1060,7 +1061,7 @@ def make_fig1_alpoge_functor(cache: Dict[str, Any]) -> None:
         axb.scatter([w["Y_lo"] for w in ws], [w["max_ratio_to_envelope"] for w in ws],
                     s=18, facecolor="white", edgecolor=col, lw=0.9, zorder=6)
 
-    axb.text(8e4, 1.18, r"Forbidden by Inequality (M)", fontsize=7.2, color=PAL["crimson"], fontweight="bold", ha="right")
+    axb.text(8e4, 1.18, r"Above chosen envelope", fontsize=7.2, color=PAL["crimson"], fontweight="bold", ha="right")
     axb.set_xlim(3.8, 1.2e5)
     axb.set_ylim(1e-5, 2.2)
     axb.set_xlabel(r"Scale $x$ ($[Y, Y^{3/2}]$ windows up to $10^5$)")
@@ -1146,14 +1147,14 @@ def make_fig2_prime_spectra() -> None:
                 [x["eigenvalue"] for x in cp],
                 yerr=[x["kb_residual"] for x in cp],
                 fmt="o", color=col_p, ecolor=col_p, elinewidth=1.2, capsize=3.5, ms=4.5,
-                label=r"Certified $\lambda_j^+ > 0$" if ti == 0 else None, zorder=4,
+                label=r"Ritz value $\lambda_j^+ > 0$" if ti == 0 else None, zorder=4,
             )
             ax.errorbar(
                 [T_vals[ti]] * len(cn),
                 [x["eigenvalue"] for x in cn],
                 yerr=[x["kb_residual"] for x in cn],
                 fmt="s", color=col_n, ecolor=col_n, elinewidth=1.2, capsize=3.5, ms=4.2,
-                label=r"Certified $\lambda_j^- < 0$" if ti == 0 else None, zorder=4,
+                label=r"Ritz value $\lambda_j^- < 0$" if ti == 0 else None, zorder=4,
             )
 
         ax.set_xticks(T_vals)
@@ -1171,12 +1172,13 @@ def make_fig2_prime_spectra() -> None:
     # Error convergence inset inside (a)
     axa_ins = axes[0].inset_axes([0.14, 0.37, 0.72, 0.25])
     for cname, col, lbl in (("zeta", PAL["navy"], r"$\zeta$"), ("chi_m4", PAL["teal"], r"$\chi_{-4}$"), ("chi_5_1", PAL["purple"], r"$\chi_5^{(1)}$")):
-        errs = [max(1e-15, chars[cname]["trajectories"][tk]["posthoc_validation"]["lowest_pos_abs_err"]) for tk in T_keys]
+        raw_errors = [chars[cname]["trajectories"][tk]["posthoc_validation"]["lowest_pos_abs_err"] for tk in T_keys]
+        errs = [np.nan if err is None else max(1e-15, err) for err in raw_errors]
         axa_ins.semilogy(T_vals, errs, marker="o", ms=3.2, color=col, lw=1.2, label=lbl)
     axa_ins.set_xticks(T_vals)
     axa_ins.set_ylim(3e-16, 5e-6)
     axa_ins.tick_params(labelsize=6.3)
-    axa_ins.set_title(r"$|\lambda_1^+(T)-\gamma_1|$", fontsize=6.9, pad=1.5)
+    axa_ins.set_title(r"$|\lambda_1^+(T)-\gamma_1|$ (display floor $10^{-15}$)", fontsize=6.9, pad=1.5)
     axa_ins.legend(loc="lower left", ncol=3, fontsize=6.0, columnspacing=0.5, handlelength=1.1)
     axa_ins.set_facecolor("white")
     axa_ins.grid(True, alpha=0.25)
@@ -1331,7 +1333,7 @@ def make_fig3_hb_de_branges(cache: Dict[str, Any]) -> None:
     axc.set_ylim(-0.03, 1.12)
     axc.set_xlabel(r"$x = \mathrm{Re}(z)$ ($\omega = 0.5$)")
     axc.set_ylabel(r"$|\Theta_{\chi, \omega}(x + iy)| = |\xi_\chi(z-i\omega)/\xi_\chi(z+i\omega)|$")
-    axc.set_title(r"(c) Suzuki Inner Function ($<1$ on $\mathbb{C}_+$, $=1$ on $\mathbb{R}$)", pad=6)
+    axc.set_title(r"(c) Sampled Suzuki Ratio (Boundary Set by Reflection)", pad=6)
     axc.legend(loc="lower right", fontsize=6.9)
     axc.grid(True)
 
@@ -1528,7 +1530,7 @@ def make_fig5_multiplicity_simplicity() -> None:
     axc.set_ylim(3e-12, 0.15)
     axc.set_xlabel(r"Schatten trace-power order $k$")
     axc.set_ylabel(r"Simplicity defect $D_{\tau, k}(\chi)$")
-    axc.set_title(r"(c) Suzuki Trace-Power Defect & Certified Radius $W_{\mathrm{cert}}(\tau)$", pad=6)
+    axc.set_title(r"(c) Finite Trace-Power Defect and Estimated Radius $W_{\mathrm{cert}}(\tau)$", pad=6)
     axc.legend(handles=char_handles + style_handles, loc="lower left", ncol=2, fontsize=6.6, columnspacing=0.6)
     axc.grid(True, which="major")
 
@@ -1543,7 +1545,7 @@ def make_fig5_multiplicity_simplicity() -> None:
     axc_ins.set_ylim(28, 79)
     axc_ins.tick_params(labelsize=6.2)
     axc_ins.set_xlabel(r"$\tau$", fontsize=6.5, labelpad=1)
-    axc_ins.set_title(r"Certified $W_{\mathrm{cert}}(\tau)$ ($|z|<W_{\mathrm{cert}}$)", fontsize=6.7, pad=2)
+    axc_ins.set_title(r"Estimated $W_{\mathrm{cert}}(\tau)$ ($|z|<W_{\mathrm{cert}}$)", fontsize=6.7, pad=2)
     axc_ins.set_facecolor("white")
     axc_ins.grid(True, alpha=0.28)
 
@@ -1648,7 +1650,7 @@ def make_fig6_dedekind_weyl_gue(cache: Dict[str, Any]) -> None:
     axb.set_xlim(0.0, 100.0)
     axb.set_ylim(0.0, 64.0)
     axb.set_xlabel(r"Spectral cutoff $T$")
-    axb.set_ylabel(r"Counting function $N_+(\mathbf{H}_\chi, T)$ (solid) vs. $\overline{N}_+$ (dashed)")
+    axb.set_ylabel(r"Scanned zero count $N_+(T)$ (solid) vs. $\overline{N}_+$ (dashed)")
     axb.set_title(r"(b) Semiclassical Weyl Law Staircase & Remainder $S_\chi^+(T)$", pad=6)
     axb.legend(loc="upper left", ncol=2, fontsize=6.9, columnspacing=0.65, handlelength=1.4)
     axb.grid(True)
@@ -1697,7 +1699,7 @@ def make_fig6_dedekind_weyl_gue(cache: Dict[str, Any]) -> None:
     axc_top.set_xlim(-0.45, 3.45)
     axc_top.set_ylim(-120, 15)
     axc_top.set_ylabel(r"$\log_{10}\mathrm{rel.err}$")
-    axc_top.set_title(r"(c) $\det_\zeta((z-\mathbf{H}_\chi)_{\mathrm{reg}}) = \xi_\chi(z)/\xi_\chi(0)$ & GUE", pad=6)
+    axc_top.set_title(r"(c) Cauchy Reconstruction of $\xi_\chi(z)/\xi_\chi(0)$ and Zero Spacings", pad=6)
     axc_top.legend(loc="lower right", ncol=2, fontsize=6.1, columnspacing=0.5, handlelength=1.2)
     axc_top.grid(True)
 
@@ -1708,10 +1710,18 @@ def make_fig6_dedekind_weyl_gue(cache: Dict[str, Any]) -> None:
     p_poi = np.exp(-s_grid)
 
     bins = np.linspace(0.0, 2.2, 16)
-    axc_bot.hist(sp_data["zeta_pos_200"], bins=bins, density=True, color=PAL["pale_blue"],
-                 edgecolor=PAL["navy"], alpha=0.72, lw=0.85, label=r"$\zeta$ ($N=200$, $p_{\mathrm{GUE}}=0.25$)")
-    axc_bot.hist(sp_data["chi_5_1_pos_200"], bins=bins, density=True, histtype="step",
-                 edgecolor=PAL["purple"], lw=1.45, label=r"$\chi_5^{(1)+}$ ($N=186$, $p_{\mathrm{GUE}}=0.28$)")
+    for key, tag, style in (
+        ("zeta_pos_200", r"\zeta", {"color": PAL["pale_blue"], "edgecolor": PAL["navy"], "alpha": 0.72}),
+        ("chi_5_1_pos_200", r"\chi_5^{(1)+}", {"histtype": "step", "edgecolor": PAL["purple"], "lw": 1.45}),
+    ):
+        spacings = np.asarray(sp_data[key])
+        stats = d10["gue_spacing_stats"][key]
+        if len(spacings) != stats["num_spacings"]:
+            raise ValueError(f"Spacing count disagrees with module 10 for {key}")
+        # Normalize by the full sample, including spacings beyond the plotted range.
+        weights = np.full(len(spacings), 1.0 / (len(spacings) * (bins[1] - bins[0])))
+        axc_bot.hist(spacings, bins=bins, weights=weights, **style,
+                     label=rf"${tag}$ ({len(spacings)} spacings)")
     axc_bot.plot(s_grid, p_gue, color=PAL["crimson"], lw=1.85, label="GUE Wigner surmise")
     axc_bot.plot(s_grid, p_goe, color=PAL["teal"], ls="--", lw=1.35, label="GOE Wigner surmise")
     axc_bot.plot(s_grid, p_poi, color=PAL["slate"], ls=":", lw=1.35, label="Poisson ($e^{-s}$)")
@@ -1731,9 +1741,18 @@ def make_fig6_dedekind_weyl_gue(cache: Dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate all 8 publication figures in 13_figures/.")
+    global OUTPUT_DIR
+    parser.add_argument("--output-dir", type=Path, default=FIG_DIR / "rendered",
+                        help="Destination for new figures and their input manifest")
     parser.add_argument("--recompute", action="store_true", help="Force recompute dense curve cache.")
     args = parser.parse_args()
 
+    OUTPUT_DIR = args.output_dir.resolve()
+    if OUTPUT_DIR == FIG_DIR:
+        parser.error("Choose a separate output directory to preserve the released figures")
+    if args.recompute and not __debug__:
+        parser.error("Regeneration uses numerical comparisons implemented with assert; run without -O")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     setup_pub_style()
     cache = build_or_load_cache(force_recompute=args.recompute)
 
@@ -1746,7 +1765,39 @@ def main() -> None:
     make_fig5_multiplicity_simplicity()
     make_fig6_dedekind_weyl_gue(cache)
 
-    print("ALL 8 PUBLICATION FIGURES GENERATED SUCCESSFULLY.")
+    # Record the bytes supplied to this rendering, independently of earlier runs.
+    data_keys = ("01", "02", "04", "05", "06", "07", "08", "09", "10", "15", "16")
+    inputs = [JSON_PATHS[key] for key in data_keys] + [Path(__file__).resolve()]
+    if args.recompute:
+        inputs.extend(ROOT_DIR / path for path in (
+            "00_shared_spec/conventions.py",
+            "01_alpoge_grh_architecture/alpoge_landau_bridge.py",
+            "06_canonical_dirac_hamiltonians/canonical_hamiltonian_kgl.py",
+            "10_berry_keating_semiclassical_gue/semiclassical_weyl_det.py",
+            "15_explanatory_krein_ghost_operator/krein_ghost_hp_operator.py",
+            "16_concrete_l2_dirac_schrodinger/concrete_l2_hamiltonians.py",
+        ))
+    cache_used = OUTPUT_DIR / CACHE_PATH.name if args.recompute else CACHE_PATH
+    packages = ["numpy", "scipy", "matplotlib"]
+    if args.recompute:
+        packages.extend(["mpmath", "sympy"])
+    stems = (
+        "fig_flagship_concrete_l2_dirac_potentials", "fig0_why_rh_holds_krein_ghost_bifurcation",
+        "fig1_alpoge_to_hp_functor", "fig2_prime_only_spectra_zeta_and_dirichlet",
+        "fig3_hermite_biehler_and_de_branges_phase", "fig4_canonical_hamiltonian_and_screw_kernel",
+        "fig5_fejer_weil_multiplicity_and_suzuki_simplicity", "fig6_dedekind_abelian_spectral_splitting",
+    )
+    outputs = [OUTPUT_DIR / f"{stem}.{ext}" for stem in stems for ext in ("pdf", "png")]
+    manifest = {
+        "output_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in outputs},
+        "cache_mode": "recomputed" if args.recompute else "released",
+        "cache_sha256": hashlib.sha256(cache_used.read_bytes()).hexdigest(),
+        "input_sha256": {str(p.relative_to(ROOT_DIR)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
+        "python": sys.version,
+        "packages": {name: version(name) for name in packages},
+    }
+    (OUTPUT_DIR / "figure_inputs.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Rendered eight figures in {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

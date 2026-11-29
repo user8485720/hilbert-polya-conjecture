@@ -14,7 +14,7 @@ Strictly obeys 00_shared_spec/CONVENTIONS.md:
     (NO zeros, NO xi_chi evaluations, NO L-function evaluations).
   - Post-hoc verification (Section B) checks:
       1. KGL vs canonical-ODE transfer matrix consistency E_KGL(L, z) == E_ODE(T, z),
-      2. Scattering / Parseval identity against T_chi((f * f^*) * B_delta),
+      2. Finite-band Parseval comparison with the Toeplitz quadratic form (the Weil term uses reflected f),
       3. Inverse-Fourier reconstruction of k_{chi,delta}(u) from 1/|E_ODE(T, x)|^2 - 1,
       4. Suzuki's meromorphic inner function Theta_{chi,omega}(z) = xi_chi(z-i*omega)/xi_chi(z+i*omega)
          satisfying |Theta_{chi,omega}(z)| < 1 on C_+ and |Theta_{chi,omega}(x)| = 1 on R
@@ -709,7 +709,7 @@ def run_full_verification() -> Dict[str, object]:
         hb_ratios_ode = [float(abs(np.conj(E_ode_conj_z[i]) / E_ode_1600[i])) for i in range(4)]
         im_m_ode = [float(m_ode_1600[i].imag) for i in range(4)]
 
-        # Scattering / Parseval verification against T_chi((f * f^*) * B_delta):
+        # Finite-band comparison with the Toeplitz quadratic form; its Weil term uses reflected f.
         # Test 3 smooth C_c^2([0, L]) probes f(u) = sin^2(pi*u/L) * exp(-i*lam0*u) across negative/positive bands
         w16 = kgl_1600["wN"]
         K16 = kgl_1600["K_matrix"]
@@ -849,6 +849,7 @@ def run_full_verification() -> Dict[str, object]:
             assert wval["unimodular_on_R"]
 
     out_path = OUT_DIR / "canonical_hamiltonians.json"
+    report["numerical_scope"] = "Finite-window calculations for the smoothed KGL model. Its Toeplitz measure has a continuous background and smoothed reflected atoms. Equality with the target inverse-system Weyl function is unproved."
     out_path.write_text(json.dumps(report, indent=2))
     print(f"\nSaved {out_path} in {report['runtime_seconds']}s — ALL CHECKS PASSED.")
     return report

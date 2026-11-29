@@ -1,4 +1,6 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "17386328a4b284d872959bdcd3d7d0cfe6b6c86b25f9d7d1d4a949105f4fa51e", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Finite-window calculations for the smoothed KGL model. Its Toeplitz measure has a continuous background and smoothed reflected atoms. Equality with the target inverse-system Weyl function is unproved.",
   "conventions": {
     "spectral_variable": "s = 1/2 + i*z",
     "canonical_system": "J * y'(t) = -z * M_chi(t) * y(t), J = [[0,-1],[1,0]], tr(M_chi(t)) = 1",

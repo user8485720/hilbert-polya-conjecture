@@ -1,6 +1,6 @@
 # Unified Mathematical & Code Conventions for the Hilbert–Pólya Adaptation of Alpöge's GRH Proof
 
-All modules (`01` through `14`) and all LaTeX sections (`paper/sections/*.tex`) **MUST** obey the exact conventions below so signs, normalizations, character definitions, and theorem labels match across the entire monograph.
+The following conventions fix the signs and normalizations for primitive Dirichlet characters throughout the monograph.
 
 ---
 
@@ -28,14 +28,14 @@ Let $\chi \bmod q$ be a primitive Dirichlet character of conductor $q \ge 1$ and
   fixing the sign of the square root $u = \varepsilon(\chi)^{-1/2}$ once per $\chi$ so $\xi_\chi(0) > 0$ whenever $\Lambda(\frac{1}{2}, \chi) \ne 0$.
 - **Exact Reality Identity (for ALL primitive $\chi$, including complex $\chi_5^{(1)}, \chi_7^{(1)}$)**:
   $$\xi_\chi^\#(z) := \overline{\xi_\chi(\overline{z})} = \xi_\chi(z), \qquad \forall z \in \mathbb{C}.$$
-  Hence $\xi_\chi(x) \in \mathbb{R}$ for all $x \in \mathbb{R}$, and by Alpöge's GRH theorem $\xi_\chi$ belongs to the **Laguerre–Pólya class** $\mathcal{LP}$. For complex $\chi$, $\xi_\chi(-z) = \xi_{\overline{\chi}}(z) \ne \xi_\chi(z)$, so $\sigma(\mathbf{H}_\chi)$ is a **genuinely asymmetric real discrete spectrum**.
+  Hence $\xi_\chi(x) \in \mathbb{R}$ for all $x \in \mathbb{R}$, and assuming the cited Dirichlet GRH conclusion $\xi_\chi$ belongs to the **Laguerre–Pólya class** $\mathcal{LP}$. For complex $\chi$, $\xi_\chi(-z) = \xi_{\overline{\chi}}(z) \ne \xi_\chi(z)$, so $\sigma(\mathbf{H}_\chi)$ is a **genuinely asymmetric real discrete spectrum**.
 
 ---
 
 ## 3. Fourier Transform, Explicit Formula $\mathcal{T}_\chi$, and Generator Sign
 
 - Fourier transform and involution:
-  $$\widehat{h}(z) := \int_{-\infty}^{\infty} h(x) e^{+izx}\,dx, \qquad h^*(x) := \overline{h(-x)}, \qquad \widehat{h_1 * h_2^*}(z) = \widehat{h_1}(z)\overline{\widehat{h_2}(z)}.$$
+  $$\widehat{h}(z) := \int_{-\infty}^{\infty} h(x) e^{+izx}\,dx, \qquad h^*(x) := \overline{h(-x)}, \qquad \widehat{h_1 * h_2^*}(z) = \widehat{h_1}(z)\overline{\widehat{h_2}(\bar z)}.$$
 - Unitary translation on $x$-space and its self-adjoint generator:
   $$(U_t h)(x) := h(x - t) \implies \widehat{U_t h}(z) = e^{+izt}\widehat{h}(z) \implies \mathcal{D}_\chi := \left.\frac{1}{i}\frac{d}{dt}U_t\right|_{t=0} = +i\frac{d}{dx} \implies \widehat{\mathcal{D}_\chi h}(\gamma) = +\gamma \widehat{h}(\gamma).$$
   **CRITICAL**: Never replace $+i\frac{d}{dx}$ by $-i\frac{d}{dx}$ while keeping $\widehat{h}(z)=\int h(x)e^{+izx}dx$; doing so flips $+\gamma \mapsto -\gamma$ on asymmetric complex characters!
@@ -50,10 +50,12 @@ Let $\chi \bmod q$ be a primitive Dirichlet character of conductor $q \ge 1$ and
 
 ---
 
-## 4. Anti-Circularity Discipline (Enforced by Module 14 Hostile Audit)
+## 4. Arithmetic inputs and reference data
 
-1. `00_shared_spec/reference_zeros_for_validation_only.json` and `find_l_zeros` / `mp.zetazero` are strictly **FOR POST-HOC VALIDATION AND PLOTTING ONLY**.
-2. Any prime-only operator constructor (`03_weil_gns_dilation_operator/weil_gns_operator.py`, `04_multiplicity_obstruction_and_fock_lift/fejer_weil_multiplicity.py`, `06_canonical_dirac_hamiltonians/canonical_hamiltonian_kgl.py`, `07_suzuki_compressions_simplicity/suzuki_simplicity_test.py`, `09_prime_only_spectral_numerics/prime_only_hp_solver.py`) MUST assemble its Gram matrices, Hamiltonian operators, screw kernels, and multiplicity functionals **strictly** from prime powers $p^r \le e^T$, character values $\chi(p^r)$, and $\Gamma'/\Gamma$ (or arithmetic test functionals). Zero `zetazero` or $L$-root calls may occur before matrix diagonalization (`eigh`)!
+1. The explicit-formula matrix entries are defined by the conductor, parity, pole terms and prime powers in the support of the test. Deciding positivity on every test and identifying the limiting operator with the zero set require additional theorems.
+2. For a blind numerical comparison, assemble the matrices, choose parameters and select candidates before reading reference zeros. Module 09 implements this order on its fixed grid. Its comparison uses the critical-line sign-change samples in `reference_zeros_for_validation_only.json`.
+3. Disclose references used to choose windows, centers or analytic normalizations. Modules 08, 10 and 11 include such benchmarks. A zero-free matrix-entry formula alone does not make the entire benchmark blind.
+
 
 ---
 

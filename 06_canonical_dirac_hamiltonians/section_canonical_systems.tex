@@ -1,6 +1,6 @@
 \section{Canonical Dirac Differential Systems and Arithmetic Kre\u{\i}n--Gelfand--Levitan Reconstruction}\label{sec:canonical-systems}
 
-In this section we bridge the Hermite--Biehler structures $\mathcal{H}(E_{\chi,\mathrm{red}})$ of Section~\ref{sec:de-branges} and the prime-only arithmetic explicit formula $\Tchi$ via the spectral theory of two-dimensional canonical differential systems. Working strictly in the spectral coordinate $s = \frac{1}{2} + iz$ of our shared conventions (so that critical-line zeros $L(\frac{1}{2} + i\gamma, \chi) = 0$ sit at $z = \gamma \in \R$ and $\xi_\chi^\#(z) := \overline{\xi_\chi(\overline{z})} = \xi_\chi(z)$ for every primitive character $\chi \bmod q$), we establish three principal results: (i) existence and uniqueness of the trace-normalized canonical system associated with $E_{\chi,\mathrm{red}} \in \mathcal{HB}$ (and $E_{\chi,\omega}$) via de Branges' inverse spectral theorem; (ii) the unconditional Suzuki meromorphic inner function property $\Theta_{\chi,\omega} \in \mathcal{I}(\C_+)$ for every shift $\omega > 0$ under Alp\"{o}ge's GRH; and (iii) the explicit arithmetic Kre\u{\i}n--Gelfand--Levitan (KGL) reconstruction of the canonical Hamiltonian $\mathcal{M}_\chi(t) \succeq 0$ purely from prime powers $p^r \le e^{2T_{\max}}$ and $\Gamma'/\Gamma$ via Suzuki's screw function $\Psi_\chi(t)$.
+We apply inverse canonical-system theory to the Hermite--Biehler functions of Section~\ref{sec:de-branges} and construct a separate, finite-length Dirac system from the smoothed arithmetic Weil functional. The first construction uses the assumed critical-line theorem. The second uses a different measure, including a Lebesgue term and smoothed atomic masses. The finite-horizon differential equation and its numerical tests below refer to this second system.
 
 \subsection{Trace-Normalized Canonical Systems and de Branges' Inverse Theorem}
 
@@ -26,7 +26,7 @@ Let $Y(t, z)$ satisfy~\eqref{eq:m06-canonical-ode} with $Y(0, z) = I_2$ and $\ma
 K_{E(t)}(w, z) := \frac{E(t, z)\overline{E(t, w)} - E^\#(t, z)\overline{E^\#(t, w)}}{2\pi i (\overline{w} - z)}
 = \frac{1}{\pi} \int_0^t \begin{pmatrix} \overline{A(s, w)} & \overline{B(s, w)} \end{pmatrix} \mathcal{M}(s) \begin{pmatrix} A(s, z) \\ B(s, z) \end{pmatrix} \dif s.
 \end{equation}
-In particular, $|E^\#(t, z)| \le |E(t, z)|$ on $\C_+$, with strict inequality whenever $\int_0^t \mathcal{M}(s)\,\dif s$ is not rank~$1$.
+In particular, $|E^\#(t, z)| \le |E(t, z)|$ on $\C_+$, with strict inequality whenever $\int_0^t \mathcal{M}(s)\,\dif s$ is positive definite.
 \end{enumerate}
 \end{lemma}
 
@@ -45,28 +45,11 @@ Integrating from $0$ to $t$ establishes~(2), and setting $w = \overline{z}$ give
 and multiplying by $\frac{1}{\pi}$ recovers~\eqref{eq:m06-debranges-kernel} via $E(z)\overline{E(w)} - E^\#(z)\overline{E^\#(w)} = 2i\big(A(z)\overline{B(w)} - B(z)\overline{A(w)}\big)$. Setting $w = z \in \C_+$ (so $\overline{w} - z = -2i \im z$) and using $\mathcal{M}(s) \succeq 0$ yields $|E(t, z)|^2 - |E^\#(t, z)|^2 \ge 0$.
 \end{proof}
 
-\begin{theorem}[Existence and Uniqueness via de Branges' Inverse Spectral Theorem]\label{thm:m06-de-branges-existence}
-Let $E_\chi \in \mathcal{HB}$ be a zero-free Hermite--Biehler entire function associated with a primitive Dirichlet character $\chi \bmod q$---for instance, the reduced structure function $E_{\chi,\mathrm{red}}(z) = (\xi_\chi(z) + i\xi_\chi'(z))/S_\chi(z)$ from Theorem~\ref{thm:m05-strict-hb} of Section~\ref{sec:de-branges}, the shifted function $E_{\chi,\omega}(z) = \xi_\chi(z + i\omega)$ ($\omega > 0$) under Alp\"{o}ge's GRH, or the finite-horizon KGL structure function $E_{\chi,\mathrm{KGL}}(L, z)$ of Theorem~\ref{thm:m06-kgl-reconstruction}. Rotating by a constant unit phase $e^{i\theta_0}$ and rescaling if necessary so that the normalized function $\widetilde{E}_\chi(z) := E_\chi(z)/E_\chi(0)$ satisfies $\widetilde{E}_\chi(0) = 1$ (note $E_\chi(0) \ne 0$ as $E_\chi \in \mathcal{HB}$, and $\theta_0 = 0$ when $\chi$ is real), let $\mathcal{H}(\widetilde{E}_\chi)$ be its de Branges space and let
-\[
-m_\chi(z) := i \frac{1 - \Theta_\chi(z)}{1 + \Theta_\chi(z)}, \qquad \Theta_\chi(z) := \frac{\widetilde{E}_\chi^\#(z)}{\widetilde{E}_\chi(z)}, \qquad \im m_\chi(z) > 0 \quad (z \in \C_+),
-\]
-be its Weyl--Titchmarsh Herglotz function, satisfying the canonical non-degeneracy $\lim_{y \to +\infty} y^{-1} m_\chi(iy) = 0$ (for $E_{\chi,\mathrm{red}}$, $m_\chi(z)$ is a Cayley rotation of $-\xi_\chi'(z)/\xi_\chi(z) \sim \frac{i}{2}\log\frac{q|z|}{2\pi}$). Then there exists a unique trace-normalized Hamiltonian $\mathcal{M}_\chi : [0, L_\chi) \to \R^{2\times 2}$ ($L_\chi \in (0, \infty]$) satisfying~\eqref{eq:m06-hamiltonian-form} (up to sets of measure zero) such that:
-\begin{enumerate}
-\item the de Branges spaces $\mathcal{H}(E_\chi(t, \cdot))$ of the solutions of $J y'(t, z) = -z \mathcal{M}_\chi(t) y(t, z)$ with $y(0, z) = (1, 0)^T$ form a nested isometric chain inside $\mathcal{H}(\widetilde{E}_\chi)$ (with $\bigcup_{t < L_\chi} \mathcal{H}(E_\chi(t, \cdot))$ dense in $\mathcal{H}(\widetilde{E}_\chi)$ when $L_\chi = \infty$, or $E_\chi(L_\chi, z) = \widetilde{E}_\chi(z)$ when $L_\chi < \infty$);
-\item $m_\chi(z) = \lim_{t \uparrow L_\chi} B_\chi(t, z)/A_\chi(t, z)$ locally uniformly on $\C_+$, where $(A_\chi, B_\chi)^T = Y_\chi(t, z)(1,0)^T$;
-\item $\mathcal{M}_\chi(t)$ is diagonal ($m_{12}(t) \equiv 0$ a.e.) if and only if $\widetilde{E}_\chi(-z) = \widetilde{E}_\chi^\#(z)$ identically (i.e., when $\chi$ is real, so $\xi_\chi(-z) = \xi_\chi(z)$). For complex primitive characters ($\chi_5^{(1)}, \chi_7^{(1)}$), $\widetilde{E}_\chi(-z) \ne \widetilde{E}_\chi^\#(z)$ forces $m_{12}(t) \not\equiv 0$, encoding the asymmetric spectrum of $\xi_\chi$ inside a real symmetric $2\times 2$ Hamiltonian.
-\end{enumerate}
+\begin{theorem}[Inverse canonical system for the arithmetic Herglotz function]\label{thm:m06-de-branges-existence}
+For a Hermite--Biehler function $E$ without real zeros, define
+$\Theta=E^\#/E$ and $m=i(1-\Theta)/(1+\Theta)$. Since $|\Theta|<1$ on $\C_+$, $m$ is Herglotz. The de Branges inverse theorem identifies $m$ with a trace-normalized, positive-semidefinite canonical Hamiltonian on a half-line, unique almost everywhere once the left boundary coordinates are fixed \cite{deBranges1968,Romanov2014}. For the sign in \eqref{eq:m06-canonical-ode}, take the Weyl direction at the left endpoint proportional to $(1,-m(z))^T$. The notation includes singular canonical systems, with their usual weighted-space quotient. If $E=A-iB$ then $m=B/A$; in particular for $E_{\chi,\mathrm{red}}$ this equals $-\xi_\chi'/\xi_\chi$. Choosing a constant phase rotation changes the boundary coordinates by a real fractional-linear transformation.
 \end{theorem}
-
-\begin{proof}
-By de Branges' Inverse Spectral Theorem (de Branges, \emph{Hilbert Spaces of Entire Functions}, Theorems~35 and~40--41~\cite{deBranges1968}; see also Romanov~\cite{Romanov2014}, Theorem~5.1), the totally ordered chain of de Branges subspaces $\mathcal{H}_t \subset \mathcal{H}(\widetilde{E}_\chi)$ parameterized by their trace length $t \in [0, L_\chi)$ corresponds bijectively to a trace-normalized canonical system $J y'(t, z) = -z \mathcal{M}_\chi(t) y(t, z)$ with $\mathcal{M}_\chi(t) \succeq 0$, $\tr \mathcal{M}_\chi(t) = 1$, and initial value $y(0, z) = (1, 0)^T$ (provided no point mass at $\infty$ occurs, i.e., $\lim_{y\to+\infty} y^{-1} m_\chi(iy) = 0$; for $E_{\chi,\mathrm{red}}$ this follows from Stirling's asymptotic $\xi'_\chi(iy)/\xi_\chi(iy) = -\frac{i}{2}\log\frac{qy}{2\pi} + O(1)$, and for $E_{\chi,\omega}$ from $|\Theta_{\chi,\omega}(iy)| \sim c_\omega y^{-\omega} \to 0$ so $m_{\chi,\omega}(iy) \to i$). In the finite-type case $L_\chi < \infty$ (with free extension $\frac{1}{2} I_2$ on $[L_\chi, \infty)$), $E_\chi(L_\chi, z)$ equals $\widetilde{E}_\chi(z)$ by the normalization $\widetilde{E}_\chi(0) = 1$; in the limit-point case $L_\chi = \infty$, the Weyl disks $D(t, z)$ shrink to $\{m_\chi(z)\}$ on $\C_+$, yielding $B_\chi(t, z)/A_\chi(t, z) \to m_\chi(z)$ locally uniformly. Note that rotating the unnormalized function $E_\chi$ by $e^{-i\theta_0}$ conjugates the transfer matrix by an orthogonal rotation $R_{\theta_0} \in \mathrm{SO}(2)$ and sends $\mathcal{M}_\chi(t) \mapsto R_{\theta_0}^T \mathcal{M}_\chi(t) R_{\theta_0}$, preserving $\mathcal{M}_\chi(t) \succeq 0$ and $\tr \mathcal{M}_\chi(t) = 1$.
-
-For the symmetry characterization~(3), observe from~\eqref{eq:m06-canonical-ode} that replacing $z$ by $-z$ and conjugating by $\Sigma := \mathrm{diag}(1, -1)$ gives
-\[
-J \frac{\dif}{\dif t}\big(\Sigma y(t, -z)\big) = -z \big(\Sigma \mathcal{M}_\chi(t) \Sigma\big) \big(\Sigma y(t, -z)\big),
-\]
-since $\Sigma J \Sigma = -J$. The initial condition $\Sigma(1, 0)^T = (1, 0)^T$ is invariant. By uniqueness of the trace-normalized Hamiltonian for the chain, $A_\chi(t, -z) = A_\chi(t, z)$ and $B_\chi(t, -z) = -B_\chi(t, z)$ (equivalently $E_\chi(t, -z) = E_\chi^\#(t, z)$ for all $t$) holds if and only if $\Sigma \mathcal{M}_\chi(t) \Sigma = \mathcal{M}_\chi(t)$ a.e., which means $m_{12}(t) = -m_{12}(t) = 0$ a.e. When $\chi$ is complex, $\xi_\chi(-z) = \xi_{\overline{\chi}}(z) \ne \xi_\chi(z)$, so $\widetilde{E}_\chi(-z) \ne \widetilde{E}_\chi^\#(z)$ and necessarily $m_{12}(t) \not\equiv 0$.
-\end{proof}
+The inverse theorem specifies a system through its Weyl function. It does not identify the forward first-column ratio of every system at the opposite endpoint with its left Weyl function. Normalizing $E(0)$ alone also leaves multiplication by a real zero-free entire factor invisible to $\Theta$. No regularity or strictly positive determinant is inferred for the inverse Hamiltonian.
 
 \subsection{Unconditional Suzuki Meromorphic Inner Function Theorem}
 
@@ -141,7 +124,7 @@ For $t > 0$, define the causal ramp test kernel $r_t(x) := (t - x)\mathbf{1}_{[0
 for $t > 0$, extended by Hermitian symmetry $\Psi_\chi(-t) := \overline{\Psi_\chi(t)} = \Tchi(r_t^*)$ for $t < 0$.
 \end{definition}
 
-Note that $\widehat{r_t}(\gamma) = \int_0^t (t-x) e^{i\gamma x}\,\dif x = \frac{1 - e^{i\gamma t} + i\gamma t}{\gamma^2}$ is the inverse-Fourier test kernel of $\frac{i}{z^2}\big(\frac{\xi_\chi'}{\xi_\chi}(z) - \frac{\xi_\chi'}{\xi_\chi}(0)\big)$, whose real part $\re \widehat{r_t}(\gamma) = \frac{1 - \cos(\gamma t)}{\gamma^2} = \frac{1}{2}\widehat{\phi_t}(\gamma)$ corresponds to the Fej\'{e}r triangle $\phi_t(x) = (|t| - |x|)_+$. Under Alp\"{o}ge's GRH, $\Psi_\chi(t) = \sum_\gamma m_\chi(\gamma)\frac{1 - e^{i\gamma t} + i\gamma t}{\gamma^2}$, so the Kre\u{\i}n--Langer screw-increment kernel
+Note that $\widehat{r_t}(\gamma) = \int_0^t (t-x) e^{i\gamma x}\,\dif x = \frac{1 - e^{i\gamma t} + i\gamma t}{\gamma^2}$ has the removable value $t^2/2$ at zero. Its real part $\re \widehat{r_t}(\gamma) = \frac{1 - \cos(\gamma t)}{\gamma^2} = \frac{1}{2}\widehat{\phi_t}(\gamma)$ corresponds to the Fej\'{e}r triangle $\phi_t(x) = (|t| - |x|)_+$. Under Alp\"{o}ge's GRH, $\Psi_\chi(t) = \sum_\gamma m_\chi(\gamma)\frac{1 - e^{i\gamma t} + i\gamma t}{\gamma^2}$, with symmetric truncation in ordinate for the linear term and the continuous value at $\gamma=0$. The linear term cancels in the Kre\u{\i}n--Langer screw-increment kernel
 \begin{equation}\label{eq:m06-screw-gram}
 G_\chi(u, v) := \Psi_\chi(u) + \overline{\Psi_\chi(v)} - \Psi_\chi(u - v)
 = \sum_{\gamma} m_\chi(\gamma)\,\frac{(e^{i\gamma u} - 1)\overline{(e^{i\gamma v} - 1)}}{\gamma^2} \succeq 0
@@ -157,13 +140,15 @@ k_{\chi,\delta}(x) &:= \Tchi\big(B_\delta(\cdot - x)\big) \\
 \end{equation}
 Notice that for every $x \in [-L, L]$, $\supp B_\delta(\cdot - x) \subset [-2T_{\max}, 2T_{\max}]$, so $k_{\chi,\delta}(x)$ depends \emph{strictly} on prime powers $p^r \le e^{2T_{\max}}$ and $\Gamma'/\Gamma$.
 
+Write $f^\vee(u)=f(-u)$. With the positive-exponent transform and the implemented kernel $k(u-v)$, the quadratic form samples $\widehat f(-\gamma)$. Thus its full-line spectral measure is $\dif x/(2\pi)+\sum_\gamma m_\chi(\gamma)\operatorname{sinc}^4(\gamma\delta/4)\delta_{-\gamma}$. This reflection matters for a complex character.
+
 \begin{theorem}[Arithmetic Kre\u{\i}n--Gelfand--Levitan Reconstruction]\label{thm:m06-kgl-reconstruction}
 Assume Alp\"{o}ge's GRH, let $T_{\max} > 0$, $\delta \in (0, 2T_{\max})$, and $L := 2T_{\max} - \delta$. For each $r \in (0, L]$, let $\mathcal{K}_{\chi,r}$ act on $L^2([0, r])$ via $(\mathcal{K}_{\chi,r} f)(u) := \int_0^r k_{\chi,\delta}(u - v) f(v)\,\dif v$. Then:
 \begin{enumerate}
 \item \textbf{Unconditional Coercivity and Fredholm Invertibility.} $k_{\chi,\delta}(-x) = \overline{k_{\chi,\delta}(x)}$ and
 \[
 \langle (I + \mathcal{K}_{\chi,r}) f, f \rangle_{L^2([0,r])}
-= \|f\|_{L^2([0,r])}^2 + \sum_{\gamma} m_\chi(\gamma) \operatorname{sinc}^4\!\left(\frac{\gamma \delta}{4}\right) |\widehat{f}(\gamma)|^2
+= \|f\|_{L^2([0,r])}^2 + \sum_{\gamma} m_\chi(\gamma) \operatorname{sinc}^4\!\left(\frac{\gamma \delta}{4}\right) |\widehat{f}(-\gamma)|^2
 \ge \|f\|_{L^2([0,r])}^2 \qquad \forall f \in L^2([0, r]),
 \]
 so $I + \mathcal{K}_{\chi,r} \ge I \succ 0$ is strictly positive definite and the KGL integral equation
@@ -186,7 +171,7 @@ t(r) := \frac{1}{2} \int_0^r \tr\!\big(\Phi_\chi(s)^T \Phi_\chi(s)\big)\,\dif s 
 Then $y(t, z) := \Phi_\chi(r)^{-1}(A_\chi(r, z), B_\chi(r, z))^T$ solves $J y'(t, z) = -z \mathcal{M}_\chi(t) y(t, z)$ on $t \in [0, t(L)]$ with $\tr \mathcal{M}_\chi(t) = 1$, $\det \mathcal{M}_\chi(t) = \tr(\Phi_\chi^T \Phi_\chi)^{-2} > 0$, and the exact scattering Parseval identity
 \begin{equation}\label{eq:m06-scattering-parseval}
 \int_{-\infty}^\infty \frac{|\widehat{f}(x)|^2}{2\pi |E_{\chi,\mathrm{KGL}}(L, x)|^2}\,\dif x
-= \|f\|_{L^2([0, L])}^2 + \Tchi\!\big((f * f^*) * B_\delta\big)
+= \|f\|_{L^2([0, L])}^2 + \Tchi\!\big((f^\vee * (f^\vee)^*) * B_\delta\big)
 \qquad \forall f \in L^2([0, L]).
 \end{equation}
 \end{enumerate}
@@ -197,13 +182,13 @@ For~(1), because $B_\delta$ is even and real, $k_{\chi,\delta}(-x) = \Tchi(B_\de
 \[
 \langle \mathcal{K}_{\chi,r} f, f \rangle_{L^2([0,r])}
 = \Tchi\big((f * f^*) * B_\delta\big)
-= \sum_\gamma m_\chi(\gamma) \operatorname{sinc}^4\!\left(\frac{\gamma \delta}{4}\right) |\widehat{f}(\gamma)|^2 \ge 0,
+= \sum_\gamma m_\chi(\gamma) \operatorname{sinc}^4\!\left(\frac{\gamma \delta}{4}\right) |\widehat{f}(-\gamma)|^2 \ge 0,
 \]
 since $\gamma \in \R$ under Alp\"{o}ge's GRH and $m_\chi(\gamma) \ge 1$. Hence $I + \mathcal{K}_{\chi,r} \ge I \succ 0$. Because $k_{\chi,\delta} \in C^2([-L, L])$, $\mathcal{K}_{\chi,r}$ is Hilbert--Schmidt on $L^2([0, r])$, so Fredholm's alternative yields a unique continuous solution $g_r$ to~\eqref{eq:m06-kgl-eq}.
 
 For~(2), replacing $u$ by $r - u$ in~\eqref{eq:m06-kgl-eq}, conjugating, changing variable $v \mapsto r - w$, and using $\overline{k_{\chi,\delta}(w - u)} = k_{\chi,\delta}(u - w)$ gives $(I + \mathcal{K}_{\chi,r})(\overline{g_r(r - \cdot)})(u) = -k_{\chi,\delta}(u - r)$. Differentiating~\eqref{eq:m06-kgl-eq} with respect to $r$ produces $(I + \mathcal{K}_{\chi,r})(\partial_r g_r)(u) = -g_r(r) k_{\chi,\delta}(u - r)$, and inverting $I + \mathcal{K}_{\chi,r}$ yields $\partial_r g_r(u) = \gamma_\chi(r)\overline{g_r(r - u)}$. Differentiating $\Pi_\chi(r, z)$ and $\Pi_{\chi,*}(r, z) := e^{irz}\Pi_\chi^\#(r, z) = e^{irz} + \int_0^r \overline{g_r(r-u)} e^{izu}\,\dif u$ directly with respect to $r$ gives $\partial_r \Pi_\chi = \gamma_\chi(r)\Pi_{\chi,*}$ and $\partial_r \Pi_{\chi,*} = iz \Pi_{\chi,*} + \overline{\gamma_\chi(r)}\Pi_\chi$. Multiplying by $e^{-irz/2}$ and changing basis to $A_\chi = \frac{1}{2}e^{-irz/2}(\Pi_\chi + \Pi_{\chi,*})$ and $B_\chi = \frac{1}{2i}e^{-irz/2}(\Pi_{\chi,*} - \Pi_\chi)$ produces~\eqref{eq:m06-dirac-ode}. By Kre\u{\i}n's theorem on $I + \mathcal{K}_{\chi,r} \succ 0$, $\Pi_\chi(r, z)$ is zero-free on $\overline{\C_+}$, so $E_{\chi,\mathrm{KGL}}(r, \cdot) \in \mathcal{HB}$.
 
-For~(3), the trace-zero matrix $Q_\chi(r) := \begin{pmatrix} \alpha_\chi(r) & -\beta_\chi(r) \\ -\beta_\chi(r) & -\alpha_\chi(r) \end{pmatrix}$ forces $\det \Phi_\chi(r) = 1$, hence $\Phi_\chi(r)^T J \Phi_\chi(r) = J$ and $\Phi_\chi(r)^{-1} J \Phi_\chi(r) = J \Phi_\chi(r)^T \Phi_\chi(r)$. Substituting $(A_\chi, B_\chi)^T = \Phi_\chi(r) y$ into~\eqref{eq:m06-dirac-ode} yields $J \frac{\dif y}{\dif r} = -\frac{z}{2} \Phi_\chi(r)^T \Phi_\chi(r) y$. Since $\det(\Phi_\chi^T \Phi_\chi) = 1$, AM--GM gives $\frac{1}{2}\tr(\Phi_\chi^T \Phi_\chi) \ge 1$, so $t(r) \ge r$ is a strictly increasing $C^1$ reparameterization and $J \frac{\dif y}{\dif t} = -z \mathcal{M}_\chi(t) y$. Finally, by Kre\u{\i}n's Carath\'{e}odory extension theorem, the positive weight $|E_{\chi,\mathrm{KGL}}(L, x)|^{-2} = |\Pi_\chi(L, x)|^{-2}$ has inverse Fourier transform matching $k_{\chi,\delta}(u)$ identically on $u \in [-L, L]$, proving~\eqref{eq:m06-scattering-parseval}.
+For~(3), the trace-zero matrix $Q_\chi(r) := \begin{pmatrix} \alpha_\chi(r) & -\beta_\chi(r) \\ -\beta_\chi(r) & -\alpha_\chi(r) \end{pmatrix}$ forces $\det \Phi_\chi(r) = 1$, hence $\Phi_\chi(r)^T J \Phi_\chi(r) = J$ and $\Phi_\chi(r)^{-1} J \Phi_\chi(r) = J \Phi_\chi(r)^T \Phi_\chi(r)$. Substituting $(A_\chi, B_\chi)^T = \Phi_\chi(r) y$ into~\eqref{eq:m06-dirac-ode} yields $J \frac{\dif y}{\dif r} = -\frac{z}{2} \Phi_\chi(r)^T \Phi_\chi(r) y$. Since $\det(\Phi_\chi^T \Phi_\chi) = 1$, AM--GM gives $\frac{1}{2}\tr(\Phi_\chi^T \Phi_\chi) \ge 1$, so $t(r) \ge r$ is a strictly increasing $C^1$ reparameterization and $J \frac{\dif y}{\dif t} = -z \mathcal{M}_\chi(t) y$. Finally, by Kre\u{\i}n's Carath\'{e}odory extension theorem, the positive weight $|E_{\chi,\mathrm{KGL}}(L, x)|^{-2} = |\Pi_\chi(L, x)|^{-2}$ has inverse Fourier transform (with measure $\dif x/(2\pi)$) equal to $\delta_0+k_{\chi,\delta}$ on $(-L,L)$, in the sense of distributions, proving~\eqref{eq:m06-scattering-parseval}.
 \end{proof}
 
 \begin{remark}[Real vs.\ Complex Character Symmetry in $\mathcal{M}_\chi(t)$]\label{rem:m06-asymmetry}
@@ -213,6 +198,8 @@ When $\chi$ is real ($\zeta$, $\chi_{-4}$), $\Psi_\chi(t) \in \R$ and $k_{\chi,\
 \subsection{Numerical Verification Across \texorpdfstring{$\zeta$}{zeta}, \texorpdfstring{$\chi_{-4}$}{chi\_m4}, and \texorpdfstring{$\chi_5^{(1)}$}{chi\_5\_1}}
 
 Executing \texttt{canonical\_hamiltonian\_kgl.py} with $T_{\max} = 2.5$ ($2T_{\max} = 5.0$, strictly using prime powers $p^r \le \lfloor e^5 \rfloor = 148$ and $\Gamma'/\Gamma$ with zero $L$-root or $\xi_\chi$ calls during reconstruction), cubic $B$-spline width $\delta = 0.4$, $L = 4.6$, and $N = 1600$ trapezoidal Cholesky--Schur nodes (with $N = 800$ Richardson verification) yields the data in Tables~\ref{tab:m06-kgl-summary}--\ref{tab:m06-theta-checks}.
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
 
 \begin{table}[htbp]
 \centering

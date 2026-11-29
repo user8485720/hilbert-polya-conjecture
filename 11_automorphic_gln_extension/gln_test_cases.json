@@ -1,4 +1,11 @@
 {
+  "archive": {
+    "source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf",
+    "source_blob": "e1561f12e1cef0feec52fada31d44d6c6f1a130f",
+    "numerical_values": "Historical values preserved without recalculation in this audit.",
+    "annotation": "The conductor key and descriptive taxonomy were corrected. No measured value was replaced."
+  },
+  "scope": "Finite arithmetic and analytic checks at selected points. Gaussian windows have truncated tails, and their centers are informed by known ordinates. No higher-rank GRH or uniform positivity conclusion follows.",
   "precision_dps": 55,
   "elapsed_seconds": 256.94,
   "ramanujan_delta": {
@@ -321,7 +328,7 @@
       "strictly_positive_definite": true
     },
     "cuspidal_Sym2Delta_twist_chi_5_1": {
-      "analytic_conductor_Q": 125,
+      "arithmetic_conductor_Q": 125,
       "satake_trace_at_p2": [
         0.0,
         -0.71875
@@ -351,55 +358,19 @@
   },
   "gln_obstruction_taxonomy": {
     "GL1_Dirichlet": {
-      "representative": "zeta(s) and primitive Dirichlet L(s, chi)",
-      "grh_status_via_alpoge": "PROVED (RH + Dirichlet GRH)",
-      "conditional_equivalence_thm_m11": "HOLDS UNCONDITIONALLY",
-      "obstructions_hit": [],
-      "explanation": "Abelian CM periods obey Chowla-Selberg / Shimura algebraicity; single cyclotomic Satake parameter chi(p) embeds directly at the base of the iterated definite unitary theta-lift tower U(X_0) -> ... -> U(X_m) of length m ~ sqrt(X)."
+      "scope": "The cited theorem supplies Dirichlet zero location."
     },
-    "GL2_CM_Modular": {
-      "representative": "CM newforms f = Ind_K^Q(psi) (K imaginary quadratic)",
-      "grh_status_via_alpoge": "REDUCES TO ABELIAN HECKE / CM GRH",
-      "conditional_equivalence_thm_m11": "HOLDS",
-      "obstructions_hit": [
-        "Extension from Q to quadratic CM base K for general psi"
-      ],
-      "explanation": "Automorphic induction equates L(s, f) = L(s, psi) with a GL_1 Hecke L-function over K; period algebraicity remains governed by CM theory and Chowla-Selberg."
+    "GL2_CM": {
+      "scope": "Automorphic induction relates the standard L-function to a Hecke L-function. The required Hecke theorem needs a separate input."
     },
-    "GL2_NonCM_Holomorphic": {
-      "representative": "Ramanujan Delta (weight 12, level 1, non-CM)",
-      "grh_status_via_alpoge": "OPEN (verified numerically here to 45+ digits)",
-      "conditional_equivalence_thm_m11": "HOLDS",
-      "obstructions_hit": [
-        "Obstruction I (CM period loss)",
-        "Obstruction II (Sato-Tate / Howe rank)",
-        "Obstruction IV (conductor & Sym^k tower)"
-      ],
-      "explanation": "Although Deligne proved Ramanujan-Petersson |alpha_p|=1 and Newton-Thorne proved Sym^k automorphy over Q, Delta has Zariski-dense GL_2 Galois image: no CM field K exists, Deligne periods Omega_+/Omega_- are non-CM transcendental, and Satake parameters follow continuous Sato-Tate rather than roots of unity, blocking CM theta-chain seeding."
+    "GL2_Holomorphic_NonCM": {
+      "scope": "No one-sided and twist-selection theorem for Delta is supplied here."
     },
     "GL2_Maass": {
-      "representative": "SL_2(Z) Maass cusp forms (non-holomorphic)",
-      "grh_status_via_alpoge": "OPEN",
-      "conditional_equivalence_thm_m11": "HOLDS",
-      "obstructions_hit": [
-        "Obstruction I (non-algebraic eigenvalues)",
-        "Obstruction II (no definite U(n) theta lift)",
-        "Obstruction III (Ramanujan-Petersson open)",
-        "Obstruction IV (Sym^k open for k>=5)"
-      ],
-      "explanation": "Non-holomorphic archimedean parameters mu_j in i*R annihilate theta lifts to compact totally definite unitary groups U(n), Hecke eigenvalues are transcendental, and Ramanujan-Petersson remains open beyond Kim-Sarnak 7/64."
+      "scope": "No corresponding arithmetic zero-location input is supplied here."
     },
     "GLd_General_Cuspidal_d_ge_3": {
-      "representative": "General cuspidal pi on GL_d(A_Q), d >= 3 (including non-self-dual pi != tilde{pi})",
-      "grh_status_via_alpoge": "OPEN",
-      "conditional_equivalence_thm_m11": "HOLDS (including xi_pi^# = xi_pi and strict HB equivalence)",
-      "obstructions_hit": [
-        "Obstruction I (non-CM periods)",
-        "Obstruction II (no GL_d -> U(n) functorial seed)",
-        "Obstruction III (Ramanujan-Petersson open)",
-        "Obstruction IV (Sym^k & Rankin-Selberg tower open)"
-      ],
-      "explanation": "Godement-Jacquet gives analytic continuation, functional equation, and unconditional xi_pi^# = xi_pi (even for non-self-dual pi), so Theorem thm:m11-gln-equiv holds cleanly; however all four obstructions block unconditional derivation of Inequality (M) via abelian CM theta lifts."
+      "scope": "Weil positivity follows from real ordinates via the explicit formula under the stated analytic hypotheses."
     }
   }
 }

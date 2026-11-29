@@ -3,6 +3,7 @@
 Verification & audit script for `18_standalone_hilbert_polya/`.
 
 Checks:
+0. Checks the selected Lean version and runs the package default Lake build.
 1. Scans every `.lean` file in `src/` and `scripts/` (stripping `--` comments,
    nested `/- ... -/` block comments, and string literals) for zero occurrences
    of `sorry`, `admit`, `axiom`, `unsafe`, `sorryAx`, `@[extern]`, and `@[implemented_by]`.
@@ -22,11 +23,11 @@ Checks:
 from __future__ import annotations
 
 import json
-import os
 import re
 import shutil
 import subprocess
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
@@ -92,20 +93,20 @@ def strip_lean_comments_and_strings(text: str) -> str:
     return "".join(out)
 
 
-def find_lake_executable() -> tuple[str, Dict[str, str]]:
-    """Locate `lake` executable with preconfigured sandbox `ELAN_HOME`."""
-    env = os.environ.copy()
-    elan_hp = Path("/tmp/elan_hp")
-    if elan_hp.exists():
-        env["ELAN_HOME"] = str(elan_hp)
-    ext_bin = Path("/tmp/lean_extract/lean-4.35.0-darwin_aarch64/bin")
-    if ext_bin.exists() and (ext_bin / "lake").exists():
-        env["PATH"] = f"{ext_bin}:{env.get('PATH', '/usr/bin:/bin')}"
-        return str(ext_bin / "lake"), env
-    lake_bin = shutil.which("lake", path=env.get("PATH"))
-    if lake_bin:
-        return lake_bin, env
-    raise FileNotFoundError("Could not locate `lake` executable.")
+def build_with_pinned_lean(toolchain: str) -> tuple[str, str]:
+    """Build with the Lake on PATH and verify the project's requested Lean version."""
+    lake = shutil.which("lake")
+    if lake is None:
+        raise FileNotFoundError("Lake is missing from PATH.")
+    version = subprocess.run(
+        [lake, "env", "lean", "--version"], cwd=HERE, capture_output=True,
+        text=True, check=True, timeout=180,
+    ).stdout.strip()
+    requested = toolchain.removeprefix("leanprover/lean4:v")
+    if not re.search(r"\bversion " + re.escape(requested) + r"(?=[,)\s]|$)", version):
+        raise ValueError(f"Expected {toolchain}, got {version!r}")
+    subprocess.run([lake, "build", "--fail-fast"], cwd=HERE, check=True)
+    return lake, version
 
 
 def scan_sources() -> Dict[str, Any]:
@@ -216,7 +217,7 @@ def scan_sources() -> Dict[str, Any]:
     }
 
 
-def run_print_axioms() -> Dict[str, Any]:
+def run_print_axioms(lake: str) -> Dict[str, Any]:
     """Execute `lake env lean scripts/PrintAxioms.lean` and check all axiom lists."""
     expected_decls = [
         "hilbertPolya",
@@ -230,19 +231,18 @@ def run_print_axioms() -> Dict[str, Any]:
         "LFunction_eq_zero_re_of_isPrimitive",
         "SatisfyingHP.satisfying_hilbert_polya_master",
     ]
-    lake_bin, env = find_lake_executable()
     proc = subprocess.run(
-        [lake_bin, "env", "lean", "scripts/PrintAxioms.lean"],
+        [lake, "env", "lean", "scripts/PrintAxioms.lean"],
         cwd=str(HERE),
-        env=env,
         capture_output=True,
         text=True,
         timeout=300,
     )
     combined = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
     ax_re = re.compile(
-        r"(?:info:[^\n]*:\s*)?'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)",
-        re.DOTALL,
+        r"^(?:[^'\n]*\binfo:[^'\n]*)?'([^\n]+?)'[ \t]+"
+        r"(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+        re.MULTILINE,
     )
     audited: List[Dict[str, Any]] = []
     disallowed: List[Dict[str, Any]] = []
@@ -258,15 +258,17 @@ def run_print_axioms() -> Dict[str, Any]:
 
     err_lines = [ln for ln in combined.splitlines() if ": error:" in ln or ln.startswith("error:")]
     has_sorry_ax = "sorryAx" in combined
-    found_names = {r["declaration"] for r in audited}
-    missing = [d for d in expected_decls if d not in found_names]
+    expected = Counter(expected_decls)
+    observed = Counter(r["declaration"] for r in audited)
+    missing = sorted((expected - observed).elements())
+    unexpected = sorted((observed - expected).elements())
 
     passed = (
         proc.returncode == 0
         and len(err_lines) == 0
         and not has_sorry_ax
         and len(disallowed) == 0
-        and len(missing) == 0
+        and not missing and not unexpected
     )
     return {
         "passed": passed,
@@ -274,6 +276,7 @@ def run_print_axioms() -> Dict[str, Any]:
         "expected_count": len(expected_decls),
         "audited_count": len(audited),
         "missing_declarations": missing,
+        "unexpected_or_repeated_output": unexpected,
         "disallowed_axioms": disallowed,
         "contains_sorryAx": has_sorry_ax,
         "error_lines": err_lines,
@@ -283,9 +286,21 @@ def run_print_axioms() -> Dict[str, Any]:
 
 def main() -> int:
     t0 = time.time()
-    toolchain = (HERE / "lean-toolchain").read_text(encoding="utf-8").strip()
-    src_audit = scan_sources()
-    ax_audit = run_print_axioms()
+    try:
+        toolchain = (HERE / "lean-toolchain").read_text(encoding="utf-8").strip()
+        lake, version = build_with_pinned_lean(toolchain)
+        src_audit = scan_sources()
+        ax_audit = run_print_axioms(lake)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        failure = {
+            "suite": "standalone_hilbert_polya_lean4_verification",
+            "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "all_passed": False,
+            "error": str(exc),
+        }
+        REPORT_PATH.write_text(json.dumps(failure, indent=2) + "\n", encoding="utf-8")
+        print(f"Verification failed: {exc}")
+        return 1
     all_passed = bool(src_audit["passed"] and ax_audit["passed"])
     elapsed = round(time.time() - t0, 3)
 
@@ -294,6 +309,8 @@ def main() -> int:
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_seconds": elapsed,
         "lean_toolchain": toolchain,
+        "lean_version_output": version,
+        "lake_build_passed": True,
         "all_passed": all_passed,
         "source_and_build_audit": src_audit,
         "kernel_axiom_audit": ax_audit,

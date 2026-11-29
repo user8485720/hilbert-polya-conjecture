@@ -16,7 +16,7 @@ SIGN AND FOURIER CONVENTIONS (MANDATORY ACROSS ALL MODULES):
      conj(xi_chi(conj(z))) = xi_chi(z). Hence xi_chi(x) is strictly REAL for x in R.
 3. Fourier transform and involution:
    - hat{h}(z) = int_{-infty}^{infty} h(x) * exp(+i*z*x) dx.
-   - h^*(x) = conj(h(-x))  =>  hat{h_1 * h_2^*}(z) = hat{h_1}(z) * conj(hat{h_2}(z)).
+   - h^*(x) = conj(h(-x))  =>  hat{h_1 * h_2^*}(z) = hat{h_1}(z) * conj(hat{h_2}(conj(z))).
    - Unitary shift (U_t h)(x) = h(x - t)  =>  hat{U_t h}(z) = exp(+i*z*t) * hat{h}(z).
    - Self-adjoint generator: D_chi = +i * d/dx  =>  hat{D_chi h}(gamma) = +gamma * hat{h}(gamma).
 4. Purely arithmetic Guinand-Weil functional T_chi(h) (NO zeros used):
@@ -165,6 +165,10 @@ def dirichlet_L_mp(spec: CharacterSpec, s: mp.mpc) -> mp.mpc:
     if spec.q == 1:
         return mp.zeta(s)
     q = spec.q
+    if s == 1:
+        # The Hurwitz poles cancel because a nonprincipal character sums to zero.
+        return -mp.fsum(mp_chi_val(spec, r) * mp.digamma(mp.mpf(r) / q)
+                        for r in range(1, q)) / q
     total = mp.mpc(0)
     for r in range(1, q):
         c = mp_chi_val(spec, r)
@@ -175,7 +179,11 @@ def dirichlet_L_mp(spec: CharacterSpec, s: mp.mpc) -> mp.mpc:
 
 def completed_Lambda_mp(spec: CharacterSpec, s: mp.mpc) -> mp.mpc:
     s = mp.mpc(s)
+    if s.real < mp.mpf("0.5"):
+        return root_number_mp(spec) * mp.conj(completed_Lambda_mp(spec, 1 - mp.conj(s)))
     if spec.q == 1:
+        if s == 1:
+            return mp.mpf("0.5")
         return mp.mpf("0.5") * s * (s - 1) * (mp.pi ** (-s / 2)) * mp.gamma(s / 2) * mp.zeta(s)
     a = spec.a
     return ((mp.mpf(spec.q) / mp.pi) ** ((s + a) / 2)) * mp.gamma((s + a) / 2) * dirichlet_L_mp(spec, s)
@@ -188,7 +196,7 @@ def _eps_inv_sqrt_mp(spec: CharacterSpec) -> mp.mpc:
     u = 1 / mp.sqrt(eps)
     # Fix branch sign so xi_chi(0) > 0 when Lambda(1/2, chi) != 0
     val0 = u * completed_Lambda_mp(spec, mp.mpf("0.5"))
-    if abs(val0) > mp.mpf("1e-30") and mp.re(val0) < 0:
+    if mp.re(val0) < 0:
         u = -u
     return u
 
@@ -205,6 +213,8 @@ def xi_chi_mp(spec: CharacterSpec, z: mp.mpc) -> mp.mpc:
 
 def von_mangoldt_table(N_max: int) -> List[Tuple[int, int]]:
     """Return list of (n, base_prime_p) for prime powers 2 <= n <= N_max."""
+    if N_max < 2:
+        return []
     is_prime = [True] * (N_max + 1)
     is_prime[0] = is_prime[1] = False
     for p in range(2, int(math.isqrt(N_max)) + 1):
@@ -245,14 +255,16 @@ def A_inf_xspace(spec: CharacterSpec, h: Callable[[mp.mpf], mp.mpc], T_max: floa
     The Gamma(0, 2*T_max) tail = int_{T_max}^{infty} h(0)*exp(-2y)/y dy is critical when T_max is O(1)-O(15)!
     """
     a = spec.a
+    if not mp.isfinite(T_max) or T_max <= 0:
+        raise ValueError("T_max must be finite and positive")
     h0 = h(mp.mpf(0))
 
     def integrand(y: mp.mpf) -> mp.mpc:
         y = mp.mpf(y)
-        if y < mp.mpf("1e-12"):
+        if y == 0 or y < mp.eps:
             return h0 * (mp.mpf(a) - mp.mpf("2.5"))
         term1 = h0 * mp.exp(-2 * y) / y
-        term2 = (h(y) + h(-y)) * mp.exp(-(mp.mpf("0.5") + a) * y) / (1 - mp.exp(-2 * y))
+        term2 = (h(y) + h(-y)) * mp.exp(-(mp.mpf("0.5") + a) * y) / (-mp.expm1(-2 * y))
         return term1 - term2
 
     pts = [mp.mpf(0), mp.mpf("0.01"), mp.mpf("0.2"), mp.mpf("1.5")]
@@ -276,7 +288,8 @@ def T_chi_arithmetic(
     if use_xspace_arch:
         val += A_inf_xspace(spec, h, T_max=T_supp)
     else:
-        assert h_hat is not None
+        if h_hat is None:
+            raise ValueError("frequency-space quadrature requires h_hat")
         val += A_inf_freq(spec, h_hat)
 
     if spec.q == 1:
@@ -307,39 +320,46 @@ def find_l_zeros(
     dps: int = 50,
 ) -> List[mp.mpf]:
     """
-    FOR VALIDATION ONLY: locate real zeros of xi_chi(z) in [t_min, t_max]
-    using sign changes of the strictly real function xi_chi(x) on R.
+    FOR VALIDATION ONLY: sample sign-changing zeros in [t_min, t_max]
+    using sign changes of xi_chi on R. Even zeros or close pairs may be missed.
     """
-    mp.mp.dps = dps
-    xs: List[mp.mpf] = []
-    vals: List[mp.mpf] = []
-    n_steps = int(math.ceil((t_max - t_min) / step))
-    for k in range(n_steps + 1):
-        x = mp.mpf(t_min) + k * mp.mpf(step)
-        if x > t_max:
-            x = mp.mpf(t_max)
-        xs.append(x)
-        vals.append(mp.re(xi_chi_mp(spec, x)))
+    if not all(map(mp.isfinite, (t_min, t_max, step))) or step <= 0 or t_max < t_min:
+        raise ValueError("require finite endpoints, t_min <= t_max and step > 0")
+    if dps < 8:
+        raise ValueError("dps must be at least 8")
+    with mp.workdps(dps):
+        xs: List[mp.mpf] = []
+        vals: List[mp.mpf] = []
+        n_steps = int(math.ceil((t_max - t_min) / step))
+        for k in range(n_steps + 1):
+            x = mp.mpf(t_min) + k * mp.mpf(step)
+            if x > t_max:
+                x = mp.mpf(t_max)
+            xs.append(x)
+            vals.append(mp.re(xi_chi_mp(spec, x)))
 
-    roots: List[mp.mpf] = []
-    for k in range(len(xs) - 1):
-        v1, v2 = vals[k], vals[k + 1]
-        if v1 == 0:
-            roots.append(xs[k])
-        elif v1 * v2 < 0:
-            root = mp.findroot(
-                lambda t: mp.re(xi_chi_mp(spec, t)),
-                (xs[k], xs[k + 1]),
-                solver="anderson",
-                tol=mp.mpf(10) ** (-(dps - 5)),
-            )
-            roots.append(mp.re(root))
-    # Deduplicate near-identical roots
-    dedup: List[mp.mpf] = []
-    for r in roots:
-        if not dedup or abs(r - dedup[-1]) > mp.mpf("1e-8"):
-            dedup.append(r)
-    return dedup
+        roots: List[mp.mpf] = []
+        for k in range(len(xs) - 1):
+            v1, v2 = vals[k], vals[k + 1]
+            if v1 == 0:
+                roots.append(xs[k])
+            elif v1 * v2 < 0:
+                root = mp.findroot(
+                    lambda t: mp.re(xi_chi_mp(spec, t)),
+                    (xs[k], xs[k + 1]),
+                    solver="anderson",
+                    tol=mp.mpf(10) ** (-(dps - 5)),
+                )
+                roots.append(mp.re(root))
+        if vals[-1] == 0:
+            roots.append(xs[-1])
+        # Adjacent sign-changing intervals are disjoint; preserve close distinct roots.
+        dedup: List[mp.mpf] = []
+        for r in roots:
+            if not dedup or r != dedup[-1]:
+                dedup.append(r)
+        return dedup
+
 
 
 def verify_all_conventions() -> Dict[str, object]:

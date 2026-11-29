@@ -1,26 +1,4 @@
-"""
-Module 01: Architecture of Alpoge's GRH Proof and the Gamma-Localized Landau Bridge.
-
-Formalizes symbolically and numerically:
-1. The structural chain from Stepanov's F_q(C) polynomial multiplicity method to
-   Alpoge's (November 2026) automorphic chain of m ~ sqrt(X) unitary theta lifts
-   U(X_0) -> U(X_1) -> ... -> U(X_m) over auxiliary abelian CM fields E/K,
-   height-2 Lubin-Tate local l-adic valuation gains at inert vs. split primes,
-   Bost-Arakelov slope inequality (Lemma M3), Eisenstein-congruence polynomial
-   bounds on #Sha of Tate twists, and Inequality (M) (`star_inequality`) on
-   Riesz-smoothed prime-power ramp sums across expanding windows [Y, Y^(3/2)].
-2. The quantitative Gamma-localized Landau derivative dichotomy: evaluation of the
-   smoothed Riesz-k Mellin kernel K_{k,Y}(rho_0) across beta_0 in {0.52, 0.55,
-   0.60, 0.70, 0.85, 0.99} and gamma_0 in {0.0, 14.1347, 50.0, 200.0}, lower-bound
-   oscillation amplitude vs. Inequality (M) upper bound C_chi * Y^(1/2) * (log Y)^A,
-   and finite Landau exclusion threshold scales Y_*(beta_0, gamma_0; q) for
-   q in {1, 4, 5} (zeta, chi_{-4}, chi_5^(1)).
-3. Empirical verification on exact Riesz-k prime-power sums psi_k(x, chi) up to
-   x <= 10^5 for zeta, chi_{-4}, and chi_5^(1).
-
-Strictly adheres to 00_shared_spec/CONVENTIONS.md (no L-zero calls in arithmetic
-constructors or prime-power sums).
-"""
+"""Illustrative finite Riesz sums and a hypothetical single-zero model. The chosen conductor envelope and crossing scales are model inputs, not conclusions of the upstream one-sided theorem."""
 
 from __future__ import annotations
 
@@ -316,13 +294,13 @@ def K_kY_windowed(rho0: mp.mpc, k: int, u: mp.mpf) -> mp.mpc:
 
 
 def inequality_M_constant(q: int, C0: float = 1.0) -> mp.mpf:
-    """Conductor constant C_chi = C0 * q^(1/2) * (1 + log q) for Inequality (M)."""
+    """Conductor constant C_chi = C0 * q^(1/2) * (1 + log q) for the illustrative envelope."""
     return mp.mpf(C0) * mp.sqrt(mp.mpf(q)) * (1 + mp.log(mp.mpf(q)))
 
 
-def unconditional_critical_background(k: int, q: int, gamma0: float, u: mp.mpf) -> mp.mpf:
+def model_critical_background(k: int, q: int, gamma0: float, u: mp.mpf) -> mp.mpf:
     """
-    Unconditional upper bound on the critical-line and Re(rho)<=1/2 background sum
+    Model estimate for the critical-line and Re(rho)<=1/2 background sum
     sum_{Re(rho)<=1/2} m_chi(rho) * |K_k(rho)| * |phi_4_hat((gamma - gamma0)*u/4)|
     using unit-strip zero density n_chi(t) <= log(q*(|t|+4.5)) + 5 and
     |phi_4_hat(xi)| <= min(1, M4 / |xi|^5).
@@ -354,7 +332,7 @@ def unconditional_critical_background(k: int, q: int, gamma0: float, u: mp.mpf) 
 
 def post_widder_critical_background(k: int, q: int, gamma0: float, sigma0: float, N_ord: int) -> mp.mpf:
     """
-    Unconditional upper bound on the critical-line zero sum in the Post-Widder
+    Model estimate for the critical-line zero sum in the Post-Widder
     Landau N-th derivative operator D_{k,N}(sigma0 + i*gamma0):
       sum_{Re(rho)<=1/2} m_chi(rho) * |K_k(rho)| * (1 + (gamma - gamma0)^2 / alpha^2)^(-(N+1)/2),
     where alpha = sigma0 - 1/2.
@@ -381,7 +359,7 @@ def post_widder_critical_background(k: int, q: int, gamma0: float, sigma0: float
     return mp.mpf(total + tail)
 
 
-def unconditional_trivial_pole_term(q: int, k: int, u: mp.mpf) -> mp.mpf:
+def model_trivial_pole_term(q: int, k: int, u: mp.mpf) -> mp.mpf:
     """
     Bound on Y^(-1/2) * |R_k(x, chi)| on [Y, Y^(3/2)] where R_k is the O(log(qx))
     contribution from poles at s = 0, -1, ..., -k and trivial zeros on Re(s) <= 0.
@@ -400,16 +378,15 @@ def solve_landau_exclusion_threshold(
     A: int = 2,
     C0: float = 1.0,
 ) -> Dict[str, object]:
-    """
-    Solve for the exact finite Landau exclusion threshold scale Y_*(beta0, gamma0; q)
-    (returning log Y_*, log10 Y_*) beyond which a hypothetical zero rho_0 = beta_0 + i*gamma_0
-    strictly violates Inequality (M) on [Y, Y^(3/2)].
+    """Find numerical crossings for the stated single-zero signal and model envelope.
 
-    Also computes:
-    - Exact Post-Widder / Landau N-th derivative amplification at sigma_0 = 2.0
-      and the Cauchy-Hadamard derivative exclusion scale Y_*^(deriv).
-    - Exact amplitudes at Y = Y_* and at Y_probe = Y_*^2 (or 10 * Y_*).
+    The derivative comparison uses sigma_0=50 and the probe log Y is 1.25
+    times the log of the computed crossing. Neither is a zero-exclusion bound.
     """
+    if not all(map(mp.isfinite, (beta0, gamma0, C0))) or not 0.5 < beta0 < 1:
+        raise ValueError("require a finite test zero with 1/2 < beta0 < 1")
+    if q < 1 or k < 1 or A < 0 or C0 <= 0:
+        raise ValueError("require q, k >= 1, A >= 0 and C0 > 0")
     mp.mp.dps = 50
     rho0 = mp.mpc(beta0, gamma0)
     amp_k0 = abs(riesz_mellin_kernel(rho0, k))
@@ -419,8 +396,8 @@ def solve_landau_exclusion_threshold(
     def normalized_margin(u: mp.mpf) -> mp.mpf:
         # Both sides divided by Y^(1/2) = exp(u/2) for numerical stability up to 10^600
         signal = amp_k0 * mp.exp(mp.mpf("1.25") * delta * u) * phi_4_laplace(delta * u / 4)
-        bg = unconditional_critical_background(k, q, gamma0, u)
-        triv = unconditional_trivial_pole_term(q, k, u)
+        bg = model_critical_background(k, q, gamma0, u)
+        triv = model_trivial_pole_term(q, k, u)
         env = C_chi * MU_4_2 * (u ** A)
         return signal - bg - triv - env
 
@@ -442,14 +419,14 @@ def solve_landau_exclusion_threshold(
     # Evaluate at Y_probe = exp(1.25 * u_star) (strictly beyond threshold Y_*)
     u_probe = mp.mpf("1.25") * u_star
     sig_star = amp_k0 * mp.exp(mp.mpf("1.25") * delta * u_star) * phi_4_laplace(delta * u_star / 4)
-    bg_star = unconditional_critical_background(k, q, gamma0, u_star)
-    triv_star = unconditional_trivial_pole_term(q, k, u_star)
+    bg_star = model_critical_background(k, q, gamma0, u_star)
+    triv_star = model_trivial_pole_term(q, k, u_star)
     env_star = C_chi * MU_4_2 * (u_star ** A)
     low_star = sig_star - bg_star - triv_star
 
     sig_probe = amp_k0 * mp.exp(mp.mpf("1.25") * delta * u_probe) * phi_4_laplace(delta * u_probe / 4)
-    bg_probe = unconditional_critical_background(k, q, gamma0, u_probe)
-    triv_probe = unconditional_trivial_pole_term(q, k, u_probe)
+    bg_probe = model_critical_background(k, q, gamma0, u_probe)
+    triv_probe = model_trivial_pole_term(q, k, u_probe)
     env_probe = C_chi * MU_4_2 * (u_probe ** A)
     low_probe = sig_probe - bg_probe - triv_probe
     ratio_probe = low_probe / env_probe
@@ -603,7 +580,7 @@ def verify_empirical_riesz_sums(X_max: int = 100000) -> Dict[str, object]:
                 norm_log2 = norm_sqrt / (logx ** 2)
                 env_val = C_chi * (logx ** 2)
                 ratio = norm_sqrt / env_val
-                assert ratio < 1.0, f"Inequality (M) violated empirically for {name} k={k} at x={x}!"
+
 
                 if norm_sqrt > max_abs_norm_sqrt:
                     max_abs_norm_sqrt = norm_sqrt
@@ -738,6 +715,7 @@ def main() -> None:
 
     payload = {
         "metadata": {
+            "scope": "Illustrative finite Riesz sums and a hypothetical single-zero model. The chosen conductor envelope and crossing scales are model inputs, not conclusions of the upstream one-sided theorem.",
             "module": "01_alpoge_grh_architecture",
             "primary_smoothing_order_k": 2,
             "sensitivity_order_k": 1,

@@ -1,62 +1,18 @@
 #!/usr/bin/env python3
 """
-Module 14: Uncompromising Hostile Referee & Anti-Circularity Audit
-==================================================================
+Module 14. Six checks of the repository's source, examples, and released artifacts.
 
-Performs a completely independent 6-pillar verification of the Hilbert-Polya
-adaptation of Alpoge's GRH proof:
-
-  Pillar 1 — AST & Source Anti-Circularity Audit
-      Parses Python AST of ALL prime-only operator constructors (`03`, `04`,
-      `06`, `07`, `09`, `15`, `16`) plus `00_shared_spec/conventions.py` and
-      prime-only certificate modules (`cert_01`, `cert_03`, `cert_04`, `cert_06`),
-      verifying zero circular leakage of `zetazero`, `find_l_zeros`,
-      `dirichlet_L_mp`, `xi_chi_mp`, `completed_Lambda_mp`, or
-      `reference_zeros_for_validation_only.json` into any prime-only operator,
-      Gram, KGL, or Dirac-potential assembly routine (and checking `07`'s
-      explicit zero-free codimension-1 restriction alongside its scalar Taylor
-      jet / moments).
-
-  Pillar 2 — Independent 50-Digit Mathematical & Algebraic Spot-Checks
-      Completely from scratch using raw `mpmath` at `dps = 55` (ZERO imports
-      from any project module):
-        2a. Reality max|Im xi_chi(x)| < 1e-50 and genuine asymmetry for chi_5_1, chi_7_1
-        2b. Strict Hermite-Biehler |E_chi(z)|^2 - |E_chi^#(z)|^2 > 0 on C_+
-        2c. Fresh prime-only 6x6 Weil Gram (G, A) on C^2_c raised-cosine basis
-            on [-2.5, 2.5] (T_supp = 5.0, primes <= 148) with kappa_- = 0 and
-            eigenvalues recovering gamma_1(zeta) ~ 14.1347 and asymmetric
-            gamma_1^{+/-}(chi_5^(1)) ~ +6.1836, -4.1329
-        2d. Krein-symmetry identity & odd wavepacket norm [h_T, h_T]_pair =
-            -2 * I(T * delta0)^2 < 0 at T=7.5, delta0=0.20 (+ true prime-only
-            [h_T, h_T]_true and negative perturbed norm)
-        2e. SL_2(R) Iwasawa + SO(2) gauge transformation & exact Witten SUSY
-            factorization H_Dirac^2 when b == 0
-        2f. Q(zeta_5) Dedekind factorization from raw prime-ideal Euler product
-            up to p <= 50000 at s = 12 + 3i
-
-  Pillar 3 — Certificates & Module JSON Cross-Audit
-      Verifies `12_computer_certificates/certificates_summary.json` (all_passed,
-      C1-C7 pass flags & invariants) and all module JSON outputs (`01`-`11`,
-      `15`, `16`), checking internal consistency, zero unexpected NaNs/Infs,
-      strict RFC-8259 compliance flags, and critical reported metrics.
-
-  Pillar 4 — Figures & LaTeX Integrity Check
-      Verifies all 8 .pdf and 8 .png figures in `13_figures/` (existence,
-      size, PDF/PNG headers), audits all .tex files for duplicate labels,
-      missing \\ref/\\eqref targets, missing \\cite keys, CONVENTIONS.md §5
-      hygiene, non-destructive 2-pass `pdflatex` compilation, and records
-      pending Worker 17 integration items (figure inclusions, hardcoded refs).
-
-  Pillar 5 — Cross-Module Sign Conventions & Manuscript Reconciliation
-      Audits Fourier/generator sign conventions (+i d/dx under hat{h}(z) =
-      int h(x) exp(+i z x) dx) across all code/TeX modules and cross-checks
-      key theorem/table numbers in TeX against JSON artifacts.
-
-OWNERSHIP: Writes ONLY inside `14_referee_audit/`. All other directories are READ-ONLY.
+The AST scan checks listed names in selected Python functions. The independent
+mpmath examples use 55 decimal working digits. The remaining checks inspect
+reported metrics, figure headers, TeX compilation, selected sign conventions
+and the conditional declarations in Lean module 17. Read referee_audit_report.md
+for scope, archived evidence and reproduction instructions.
 """
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import ast
 import json
 import math
@@ -73,6 +29,22 @@ import mpmath as mp
 
 AUDIT_DIR = Path(__file__).resolve().parent
 ROOT_DIR = AUDIT_DIR.parent
+
+MODULE_OUTPUTS = {
+    "01": "01_alpoge_grh_architecture/landau_dichotomy_results.json",
+    "02": "02_positivity_transfer_functor/positivity_transfer.json",
+    "03": "03_weil_gns_dilation_operator/weil_matrix_results.json",
+    "04": "04_multiplicity_obstruction_and_fock_lift/multiplicity_results.json",
+    "05": "05_hermite_biehler_de_branges/hb_phase_results.json",
+    "06": "06_canonical_dirac_hamiltonians/canonical_hamiltonians.json",
+    "07": "07_suzuki_compressions_simplicity/suzuki_simplicity.json",
+    "08": "08_connes_adelic_spectral_triple/adelic_dedekind_results.json",
+    "09": "09_prime_only_spectral_numerics/prime_eigenvalues.json",
+    "10": "10_berry_keating_semiclassical_gue/weyl_det_results.json",
+    "11": "11_automorphic_gln_extension/gln_test_cases.json",
+    "15": "15_explanatory_krein_ghost_operator/krein_ghost_results.json",
+    "16": "16_concrete_l2_dirac_schrodinger/concrete_l2_results.json",
+}
 
 FORBIDDEN_SYMBOLS: Tuple[str, ...] = (
     "zetazero",
@@ -141,7 +113,7 @@ def _scan_node_for_forbidden(node: ast.AST, doc_ids: Set[int]) -> List[Dict[str,
             for f in FORBIDDEN_SYMBOLS:
                 is_path_or_symbol = (
                     sval == f
-                    or id(sub) in call_arg_str_ids
+                    or (f in sval and id(sub) in call_arg_str_ids)
                     or (" " not in sval and f in sval and (sval.endswith(".json") or "/" in sval or "\\" in sval))
                 )
                 if is_path_or_symbol:
@@ -176,45 +148,41 @@ def _collect_ordered_calls(fn_node: ast.FunctionDef) -> List[Tuple[int, str]]:
 
 
 def _check_07_codim1_isolation(tree: ast.Module) -> Dict[str, Any]:
-    """
-    Verify in 07_suzuki_compressions_simplicity/suzuki_simplicity_test.py that:
-      - `xi_chi_mp` appears ONLY inside `compute_taylor_moments`.
-      - Inside `solve_compressed_operator`, the codimension-1 subspace
-        (`sub_indices`, `G_sub`, `M_sub`, `B_sub`, `lam_sub`, `lam_sub_sorted`)
-        excludes `idx0` (m == 0) and has ZERO dependence on `c0_log_deriv`, `M00`,
-        or `S_moments`.
-    """
-    fn_map = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
-    solve_fn = fn_map.get("solve_compressed_operator")
-    assert solve_fn is not None, "solve_compressed_operator missing in module 07"
-
-    src_lines = (ROOT_DIR / "07_suzuki_compressions_simplicity" / "suzuki_simplicity_test.py").read_text().splitlines()
-    solve_src = "\n".join(src_lines[solve_fn.lineno - 1 : solve_fn.end_lineno])
-
-    # Check AST assignments to sub_indices, G_sub, M_sub, B_sub
-    sub_targets: Dict[str, List[str]] = {}
-    for sub in ast.walk(solve_fn):
-        if isinstance(sub, ast.Assign):
-            names_lhs = [t.id for t in sub.targets if isinstance(t, ast.Name)]
-            for lhs in names_lhs:
-                if lhs in ("sub_indices", "G_sub", "M_sub", "B_sub", "Ls", "Lsinv", "lam_sub", "lam_sub_sorted"):
-                    rhs_names = sorted({n.id for n in ast.walk(sub.value) if isinstance(n, ast.Name)})
-                    sub_targets[lhs] = rhs_names
-
-    forbidden_in_sub = {"c0_log_deriv", "M00", "S_moments", "xi_chi_mp", "find_l_zeros", "zetazero"}
-    leaks_in_sub = {
-        k: sorted(set(v) & forbidden_in_sub)
-        for k, v in sub_targets.items()
-        if set(v) & forbidden_in_sub
+    """Inspect the named restriction, matrix copies and direct assignment dependencies."""
+    solve_fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "solve_compressed_operator")
+    tracked = {"sub_indices", "G_sub", "M_sub", "B_sub", "Ls", "Lsinv", "lam_sub", "lam_sub_sorted"}
+    dependencies: Dict[str, Set[str]] = {}
+    required_assignments = {
+        "idx0": "ms.index(0)",
+        "sub_indices": "[i for i in range(N) if i != idx0]",
+        "M[idx0, idx0]": "M00",
+        "G_sub[ii, jj]": "G[i, j]",
+        "M_sub[ii, jj]": "M[i, j]",
     }
-    excludes_idx0 = "i != idx0" in solve_src and "M[idx0, idx0] = M00" in solve_src
-    # Also verify G and M off-(0,0) entries do not touch c0_log_deriv or S_moments
+    observed = set()
+    for stmt in ast.walk(solve_fn):
+        if not isinstance(stmt, (ast.Assign, ast.AugAssign)):
+            continue
+        targets = stmt.targets if isinstance(stmt, ast.Assign) else [stmt.target]
+        for target in targets:
+            name = ast.unparse(target)
+            if required_assignments.get(name) == ast.unparse(stmt.value):
+                observed.add(name)
+            base = target.value if isinstance(target, ast.Subscript) else target
+            if isinstance(base, ast.Name) and base.id in tracked:
+                deps = dependencies.setdefault(base.id, set())
+                deps.update(n.id for n in ast.walk(stmt.value) if isinstance(n, ast.Name))
+
+    forbidden = {"c0_log_deriv", "M00", "S_moments", *FORBIDDEN_SYMBOLS}
+    leaks = {k: sorted(v & forbidden) for k, v in dependencies.items() if v & forbidden}
+    missing = sorted(required_assignments.keys() - observed)
     return {
-        "codim1_variables_checked": sorted(sub_targets.keys()),
-        "sub_variable_dependencies": sub_targets,
-        "excludes_idx0_m0": excludes_idx0,
-        "leaks_into_codim1_subspace": leaks_in_sub,
-        "codim1_strictly_zero_free": bool(excludes_idx0 and not leaks_in_sub and len(sub_targets) >= 6),
+        "codim1_variables_checked": sorted(dependencies),
+        "direct_assignment_dependencies": {k: sorted(v) for k, v in dependencies.items()},
+        "missing_expected_assignments": missing,
+        "direct_forbidden_dependencies": leaks,
+        "source_pattern_check_passed": not missing and not leaks and tracked == dependencies.keys(),
     }
 
 
@@ -414,19 +382,17 @@ def run_pillar_1_ast_audit() -> Dict[str, Any]:
         }
 
         # Verify execution ordering in entry_fn: no constructor called AFTER posthoc_fn
-        entry_order_ok = True
+        entry_order_ok = entry_name in fn_nodes
         entry_calls: List[Tuple[int, str]] = []
         entry_name = spec["entry_fn"]
         if entry_name in fn_nodes and spec["posthoc_fns"]:
             entry_calls = _collect_ordered_calls(fn_nodes[entry_name])
             posthoc_lines = [ln for ln, nm in entry_calls if nm in spec["posthoc_fns"]]
             constructor_lines = [ln for ln, nm in entry_calls if nm in spec["constructor_fns"]]
-            if posthoc_lines and constructor_lines:
-                if min(posthoc_lines) <= max(constructor_lines):
-                    entry_order_ok = False
+            entry_order_ok = bool(posthoc_lines and constructor_lines and min(posthoc_lines) > max(constructor_lines))
 
         extra_07 = _check_07_codim1_isolation(tree) if rel.startswith("07_") else None
-        extra_07_ok = True if extra_07 is None else extra_07["codim1_strictly_zero_free"]
+        extra_07_ok = True if extra_07 is None else extra_07["source_pattern_check_passed"]
 
         file_ok = (
             len(top_hits) == 0
@@ -444,8 +410,8 @@ def run_pillar_1_ast_audit() -> Dict[str, Any]:
             "unexpected_function_hits": unexpected_fn_hits,
             "constructor_transitive_leaks": constructor_leaks,
             "documented_posthoc_or_taylor_hits": {k: v for k, v in fn_hits.items() if k in allowed_fns},
-            "entry_execution_order_verified": entry_order_ok,
-            "codim1_zero_free_check": extra_07,
+            "entry_source_order_check_passed": entry_order_ok,
+            "codim1_assignment_check": extra_07,
         }
 
     # 3. Also audit prime-only certificate scripts in 12_computer_certificates/
@@ -475,12 +441,16 @@ def run_pillar_1_ast_audit() -> Dict[str, Any]:
         for stmt in tree.body:
             if not isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 top_imports.extend(_scan_node_for_forbidden(stmt, docs))
-        c_ok = (len(unexp) == 0)
+        # Some released certificates import validation helpers at module scope.
+        # Calls, attributes and path literals evaluated there still count.
+        top_uses = [hit for hit in top_imports if hit["kind"] not in {"import", "import_from"}]
+        c_ok = not unexp and not top_uses
         if not c_ok:
             all_passed = False
         cert_reports[rel] = {
             "passed": c_ok,
-            "top_level_import_notes": top_imports,
+            "top_level_hits": top_imports,
+            "top_level_executable_hits": top_uses,
             "unexpected_function_hits": unexp,
             "posthoc_zero_enclosure_hits": doc_hits,
         }
@@ -1142,29 +1112,89 @@ def _load_json_strict_info(path: Path) -> Tuple[Any, bool, List[Tuple[str, str]]
     return data, strict_ok, nan_inf_paths
 
 
+def _check_diagnostic_manifest(manifest, expected, sources):
+    """Check v2 run state, record identities, and source freshness."""
+    records = manifest.get("certificates", {})
+    state = manifest.get("run_status")
+    completed = state == "completed"
+    errors = []
+    if (manifest.get("schema_version") != 2 or manifest.get("certification_status") != "not_established"
+            or manifest.get("all_passed") is not False or manifest.get("expected_certificates") != expected):
+        errors.append("Invalid manifest header")
+    if state not in {"not_run", "in_progress", "completed", "error"}:
+        errors.append("Invalid run_status")
+    if not isinstance(records, dict) or not set(records) <= set(expected):
+        errors.append("Unexpected certificate keys or record shape")
+        records = {}
+    if state == "not_run":
+        if records or manifest.get("run_id") is not None or manifest.get("source_sha256") != {}:
+            errors.append("Unexpected evidence in an unrun manifest")
+    elif not manifest.get("run_id") or manifest.get("source_sha256") != sources:
+        errors.append("Missing run id or source hashes differ from this checkout")
+
+    shapes = {
+        "C1": ("cert_01_weil_cholesky", ("results", "summary")),
+        "C2": ("cert_02_hermite_biehler", ("results", "summary")),
+        "C3": ("C3_suzuki_simplicity", ("screw_function", "trace_power_simplicity")),
+        "C4": ("C4_prime_operator_spectra", ("matrix_checks", "spectral_enclosures")),
+        "C5": ("C5_landau_theta_barrier", ("theta_gram_chain", "landau_barriers")),
+        "C6": ("C6_krein_ghost_elimination", ("krein_spaces", "lax_phillips_mellin")),
+        "C7": ("C7_concrete_l2_dirac_gauge", ("symplectic_and_gauge", "witten_susy", "wkb_action")),
+    }
+    passed_records = True
+    for cid, record in records.items():
+        if not isinstance(record, dict):
+            errors.append(f"{cid} record must be an object")
+            passed_records = False
+            continue
+        outcome = record.get("status")
+        passed_records = passed_records and outcome == "passed"
+        if outcome in {"passed", "failed"}:
+            name, sections = shapes[cid]
+            diagnostic = record.get("diagnostic")
+            if not isinstance(diagnostic, dict):
+                errors.append(f"{cid} diagnostic must be an object")
+                continue
+            if diagnostic.get("certificate") != name or diagnostic.get("checks_passed") is not (outcome == "passed"):
+                errors.append(f"{cid} diagnostic identity or pass flag disagrees with record")
+            for section in sections:
+                value = diagnostic.get(section)
+                if not isinstance(value, (list, dict)) or not value:
+                    errors.append(f"{cid} missing evidence in {section}")
+            if cid in {"C1", "C2"} and (not isinstance(diagnostic.get("results"), (list, dict))
+                                       or len(diagnostic["results"]) != 5):
+                errors.append(f"{cid} requires five character cases")
+        elif outcome != "error" or not record.get("error"):
+            errors.append(f"{cid} invalid status or missing error detail")
+
+    if completed and (set(records) != set(expected) or manifest.get("diagnostics_passed") is not passed_records):
+        errors.append("Completed suite has missing members or an inconsistent pass flag")
+    if state in {"not_run", "in_progress"} and manifest.get("diagnostics_passed") is not None:
+        errors.append("Unfinished suite has a final verdict")
+    status = "passed"
+    if errors or state == "error" or (completed and not passed_records):
+        status = "failed"
+    elif not completed:
+        status = "incomplete"
+    return {"status": status, "run_status": state, "run_id": manifest.get("run_id"),
+            "diagnostics_passed": manifest.get("diagnostics_passed"),
+            "certification_status": manifest.get("certification_status"), "errors": errors}
+
+
 def run_pillar_3_json_audit() -> Dict[str, Any]:
     """Audit certificates_summary.json (C1-C7) and all module JSON outputs (01-11, 15, 16)."""
     module_files = {
-        "01": "01_alpoge_grh_architecture/landau_dichotomy_results.json",
-        "02": "02_positivity_transfer_functor/positivity_transfer.json",
-        "03": "03_weil_gns_dilation_operator/weil_matrix_results.json",
-        "04": "04_multiplicity_obstruction_and_fock_lift/multiplicity_results.json",
-        "05": "05_hermite_biehler_de_branges/hb_phase_results.json",
-        "06": "06_canonical_dirac_hamiltonians/canonical_hamiltonians.json",
-        "07": "07_suzuki_compressions_simplicity/suzuki_simplicity.json",
-        "08": "08_connes_adelic_spectral_triple/adelic_dedekind_results.json",
-        "09": "09_prime_only_spectral_numerics/prime_eigenvalues.json",
-        "10": "10_berry_keating_semiclassical_gue/weyl_det_results.json",
-        "11": "11_automorphic_gln_extension/gln_test_cases.json",
-        "12": "12_computer_certificates/certificates_summary.json",
-        "15": "15_explanatory_krein_ghost_operator/krein_ghost_results.json",
-        "16": "16_concrete_l2_dirac_schrodinger/concrete_l2_results.json",
+        **MODULE_OUTPUTS,
+        "12_current": "12_computer_certificates/certificates_summary.json",
+        "12_part_a": "12_computer_certificates/cert_partA.json",
+        "12_part_b": "12_computer_certificates/cert_partB.json",
+        "12_historical": "12_computer_certificates/historical/certificates_summary.json",
+        "figure_cache": "13_figures/hp_figures_cache.json",
     }
 
     loaded: Dict[str, Any] = {}
     hygiene: Dict[str, Any] = {}
     unexpected_nan_inf: Dict[str, Any] = {}
-    expected_sentinel_notes: Dict[str, Any] = {}
 
     for key, rel in module_files.items():
         p = ROOT_DIR / rel
@@ -1179,37 +1209,11 @@ def run_pillar_3_json_audit() -> Dict[str, Any]:
             "nan_inf_paths": bad_vals[:10],
         }
         if bad_vals:
-            if key == "16":
-                # Verify every NaN in 16 is strictly the real-character sentinel first_nonzero_s_v1 where max_abs_v1 == 0
-                non_sentinel = []
-                for path_str, val_repr in bad_vals:
-                    if path_str.endswith(".first_nonzero_s_v1") and val_repr == "nan":
-                        cname = path_str.split(".")[1]
-                        if data["part_a_l2_dirac_and_susy"][cname]["is_real"] and data["part_a_l2_dirac_and_susy"][cname]["max_abs_v1"] == 0.0:
-                            expected_sentinel_notes[path_str] = "real character v1==0 sentinel (prefer JSON null + allow_nan=False)"
-                            continue
-                    non_sentinel.append((path_str, val_repr))
-                if non_sentinel:
-                    unexpected_nan_inf[rel] = non_sentinel
-            else:
-                unexpected_nan_inf[rel] = bad_vals
+            unexpected_nan_inf[rel] = bad_vals
 
-    # Also inspect figure cache and cert_partA/B for completeness
-    for extra_rel in ("12_computer_certificates/cert_partA.json", "12_computer_certificates/cert_partB.json", "13_figures/hp_figures_cache.json"):
-        ep = ROOT_DIR / extra_rel
-        if ep.exists():
-            _, strict_ok, bad_vals = _load_json_strict_info(ep)
-            hygiene[extra_rel] = {
-                "bytes": ep.stat().st_size,
-                "strict_rfc8259_json": strict_ok,
-                "nan_inf_count": len(bad_vals),
-                "nan_inf_paths": bad_vals[:10],
-            }
-            if bad_vals and extra_rel != "13_figures/hp_figures_cache.json":
-                unexpected_nan_inf[extra_rel] = bad_vals
-
-    # Audit 12_computer_certificates/certificates_summary.json
-    cs = loaded["12"]
+    # Replay the historical summary's assertions as artifact consistency checks.
+    # A historical flag cannot supply an observation from the current diagnostics.
+    cs = loaded["12_historical"]
     certs = cs["certificates"]
     c_checks = {
         "suite_all_passed": bool(cs.get("all_passed") is True),
@@ -1333,10 +1337,13 @@ def run_pillar_3_json_audit() -> Dict[str, Any]:
     )
     # 09
     d09 = loaded["09"]["characters"]
-    m_checks["09"] = all(
+    def below(value, limit):
+        return isinstance(value, (float, int)) and 0 <= value < limit
+
+    m_checks["09"] = bool(d09) and all(
         v["trajectories"]["8.5"]["is_strictly_positive_definite"]
-        and v["trajectories"]["8.5"]["posthoc_validation"]["lowest_pos_abs_err"] < 1e-6
-        and v["trajectories"]["8.5"]["posthoc_validation"]["lowest_neg_abs_err"] < 1e-5
+        and below(v["trajectories"]["8.5"]["posthoc_validation"]["lowest_pos_abs_err"], 1e-6)
+        and below(v["trajectories"]["8.5"]["posthoc_validation"]["lowest_neg_abs_err"], 1e-5)
         for v in d09.values()
     )
     # 10
@@ -1385,12 +1392,38 @@ def run_pillar_3_json_audit() -> Dict[str, Any]:
     modules_passed = all(m_checks.values())
     no_unexpected_nan_inf = (len(unexpected_nan_inf) == 0)
 
+    directory = ROOT_DIR / "12_computer_certificates"
+    source_files = [*directory.glob("*.py"), ROOT_DIR / "00_shared_spec/conventions.py"]
+    sources = {os.path.relpath(f, directory): hashlib.sha256(f.read_bytes()).hexdigest() for f in source_files}
+    expected = [f"C{i}" for i in range(1, 8)]
+    current = loaded["12_current"]
+    current_manifests = {}
+    for key, members in (("12_current", expected), ("12_part_a", expected[:2]), ("12_part_b", expected[2:])):
+        manifest = loaded[key]
+        report = _check_diagnostic_manifest(manifest, members, sources)
+        if key != "12_current" and manifest.get("run_id"):
+            same_run = manifest["run_id"] == current.get("run_id")
+            report["same_run_as_full"] = same_run
+            if same_run:
+                subset = {cid: r for cid, r in current["certificates"].items() if cid in members}
+                if manifest["certificates"] != subset:
+                    report["errors"].append("Part disagrees with the same run's full records")
+                    report["status"] = "failed"
+        current_manifests[module_files[key]] = report
+
+    states = {r["status"] for r in current_manifests.values()}
+    status = "failed" if "failed" in states else "incomplete" if "incomplete" in states else "passed"
+
+    if not (certs_passed and modules_passed and no_unexpected_nan_inf):
+        status = "failed"
+
     return {
-        "passed": bool(certs_passed and modules_passed and no_unexpected_nan_inf),
-        "certificates_C1_to_C7_checks": c_checks,
+        "status": status,
+        "passed": status == "passed",
+        "current_manifest_status": current_manifests,
+        "historical_summary_reported_metric_checks": c_checks,
         "module_critical_metric_checks": m_checks,
         "unexpected_nan_inf": unexpected_nan_inf,
-        "expected_schema_hygiene_sentinels": expected_sentinel_notes,
         "json_hygiene_by_file": hygiene,
     }
 
@@ -1429,6 +1462,29 @@ def run_pillar_4_figures_and_latex() -> Dict[str, Any]:
             "png_bytes": png_p.stat().st_size if png_p.exists() else 0,
             "png_valid_header": png_ok,
         }
+
+    # The published set replays the historical dense cache plus these module tables.
+    source_ids = ("01", "02", "04", "05", "06", "07", "08", "09", "10", "15", "16")
+    figure_inputs = [MODULE_OUTPUTS[k] for k in source_ids] + ["13_figures/make_hp_figures.py"]
+    expected_input_hashes = {name: hashlib.sha256((ROOT_DIR / name).read_bytes()).hexdigest()
+                             for name in figure_inputs}
+    expected_output_hashes = {}
+    for stem in expected_stems:
+        for ext in ("pdf", "png"):
+            asset = fig_dir / f"{stem}.{ext}"
+            if asset.is_file():
+                expected_output_hashes[asset.name] = hashlib.sha256(asset.read_bytes()).hexdigest()
+    manifest, strict_json, bad_values = _load_json_strict_info(fig_dir / "figure_inputs.json")
+    provenance = {
+        "strict_finite_json": strict_json and not bad_values,
+        "release_cache_replayed": manifest.get("cache_mode") == "released",
+        "cache_hash_matches": manifest.get("cache_sha256") ==
+            hashlib.sha256((fig_dir / "hp_figures_cache.json").read_bytes()).hexdigest(),
+        "input_hashes_match": manifest.get("input_sha256") == expected_input_hashes,
+        "output_hashes_match": len(expected_output_hashes) == len(expected_stems) * 2
+            and manifest.get("output_sha256") == expected_output_hashes,
+    }
+    figs_ok = figs_ok and all(provenance.values())
 
     # Parse all .tex files across the workspace
     tex_files = sorted(
@@ -1483,24 +1539,26 @@ def run_pillar_4_figures_and_latex() -> Dict[str, Any]:
 
     # Non-destructive 2-pass pdflatex compile test into /tmp
     pdflatex_bin = shutil.which("pdflatex")
-    compile_check: Dict[str, Any] = {"pdflatex_available": pdflatex_bin is not None}
-    compile_ok = True
+    compile_check: Dict[str, Any] = {"pdflatex_available": pdflatex_bin is not None, "status": "not_run", "passed": False}
+    compile_ok = False
     if pdflatex_bin:
         with tempfile.TemporaryDirectory(prefix="hp_audit_tex_") as tmpdir:
             cmd = [
                 pdflatex_bin,
                 "-interaction=nonstopmode",
                 "-halt-on-error",
+                "-no-shell-escape",
                 f"-output-directory={tmpdir}",
                 "main.tex",
             ]
             p1 = subprocess.run(cmd, cwd=str(ROOT_DIR / "paper"), capture_output=True, encoding="latin-1", errors="replace")
             p2 = subprocess.run(cmd, cwd=str(ROOT_DIR / "paper"), capture_output=True, encoding="latin-1", errors="replace")
             log2 = p2.stdout + "\n" + p2.stderr
-            undef_lines = [ln for ln in log2.splitlines() if "Undefined" in ln or "Multiply" in ln or ln.startswith("!")]
+            undef_lines = [ln for ln in log2.splitlines() if "undefined" in ln.lower() or "multiply defined" in ln.lower() or ln.startswith("!")]
             out_pdf = Path(tmpdir) / "main.pdf"
             compile_ok = (p1.returncode == 0 and p2.returncode == 0 and out_pdf.exists() and len(undef_lines) == 0)
             compile_check.update({
+                "status": "passed" if compile_ok else "failed",
                 "pass1_exit_code": p1.returncode,
                 "pass2_exit_code": p2.returncode,
                 "compiled_pdf_bytes": out_pdf.stat().st_size if out_pdf.exists() else 0,
@@ -1508,20 +1566,26 @@ def run_pillar_4_figures_and_latex() -> Dict[str, Any]:
                 "passed": compile_ok,
             })
 
+    included_paths = {(ROOT_DIR / "paper" / path).resolve() for _, path in includegraphics_hits}
+    missing_figure_inclusions = sorted(stem for stem in expected_stems
+                                      if (fig_dir / f"{stem}.pdf").resolve() not in included_paths)
     latex_ok = (
         len(dup_labels) == 0
         and len(missing_refs) == 0
         and len(missing_cites) == 0
         and len(macro_hygiene_violations) == 0
-        and compile_ok
+        and not missing_figure_inclusions
     )
 
     return {
-        "passed": bool(figs_ok and latex_ok),
+        "passed": bool(figs_ok and latex_ok and compile_ok),
+        "status": ("failed" if not (figs_ok and latex_ok)
+                   else "incomplete" if not pdflatex_bin else "passed" if compile_ok else "failed"),
         "figures_ok": figs_ok,
+        "figure_provenance": provenance,
         "figures": fig_status,
         "latex_integrity": {
-            "passed": latex_ok,
+            "passed": latex_ok and compile_ok,
             "total_tex_files": len(tex_files),
             "total_labels": len(labels),
             "total_refs": len(refs),
@@ -1536,6 +1600,7 @@ def run_pillar_4_figures_and_latex() -> Dict[str, Any]:
         },
         "pending_manuscript_integration_notes": {
             "includegraphics_count_in_tex": len(includegraphics_hits),
+            "missing_expected_figure_inclusions": missing_figure_inclusions,
             "figures_not_yet_embedded_in_tex": (len(includegraphics_hits) == 0),
             "hardcoded_section_number_count": len(hardcoded_section_refs),
             "hardcoded_section_number_samples": hardcoded_section_refs[:20],
@@ -1549,9 +1614,8 @@ def run_pillar_4_figures_and_latex() -> Dict[str, Any]:
 
 def run_pillar_5_conventions_and_reconciliation() -> Dict[str, Any]:
     """
-    Verify unified Fourier/generator sign conventions (+i d/dx), check remaining
-    Python modules (`01`, `02`, `05`, `08`, `10`, `11`) via AST, and reconcile
-    cross-module numerical invariants across JSON artifacts and TeX tables.
+    Check two literal sign spellings, numerical branch signs and selected
+    scalar values in module outputs and the historical certificate summary.
     """
     # 1. Check generator sign in all prime-only solver code (must NOT replace +i d/dx with -i d/dx)
     sign_audit: Dict[str, Any] = {}
@@ -1578,18 +1642,21 @@ def run_pillar_5_conventions_and_reconciliation() -> Dict[str, Any]:
     d08 = json.loads((ROOT_DIR / "08_connes_adelic_spectral_triple/adelic_dedekind_results.json").read_text())
     d10 = json.loads((ROOT_DIR / "10_berry_keating_semiclassical_gue/weyl_det_results.json").read_text())
     d16 = json.loads((ROOT_DIR / "16_concrete_l2_dirac_schrodinger/concrete_l2_results.json").read_text())
-    cs = json.loads((ROOT_DIR / "12_computer_certificates/certificates_summary.json").read_text())["certificates"]
+    cs = json.loads((ROOT_DIR / "12_computer_certificates/historical/certificates_summary.json").read_text())["certificates"]
     ref = json.loads((ROOT_DIR / "00_shared_spec/reference_zeros_for_validation_only.json").read_text())["characters"]
 
     pos_03 = d03["results"]["chi_5_1"]["T5.5_N16"]["lowest_positive_eigenvalues"][0]
     neg_03 = d03["results"]["chi_5_1"]["T5.5_N16"]["lowest_negative_eigenvalues"][0]
-    pos_09 = d09["characters"]["chi_5_1"]["trajectories"]["8.5"]["certified_positive"][0]["eigenvalue"]
-    neg_09 = d09["characters"]["chi_5_1"]["trajectories"]["8.5"]["certified_negative_desc"][0]["eigenvalue"]
+    trajectory = d09["characters"]["chi_5_1"]["trajectories"]["8.5"]
+    pos_branch = trajectory["certified_positive"]
+    neg_branch = trajectory["certified_negative_desc"]
+    pos_09 = pos_branch[0]["eigenvalue"] if pos_branch else None
+    neg_09 = neg_branch[0]["eigenvalue"] if neg_branch else None
     ref_pos = float(ref["chi_5_1"]["first_5_pos_zeros"][0])
     ref_neg = float(ref["chi_5_1"]["first_5_neg_zeros_desc"][0])
 
     sign_match_03 = abs(pos_03 - ref_pos) < 1e-4 and abs(neg_03 - ref_neg) < 1e-4
-    sign_match_09 = abs(pos_09 - ref_pos) < 1e-7 and abs(neg_09 - ref_neg) < 1e-8
+    sign_match_09 = pos_09 is not None and neg_09 is not None and abs(pos_09 - ref_pos) < 1e-7 and abs(neg_09 - ref_neg) < 1e-8
 
     # 2. Cross-module consistency checks
     # 2a: B_chi between Module 05 and Module 10 for chi_5_1
@@ -1627,6 +1694,7 @@ def run_pillar_5_conventions_and_reconciliation() -> Dict[str, Any]:
             "module_03_ok": sign_match_03,
             "module_09_ok": sign_match_09,
         },
+        "certificate_comparison_source": "12_computer_certificates/historical/certificates_summary.json",
         "cross_module_reconciliation": {
             "B_chi_5_1_mod05_vs_mod10": {"b_05": b_05, "b_10": b_10, "diff": abs(b_05 - b_10), "ok": b_match},
             "S3_zeta_mod07_vs_C3": {"s3_07": s3_07, "s3_c3_interval": [s3_c3_lo, s3_c3_hi], "ok": s3_match},
@@ -1697,13 +1765,6 @@ def _strip_lean_comments_and_strings(text: str) -> str:
 def _find_lake_for_audit() -> Tuple[Optional[str], Dict[str, str]]:
     """Locate Lean 4 `lake` binary and sandbox-safe environment variables."""
     env = os.environ.copy()
-    elan_hp = Path("/tmp/elan_hp")
-    if elan_hp.exists():
-        env["ELAN_HOME"] = str(elan_hp)
-    ext_bin = Path("/tmp/lean_extract/lean-4.35.0-darwin_aarch64/bin")
-    if ext_bin.exists() and (ext_bin / "lake").exists():
-        env["PATH"] = f"{ext_bin}:{env.get('PATH', '/usr/bin:/bin')}"
-        return str(ext_bin / "lake"), env
     found = shutil.which("lake", path=env.get("PATH"))
     return found, env
 
@@ -1806,7 +1867,7 @@ def run_pillar_6_lean4_kernel_audit() -> Dict[str, Any]:
     ]
     allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
     lake_bin, lake_env = _find_lake_for_audit()
-    probe_result: Dict[str, Any] = {"lake_available": lake_bin is not None}
+    probe_result: Dict[str, Any] = {"lake_available": lake_bin is not None, "status": "not_run", "passed": False}
     probe_ok = False
     if lake_bin:
         with tempfile.TemporaryDirectory(prefix="hp_audit_lean_") as tmpdir:
@@ -1853,8 +1914,10 @@ def run_pillar_6_lean4_kernel_audit() -> Dict[str, Any]:
                 and not has_sorry_ax
                 and len(disallowed) == 0
                 and len(missing) == 0
+                and len(parsed) == len(probe_decls)
             )
             probe_result.update({
+                "status": "passed" if probe_ok else "failed",
                 "passed": probe_ok,
                 "exit_code": proc.returncode,
                 "probed_count": len(parsed),
@@ -1892,6 +1955,8 @@ def run_pillar_6_lean4_kernel_audit() -> Dict[str, Any]:
     )
     return {
         "passed": passed,
+        "status": ("passed" if passed else "incomplete" if not lake_bin and all_modules_present
+                   and total_forbidden == 0 and rep_ok else "failed"),
         "all_expected_modules_present": all_modules_present,
         "total_lean_files": len(discovered),
         "total_lean_lines": total_lines,
@@ -1904,68 +1969,58 @@ def run_pillar_6_lean4_kernel_audit() -> Dict[str, Any]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=AUDIT_DIR / "audit_run.json",
+                        help="Path for this run's JSON (default: 14_referee_audit/audit_run.json)")
+    args = parser.parse_args()
+    if args.output.resolve() == (AUDIT_DIR / "audit_final.json").resolve():
+        parser.error("audit_final.json is the archived release snapshot; use a fresh output path")
     t0 = time.time()
     print("=" * 72)
-    print("HOSTILE REFEREE & ANTI-CIRCULARITY AUDIT (MODULE 14)")
+    print("REPOSITORY EVIDENCE CHECKS (MODULE 14)")
     print("=" * 72)
 
-    p1 = run_pillar_1_ast_audit()
-    print(f"[Pillar 1] AST & Source Anti-Circularity Audit : {'PASS' if p1['passed'] else 'FAIL'}")
-
-    p2 = run_pillar_2_independent_math()
-    print(f"[Pillar 2] Independent 55-Digit Math Checks      : {'PASS' if p2['passed'] else 'FAIL'}")
-
-    p3 = run_pillar_3_json_audit()
-    print(f"[Pillar 3] Certificates & Module JSON Audit      : {'PASS' if p3['passed'] else 'FAIL'}")
-
-    p4 = run_pillar_4_figures_and_latex()
-    print(f"[Pillar 4] Figures & LaTeX Integrity Check       : {'PASS' if p4['passed'] else 'FAIL'}")
-
-    p5 = run_pillar_5_conventions_and_reconciliation()
-    print(f"[Pillar 5] Sign Conventions & Cross-Reconcile    : {'PASS' if p5['passed'] else 'FAIL'}")
-
-    p6 = run_pillar_6_lean4_kernel_audit()
-    print(f"[Pillar 6] Lean 4 Kernel & Zero-Sorry Audit      : {'PASS' if p6['passed'] else 'FAIL'}")
-
-    all_passed = bool(
-        p1["passed"]
-        and p2["passed"]
-        and p3["passed"]
-        and p4["passed"]
-        and p5["passed"]
-        and p6["passed"]
+    checks = (
+        ("pillar_1_ast_anti_circularity", run_pillar_1_ast_audit),
+        ("pillar_2_independent_50dps_math", run_pillar_2_independent_math),
+        ("pillar_3_certificates_and_module_jsons", run_pillar_3_json_audit),
+        ("pillar_4_figures_and_latex_integrity", run_pillar_4_figures_and_latex),
+        ("pillar_5_conventions_and_reconciliation", run_pillar_5_conventions_and_reconciliation),
+        ("pillar_6_lean4_kernel_verification", run_pillar_6_lean4_kernel_audit),
     )
-    elapsed = round(time.time() - t0, 3)
+    pillars = {}
+    for name, check in checks:
+        try:
+            result = check()
+        except Exception as exc:
+            # Keep the completed checks and run the remaining independent checks.
+            result = {"passed": False, "status": "error", "error": f"{type(exc).__name__}: {exc}"}
+        result.setdefault("status", "passed" if result["passed"] else "failed")
+        pillars[name] = result
+        print(f"{name}: {result['status']}")
 
+    statuses = {p["status"] for p in pillars.values()}
+    status = "failed" if statuses & {"error", "failed"} else "incomplete" if "incomplete" in statuses else "passed"
+    elapsed = round(time.time() - t0, 3)
     payload = {
-        "audit_suite": "hilbert_polya_alpoge_grh_hostile_referee_audit",
+        "audit_suite": "repository_evidence_checks",
+        "schema_version": 2,
+        "driver_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_seconds": elapsed,
-        "all_passed": all_passed,
-        "pillar_summary": {
-            "pillar_1_ast_anti_circularity": p1["passed"],
-            "pillar_2_independent_50dps_math": p2["passed"],
-            "pillar_3_certificates_and_module_jsons": p3["passed"],
-            "pillar_4_figures_and_latex_integrity": p4["passed"],
-            "pillar_5_conventions_and_reconciliation": p5["passed"],
-            "pillar_6_lean4_kernel_verification": p6["passed"],
-        },
-        "pillars": {
-            "pillar_1_ast_anti_circularity": p1,
-            "pillar_2_independent_50dps_math": p2,
-            "pillar_3_certificates_and_module_jsons": p3,
-            "pillar_4_figures_and_latex_integrity": p4,
-            "pillar_5_conventions_and_reconciliation": p5,
-            "pillar_6_lean4_kernel_verification": p6,
-        },
+        "status": status,
+        "all_passed": status == "passed",
+        "certification_status": "not_established",
+        "pillar_summary": {name: result["status"] for name, result in pillars.items()},
+        "pillars": pillars,
     }
 
-    out_path = AUDIT_DIR / "audit_final.json"
+    out_path = args.output
     out_path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print("=" * 72)
-    print(f"OVERALL AUDIT VERDICT: {'ALL 6 PILLARS PASSED' if all_passed else 'FAILED'} in {elapsed}s")
+    print(f"Repository check status: {status} in {elapsed}s")
     print(f"Saved: {out_path}")
-    return 0 if all_passed else 1
+    return {"passed": 0, "failed": 1, "incomplete": 2}[status]
 
 
 if __name__ == "__main__":

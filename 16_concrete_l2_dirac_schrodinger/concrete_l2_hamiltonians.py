@@ -1,32 +1,14 @@
 #!/usr/bin/env python3
 """
-Module 16: Concrete Standard-L^2 Dirac and Supersymmetric Witten-Schrodinger
-Hamiltonians on L^2((0, infinity), ds).
+Module 16: Dirac gauge and scalar partner models for the smoothed KGL system.
 
-Transforms the weighted canonical system J * y'(t) = -z * M_chi(t) * y(t)
-reconstructed purely from prime powers p^r <= P and Gamma'/Gamma (Module 06)
-into:
-  - An explicit self-adjoint 1D Dirac operator
-        H_{Dirac, chi} = -J * d/ds + V_chi(s),   Psi_2(0) = 0,
-    on ordinary unweighted L^2((0, infinity), ds; C^2) via the exact
-    Iwasawa-Kulish-Sklyanin SL(2,R) + SO(2) gauge transformation;
-  - Exact Witten supersymmetric partner Schrodinger operators
-        S_chi^+- = -d^2/ds^2 + U_chi^+- (s),   U_chi^+- = w_chi^2 +- w'_chi,
-    on L^2((0, infinity), ds) when chi is real (broken by p=2 chiral mass
-    v_{1, chi} != 0 for complex chi_5^(1));
-  - Causal prime light-cone locality s > 0.5 * (log(p^k) - delta);
-  - Soliton blow-up mechanism at finite s_c(delta_0) when a synthetic off-line
-    Krein ghost pair gamma_0 +- i*delta_0 is injected, prevented globally by
-    Alpoge's positive-definite Rallis-Theta shield I + K_{chi, r} > 0;
-  - Confining semiclassical Schrodinger operator -d^2/ds^2 + 16*pi^2*q^{-2}*e^{4s}
-    recovering Riemann-von Mangoldt smooth levels and prime-modulated
-    Borg-Marchenko eigenvalue flow toward the true fluctuating zeros.
-
-ANTI-CIRCULARITY:
-  All potential reconstructions, KGL solves, and Sturm-Liouville flows use
-  STRICTLY prime powers p^r <= P, character values chi(p^r), and Gamma'/Gamma.
-  Exact L-function zeros are evaluated ONLY inside posthoc_validate_zeros()
-  strictly after all operators and eigenvalues have been computed.
+The finite-interval calculations gauge the strictly positive Hamiltonian from
+module 06 into ordinary L2 and test the partner factorization for real
+characters. A synthetic perturbation tests loss of matrix positivity. The
+exponential-wall experiment fits eight levels to a smoothed prime-counting
+equation using regularized first-order updates. Its Abel-integral diagnostic
+samples four fixed, rounded zeta heights. These heights do not enter the fit.
+The target zero array is computed separately for comparison after the fit.
 """
 
 from __future__ import annotations
@@ -755,7 +737,7 @@ def run_part_c_soliton_vs_alpoge() -> Dict[str, object]:
       - Single pair gamma_0 +- i*delta_0 (complex Hermitian perturbation)
       - Reality-preserving quartet +-gamma_0 +- i*delta_0 (real symmetric,
         exact Witten SUSY U^+- = w^2 +- w' up to blow-up)
-    Compare against true prime-only zeta (Alpoge Rallis-Theta shield).
+    Compare against the finite prime-side zeta matrices.
     """
     spec = conv.CHARACTERS["zeta"]
     T_lim = 8.0
@@ -1019,9 +1001,9 @@ def run_part_d_semiclassical_confining() -> Dict[str, object]:
     2. Diagonalize -d^2/ds^2 + 16*pi^2*q^{-2}*e^{4s} (Neumann BC at s=0) via
        Chebyshev spectral collocation, recovering Riemann-von Mangoldt smooth levels.
     3. Verify analytical Abel-inverted prime potential delta U_Abel^{(P)}(s).
-    4. Construct non-circular Borg-Marchenko / Gel'fand-Levitan prime-modulated
+    4. Fit regularized finite-level prime-modulated
        perturbation delta U_primes^{(P)}(s) for zeta across P in {1,2,3,5,13,47,148},
-       demonstrating eigenvalue flow from smooth RvM levels toward true zeros.
+       tracking eight levels against the tapered prime-counting equation.
     """
     # 1. WKB phase-space integral verification
     wkb_checks: List[Dict[str, float]] = []
@@ -1121,6 +1103,7 @@ def run_part_d_semiclassical_confining() -> Dict[str, object]:
         return dU
 
     abel_checks = []
+    # Fixed rounded zeta heights used only to test the Abel integral.
     for g_test in (14.1347, 21.0220, 25.0109, 30.4249):
         s_star = 0.5 * math.log(g_test / gamma0)
         s_pts = s_star * (1.0 - t_q ** 2)
@@ -1136,7 +1119,7 @@ def run_part_d_semiclassical_confining() -> Dict[str, object]:
             "abs_err": abs(dN_wkb - s5_exact),
         })
 
-    # 4. Non-circular prime-modulated Borg-Marchenko / Gel'fand-Levitan eigenvalue flow
+    # 4. Regularized first-order updates fitted to eight prime-counting levels
     def N_bar_zeta(g: float) -> float:
         return (g / (2.0 * math.pi)) * math.log(g / (2.0 * math.pi * math.e)) + 7.0 / 8.0
 
@@ -1202,9 +1185,9 @@ def run_part_d_semiclassical_confining() -> Dict[str, object]:
 def posthoc_validate_zeros(part_d_res: Dict[str, object]) -> Dict[str, object]:
     """
     STRICTLY POST-HOC VALIDATION ONLY:
-    Compute the first 8 exact zeros of xi_zeta(z) and xi_{chi_{-4}}(z) via
+    Estimate the first 8 positive sign-changing zeros of xi_zeta(z) and xi_{chi_{-4}}(z) via
     conv.find_l_zeros after ALL operators and eigenvalues have been solved,
-    and measure convergence of Part D's prime-only eigenvalue flow toward them.
+    and compare the finite fits against their locations.
     """
     true_zeta = [float(z) for z in conv.find_l_zeros(conv.CHARACTERS["zeta"], 1.0, 50.0, step=0.1, dps=35)[:8]]
     true_m4 = [float(z) for z in conv.find_l_zeros(conv.CHARACTERS["chi_m4"], 1.0, 30.0, step=0.1, dps=35)[:8]]
@@ -1339,9 +1322,9 @@ def main() -> None:
     # -------------------------------------------------------------------------
     # PART C: Soliton Blow-Up vs Alpoge Rallis-Theta Shield
     # -------------------------------------------------------------------------
-    print("\n[Part C] Running off-line Krein ghost soliton blow-up vs Alpoge shield...")
+    print("\n[Part C] Comparing synthetic loss of positivity to finite arithmetic matrices...")
     part_c = run_part_c_soliton_vs_alpoge()
-    print(f"  True zeta shield min_eig(I+K) at L=7.6: {part_c['true_zeta_min_eig_at_L']:.8f}")
+    print(f"  Finite zeta minimum eigenvalue(I+K) at L=7.6: {part_c['true_zeta_min_eig_at_L']:.8f}")
     for m_name, rows in part_c["soliton_perturbations"].items():
         for row in rows:
             print(
@@ -1422,6 +1405,7 @@ def main() -> None:
     }
 
     out_path = OUT_DIR / "concrete_l2_results.json"
+    report["numerical_scope"] = "Finite-interval Dirac gauge, factorization and synthetic matrix tests for the smoothed model. The exponential-wall fit tracks eight levels of a tapered prime-counting equation. No spectral identification with the target L-function is established."
     out_path.write_text(json.dumps(report, indent=2, allow_nan=False))
     print(f"\nSaved {out_path} in {report['runtime_seconds']}s — ALL ASSERTIONS PASSED.")
 

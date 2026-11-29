@@ -1,32 +1,12 @@
 """
-Module 15: Explanatory Causal Hilbert-Polya Operator (Krein-Ghost Elimination).
+Module 15: Finite Weil forms, synthetic conjugate-pair perturbations, and Mellin probes.
 
-Demonstrates causally WHY the Riemann Hypothesis and Dirichlet GRH hold by
-reversing the post-hoc spectral arrow into the genuine causal Hilbert-Polya
-four-stage arrow:
-  1. Purely Arithmetic Krein-Symmetric Operator:
-       H_chi = +i d/dx under [h1, h2]_chi = T_chi(h1 * h2^*),
-     assembled strictly from prime powers p^r <= e^T, character values chi(p^r),
-     and Gamma'/Gamma (delta_0 = 0).
-  2. Exact Off-Line Ghost Dichotomy:
-       (z - conj(z)) [psi_z, psi_z]_chi = 0,
-     so any off-line zero z_+- = gamma_0 +- i*delta_0 forces an isotropic null
-     pair, a 2D hyperbolic Minkowski (+,-) plane, exponential negative-norm
-     blow-up -2*I(T*delta_0)^2 ~ -c * T^{-10} * exp(+delta_0 * T) on odd
-     wavepackets, and a Hamiltonian-Hopf / Krein-collision eigenvalue bifurcation.
-  3. Ghost Elimination via Alpoge's Unitary Theta-Lift Intertwiner J_m:
-       Maps into the positive-definite Rallis-Theta Hilbert space H_Rallis(Lambda_m) > 0
-       at chain length m ~ exp(T/2), capping T_chi growth at C_chi * exp(eps*T) and
-       forcing kappa_-(K_chi) = 0 WITHOUT Landau's derivative argument.
-  4. Self-Adjointness H_chi = H_chi^* => Spectral Theorem => Re(rho) = 1/2.
-
-Includes:
-  - Experiment 1: True prime-only Krein Gramian & real spectrum (delta_0 = 0).
-  - Experiment 2: Synthetic off-line ghost deformation, odd wavepacket blowup,
-                  Hamiltonian-Hopf bifurcation, and Rallis-Theta shield scale T_shield.
-  - Experiment 3: Companion L^2((0, X_max), dx) Lax-Phillips backward-shift
-                  defect annihilation of off-line modes eta_{rho_0}.
-  - Strictly separated post-hoc validation helper for L-function checks only.
+The arithmetic experiments assemble finite prime-side matrices. The synthetic
+perturbations illustrate isotropic directions and indefinite pencils. The
+exponential envelope has a chosen constant; its crossing is a model quantity.
+The Mellin experiment compares finite-interval projections with a separate
+analytic evaluation. These computations give no bound on the full arithmetic
+distribution and establish no theta-to-Weil intertwiner.
 
 STRICT CONVENTIONS (00_shared_spec/CONVENTIONS.md):
   - hat{h}(z) = int h(x) exp(+i*z*x) dx,  h^*(x) = conj(h(-x))
@@ -526,8 +506,8 @@ def eval_odd_wavepacket_true_norm(spec: CharacterSpec, T: float, gamma0: float) 
 
 def find_rallis_shield_scale(q: int, delta0: float, eps: float = 0.01) -> Tuple[float, float, str]:
     """
-    Find exact T_shield(delta0) where ghost wavepacket deficit 2*I(T*delta0)^2
-    crosses the Rallis-Theta Hilbert norm ceiling C_chi * exp(eps * T),
+    Estimate the model crossing T_shield(delta0) where ghost wavepacket deficit 2*I(T*delta0)^2
+    crosses the chosen illustrative exponential envelope C_chi * exp(eps * T),
     with C_chi = q^{1/2} * (1 + log q). Returns (T_shield, log10_m_shield, m_shield_str).
     """
     mp.mp.dps = 30
@@ -561,7 +541,7 @@ def run_experiment_2() -> Dict[str, object]:
       (b) Gram signature transition kappa_-: 0 -> 1 and Hamiltonian-Hopf bifurcation
           across delta_0 in {0.0, 0.02, 0.05, 0.10, 0.20, 0.35} at T=7.5,
           T in {4.0, 6.0, 8.0, 10.0} at delta_0=0.20, plus dense delta_0 scan.
-      (c) Rallis-Theta Hilbert norm ceiling C_chi * exp(eps*T) and shield scale T_shield.
+      (c) Chosen illustrative exponential envelope C_chi * exp(eps*T) and shield scale T_shield.
     """
     delta0_grid = [0.0, 0.02, 0.05, 0.10, 0.20, 0.35]
     T_sweep_grid = [4.0, 6.0, 8.0, 10.0]
@@ -833,9 +813,12 @@ def arithmetic_mellin_truncated(
             cr = chi_r[r - 1]
             if cr == 0:
                 continue
-            I_em += cr * (((M_end * q_eff + r) ** (1 - rho0)) - ((M_start * q_eff + r) ** (1 - rho0))) / (
-                q_eff * (1 - rho0)
-            )
+            lower = M_start * q_eff + r
+            upper = M_end * q_eff + r
+            if rho0 == 1:
+                I_em += cr * math.log(upper / lower) / q_eff
+            else:
+                I_em += cr * (upper ** (1 - rho0) - lower ** (1 - rho0)) / (q_eff * (1 - rho0))
         Fa, F1a, F3a = F_and_derivs(M_start)
         Fb, F1b, F3b = F_and_derivs(M_end)
         s_em = I_em + 0.5 * (Fa - Fb) - (F1a - F1b) / 12.0 + (F3a - F3b) / 720.0
@@ -1074,6 +1057,7 @@ def main() -> None:
     payload = {
         "module": "15_explanatory_krein_ghost_operator",
         "elapsed_seconds": round(elapsed, 2),
+        # Applies to the arithmetic Gram inputs. A synthetic probe uses a rounded zeta height.
         "anti_circularity_enforced": True,
         "experiment_1_true_prime": exp1,
         "experiment_2_ghost_deformation": exp2,
@@ -1082,6 +1066,7 @@ def main() -> None:
     }
 
     out_path = OUT_DIR / "krein_ghost_results.json"
+    payload["numerical_scope"] = "Finite Weil matrices, synthetic conjugate-pair perturbations, and finite Mellin comparisons. The field rallis_theta_shield records crossings against a chosen envelope. An individual two-sided smoothed prime bound would need separate proof."
     out_path.write_text(json.dumps(payload, indent=2, allow_nan=False))
     print(f"Saved {out_path} in {elapsed:.2f}s\n")
 

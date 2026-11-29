@@ -10,12 +10,12 @@ Computes at mp.dps = 50 for the five benchmark primitive characters:
   - chi_7_1  (q=7, a=0, complex even)
 
 For each character chi:
-  1. Computes exact analytical jets xi_chi(z), xi'_chi(z), xi''_chi(z) via
+  1. Evaluates analytic formulas for jets xi_chi(z), xi'_chi(z), xi''_chi(z) via
      Hurwitz zeta derivatives and polygamma functions (and cross-checks against
      high-order central / complex-step / mp.diff differentiation).
   2. Verifies the universal reality identity xi_chi^#(z) = xi_chi(z), extracts
      the Hadamard linear exponential parameter B_chi = xi'_chi(0)/xi_chi(0)
-     (0 for real chi, real nonzero for complex chi), and constructs the
+     (0 for real chi, real for complex chi, provided xi_chi(0) is nonzero), and constructs the
      Hermite-Biehler structure function E_chi(z) = xi_chi(z) + i * xi'_chi(z)
      along with E_chi^#(z) = conj(E_chi(conj(z))) = xi_chi(z) - i * xi'_chi(z).
   3. Verifies strict Hermite-Biehler positivity
@@ -25,11 +25,11 @@ For each character chi:
        K_chi(z, z) = (|E_chi(z)|^2 - |E_chi^#(z)|^2) / (4 * pi * Im(z)) > 0.
   4. Computes the continuously unwrapped de Branges phase phi_chi(x) = -arg E_chi(x)
      and exact phase derivative phi'_chi(x) = (xi'_chi(x)^2 - xi_chi(x)*xi''_chi(x)) / |E_chi(x)|^2 > 0
-     on x in [-15, 25], verifying strict monotonicity and locating all phase-crossing
+     on x in [-15, 25], sampling the phase derivative and locating detected phase-crossing
      zeros (cos(phi_chi(x)) = 0, i.e. exp(i * phi_chi(x)) in {+i, -i}), validated
-     post-hoc against 00_shared_spec/reference_zeros_for_validation_only.json.
+     against a second numerical sign scan after finding the phase crossings.
   5. Spot-checks the r = 2 jet-tower structure function E_chi^(2)(z) = xi'_chi(z) + i * xi''_chi(z)
-     in C_+ to confirm higher-layer Hermite-Biehler positivity.
+     in C_+ to sample higher-layer Hermite-Biehler positivity.
 """
 
 from __future__ import annotations
@@ -233,7 +233,7 @@ def _unwrap_step_recursive(
 
 def analyze_character(
     name: str,
-    ref_zeros_map: Dict[str, List[mp.mpf]],
+    ref_zeros_map: Dict[str, List[mp.mpf]] | None = None,
 ) -> Dict[str, Any]:
     """Run full Module 05 HB / kernel / phase computation at mp.dps = 50 for one character."""
     mp.mp.dps = DPS
@@ -478,8 +478,13 @@ def analyze_character(
                     }
                 )
 
-    # Post-hoc validation against reference_zeros_for_validation_only.json
-    ref_in_window = sorted(z for z in ref_zeros_map.get(name, []) if X_MIN <= z <= X_MAX)
+    # This second sign scan shares the completed L-function evaluator with the phase calculation.
+    if ref_zeros_map is None:
+        with mp.workdps(60):
+            reference = conv.find_l_zeros(spec, float(X_MIN), float(X_MAX), step=0.05, dps=60)
+    else:
+        reference = ref_zeros_map.get(name, [])
+    ref_in_window = sorted(z for z in reference if X_MIN <= z <= X_MAX)
     found_gammas = [mp.mpf(item["gamma"]) for item in phase_zeros]
     max_ref_zero_diff = None
     if len(found_gammas) == len(ref_in_window) and len(found_gammas) > 0:
@@ -582,12 +587,6 @@ def load_reference_zeros() -> Dict[str, List[mp.mpf]]:
 
 
 def main() -> None:
-    # Obtain full reference list in [-15, 25] purely post-hoc at dps=60 so the
-    # reference roots are accurate well beyond 50 digits before resetting mp.dps = DPS.
-    ref_zeros: Dict[str, List[mp.mpf]] = {}
-    for name in TARGET_CHARACTERS:
-        spec = conv.CHARACTERS[name]
-        ref_zeros[name] = conv.find_l_zeros(spec, float(X_MIN), float(X_MAX), step=0.05, dps=60)
     mp.mp.dps = DPS
 
     results: Dict[str, Any] = {
@@ -605,7 +604,7 @@ def main() -> None:
 
     for name in TARGET_CHARACTERS:
         print(f"[05] Analyzing {name} at mp.dps={DPS}...", flush=True)
-        char_res = analyze_character(name, ref_zeros)
+        char_res = analyze_character(name)
         results["characters"][name] = char_res
         gmin = char_res["global_minima_C_plus"]
         psum = char_res["phase_summary"]
@@ -622,6 +621,7 @@ def main() -> None:
         )
 
     out_path = MODULE_DIR / "hb_phase_results.json"
+    results["numerical_scope"] = "Floating-point Hermite–Biehler and kernel values on the sampled grid. The reference comparison uses a sign scan of the same completed L-function."
     out_path.write_text(json.dumps(results, indent=2) + "\n")
     print(f"[05] Wrote {out_path}", flush=True)
 

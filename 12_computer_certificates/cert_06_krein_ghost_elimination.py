@@ -1,27 +1,12 @@
 #!/usr/bin/env python3
 """
-Certificate C6: Krein-Space Ghost Elimination & Lax-Phillips Orthogonality
-==========================================================================
-
-Self-contained 65-digit interval-arithmetic certificate (`mp.iv.dps = 65`,
-guaranteeing >50 decimal digits of precision in every certified enclosure) for:
-  1. Exact Krein-symmetry identity 0 in [H_chi phi_j, phi_k]_chi - [phi_j, H_chi phi_k]_chi
-     and strict positivity inf D_{ii}(G_{chi,T}) > 0 (kappa_- = 0) on the prime-only
-     C^2_c([-T/2, T/2]) carrier basis (N = 7, T = 7.5, p^r <= 1808) for
-     `zeta`, `chi_m4`, and `chi_5_1`, using exact closed-form IBP convolution integrals.
-  2. Off-line ghost pair elimination (delta_0 in {0.05, 0.10, 0.20}):
-     - Explicit odd wavepacket deficit [h_T, h_T]_pert = [h_T, h_T]_true - 2*I(T*delta_0)^2 < 0
-       certified to >55 digits via exact positive series for I(alpha) and prime-only T_chi.
-     - Rank-2 Krein Gram deformation G_{pert, T} = G_{chi, T} + Delta G: direct pivoted
-       interval LDL^H factorization strictly certifies kappa_- >= 1 (exact D_{kk}^{hi} < 0).
-  3. Exact L^2(0, infinity) Lax-Phillips backward-shift inner product identity
-     <S_t psi_chi, eta_{rho_0}> = exp(-(delta_0 + i*gamma_0)*t) * L(rho_0, chi) / rho_0
-     (and twisted eta(s) = (1 - 2^{1-s})*zeta(s) for q=1), certified via periodic-block
-     Euler-Maclaurin on [1, infinity) vs independent Hurwitz-zeta enclosure to >55 digits,
-     plus exact defect annihilation (0 in <S_t psi_chi, eta_{1/2+i*gamma_1}>) at gamma_1.
+Finite carrier matrices, synthetic off-axis perturbations and Lax--Phillips comparisons. Negative directions concern the perturbed examples. An interval residual containing zero measures consistency.
 """
 
 from __future__ import annotations
+
+from iv_hp_core import iv_gauss_legendre_nodes_weights as iv_leggauss
+from interval_reporting import iv_lo_str, iv_hi_str, iv_lo_float, iv_hi_float
 
 import math
 import sys
@@ -37,7 +22,7 @@ SHARED_DIR = ROOT_DIR / "00_shared_spec"
 if str(SHARED_DIR) not in sys.path:
     sys.path.insert(0, str(SHARED_DIR))
 
-from conventions import CHARACTERS, find_l_zeros, mp_chi_val, von_mangoldt_table, xi_chi_mp  # noqa: E402
+from conventions import CHARACTERS, mp_chi_val, von_mangoldt_table, xi_chi_mp  # noqa: E402
 
 TARGET_DPS = 65
 WORK_DPS = 85
@@ -97,24 +82,6 @@ def iv_lo_mpf(x: Any) -> Any:
 
 def iv_hi_mpf(x: Any) -> Any:
     return mp.make_mpf(x._mpi_[1])
-
-
-def iv_lo_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(iv_lo_mpf(x), digits)
-
-
-def iv_hi_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(iv_hi_mpf(x), digits)
-
-
-def iv_lo_float(x: Any) -> float:
-    return float(iv_lo_mpf(x))
-
-
-def iv_hi_float(x: Any) -> float:
-    return float(iv_hi_mpf(x))
 
 
 def iv_cosh(x: Any) -> Any:
@@ -179,78 +146,6 @@ def iv_gammainc_0(A: Any) -> Any:
     finally:
         mp.iv.dps = old_dps
     return +res
-
-
-_GL_CACHE: Dict[int, Tuple[List[Any], List[Any]]] = {}
-
-
-def iv_leggauss(n: int) -> Tuple[List[Any], List[Any]]:
-    """Verified interval Gauss-Legendre nodes and weights on [-1, 1] at active mp.iv.dps."""
-    if n in _GL_CACHE:
-        return _GL_CACHE[n]
-    gl_dps = max(WORK_DPS + 25, n + 35)
-    old_dps = mp.iv.dps
-    mp.iv.dps = gl_dps
-    try:
-        m = (n + 1) // 2
-        with mp.workdps(gl_dps + 8):
-            pi_mp = mp.pi
-            tol = mp.mpf(10) ** (-(gl_dps - 5))
-            seeds = []
-            for k in range(1, m + 1):
-                x = mp.cos(pi_mp * (k - mp.mpf("0.25")) / (n + mp.mpf("0.5")))
-                for _ in range(28):
-                    p0, p1 = mp.mpf(1), x
-                    for j in range(1, n):
-                        p0, p1 = p1, ((2 * j + 1) * x * p1 - j * p0) / (j + 1)
-                    dp = n * (x * p1 - p0) / (x * x - 1)
-                    dx = p1 / dp
-                    x -= dx
-                    if abs(dx) < tol:
-                        break
-                seeds.append(x)
-
-        rad0 = mp.mpf(10) ** (-(gl_dps - 10))
-        nodes_pos: List[Any] = []
-        weights_pos: List[Any] = []
-        for x_seed in seeds:
-            x0_iv = mp.iv.mpf(x_seed)
-            X_box = x0_iv + mp.iv.mpf([-rad0, rad0])
-            for _ in range(2):
-                p0, p1 = mp.iv.mpf(1), x0_iv
-                p0b, p1b = mp.iv.mpf(1), X_box
-                for j in range(1, n):
-                    p0, p1 = p1, ((2 * j + 1) * x0_iv * p1 - j * p0) / (j + 1)
-                    p0b, p1b = p1b, ((2 * j + 1) * X_box * p1b - j * p0b) / (j + 1)
-                dpb = n * (X_box * p1b - p0b) / (X_box * X_box - 1)
-                N_box = x0_iv - p1 / dpb
-                lo = max(iv_lo_mpf(X_box), iv_lo_mpf(N_box))
-                hi = min(iv_hi_mpf(X_box), iv_hi_mpf(N_box))
-                assert lo <= hi
-                X_box = mp.iv.mpf([lo, hi])
-                x0_iv = iv_midpoint_mpf(X_box)
-
-            p0, p1 = mp.iv.mpf(1), X_box
-            for j in range(1, n):
-                p0, p1 = p1, ((2 * j + 1) * X_box * p1 - j * p0) / (j + 1)
-            dp = n * (X_box * p1 - p0) / (X_box * X_box - 1)
-            w_iv = 2 / ((1 - X_box * X_box) * dp * dp)
-            nodes_pos.append(X_box)
-            weights_pos.append(w_iv)
-
-        pairs: List[Tuple[Any, Any]] = []
-        for x, w in zip(nodes_pos, weights_pos):
-            pairs.append((-x, w))
-            if not (iv_lo_mpf(x) <= 0 <= iv_hi_mpf(x)):
-                pairs.append((x, w))
-        pairs.sort(key=lambda pr: iv_lo_mpf(pr[0]))
-        nodes = [+pr[0] for pr in pairs]
-        weights = [+pr[1] for pr in pairs]
-    finally:
-        mp.iv.dps = old_dps
-    res = ([+x for x in nodes], [+w for w in weights])
-    _GL_CACHE[n] = res
-    return res
 
 
 # ---------------------------------------------------------------------------
@@ -986,6 +881,23 @@ def iv_phi_carrier_hat(w_str: str, p: int, z_iv: Any, T_iv: Any) -> Any:
 # Part 6c: Exact L^2(0, infinity) Lax-Phillips Mellin Identity in mp.iv
 # ---------------------------------------------------------------------------
 
+def iv_em_remainder(s: Any, u: Any, step: Any, order: int) -> Any:
+    """Bound a residue-class EM remainder by integrating the absolute derivative.
+
+    For even p, the periodic Bernoulli polynomial has sup norm |B_p|.
+    Integrating |(s)_p| h^p (u+h*x)^(-Re(s)-p) over x >= 0 gives
+    |(s)_p| h^(p-1) u^(1-Re(s)-p)/(Re(s)+p-1).
+    """
+    exponent = s.real + order - 1
+    if order < 2 or order % 2 or exponent.a <= 0 or u.a <= 0 or step.a <= 0:
+        raise ValueError("Invalid Euler-Maclaurin remainder parameters")
+    poch_abs = mp.iv.mpf(1)
+    for k in range(order):
+        poch_abs *= abs(s + k)
+    bern = iv_mpf_from_frac(abs(_B_RAT[order])) / math.factorial(order)
+    return bern * poch_abs * step ** (order - 1) * mp.iv.exp(-exponent * mp.iv.log(u)) / exponent
+
+
 def iv_hurwitz_zeta_point(s_iv: Any, a_iv: Any) -> Any:
     """
     Rigorous 65-digit mp.iv Hurwitz zeta(s, a) via Euler-Maclaurin (N=90, M=32)
@@ -1017,9 +929,7 @@ def iv_hurwitz_zeta_point(s_iv: Any, a_iv: Any) -> Any:
                 poch *= (s + 2 * m - 1) * (s + 2 * m)
                 u_pwr *= inv_u2
                 fact *= (2 * m + 1) * (2 * m + 2)
-        # Rigorous Euler-Maclaurin remainder bound: last term * 2 * (1 / Re(s)) amplification bound
-        last_hi = iv_hi_mpf(abs(term))
-        rem_b = max(last_hi * 4, mp.mpf("1e-72"))
+        rem_b = iv_em_remainder(s, u, mp.iv.mpf(1), 2 * M_em).b
         res = acc + mp.iv.mpc(mp.iv.mpf([-rem_b, rem_b]), mp.iv.mpf([-rem_b, rem_b]))
     finally:
         mp.iv.dps = old_dps
@@ -1083,11 +993,13 @@ def iv_lax_phillips_mellin_exact(
         I_em = mp.iv.mpc(0, 0)
         F_derivs = [mp.iv.mpc(0, 0) for _ in range(36)]
         q_iv = mp.iv.mpf(q_eff)
+        remainder = mp.iv.mpf(0)
         for r in range(1, q_eff + 1):
             cr = chi_w[r - 1]
             if iv_lo_mpf(cr.real) == 0 and iv_hi_mpf(cr.real) == 0 and iv_lo_mpf(cr.imag) == 0 and iv_hi_mpf(cr.imag) == 0:
                 continue
             u = mp.iv.mpf(M_start * q_eff + r)
+            remainder += abs(cr) * iv_em_remainder(rho_w, u, q_iv, 34)
             I_em += cr * iv_pow_c_realbase(u, 1 - rho_w) / (q_iv * (rho_w - 1))
             inv_u = mp.iv.mpf(1) / u
             upow = cr * iv_pow_c_realbase(u, -rho_w)
@@ -1106,7 +1018,7 @@ def iv_lax_phillips_mellin_exact(
             s_tail += term
             if m < 17:
                 fact *= (2 * m + 1) * (2 * m + 2)
-        rem_b = max(iv_hi_mpf(abs(term)) * 4, mp.mpf("1e-72"))
+        rem_b = remainder.b
         s_total = s_dir + s_tail + mp.iv.mpc(mp.iv.mpf([-rem_b, rem_b]), mp.iv.mpf([-rem_b, rem_b]))
         shift_factor = iv_exp_mpc(-mp.iv.mpc(+d0_iv, +g0_iv) * (+t_iv))
         res = shift_factor * s_total / rho_w
@@ -1116,7 +1028,7 @@ def iv_lax_phillips_mellin_exact(
 
 
 def iv_enclose_zero(cname: str, seed_float: float) -> Any:
-    """Post-hoc rigorous interval enclosure of L(1/2 + i*gamma, chi) = 0 for Defect check."""
+    """Check a bracket about a supplied seed using the real completed function."""
     spec = CHARACTERS[cname]
     with mp.workdps(WORK_DPS):
         z_pt = mp.re(
@@ -1131,6 +1043,15 @@ def iv_enclose_zero(cname: str, seed_float: float) -> Any:
         z_lo = z_pt - rad
         z_hi = z_pt + rad
     z_box = mp.iv.mpf([z_lo, z_hi])
+    from iv_hp_core import iv_xi_chi_and_derivs
+
+    left = iv_xi_chi_and_derivs(spec, z_box.a)[0].real
+    right = iv_xi_chi_and_derivs(spec, z_box.b)[0].real
+    slope = iv_xi_chi_and_derivs(spec, z_box)[1].real
+    if not ((left.b < 0 < right.a) or (right.b < 0 < left.a)):
+        raise ArithmeticError(f"Critical-line root near {seed_float} lacks a verified sign change")
+    if slope.a <= 0 <= slope.b:
+        raise ArithmeticError(f"Derivative near {seed_float} contains zero")
     rho_box = mp.iv.mpc(mp.iv.mpf("0.5"), z_box)
     L_val, _, _ = iv_l_chi_or_eta(cname, rho_box)
     assert iv_lo_mpf(L_val.real) <= 0 <= iv_hi_mpf(L_val.real), f"Real not 0 for {cname}: {L_val}"
@@ -1304,11 +1225,11 @@ def run_certificate_c6() -> Dict[str, Any]:
         zw = max(iv_hi_float(ip_zero.real.delta), iv_hi_float(ip_zero.imag.delta))
         lp_checks.append({
             "character": cname,
-            "mode": "critical_zero_annihilation",
+            "mode": "seeded_root_residual",
             "t": 0.75,
             "delta0": 0.0,
-            "gamma1_lo": iv_lo_str(z1_iv, 60),
-            "gamma1_hi": iv_hi_str(z1_iv, 60),
+            "seeded_root_lo": iv_lo_str(z1_iv, 60),
+            "seeded_root_hi": iv_hi_str(z1_iv, 60),
             "zero_in_inner_product": True,
             "inner_product_width": zw,
         })
@@ -1320,12 +1241,13 @@ def run_certificate_c6() -> Dict[str, Any]:
         "iv_dps": TARGET_DPS,
         "work_dps": WORK_DPS,
         "elapsed_seconds": elapsed,
-        "all_passed": True,
+        "checks_passed": True,
         "krein_spaces": krein_chars,
         "lax_phillips_mellin": lp_checks,
     }
 
 
 if __name__ == "__main__":
-    res = run_certificate_c6()
-    print(f"[C6] PASSED all 65-digit interval checks in {res['elapsed_seconds']}s.")
+    result = run_certificate_c6()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

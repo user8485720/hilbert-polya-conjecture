@@ -1,4 +1,6 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "9a2de8b7b7489b6520f7b7f2c44c83009393c0881ac67b01cf3f08e48728acdf", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Finite-interval Dirac gauge, factorization and synthetic matrix tests for the smoothed model. The exponential-wall fit tracks eight levels of a tapered prime-counting equation. No spectral identification with the target L-function is established.",
   "conventions": {
     "dirac_operator": "H_{Dirac, chi} = -J * d/ds + V_chi(s) on L^2((0, inf), ds; C^2), Psi_2(0) = 0",
     "J_matrix": [

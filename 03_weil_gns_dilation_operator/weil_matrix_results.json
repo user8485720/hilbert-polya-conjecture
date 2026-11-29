@@ -1,4 +1,6 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "de19484305ec449450df90f8920539c1bd6a1698aac695eb466f88f4385ee531", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Finite Gram and Rayleigh–Ritz diagnostics computed by quadrature. Eigenvalue and positivity checks concern the displayed finite matrices.",
   "metadata": {
     "module": "03_weil_gns_dilation_operator",
     "basis": "cosine_tapered_legendre_c2",

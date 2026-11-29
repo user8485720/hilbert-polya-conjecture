@@ -1,25 +1,11 @@
 #!/usr/bin/env python3
 """
-Certificate C5: Unitary Theta-Lift Gram Positivity and Landau Pole Barrier
-==========================================================================
-
-Self-contained 65-digit interval-arithmetic certificate (`mp.iv.dps = 65`,
-guaranteeing >50 decimal digits of precision in every certified enclosure) for:
-  1. Positivity transfer functor: definite unitary U(2) CM index-(2+i) finite
-     Hermitian-lattice Gram chain G_m = T_m^H T_m (6x6, m = 1..8) for
-     `zeta`, `chi_m4`, `chi_5_1`, and `chi_7_1`, certifying Hermiticity
-     (0 in G_m - G_m^H) and strictly positive interval LDL^H pivots inf D_{ii} > 0
-     (both directly on G_m and via pre-whitened interval congruence U G_m U^H).
-  2. Quantitative Gamma-localized Landau pole barrier & threshold inequalities
-     Y_*(beta_0, gamma_0; q) across (beta_0, gamma_0) in {(0.70, 14.1347),
-     (0.85, 0.0), (0.99, 0.0)} and conductors q in {1, 4, 5, 7}, enclosing
-     u_* = log Y_* to >55 decimal digits via verified interval bisection on
-     the normalized Inequality (M) barrier and verifying both below-threshold
-     margins (< 0) and above-threshold violation margins (> 0, ratio > 1 at
-     Y_probe = Y_*^{5/4}) as well as Post-Widder derivative thresholds at sigma_0=50.
+Finite theta Gram chains and threshold calculations for the specified hypothetical parameters. Connecting these examples to an arithmetic transfer theorem or a global zero exclusion requires separate proofs.
 """
 
 from __future__ import annotations
+
+from interval_reporting import iv_lo_str, iv_hi_str, iv_lo_float, iv_hi_float
 
 import math
 import sys
@@ -64,24 +50,6 @@ def iv_lo_mpf(x: Any) -> Any:
 
 def iv_hi_mpf(x: Any) -> Any:
     return mp.make_mpf(x._mpi_[1])
-
-
-def iv_lo_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(iv_lo_mpf(x), digits)
-
-
-def iv_hi_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(iv_hi_mpf(x), digits)
-
-
-def iv_lo_float(x: Any) -> float:
-    return float(iv_lo_mpf(x))
-
-
-def iv_hi_float(x: Any) -> float:
-    return float(iv_hi_mpf(x))
 
 
 def iv_chi_table(cname: str) -> List[Any]:
@@ -135,8 +103,8 @@ def iv_chi_table(cname: str) -> List[Any]:
     with mp.workdps(TARGET_DPS):
         for r in range(q):
             ref = mp_chi_val(spec, r)
-            diff_re = abs(iv_lo_float(tbl[r].real - mp.iv.mpf(mp.nstr(mp.re(ref), TARGET_DPS + 2))))
-            diff_im = abs(iv_lo_float(tbl[r].imag - mp.iv.mpf(mp.nstr(mp.im(ref), TARGET_DPS + 2))))
+            diff_re = iv_hi_float(abs(tbl[r].real - mp.iv.mpf(mp.nstr(mp.re(ref), TARGET_DPS + 2))))
+            diff_im = iv_hi_float(abs(tbl[r].imag - mp.iv.mpf(mp.nstr(mp.im(ref), TARGET_DPS + 2))))
             assert diff_re < 1e-55 and diff_im < 1e-55, f"Character mismatch at {cname}({r})"
     return tbl
 
@@ -507,9 +475,9 @@ def iv_phi_4_laplace(alpha: Any) -> Any:
         denom = 2 * k * (2 * k + 9)
         term = term * a2 / denom
         total += term
-        next_ratio = iv_hi_mpf(a2) / (2 * (k + 1) * (2 * (k + 1) + 9))
-        if next_ratio < mp.mpf("0.25") and iv_hi_mpf(term) < eps_tol:
-            rem_hi = iv_hi_mpf(term) * next_ratio / (1 - next_ratio)
+        next_ratio = a2 / (2 * (k + 1) * (2 * (k + 1) + 9))
+        if next_ratio.b < mp.iv.mpf("0.25") and iv_hi_mpf(term) < eps_tol:
+            rem_hi = (term * next_ratio / (1 - next_ratio)).b
             return total + mp.iv.mpf([0, rem_hi])
         k += 1
     raise RuntimeError(f"phi_4_laplace series did not converge at alpha={alpha}")
@@ -705,6 +673,8 @@ def verify_landau_barrier_iv() -> Dict[str, Any]:
             def pw_margin_iv(u_val: Any) -> Tuple[Any, int]:
                 n_iv = alpha_pw * mp.iv.mpf("1.25") * u_val
                 N_ord = int(mp.floor(iv_lo_mpf(n_iv)))
+                if N_ord != int(mp.floor(iv_hi_mpf(n_iv))):
+                    raise ArithmeticError("Post-Widder derivative order is ambiguous on this input")
                 sig_d = amp_k0 * (pw_sig_base ** (N_ord + 1))
                 mom_A = mp.iv.mpf(1)
                 for j in range(1, A_exp + 1):
@@ -822,12 +792,13 @@ def run_certificate_c5() -> Dict[str, Any]:
         "iv_dps": TARGET_DPS,
         "work_dps": WORK_DPS,
         "elapsed_seconds": elapsed,
-        "all_passed": True,
+        "checks_passed": True,
         "theta_gram_chain": theta_res,
         "landau_barriers": landau_res,
     }
 
 
 if __name__ == "__main__":
-    res = run_certificate_c5()
-    print(f"[C5] PASSED all 65-digit interval checks in {res['elapsed_seconds']}s.")
+    result = run_certificate_c5()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

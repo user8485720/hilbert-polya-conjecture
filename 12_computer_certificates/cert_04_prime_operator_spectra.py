@@ -1,30 +1,12 @@
 #!/usr/bin/env python3
 """
-Certificate C4: Purely Prime-Only Hilbert-Polya Operator Spectra & Kato-Temple Bounds
-====================================================================================
-
-Self-contained 65-digit interval-arithmetic certificate (`mp.iv.dps = 65`) at
-prime-power cutoff T = 5.5 (p^r <= floor(e^{5.5}) = 244, 68 prime powers) using the
-N = 10 smooth Hann-windowed complex exponential basis (omega_max = 16.0):
-    phi_j(x) = cos^2(pi*x/T) * 1_{|x|<=T/2}(x) * exp(-i*omega_j*x),  j = 0..9.
-
-For `zeta`, `chi_m4`, and asymmetric complex `chi_5_1`, certifies in `mp.iv`:
-  1. Strict Hermiticity (0 in G - G^H, A - A^H, B - B^H) and strict positive
-     definiteness of G_{chi, T} via pre-whitened / direct interval LDL^H (inf D_{ii} > 0).
-  2. 50+-digit interval enclosures of the Rayleigh quotients
-         lambda_iv = Re(v^* A_iv v) / Re(v^* G_iv v)
-     and Krylov-Bogoliubov second-moment uncertainties
-         eps_iv = sqrt(Re(v^* B_iv v) / Re(v^* G_iv v) - lambda_iv^2)
-     for the lowest critical ordinates (including BOTH gamma_1^+ and gamma_1^- of
-     asymmetric complex `chi_5_1`) purely from primes!
-  3. Unconditional Krylov-Bogoliubov spectral intervals [lambda_lo - eps_hi, lambda_hi + eps_hi]
-     and Kato-Temple refined spectral intervals [lambda_lo - eps^2/(beta-lambda),
-     lambda_hi + eps^2/(lambda-alpha)] over verified isolation gaps (alpha, beta).
-  4. Strict inclusion of the 65-digit interval-Newton root enclosures of xi_chi(gamma) = 0
-     inside BOTH the Krylov-Bogoliubov and Kato-Temple prime-only enclosures!
+Hann-basis arithmetic matrices and selected Ritz residuals. The mode selection uses reference windows and the comparison uses seeded zero brackets. The spectrum-isolation hypothesis in Kato--Temple is an external input.
 """
 
 from __future__ import annotations
+
+from iv_hp_core import iv_gauss_legendre_nodes_weights as iv_leggauss
+from interval_reporting import iv_lo_str, iv_hi_str, iv_lo_float, iv_hi_float
 
 import math
 import sys
@@ -34,7 +16,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple
 
 import mpmath as mp
-import numpy as np
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SHARED_DIR = ROOT_DIR / "00_shared_spec"
@@ -74,24 +55,6 @@ def iv_conj(z: Any) -> Any:
 
 def iv_midpoint_mpf(iv_val: Any) -> Any:
     return (mp.iv.mpf(iv_val.a) + mp.iv.mpf(iv_val.b)) / 2
-
-
-def iv_lo_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(mp.make_mpf(x._mpi_[0]), digits)
-
-
-def iv_hi_str(x: Any, digits: int = 60) -> str:
-    with mp.workdps(TARGET_DPS + 10):
-        return mp.nstr(mp.make_mpf(x._mpi_[1]), digits)
-
-
-def iv_lo_float(x: Any) -> float:
-    return float(mp.make_mpf(x._mpi_[0]))
-
-
-def iv_hi_float(x: Any) -> float:
-    return float(mp.make_mpf(x._mpi_[1]))
 
 
 def iv_chi_val(cname: str, n: int) -> Any:
@@ -154,67 +117,6 @@ def iv_gammainc_0(A: Any) -> Any:
     finally:
         mp.iv.dps = old
     return +total
-
-
-def iv_leggauss(n: int) -> Tuple[List[Any], List[Any]]:
-    newton_dps = max(WORK_DPS + 25, 110)
-    with mp.workdps(newton_dps):
-        x0, _ = np.polynomial.legendre.leggauss(n)
-        roots_mp = []
-        for k in range(n):
-            x = mp.mpf(float(x0[k]))
-            for _ in range(10):
-                p0, p1 = mp.mpf(1), x
-                for j in range(2, n + 1):
-                    p0, p1 = p1, ((2 * j - 1) * x * p1 - (j - 1) * p0) / j
-                dp = n * (x * p1 - p0) / (x * x - 1)
-                x -= p1 / dp
-            roots_mp.append(x)
-        roots_mp.sort()
-        root_strs = [mp.nstr(x, newton_dps - 2) for x in roots_mp]
-
-    old = mp.iv.dps
-    mp.iv.dps = newton_dps
-    try:
-        xs_raw, ws_raw = [], []
-        rad = mp.iv.mpf("1e-70")
-
-        def eval_pn_dpn(xv: Any) -> Tuple[Any, Any]:
-            p0, p1 = mp.iv.mpf(1), xv
-            for j in range(2, n + 1):
-                p0, p1 = p1, ((2 * j - 1) * xv * p1 - (j - 1) * p0) / j
-            dp = n * (xv * p1 - p0) / (xv * xv - 1)
-            return p1, dp
-
-        for rs in root_strs:
-            xm = mp.iv.mpf(rs)
-            xb = xm + mp.iv.mpf([-rad, rad])
-            pm, _ = eval_pn_dpn(xm)
-            _, dpb = eval_pn_dpn(xb)
-            x1 = xm - pm / dpb
-            assert x1 in xb
-            xm2 = iv_midpoint_mpf(x1)
-            pm2, _ = eval_pn_dpn(xm2)
-            _, dpx1 = eval_pn_dpn(x1)
-            x2 = xm2 - pm2 / dpx1
-            lo, hi = max(x1.a, x2.a), min(x1.b, x2.b)
-            assert lo <= hi
-            x_fin = mp.iv.mpf([lo, hi])
-            _, dpx2 = eval_pn_dpn(x_fin)
-            w_fin = 2 / ((1 - x_fin * x_fin) * dpx2 * dpx2)
-            xs_raw.append(x_fin)
-            ws_raw.append(w_fin)
-    finally:
-        mp.iv.dps = old
-
-    old2 = mp.iv.dps
-    mp.iv.dps = WORK_DPS
-    try:
-        xs_iv = [+x for x in xs_raw]
-        ws_iv = [+w for w in ws_raw]
-    finally:
-        mp.iv.dps = old2
-    return xs_iv, ws_iv
 
 
 # ---------------------------------------------------------------------------
@@ -1004,7 +906,7 @@ def run_certificate_c4() -> Dict[str, Any]:
         kb_lo = mp.make_mpf(kb_box._mpi_[0])
         kb_hi = mp.make_mpf(kb_box._mpi_[1])
 
-        # Kato-Temple enclosure on verified isolation interval (alpha, beta)
+        # Kato-Temple enclosure on supplied isolation interval (alpha, beta)
         a_iv = mp.iv.mpf(str(gap_alpha))
         b_iv = mp.iv.mpf(str(gap_beta))
         assert iv_hi_float(a_iv) < iv_lo_float(lam_iv) and iv_hi_float(lam_iv) < iv_lo_float(b_iv)
@@ -1037,15 +939,16 @@ def run_certificate_c4() -> Dict[str, Any]:
             "kb_eps_hi": iv_hi_str(eps_iv, 60),
             "kb_eps_width": iv_hi_float(eps_iv.delta),
             "kb_enclosure": [iv_lo_float(kb_box), iv_hi_float(kb_box)],
-            "isolation_gap": [gap_alpha, gap_beta],
+            "assumed_isolation_gap": [gap_alpha, gap_beta],
+            "isolation_verified_by_this_run": False,
             "kt_enclosure_lo": iv_lo_str(kt_box, 20),
             "kt_enclosure_hi": iv_hi_str(kt_box, 20),
             "kt_radius": iv_hi_float(kt_box.delta / 2),
-            "xi_exact_zero_lo": iv_lo_str(gamma_exact_iv, 60),
-            "xi_exact_zero_hi": iv_hi_str(gamma_exact_iv, 60),
-            "xi_exact_zero_width": iv_hi_float(gamma_exact_iv.delta),
-            "exact_zero_contained_in_kb": bool(in_kb),
-            "exact_zero_contained_in_kt": bool(in_kt),
+            "seeded_root_lo": iv_lo_str(gamma_exact_iv, 60),
+            "seeded_root_hi": iv_hi_str(gamma_exact_iv, 60),
+            "seeded_root_width": iv_hi_float(gamma_exact_iv.delta),
+            "seeded_root_contained_in_kb": bool(in_kb),
+            "seeded_root_contained_in_kt": bool(in_kt),
             "prime_abs_err": iv_hi_float(abs(iv_midpoint_mpf(lam_iv) - iv_midpoint_mpf(gamma_exact_iv))),
         }
         spectral_records.append(rec)
@@ -1066,12 +969,13 @@ def run_certificate_c4() -> Dict[str, Any]:
         "prime_power_cutoff": 244,
         "num_prime_powers": len(geom["p_ns"]),
         "elapsed_seconds": elapsed,
-        "all_passed": True,
+        "checks_passed": True,
         "matrix_checks": char_herm,
         "spectral_enclosures": spectral_records,
     }
 
 
 if __name__ == "__main__":
-    res = run_certificate_c4()
-    print(f"[C4] PASSED all 65-digit interval checks in {res['elapsed_seconds']}s.")
+    result = run_certificate_c4()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

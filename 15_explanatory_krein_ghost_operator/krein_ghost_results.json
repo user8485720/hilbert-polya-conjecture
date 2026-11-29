@@ -1,4 +1,6 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "1ba44cfe0d79ff683c23f29d6b1faff223f18ff97fa3df84dc9a97f110448949", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Finite Weil matrices, synthetic conjugate-pair perturbations, and finite Mellin comparisons. The field rallis_theta_shield records crossings against a chosen envelope. An individual two-sided smoothed prime bound would need separate proof.",
   "module": "15_explanatory_krein_ghost_operator",
   "elapsed_seconds": 77.21,
   "anti_circularity_enforced": true,

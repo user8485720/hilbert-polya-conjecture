@@ -1,5 +1,14 @@
 {
   "metadata": {
+    "archive": {
+      "source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf",
+      "source_blob": "983d1c2f1f0c51efb9b30969974dc3ee63d10277",
+      "numerical_values": "Historical values preserved without recalculation in this audit.",
+      "reference_file": "00_shared_spec/reference_zeros_for_validation_only.json",
+      "reference_blob": "996ec1a21665705afa20b1caf0dc45f808903fb1",
+      "reference_method": "Sign-change samples of the completed L-function at 55-digit working precision; completeness and multiplicities were not certified."
+    },
+    "scope": "Fixed-grid arithmetic assembly; reference zeros used only after diagonalization. Legacy certified fields mean passing a numerical residual filter. They have no interval error enclosure or multiplicity guarantee. Comparisons pair equal ranks on each filtered branch; a missed lower ordinate can shift all later comparisons.",
     "basis": "Hann-windowed complex exponentials cos^2(pi*x/T) * 1_{|x|<=T/2} * exp(-i*omega_j*x)",
     "generator": "D_chi = +i d/dx",
     "fourier_convention": "hat{h}(z) = int h(x) exp(+i*z*x) dx",

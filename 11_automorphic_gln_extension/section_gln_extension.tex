@@ -1,174 +1,22 @@
-\section{Conditional $\mathrm{GL}_d$ Automorphic Equivalence and the Arithmetic Boundary Beyond Dirichlet GRH}\label{sec:gln-extension}
+\section{Conditional consequences for automorphic $L$-functions}\label{sec:gln-extension}
 
-Whereas the Hilbert--P\'olya correspondence constructed in the preceding sections for $\zeta(s)$ and primitive Dirichlet $L$-functions $L(s,\chi)$ is \emph{unconditional}—anchored by Alp\"oge's derivation of Inequality~(M) via iterated theta lifts across totally definite unitary groups—extending this program to general automorphic $L$-functions $L(s,\pi)$ on $\mathrm{GL}_d(\mathbb{A}_\Q)$ ($d \ge 2$) splits sharply into two phenomena:
-\begin{enumerate}
-  \item \textbf{Functorial Equivalence Holds Unconditionally.} Every unitary cuspidal automorphic representation $\pi$ on $\mathrm{GL}_d(\mathbb{A}_\Q)$ possesses an entire completed spectral function $\xi_\pi$ obeying the reality identity $\xi_\pi^\# = \xi_\pi$ (even when $\pi$ is non-self-dual, $\pi \not\simeq \widetilde{\pi}$), and the four-way equivalence between Generalized Inequality~(M), Weil positivity, the strict Hermite--Biehler property, and self-adjointness of an automorphic Hilbert--P\'olya operator $(\widehat{\mathcal{H}}_{\mathrm{HP},\pi}, \mathbf{H}_\pi)$ holds verbatim (Theorem~\ref{thm:m11-gln-equiv}).
-  \item \textbf{The Unconditional Proof Stops at the Abelian CM Boundary.} Alp\"oge's arithmetic engine for Inequality~(M) relies on abelian complex multiplication (CM) periods, Chowla--Selberg factorization, and degree-$1$ unitary seeding; for general non-CM $\mathrm{GL}_2$ forms (such as the Ramanujan $\Delta$ cusp form or Maass forms) and higher-rank $\mathrm{GL}_d$ ($d \ge 3$), four exact arithmetic and functorial obstructions block the theta-lift chain (Remark~\ref{rem:m11-obstruction}).
-\end{enumerate}
-We establish the general equivalence functor first, verify all components numerically to over $44$--$60$ decimal digits on the $\mathrm{GL}_2$ Ramanujan $\Delta$ form and on non-self-dual $\mathrm{GL}_3$ benchmarks, and then isolate the exact obstructions.
-
-\subsection{Completed Automorphic $L$-Functions and Unconditional Reality for Non-Self-Dual $\pi$}\label{subsec:m11-setup}
-
-Let $\pi = \bigotimes'_v \pi_v$ be a unitary cuspidal automorphic representation of $\mathrm{GL}_d(\mathbb{A}_\Q)$ ($d \ge 1$) with central character unitary and normalized so that the critical strip is $0 < \re(s) < 1$ and the central point is $s = \tfrac{1}{2}$ (we exclude trivial archimedean twists $|\det|^{it}$ by normalizing the central shift to $t=0$). At each finite prime $p$, the local $L$-factor takes the form
-\begin{equation}\label{eq:m11-euler-factor}
-  L_p(s,\pi) = \prod_{j=1}^{d} \bigl(1 - \alpha_{\pi,p,j} p^{-s}\bigr)^{-1},
-\end{equation}
-where for unramified $p \nmid N_\pi$ all $d$ Satake parameters $\alpha_{\pi,p,j}$ are nonzero (satisfying $|\alpha_{\pi,p,j}| = 1$ conjecturally under the Ramanujan--Petersson conjecture, and unconditionally $|\alpha_{\pi,p,j}| < p^{1/2 - 1/(d^2+1)}$ by Luo--Rudnick--Sarnak), while for ramified $p \mid N_\pi$ some parameters may vanish. At the archimedean place,
-\begin{equation}\label{eq:m11-gamma-factor}
-  L_\infty(s,\pi) = \pi^{-ds/2} \prod_{j=1}^{d} \Gamma\!\left(\frac{s + \mu_{\pi,j}}{2}\right)
-\end{equation}
-with archimedean Langlands parameters $\{\mu_{\pi,1},\dots,\mu_{\pi,d}\} \subset \C$ satisfying $\re(\mu_{\pi,j}) > -\tfrac{1}{2}$ (Luo--Rudnick--Sarnak). Defining the arithmetic conductor $Q_\pi = N_\pi \in \Z_{\ge 1}$ and completed $L$-function
-\begin{equation}\label{eq:m11-completed-L}
-  \Lambda(s,\pi) := Q_\pi^{s/2} L_\infty(s,\pi) L(s,\pi),
-\end{equation}
-Godement--Jacquet theory guarantees that $\Lambda(s,\pi)$ extends to a meromorphic function on $\C$ of order $1$—entire whenever $\pi$ is cuspidal on $\mathrm{GL}_d$ for $d \ge 2$ or a nontrivial character on $\mathrm{GL}_1$, and having simple poles only at $s \in \{0,1\}$ for the trivial $\mathrm{GL}_1$ representation—and obeys the functional equation
-\begin{equation}\label{eq:m11-fe}
-  \Lambda(s,\pi) = \eps(\pi)\,\Lambda(1 - s, \widetilde{\pi}), \qquad |\eps(\pi)| = 1,
-\end{equation}
-where $\widetilde{\pi}$ denotes the contragredient representation and $\eps(\pi)$ is the central root number. Following the conventions fixed in Remark~\ref{rem:intro-conventions} of Section~\ref{sec:intro}, we pass to the spectral variable $s = \tfrac{1}{2} + iz$ and define the spectral entire function
-\begin{equation}\label{eq:m11-xi-def}
-  \xi_\pi(z) := \bigl(s(s-1)\bigr)^{\delta_{\pi,\mathbf{1}}}\,\eps(\pi)^{-1/2}\,\Lambda\!\left(\tfrac{1}{2} + iz, \pi\right),
-\end{equation}
-fixing one square-root branch $u_\pi = \eps(\pi)^{-1/2}$ so that $\xi_\pi(0) > 0$ whenever $\Lambda(\tfrac{1}{2},\pi) \neq 0$ (and $\xi_\pi^{(r)}(0) > 0$ at the leading nonzero Taylor coefficient if $\Lambda(\tfrac{1}{2},\pi) = 0$).
-
-A crucial feature of the Hilbert--P\'olya adaptation is that reality of $\xi_\pi$ on $\R$ does \emph{not} require $\pi$ to be self-dual ($\pi \simeq \widetilde{\pi}$).
-
-\begin{lemma}[Unconditional Schwarz-Reflection Reality for Non-Self-Dual $\pi$]\label{lem:m11-reality-nsd}
-Let $\pi$ be any unitary cuspidal automorphic representation of $\mathrm{GL}_d(\mathbb{A}_\Q)$, possibly non-self-dual ($\pi \not\simeq \widetilde{\pi}$), and set $f^\#(z) := \overline{f(\overline{z})}$. Then:
-\begin{enumerate}
-  \item $\xi_\pi^\#(z) = \xi_\pi(z)$ identically for all $z \in \C$; in particular, $\xi_\pi(x) \in \R$ for all $x \in \R$.
-  \item Under $z \mapsto -z$, $\xi_\pi(-z) = \pm\,\xi_{\widetilde{\pi}}(z)$ (with matching root-number branch choice). Hence when $\pi \not\simeq \widetilde{\pi}$, $\xi_\pi$ is not even and its zero set $Z(\xi_\pi)$ is generically asymmetric under $z \mapsto -z$.
-\end{enumerate}
-\end{lemma}
-
+\begin{proposition}[Conditional spectral form]\label{thm:m11-gln-equiv}
+Let $L(s,\pi)$ be a standard unitary automorphic $L$-function with the usual dual functional equation, finite-order pole-removed completion and explicit formula. If all its nontrivial zeros have real ordinate in $s=1/2+i\gamma$, then its Weil distribution satisfies
+\[
+ T_\pi(h*h^*)=\sum_{\gamma\ \mathrm{distinct}}m_\pi(\gamma)|\widehat h(\gamma)|^2\ge0,
+ \qquad h\in C_c^\infty(\mathbb R).
+\]
+The atomic model has a self-adjoint multiplication operator with one scalar fiber per distinct ordinate. An ordinary trace with analytic multiplicities requires fibers of dimension $m_\pi(\gamma)$.
+\end{proposition}
 \begin{proof}
-For $\re(s) > 1$, the Dirichlet coefficients of the contragredient $\widetilde{\pi}$ satisfy $\lambda_{\widetilde{\pi}}(n) = \overline{\lambda_\pi(n)}$, and the archimedean parameters of $\widetilde{\pi}_\infty \simeq (\pi_\infty)^\vee$ are $\{\overline{\mu_{\pi,1}}, \dots, \overline{\mu_{\pi,d}}\}$, with $Q_{\widetilde{\pi}} = Q_\pi$. Because $\overline{\Gamma(\overline{w})} = \Gamma(w)$, we have $\overline{\Lambda(\overline{s},\pi)} = \Lambda(s,\widetilde{\pi})$ for $\re(s) > 1$ and hence for all $s \in \C$ by analytic continuation. Also $|\eps(\pi)| = 1$ gives $\overline{\eps(\pi)^{-1/2}} = \eps(\pi)^{1/2}$. Evaluating at $\overline{s(\overline{z})} = \overline{\tfrac{1}{2} + i\overline{z}} = \tfrac{1}{2} - iz = 1 - (\tfrac{1}{2} + iz)$ and noting that $s(s-1) = -(z^2 + \tfrac{1}{4})$ is real-symmetric under $z \mapsto \overline{z}$ (when $\delta_{\pi,\mathbf{1}} = 1$), we compute
-\begin{align*}
-  \xi_\pi^\#(z)
-  &= \overline{\eps(\pi)^{-1/2}\,\Lambda\!\left(\tfrac{1}{2} + i\overline{z}, \pi\right)}\cdot \bigl(-(\overline{\overline{z}}^2 + \tfrac{1}{4})\bigr)^{\delta_{\pi,\mathbf{1}}} \\
-  &= \eps(\pi)^{1/2}\,\Lambda\!\left(\tfrac{1}{2} - iz, \widetilde{\pi}\right)\cdot \bigl(-(z^2 + \tfrac{1}{4})\bigr)^{\delta_{\pi,\mathbf{1}}} \\
-  &= \eps(\pi)^{1/2}\,\eps(\pi)^{-1}\,\Lambda\!\left(\tfrac{1}{2} + iz, \pi\right)\cdot \bigl(-(z^2 + \tfrac{1}{4})\bigr)^{\delta_{\pi,\mathbf{1}}}
-  = \xi_\pi(z),
-\end{align*}
-using the functional equation \eqref{eq:m11-fe} in the penultimate equality. Thus $\xi_\pi(\R) \subset \R$. Finally, replacing $z$ by $-z$ in \eqref{eq:m11-xi-def} sends $s = \tfrac{1}{2} + iz$ to $1 - s = \tfrac{1}{2} - iz$, so \eqref{eq:m11-fe} yields $\xi_\pi(-z) = \eps(\pi)^{-1/2} \eps(\pi) \Lambda(\tfrac{1}{2}+iz, \widetilde{\pi}) = \eps(\pi)^{1/2} \eps(\widetilde{\pi})^{1/2} \xi_{\widetilde{\pi}}(z)$. Since $\eps(\widetilde{\pi}) = \overline{\eps(\pi)} = \eps(\pi)^{-1}$, the prefactor equals $\pm 1$, and when $\pi \not\simeq \widetilde{\pi}$ strong multiplicity one implies $\Lambda(s,\pi) \not\equiv \Lambda(s,\widetilde{\pi})$, rendering $Z(\xi_\pi)$ asymmetric under reflection $z \mapsto -z$.
+Apply the explicit formula to the autocorrelation and use real ordinates. Translation acts on evaluations by $e^{it\gamma}$, which yields the multiplication generator. The arithmetic side uses the coefficients of $-L'/L$, the finite conductor, the actual archimedean parameters and any pole terms. At unramified primes its coefficients at $p^r$ are $(\log p)\sum_j\alpha_{\pi,j}(p)^r$ in unitary normalization.
 \end{proof}
 
-\subsection{The $\mathrm{GL}_d$ Guinand--Weil Functional and Converse Weil Positivity}\label{subsec:m11-weil}
+The upstream Dirichlet theorem does not supply the requisite zero-location statement for a general automorphic representation. The higher-rank examples do not exhibit an arithmetic one-sided estimate with a zero-excluding twist-selection theorem. The functional equation can make the phase-normalized completion real on the spectral real axis even for a non-self-dual representation. This reality condition also permits conjugate nonreal zeros.
 
-We retain the Fourier conventions of the specification:
-\begin{equation}\label{eq:m11-fourier}
-  \widehat{h}(z) := \int_{-\infty}^{\infty} h(x) e^{+izx}\,\dif x, \qquad
-  h^*(x) := \overline{h(-x)}, \qquad
-  \widehat{h_1 * h_2^*}(z) = \widehat{h_1}(z)\,\overline{\widehat{h_2}(\overline{z})},
-\end{equation}
-and the self-adjoint dilation generator $\mathcal{D}_\pi := \frac{1}{i}\frac{\dif}{\dif t}U_t\big|_{t=0} = +i\frac{\dif}{\dif x}$ associated with the translation $(U_t h)(x) = h(x - t)$, so that $\widehat{\mathcal{D}_\pi h}(z) = +z \widehat{h}(z)$.
+The numerical examples use the weight-$12$, level-one form $\Delta$, its isobaric sum with a character of conductor $5$, and the twist of its symmetric square by that character. The last example has finite conductor $5^3$. The script compares finite Satake-prime sums, truncated Gaussian integrals and independently evaluated critical-line samples. The six Gaussian centers for $\Delta$ lie close to known ordinates; these checks test signs and numerical agreement at chosen points. They give no coverage guarantee for unsampled zeros, no uniform positivity result, and no interval error bound. The artificial off-line perturbation is a test function construction, without an asserted automorphic realization.
 
-For $n \ge 2$, define the automorphic von Mangoldt coefficients $\Lambda_\pi(n)$ via the Dirichlet expansion of $-\frac{L'}{L}(s,\pi)$ in $\re(s) > 1$:
-\begin{equation}\label{eq:m11-lambda-pi}
-  -\frac{L'}{L}(s,\pi) = \sum_{n=2}^{\infty} \frac{\Lambda_\pi(n)}{n^s}, \qquad
-  \Lambda_\pi(p^r) = \Bigl(\sum_{j=1}^d \alpha_{\pi,p,j}^r\Bigr)\log p,
-\end{equation}
-noting that $\Lambda_{\widetilde{\pi}}(n) = \overline{\Lambda_\pi(n)}$. Shifting the contour integral of $\frac{1}{2\pi i}\frac{\Lambda'}{\Lambda}(s,\pi)\Phi(s)\,\dif s$ with $\Phi(s) = \widehat{h}(-i(s - \tfrac{1}{2}))$ (Rudnick--Sarnak, 1996; Weil explicit formula, valid unconditionally for all cuspidal $\pi$ on $\mathrm{GL}_d(\mathbb{A}_\Q)$) gives the purely arithmetic $\mathrm{GL}_d$ Guinand--Weil functional for $h \in C_c^\infty(\R)$:
-\begin{align}\label{eq:m11-explicit-gln}
-  \mathcal{T}_\pi(h) &:= h(0)\log\frac{Q_\pi}{\pi^d}
-  + \frac{1}{2\pi} \sum_{j=1}^d \int_{-\infty}^{\infty} \widehat{h}(\omega)\,
-    \re\,\psi\!\left(\frac{\tfrac{1}{2} + \mu_{\pi,j} + i\omega}{2}\right)\dif\omega \nonumber \\
-  &\quad + \delta_{\pi,\mathbf{1}} \int_{-\infty}^{\infty} h(x)\,2\cosh\!\left(\frac{x}{2}\right)\dif x
-  - \sum_{n=2}^{\infty} \frac{1}{\sqrt{n}}\Bigl(\Lambda_\pi(n) h(\log n) + \overline{\Lambda_\pi(n)}\,h(-\log n)\Bigr) \nonumber \\
-  &= \sum_{\rho = \frac{1}{2} + i z_\rho} m_\pi(\rho)\,\widehat{h}(z_\rho),
-\end{align}
-where $m_\pi(\rho) = \ord_{s=\rho}\Lambda(s,\pi) \ge 1$ and the sum runs over all nontrivial zeros $\rho = \tfrac{1}{2} + iz_\rho$ of $\Lambda(s,\pi)$ (grouped symmetrically by $|\re(z_\rho)| \le T$, $T \to \infty$, since $\Lambda_\pi$ satisfies standard vertical zero-density bounds $N_\pi(T) = O_\pi(T\log T)$). For $h_1, h_2 \in C_c^\infty(\R)$, define the \textbf{Weil sesquilinear form}
-\begin{equation}\label{eq:m11-weil-form}
-  W_\pi(h_1, h_2) := \mathcal{T}_\pi(h_1 * h_2^*)
-  = \sum_{\rho = \frac{1}{2} + i z_\rho} m_\pi(\rho)\,\widehat{h_1}(z_\rho)\,\overline{\widehat{h_2}(\overline{z_\rho})}.
-\end{equation}
-Notice that $\mathcal{T}_\pi$ depends \emph{only} on prime powers $p^r \le e^{\sup|\supp h|}$, local Satake traces, $Q_\pi$, and $\psi = \Gamma'/\Gamma$, without any reference to zeros.
-
-\begin{lemma}[Converse Weil Positivity for General $\mathrm{GL}_d$]\label{lem:m11-weil-converse}
-Let $\pi$ be a unitary cuspidal automorphic representation of $\mathrm{GL}_d(\mathbb{A}_\Q)$. Then $W_\pi(h, h) \ge 0$ for every $h \in C_c^\infty(\R)$ if and only if every zero $z_\rho$ of $\xi_\pi$ lies on $\R$ (equivalently, $\re(\rho) = \tfrac{1}{2}$ for every nontrivial zero $\rho$ of $L(s,\pi)$).
-\end{lemma}
-
-\begin{proof}
-If every zero $z_\rho$ of $\xi_\pi$ is real, then $\overline{z_\rho} = z_\rho$, so \eqref{eq:m11-weil-form} yields $W_\pi(h,h) = \sum_\gamma m_\pi(\gamma)|\widehat{h}(\gamma)|^2 \ge 0$.
-
-Conversely, suppose that $\xi_\pi$ has at least one non-real zero, so $\beta_{\max} := \sup\{\im(z_\rho) : \xi_\pi(z_\rho) = 0\}$ satisfies $0 < \beta_{\max} \le \tfrac{1}{2}$ (using $\xi_\pi^\# = \xi_\pi$ and the critical strip $0 \le \re(\rho) \le 1$). Choose a zero $z_0 = \alpha + i\beta_0$ with $\alpha \in \R$ and $\beta_0 > \sqrt{\max(0, \beta_{\max}^2 - \tfrac{1}{4})}$. Let $R := \{z \in \C : |\re(z) - \alpha| \le 1,\; |\im(z)| \le \tfrac{1}{2}\}$. Since $\xi_\pi$ is entire and not identically zero, $Z(\xi_\pi) \cap R$ is finite; let $Q(z) := \prod_{w \in (Z(\xi_\pi) \cap R) \setminus \{z_0, \overline{z_0}\}} (z - w)$. By Lemma~\ref{lem:m11-reality-nsd}, $Z(\xi_\pi) \cap R$ is closed under complex conjugation, so $Q^\# = Q$ and $Q(z_0) \neq 0$. Because $\{1, z_0\}$ is an $\R$-basis of $\C$ ($\beta_0 > 0$), there exist unique $a, b \in \R$ such that $(a z_0 + b) Q(z_0) = +i$. Put $\widetilde{P}(z) := (a z + b) Q(z)$; then $\widetilde{P}^\# = \widetilde{P}$, $\widetilde{P}(w) = 0$ on $(Z(\xi_\pi) \cap R) \setminus \{z_0,\overline{z_0}\}$, and $\widetilde{P}(z_0) = \overline{\widetilde{P}(\overline{z_0})} = +i$.
-
-For parameters $\sigma > 1$ and $L := \sigma^2$, fix an even bump $\eta \in C_c^\infty([-2,2])$ with $\eta \equiv 1$ on $[-1,1]$, set $g_\sigma(x) := e^{-x^2/(2\sigma^2)}$, and define $h_{\sigma} \in C_c^\infty(\R)$ by
-\[
-  h_\sigma(x) := \widetilde{P}\!\left(i\frac{\dif}{\dif x}\right)\!\Bigl(e^{-i\alpha x} \eta(x/L) g_\sigma(x)\Bigr).
-\]
-Consider first the untruncated Schwartz partner $h_{\sigma,\infty}(x) := \widetilde{P}(i\frac{\dif}{\dif x})(e^{-i\alpha x} g_\sigma(x))$, whose Fourier transform is $\widehat{h_{\sigma,\infty}}(z) = \widetilde{P}(z)\,\sqrt{2\pi}\sigma \exp(-\tfrac{1}{2}\sigma^2(z - \alpha)^2)$. Since $\widetilde{P}(z_0)\,\overline{\widetilde{P}(\overline{z_0})} = (+i)^2 = -1$ and $(z_0 - \alpha)^2 = (\overline{z_0} - \alpha)^2 = -\beta_0^2$, the pair $\{z_0, \overline{z_0}\}$ contributes
-\[
-  2 m_\pi(z_0)\,\re\!\left(\widehat{h_{\sigma,\infty}}(z_0)\,\overline{\widehat{h_{\sigma,\infty}}(\overline{z_0})}\right)
-  = -4\pi\,m_\pi(z_0)\,\sigma^2 e^{+\sigma^2\beta_0^2} \xrightarrow{\sigma\to\infty} -\infty.
-\]
-Every zero $w \in (Z(\xi_\pi) \cap R)\setminus\{z_0,\overline{z_0}\}$ gives zero contribution by $\widetilde{P}(w) = 0$. Meanwhile, every zero $z_\rho = \alpha_\rho + i\beta_\rho \notin R$ satisfies $|\alpha_\rho - \alpha| > 1$ and $|\beta_\rho| \le \beta_{\max}$, so
-\[
-  \left|\widehat{h_{\sigma,\infty}}(z_\rho)\,\overline{\widehat{h_{\sigma,\infty}}(\overline{z_\rho})}\right|
-  \le C_0 \sigma^2 (1 + |\alpha_\rho|)^{2\deg \widetilde{P}} \exp\!\Bigl(-\sigma^2\bigl((\alpha_\rho - \alpha)^2 - \beta_{\max}^2\bigr)\Bigr).
-\]
-Since $\beta_{\max}^2 \le \tfrac{1}{4} < 1 \le (\alpha_\rho - \alpha)^2$ and $N_\pi(T) = O_\pi(T\log T)$, summing over all $z_\rho \notin R$ yields a bound $O_\pi(\sigma^2 e^{-\sigma^2(1 - \beta_{\max}^2)}) \to 0$ as $\sigma \to \infty$. Finally, because $L = \sigma^2$, the smooth truncation remainder $\|e^{|x|/2}(h_\sigma - h_{\sigma,\infty})\|_{W^{k,1}}$ decays super-exponentially like $O(e^{-\sigma^4/(4\sigma^2) + \sigma^2/2}) = O(e^{-\sigma^2(\sigma^2-2)/4})$ as $\sigma \to \infty$, so $W_\pi(h_\sigma, h_\sigma) = W_\pi(h_{\sigma,\infty}, h_{\sigma,\infty}) + o(1) < 0$ for $\sigma$ sufficiently large, contradicting $W_\pi \ge 0$.
-\end{proof}
-
-\subsection{The Conditional $\mathrm{GL}_d$ Automorphic Hilbert--P\'olya Equivalence Theorem}\label{subsec:m11-equiv-thm}
-
-To formalize the conditional bridge, say that $\pi$ satisfies \textbf{Generalized Inequality~(M)} if the smoothed automorphic prime-power ramp/positivity estimate holds for $\Lambda_\pi(n)$ (and its twists) with square-root cancellation exponent $\tfrac{1}{2}$, equivalently forcing $\Lambda(s,\pi) \neq 0$ for $\re(s) > \tfrac{1}{2}$ (and hence for $\re(s) < \tfrac{1}{2}$ by \eqref{eq:m11-fe} and Lemma~\ref{lem:m11-reality-nsd}). Recall that a real-rooted entire function belongs to the Laguerre--P\'olya class $\mathcal{LP}$ if it admits a Hadamard factorization $c\,z^m e^{-az^2+bz}\prod_k (1 - z/\gamma_k)e^{z/\gamma_k}$ with $c\in\R\setminus\{0\}$, $a \ge 0$, $b \in \R$, $\gamma_k \in \R\setminus\{0\}$, and $\sum_k \gamma_k^{-2} < \infty$; an entire function $E$ satisfies the \textbf{strict Hermite--Biehler property} ($E \in \mathcal{HB}$) if $|E(z)| > |E^\#(z)|$ for all $z \in \C_+ := \{z \in \C : \im(z) > 0\}$.
-
-\begin{theorem}[Conditional $\mathrm{GL}_d$ Automorphic Hilbert--P\'olya Equivalence]\label{thm:m11-gln-equiv}
-Let $\pi$ be a unitary cuspidal automorphic representation of $\mathrm{GL}_d(\mathbb{A}_\Q)$ ($d \ge 1$, possibly non-self-dual $\pi \not\simeq \widetilde{\pi}$), with completed spectral function $\xi_\pi(z)$ defined in \eqref{eq:m11-xi-def} and $E_\pi(z) := \xi_\pi(z) + i\xi'_\pi(z)$. The following four statements are equivalent:
-\begin{enumerate}
-  \item[(a)] \textbf{Generalized Inequality~(M) for $\pi$:} $\Lambda(s,\pi)$ satisfies GRH ($\xi_\pi(z) = 0 \implies z \in \R$).
-  \item[(b)] \textbf{Selberg--Rudnick--Sarnak--Weil Positivity:} $W_\pi(h,h) = \mathcal{T}_\pi(h * h^*) \ge 0$ for all $h \in C_c^\infty(\R)$.
-  \item[(c)] \textbf{Strict Hermite--Biehler Property:} $\xi_\pi \in \mathcal{LP}$ and $E_\pi(z) = \xi_\pi(z) + i\xi'_\pi(z)$ satisfies
-  \begin{equation}\label{eq:m11-hb}
-    |E_\pi(z)|^2 - |E_\pi^\#(z)|^2 > 0 \qquad \forall\, z \in \C_+.
-  \end{equation}
-  \item[(d)] \textbf{Self-Adjointness of the Automorphic Hamiltonian $(\widehat{\mathcal{H}}_{\mathrm{HP},\pi}, \mathbf{H}_\pi)$:} The Weil GNS unitary shift representation $(U_t h)(x) = h(x - t)$ on $\mathcal{H}_{W_\pi} := \overline{C_c^\infty(\R) / \ker W_\pi}$ defines an essentially self-adjoint operator $\mathcal{D}_\pi = +i\frac{\dif}{\dif x}$ on $C_c^\infty(\R)/\ker W_\pi$, whose canonical de Branges / symmetric-Fock multiplicity lift $(\widehat{\mathcal{H}}_{\mathrm{HP},\pi}, \mathbf{H}_\pi)$ is self-adjoint with discrete real spectrum $\Spec(\mathbf{H}_\pi) = \{\gamma \in \R : \xi_\pi(\gamma) = 0\}$ and exact spectral multiplicities $\dim\ker(\mathbf{H}_\pi - \gamma I) = \ord_{s=\frac{1}{2}+i\gamma} \Lambda(s,\pi)$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-\textbf{(a) $\Longleftrightarrow$ (b):} This is precisely Lemma~\ref{lem:m11-weil-converse} combined with the definition of Generalized Inequality~(M) for $\pi$.
-
-\smallskip\noindent\textbf{(a) $\Longrightarrow$ (c):} Assume all zeros of $\xi_\pi$ are real. Since $\xi_\pi$ has order $1$, Hadamard's factorization theorem gives
-\[
-  \xi_\pi(z) = c\,z^{m_0} e^{bz} \prod_{\gamma \neq 0} \left(1 - \frac{z}{\gamma}\right) e^{z/\gamma},
-\]
-where $\sum_{\gamma\neq 0}|\gamma|^{-2} < \infty$ because $N_\pi(T) = O_\pi(T\log T)$. By Lemma~\ref{lem:m11-reality-nsd}, $\xi_\pi^\# = \xi_\pi$; since each Weierstrass primary factor $(1 - z/\gamma)e^{z/\gamma}$ ($\gamma \in \R$) and $z^{m_0}$ are invariant under $f \mapsto f^\#$, the exponential factor $c\,e^{bz}$ also satisfies $(c\,e^{bz})^\# = c\,e^{bz}$, forcing $b \in \R$ and $c \in \R\setminus\{0\}$ (even when $\pi \not\simeq \widetilde{\pi}$, where $b$ need not vanish because $Z(\xi_\pi)$ is asymmetric). Thus $\xi_\pi \in \mathcal{LP}$ with quadratic coefficient $a = 0$. Taking the logarithmic derivative gives, for any $z = x + iy \in \C_+$,
-\[
-  \frac{\xi'_\pi(z)}{\xi_\pi(z)} = b + \frac{m_0}{z} + \sum_{\gamma \neq 0} \left(\frac{1}{z - \gamma} + \frac{1}{\gamma}\right),
-\]
-where $\xi_\pi(z) \neq 0$ on $\C_+$. Because $b \in \R$ and $\gamma \in \R$, taking imaginary parts eliminates $b$ and $1/\gamma$:
-\begin{equation}\label{eq:m11-im-logderiv}
-  \im\!\left(\frac{\xi'_\pi(z)}{\xi_\pi(z)}\right) = -\sum_{\gamma \in Z(\xi_\pi)} m_\pi(\gamma)\,\frac{y}{(x - \gamma)^2 + y^2} < 0 \qquad (\forall\, z = x + iy \in \C_+).
-\end{equation}
-On the other hand, since $\xi_\pi^\# = \xi_\pi$ implies $(\xi'_\pi)^\# = \xi'_\pi$ and hence $E_\pi^\#(z) = \xi_\pi(z) - i\xi'_\pi(z)$, we compute directly
-\begin{equation}\label{eq:m11-hb-identity}
-\begin{split}
-  |E_\pi(z)|^2 - |E_\pi^\#(z)|^2
-  &= 4\,\re\!\bigl(\overline{\xi_\pi(z)}\,i\xi'_\pi(z)\bigr)
-  = -4|\xi_\pi(z)|^2\,\im\!\left(\frac{\xi'_\pi(z)}{\xi_\pi(z)}\right) \\
-  &= 4|\xi_\pi(z)|^2 \sum_{\gamma \in Z(\xi_\pi)} m_\pi(\gamma)\,\frac{\im(z)}{|z - \gamma|^2} > 0
-\end{split}
-\end{equation}
-for every $z \in \C_+$, proving (c).
-
-\smallskip\noindent\textbf{(c) $\Longrightarrow$ (a):} Suppose $|E_\pi(z)|^2 - |E_\pi^\#(z)|^2 > 0$ for all $z \in \C_+$. If $\xi_\pi(z_0) = 0$ for some $z_0 \in \C_+$, then $E_\pi(z_0) = i\xi'_\pi(z_0)$ while $E_\pi^\#(z_0) = \xi_\pi(z_0) - i\xi'_\pi(z_0) = -i\xi'_\pi(z_0)$, giving $|E_\pi(z_0)|^2 - |E_\pi^\#(z_0)|^2 = 0$, a contradiction. By Lemma~\ref{lem:m11-reality-nsd}, $\xi_\pi(\overline{z_0}) = \overline{\xi_\pi(z_0)} \neq 0$ on $\C_-$ as well, so every zero of $\xi_\pi$ lies in $\R$.
-
-\smallskip\noindent\textbf{(b) $\Longrightarrow$ (d):} Assume $W_\pi \ge 0$ on $C_c^\infty(\R)$. Then $\mathcal{N}_\pi := \{h \in C_c^\infty(\R) : W_\pi(h,h) = 0\}$ is a linear subspace by Cauchy--Schwarz, and $\mathcal{H}_{W_\pi} := \overline{C_c^\infty(\R)/\mathcal{N}_\pi}$ is a Hilbert space. Because $(U_t h_1) * (U_t h_2)^* = h_1 * h_2^*$ for all $t \in \R$, the translation group $U_t$ preserves $W_\pi$ and acts on $C_c^\infty(\R)/\mathcal{N}_\pi$ as a strongly continuous one-parameter unitary group. By Stone's theorem, its infinitesimal generator $\mathcal{D}_\pi = +i\frac{\dif}{\dif x}$ is essentially self-adjoint on $C_c^\infty(\R)/\mathcal{N}_\pi$ and self-adjoint on its graph closure. By (b) $\implies$ (a), $Z(\xi_\pi) \subset \R$ and the explicit formula \eqref{eq:m11-weil-form} yields an isometric unitary equivalence
-\[
-  \Phi_\pi : \mathcal{H}_{W_\pi} \xrightarrow{\;\sim\;} \ell^2\!\bigl(Z(\xi_\pi),\, m_\pi(\gamma)\,\delta_\gamma\bigr), \qquad
-  [h] \longmapsto \bigl(\widehat{h}(\gamma)\bigr)_{\gamma \in Z(\xi_\pi)},
-\]
-under which $\Phi_\pi \mathcal{D}_\pi \Phi_\pi^{-1}$ is multiplication by $\gamma$ (surjectivity holds because finite trigonometric/Gaussian combinations in $\widehat{C_c^\infty(\R)}$ separate any finite subset of $Z(\xi_\pi)$). Notice that $\mathcal{D}_\pi$ realizes each distinct zero $\gamma$ with multiplicity $1$; passing to the direct-sum multiplicity lift $\widehat{\mathcal{H}}_{\mathrm{HP},\pi} := \bigoplus_{\gamma \in Z(\xi_\pi)} \C^{m_\pi(\gamma)}$ (equivalently the symmetric-Fock / de Branges canonical system space associated with $E_\pi$) with $\mathbf{H}_\pi := \bigoplus_{\gamma \in Z(\xi_\pi)} \gamma\,I_{m_\pi(\gamma)}$ yields a self-adjoint operator whose spectral multiplicities match $\ord_{s=\frac{1}{2}+i\gamma}\Lambda(s,\pi)$ identically.
-
-\smallskip\noindent\textbf{(d) $\Longrightarrow$ (b):} Conversely, given the self-adjoint Hilbert--P\'olya pair $(\widehat{\mathcal{H}}_{\mathrm{HP},\pi}, \mathbf{H}_\pi)$ realizing $\mathcal{T}_\pi(h_1 * h_2^*) = \tr_{\mathrm{reg}}\!\bigl(\widehat{h_1}(\mathbf{H}_\pi)\widehat{h_2}(\mathbf{H}_\pi)^*\bigr)$ with discrete real spectrum $Z(\xi_\pi)$ and spectral measure $\sum_\gamma m_\pi(\gamma)\delta_\gamma$ (equivalently, well-definedness and self-adjointness of the Weil GNS generator $\mathcal{D}_\pi$ on $\mathcal{H}_{W_\pi}$), functional calculus gives $W_\pi(h,h) = \sum_{\gamma \in Z(\xi_\pi)} m_\pi(\gamma)|\widehat{h}(\gamma)|^2 \ge 0$ for all $h \in C_c^\infty(\R)$.
-\end{proof}
-
-\subsection{Exact 55-Digit Verification on Ramanujan $\Delta$ and Non-Self-Dual $\mathrm{GL}_3$}\label{subsec:m11-benchmarks}
-
-We instantiate Theorem~\ref{thm:m11-gln-equiv} numerically at $55$-digit working precision (\texttt{mpmath}, \texttt{dps = 55}) in \texttt{gln\_conditional\_functor.py}, recording all verified certificates in \texttt{gln\_test\_cases.json}.
-
+\subsection{Ramanujan's $\Delta$ as an analytic benchmark}
 \begin{proposition}[Analytic Continuation and Functional Equation of $\Lambda(s,\Delta)$]\label{prop:m11-delta-fe}
 Let $\Delta(z) = \sum_{n=1}^\infty \tau(n) q^n$ ($q = e^{2\pi i z}$) be the weight $k = 12$, level $N=1$ Ramanujan cusp form on $\mathrm{SL}_2(\Z)$, with normalized $L$-function $L(s,\Delta) = \sum_{n=1}^\infty \tau(n) n^{-(s+11/2)}$ and root number $\eps(\Delta) = i^{12} = +1$. For any split parameter $y_0 > 0$ and rotation $|\phi| < \pi/2$, the completed function $\Lambda(s,\Delta) = (2\pi)^{-(s+11/2)}\Gamma(s+11/2)L(s,\Delta)$ admits the everywhere exponentially convergent series representation
 \begin{equation}\label{eq:m11-delta-ig}
@@ -183,14 +31,13 @@ and satisfies $\Lambda(s,\Delta) = +\Lambda(1-s,\Delta)$, $\Lambda(\tfrac{1}{2},
 \end{proposition}
 
 \begin{proof}
-For $\re(s) > 1$, Mellin inversion gives $\Lambda(s,\Delta) = \int_0^\infty \Delta(iy) y^{s+11/2}\,\frac{\dif y}{y}$. Splitting at $y_0 > 0$ and applying the modularity identity $\Delta(i/y) = (iy)^{12}\Delta(iy) = y^{12}\Delta(iy)$ (with $\eps(\Delta) = i^{12} = +1$) on $(0, y_0)$ sends $y \mapsto 1/y$ to $\int_{1/y_0}^\infty \Delta(iy) y^{1-s+11/2}\,\frac{\dif y}{y}$. Rotating each integration ray into the right half-plane via $y = t e^{\pm i\phi}$ ($|\phi| < \pi/2$, justified by exponential decay of $\Delta(iy)$ as $\re(y) \to \infty$) and integrating term-by-term with $\int_1^\infty e^{-2\pi n y_0 e^{i\phi} t} (y_0 e^{i\phi} t)^w \frac{\dif t}{t} = (2\pi n)^{-w}\Gamma(w, 2\pi n y_0 e^{i\phi})$ yields \eqref{eq:m11-delta-ig}.
+For $\re(s) > 1$, Mellin inversion gives $\Lambda(s,\Delta) = \int_0^\infty \Delta(iy) y^{s+11/2}\,\frac{\dif y}{y}$. Splitting at $y_0 > 0$ and applying the modularity identity $\Delta(i/y) = (iy)^{12}\Delta(iy) = y^{12}\Delta(iy)$ (with $\eps(\Delta) = i^{12} = +1$) on $(0, y_0)$ sends $y \mapsto 1/y$ to $\int_{1/y_0}^\infty \Delta(iy) y^{1-s+11/2}\,\frac{\dif y}{y}$. Moving the common split point to $y_0 e^{i\phi}$ by contour deformation, then parametrizing the two resulting rays by $y = t e^{\pm i\phi}$ ($|\phi| < \pi/2$, justified by exponential decay of $\Delta(iy)$ as $\re(y) \to \infty$) and integrating term-by-term with $\int_1^\infty e^{-2\pi n y_0 e^{i\phi} t} (y_0 e^{i\phi} t)^w \frac{\dif t}{t} = (2\pi n)^{-w}\Gamma(w, 2\pi n y_0 e^{i\phi})$ yields \eqref{eq:m11-delta-ig}.
 \end{proof}
 
-Numerically, \eqref{eq:m11-delta-ig} agrees with the direct Dirichlet series at $s=20$ to $5.01 \times 10^{-52}$, with direct numerical Mellin integration of $\Delta(iy) = e^{-2\pi y}\prod_{m=1}^\infty(1 - e^{-2\pi m y})^{24}$ at $s = 0.35 + 2.75i$ to $1.24 \times 10^{-54}$, and verifies the non-tautological asymmetric-split functional equation ($y_0 = 1.35$ vs.\ $y_0 = 0.85$) across complex test points with maximum residual $3.15 \times 10^{-59}$ ($< 10^{-35}$). All $21$ positive critical zeros in $(0,52]$ (and symmetrically their negatives) are located; Table~\ref{tab:m11-delta-zeros} lists the first six, beginning with $\gamma_1(\Delta) \approx 9.2223793999\dots$, each simple ($|\xi'_\Delta(\gamma_j)| > 0$).
-
+Archival sign-change scans and refined values are listed in Table~\ref{tab:m11-delta-zeros}. The derivatives and residuals are numerical evaluations at the full working precision, before the printed ordinates were rounded.
 \begin{table}[ht]
 \centering
-\caption{First six positive critical zeros $\gamma_j$ of $\xi_\Delta(z) = \Lambda(\tfrac{1}{2}+iz,\Delta)$, verification residuals $|\xi_\Delta(\gamma_j)|$, and derivatives $|\xi'_\Delta(\gamma_j)|$ computed at $55$-digit precision.}
+\caption{Six sampled positive critical ordinates of $\Delta$ and their computed residuals and derivatives.}
 \label{tab:m11-delta-zeros}
 \begin{tabular}{cccc}
 \hline
@@ -206,11 +53,10 @@ $6$ & $25.2746365481123653567453241931$ & $1.84 \times 10^{-67}$ & $3.04 \times 
 \end{tabular}
 \end{table}
 
-Using the Chebyshev Satake recurrence $c_{r+1} = \lambda_\Delta(p) c_r - c_{r-1}$ ($c_0 = 2$, $c_1 = \tau(p)p^{-11/2}$) for prime powers $p^r \le e^{8.2} \approx 3640$ ($547$ prime powers) and the $\mathrm{GL}_2$ archimedean integral $\frac{1}{\pi}\int_{-\infty}^\infty \widehat{h}(\omega)\re\,\psi(6 + i\omega)\,\dif\omega$, the purely arithmetic explicit formula $\mathcal{T}_\Delta(h)$ matches the zero sum $\sum_\gamma \widehat{h}(\gamma)$ to $6.15 \times 10^{-56}$. Assembling the $6 \times 6$ Weil Gram matrix $(G_{\Delta,T})_{jk} = \mathcal{T}_\Delta(\phi_j * \phi_k^*)$ strictly arithmetically on shifted frequency-modulated Gaussians $\phi_j(x) = \exp(-(x-x_j)^2/(2\sigma_0^2) - i\lambda_j x)$ ($\sigma_0 = 0.40$, $\lambda_j \in \{9.2,13.9,17.4,19.7,22.3,25.3\}$) agrees with the post-hoc zero sum to Frobenius error $1.31 \times 10^{-44}$ and yields strictly positive definite eigenvalues (Table~\ref{tab:m11-hb-gram}), alongside strict Hermite--Biehler positivity $|E_\Delta(z)|^2 - |E_\Delta^\#(z)|^2 > 0$ on $\C_+$.
-
+At prime powers the normalized Satake traces satisfy $c_0=2$, $c_1=\tau(p)p^{-11/2}$ and $c_{r+1}=c_1c_r-c_{r-1}$. With the archimedean factor $\Gamma_{\mathbb C}(s+11/2)$ the frequency-space digamma term is $\pi^{-1}\int\widehat h(t)\operatorname{Re}\psi(6+it)\,dt$. The $6\times6$ Gram calculation uses this arithmetic with Gaussian width $0.40$. The sampled quantity $E_\Delta=\xi_\Delta+i\xi_\Delta'$ and its reflected function concern an upper-half-plane inequality. Sampling that inequality does not prove it throughout the half-plane.
 \begin{table}[ht]
 \centering
-\caption{Hermite--Biehler positivity margins on $\C_+$ for $E_\Delta = \xi_\Delta + i\xi'_\Delta$ (left) and eigenvalues of the purely arithmetic $6 \times 6$ Weil Gram matrix $G_{\Delta,T} \succ 0$ (right).}
+\caption{Normalized upper-half-plane margins at six sample points and eigenvalues of the selected arithmetic Gram matrix.}
 \label{tab:m11-hb-gram}
 \begin{tabular}{ccc|cc}
 \hline
@@ -222,51 +68,6 @@ $17.44 + 0.25i$ & $0.582992$ & $-4.1127$ & $3$ & $1.29667397$ \\
 $25.27 + 0.15i$ & $0.420924$ & $-6.7835$ & $4$ & $0.81808269$ \\
 $10.00 + 2.00i$ & $0.816105$ & $-0.7648$ & $5$ & $0.35098320$ \\
 $20.00 + 1.50i$ & $0.802436$ & $-1.2838$ & $6$ & $0.03069876$ \\
-\hline
-\end{tabular}
-\end{table}
-
-\begin{proposition}[Non-Self-Dual $\mathrm{GL}_3$ and Off-Line Structural Diagnostics]\label{prop:m11-nsd-gl3}
-Three explicit $\mathrm{GL}_3$ experiments in \texttt{gln\_conditional\_functor.py} confirm the scope and sensitivity of Lemma~\ref{lem:m11-reality-nsd} and Theorem~\ref{thm:m11-gln-equiv}:
-\begin{enumerate}
-  \item \textbf{Isobaric non-self-dual $\Pi = \Delta \boxplus \chi_5^{(1)}$:} Combining $\Delta$ with the odd complex character $\chi_5^{(1)} \bmod 5$ yields $\Pi \not\simeq \widetilde{\Pi}$ with $\eps(\Pi) = \eps(\chi_5^{(1)}) \approx 0.85065 + 0.52573i \neq \pm 1$ and an asymmetric real spectrum (smallest positive zero $6.183578\dots$ vs.\ largest negative zero $-4.132904\dots$). Yet $\xi_\Pi^\# = \xi_\Pi$ holds to $5.87 \times 10^{-60}$, strict Hermite--Biehler positivity holds on $\C_+$, $\mathcal{T}_\Pi$ matches the asymmetric zero sum to $4.15 \times 10^{-45}$, and $G_{\Pi,T} \succ 0$ ($\lambda_{\min} = 0.069931$).
-  \item \textbf{Cuspidal non-self-dual $\Pi_3 = \mathrm{Sym}^2\Delta \otimes \chi_5^{(1)}$:} With conductor $Q_{\Pi_3} = 125$, $\Gamma$-factor $\Gamma_\R(s)\Gamma_\C(s+11)$, and complex Satake traces $\Lambda_{\Pi_3}(p^r) = \chi_5^{(1)}(p)^r(\alpha_p^{2r} + 1 + \beta_p^{2r})\log p$ (e.g.\ $\Lambda_{\Pi_3}(2)/(\log 2) = -0.71875\,i \notin \R$), the arithmetic $6 \times 6$ Weil Gram matrix $G_{\Pi_3,T}$ is strictly positive definite with $\lambda_{\min} = 0.143503 > 0$.
-  \item \textbf{Mock off-line counterexample $\xi_{\mathrm{off}}$:} Replacing the pair $\{6.183578\dots,\, 9.222379\dots\}$ in $\xi_\Pi$ by the off-line conjugate pair $z_0 = 7.7 + 0.3i$ and $\overline{z_0} = 7.7 - 0.3i$ preserves $\xi_{\mathrm{off}}^\# = \xi_{\mathrm{off}}$ to $7.04 \times 10^{-60}$, proving that reality of $\xi_\pi$ on $\R$ never forces GRH. However, $|E_{\mathrm{off}}(z_0)|^2 - |E_{\mathrm{off}}^\#(z_0)|^2 = 0$, the Hermite--Biehler margin turns negative at $z_0 - 0.05i \in \C_+$ ($-9.03 \times 10^{-16} < 0$), and the test function $h_{\mathrm{neg}}$ from Lemma~\ref{lem:m11-weil-converse} gives $W_{\mathrm{off}}(h_{\mathrm{neg}}, h_{\mathrm{neg}}) \approx -5.048 < 0$.
-\end{enumerate}
-\end{proposition}
-
-\subsection{Abelian CM Theta-Chain Obstruction Analysis}\label{subsec:m11-obstruction}
-
-Theorem~\ref{thm:m11-gln-equiv} reduces the Hilbert--P\'olya conjecture for any $\mathrm{GL}_d$ automorphic representation $\pi$ to establishing Generalized Inequality~(M) (or $W_\pi \ge 0$). Why, then, does Alp\"oge's proof establish Inequality~(M) for $\zeta(s)$ and Dirichlet $L$-functions $L(s,\chi)$ while leaving general $\mathrm{GL}_d$ ($d \ge 2$) open?
-
-\begin{remark}[Abelian CM Theta-Chain Obstruction Analysis]\label{rem:m11-obstruction}
-In Alp\"oge's proof of Dirichlet GRH, differentiation in Stepanov's finite-field polynomial method is replaced over $\Z$ by an iterated chain of theta lifts across totally definite unitary groups
-\[
-  \mathcal{U}(X_0) \longrightarrow \mathcal{U}(X_1) \longrightarrow \cdots \longrightarrow \mathcal{U}(X_m), \qquad m \asymp \sqrt{X},
-\]
-seeded by abelian CM automorphic data (Hecke characters of imaginary quadratic / abelian CM fields twisted by $\chi \bmod q$). This chain encounters four exact obstructions for general $\mathrm{GL}_d$ ($d \ge 2$):
-\begin{enumerate}
-  \item[\textbf{(I)}] \textbf{Loss of Abelian CM Period Algebraicity (Chowla--Selberg Breakdown):} In the abelian $\mathrm{GL}_1$ setting (and for CM modular forms $f = \ind_K^\Q(\psi)$, which reduce via automorphic induction to $\mathrm{GL}_1$ Hecke $L$-functions over an imaginary quadratic field $K$), period ratios and Rallis inner products along the chain factor explicitly via the Chowla--Selberg formula into $\Gamma$-products and cyclotomic Gauss sums, yielding exact $p$-adic divisibility vs.\ archimedean size bounds. A non-CM $\mathrm{GL}_2$ cusp form like $\Delta$ has Zariski-dense $\ell$-adic Galois image in $\mathrm{GL}_2$ and non-CM transcendental Deligne periods $\Omega_\pm(\Delta)$; for $\mathrm{GL}_2$ Maass forms or general $\mathrm{GL}_d$ ($d \ge 3$) forms, Hecke eigenvalues need not even be algebraic.
-  \item[\textbf{(II)}] \textbf{Non-Abelian Satake Spectrum and Howe Duality Rank Mismatch:} For Dirichlet $\chi$, the single Satake parameter $\chi(p)$ lies in a fixed cyclotomic root-of-unity lattice and embeds into $\mathrm{U}(1)$. For non-CM $\Delta$, the Satake pair $\{\alpha_p,\beta_p\} \subset S^1$ varies continuously according to the Sato--Tate law, preventing linear CM theta lifts from amplifying divisibility at inert primes uniformly over length $m \asymp \sqrt{X}$. Worse, for Maass cusp forms on $\mathrm{GL}_2$ or $\mathrm{GL}_d$, the non-holomorphic archimedean parameters $\mu_{\pi,j} \in i\R$ annihilate theta lifts to compact totally definite unitary groups $\mathrm{U}(n)$, while general $\mathrm{GL}_d$ ($d \ge 3$) representations lack a functorial transfer into the base $\mathcal{U}(X_0)$ of the definite unitary tower.
-  \item[\textbf{(III)}] \textbf{Unproved Ramanujan--Petersson Conjecture ($d \ge 2$ Maass, $d \ge 3$):} While Deligne proved $|\alpha_{\Delta,p}| = 1$ for holomorphic $\mathrm{GL}_2$ forms, the temperedness bound $|\alpha_{\pi,p,j}| = 1$ remains open for $\mathrm{GL}_2$ Maass forms (Kim--Sarnak $7/64$) and general $\mathrm{GL}_d$ ($d \ge 3$). Any $\theta > 0$ excursion breaks the $L^2$-norm cancellation needed to control length-$\sqrt{X}$ iterated inner products.
-  \item[\textbf{(IV)}] \textbf{Analytic Conductor Growth and Higher Symmetric-Power Functoriality:} Decoupling period norms along an $m$-step theta-lift chain for $\mathrm{GL}_d$ ($d \ge 2$) invokes Rankin--Selberg and symmetric-power $L$-functions $L(s, \mathrm{Sym}^k\pi)$ for large $k$. Although Newton--Thorne established $\mathrm{Sym}^k$ automorphy for holomorphic modular forms over $\Q$, it remains open for Maass forms ($k \ge 5$) and general $\mathrm{GL}_d$ ($d \ge 3$).
-\end{enumerate}
-\end{remark}
-
-\begin{table}[ht]
-\centering
-\caption{Arithmetic boundary taxonomy comparing Alp\"oge's abelian CM theta-lift chain with the unconditional scope of Theorem~\ref{thm:m11-gln-equiv}.}
-\label{tab:m11-obstruction-taxonomy}
-\footnotesize
-\begin{tabular}{lllp{4.3cm}}
-\hline
-Automorphic Class & Thm.~\ref{thm:m11-gln-equiv} & Unconditional GRH & Exact Obstructions Hit \\
-\hline
-$\mathrm{GL}_1$ ($\zeta$, Dirichlet $\chi$) & Holds & \textbf{Proved} (Alp\"oge) & None (abelian CM / Chowla--Selberg) \\
-$\mathrm{GL}_2$ CM ($f = \ind_K^\Q\psi$) & Holds & Reduces to $\mathrm{GL}_1/K$ & Base change $\Q \to K$ only \\
-$\mathrm{GL}_2$ non-CM holom.\ ($\Delta$) & Holds & Open (verified $55$ dps) & (I) CM periods, (II) Sato--Tate, (IV) tower \\
-$\mathrm{GL}_2$ Maass cusp forms & Holds & Open & (I), (II) $\mathrm{U}(n)$ kernel, (III) RP, (IV) $\mathrm{Sym}^k$ \\
-$\mathrm{GL}_d$ general ($d \ge 3$) & Holds & Open & All (I)--(IV) (even for $\pi \not\simeq \widetilde{\pi}$) \\
 \hline
 \end{tabular}
 \end{table}

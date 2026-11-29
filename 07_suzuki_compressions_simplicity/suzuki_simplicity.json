@@ -1,6 +1,8 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "af3859212040f132b5d7da5c3bb20b827558e0e9e856c133c27c668c0c45af35", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Floating-point Galerkin, quadrature and Taylor thresholds. Historical certified_radius and certified_simple_window key names denote estimates. These data give no rigorously enclosed radius.",
   "module": "07_suzuki_compressions_simplicity",
-  "anti_circularity": "All operators and simplicity certificates computed strictly from primes p^r <= exp(2*tau), Gamma'/Gamma, and local Taylor jet at z_0 without zero input.",
+  "anti_circularity": "Matrices and floating-point threshold estimates computed strictly from primes p^r <= exp(2*tau), Gamma'/Gamma, and local Taylor jet at z_0 without zero input.",
   "taus": [
     2.5,
     3.5,
@@ -219,7 +221,7 @@
           ],
           "certified_radius_W": 57.24295454666663,
           "certified_radius_W_prime_only": 56.94863175235034,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -464,7 +466,7 @@
           ],
           "certified_radius_W": 67.98888841976289,
           "certified_radius_W_prime_only": 67.66156176171691,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_4.5": {
           "tau": 4.5,
@@ -729,7 +731,7 @@
           ],
           "certified_radius_W": 72.9853128357453,
           "certified_radius_W_prime_only": 72.75971053604411,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       }
     },
@@ -940,7 +942,7 @@
           ],
           "certified_radius_W": 44.148531593510285,
           "certified_radius_W_prime_only": 43.87927478044139,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -1185,7 +1187,7 @@
           ],
           "certified_radius_W": 53.56009594010918,
           "certified_radius_W_prime_only": 53.32668089479518,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_4.5": {
           "tau": 4.5,
@@ -1450,7 +1452,7 @@
           ],
           "certified_radius_W": 57.67370835360204,
           "certified_radius_W_prime_only": 57.50733522862219,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       }
     },
@@ -1661,7 +1663,7 @@
           ],
           "certified_radius_W": 41.87633989450788,
           "certified_radius_W_prime_only": 41.576553054386096,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -1906,7 +1908,7 @@
           ],
           "certified_radius_W": 51.37317794289501,
           "certified_radius_W_prime_only": 51.22030272097162,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_4.5": {
           "tau": 4.5,
@@ -2171,7 +2173,7 @@
           ],
           "certified_radius_W": 55.33671368248789,
           "certified_radius_W_prime_only": 55.198075718714584,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       }
     },
@@ -2382,7 +2384,7 @@
           ],
           "certified_radius_W": 35.48194012566732,
           "certified_radius_W_prime_only": 34.88016587836822,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -2627,7 +2629,7 @@
           ],
           "certified_radius_W": 44.16329800632063,
           "certified_radius_W_prime_only": 44.04564338908134,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_4.5": {
           "tau": 4.5,
@@ -2892,7 +2894,7 @@
           ],
           "certified_radius_W": 46.6568989232688,
           "certified_radius_W_prime_only": 46.20614986761809,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       },
       "runs_shifted_z0": {
@@ -3095,7 +3097,7 @@
           ],
           "certified_radius_W": 35.552111057435845,
           "certified_radius_W_prime_only": 35.06722828281828,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -3340,7 +3342,7 @@
           ],
           "certified_radius_W": 44.24229791894865,
           "certified_radius_W_prime_only": 44.04835152993195,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       }
     },
@@ -3551,7 +3553,7 @@
           ],
           "certified_radius_W": 31.87113608610049,
           "certified_radius_W_prime_only": 31.223149287899727,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -3796,7 +3798,7 @@
           ],
           "certified_radius_W": 41.55266545959491,
           "certified_radius_W_prime_only": 41.19661816154077,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_4.5": {
           "tau": 4.5,
@@ -4061,7 +4063,7 @@
           ],
           "certified_radius_W": 42.505593714928054,
           "certified_radius_W_prime_only": 41.74208576272391,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       },
       "runs_shifted_z0": {
@@ -4264,7 +4266,7 @@
           ],
           "certified_radius_W": 31.967548818585,
           "certified_radius_W_prime_only": 31.38541194191099,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         },
         "tau_3.5": {
           "tau": 3.5,
@@ -4509,7 +4511,7 @@
           ],
           "certified_radius_W": 41.678928628306956,
           "certified_radius_W_prime_only": 41.292105394718526,
-          "S_chi_certified_on_window": 1
+          "S_chi_certified_on_window": null
         }
       }
     }
@@ -4595,9 +4597,9 @@
       ],
       "max_err_first_3_zeros": 0.0,
       "certified_radius_W_tau_4.5": 72.9853128357453,
-      "num_zeros_certified_simple_in_window": 36,
-      "first_certified_pos_zero": 14.134725141734695,
-      "last_certified_pos_zero": 72.06921583463875,
+      "num_reference_scan_zeros_in_estimated_window": 36,
+      "first_reference_positive_zero": 14.134725141734695,
+      "last_reference_positive_zero": 72.06921583463875,
       "S_k_exact_vs_zeros90_rel_diff": {
         "1": 0.2785288605959271,
         "2": 0.00572937834525449,
@@ -4617,9 +4619,9 @@
       ],
       "max_err_first_3_zeros": 0.0,
       "certified_radius_W_tau_4.5": 57.67370835360204,
-      "num_zeros_certified_simple_in_window": 44,
-      "first_certified_pos_zero": 8.039737155681472,
-      "last_certified_pos_zero": 57.58483457831863,
+      "num_reference_scan_zeros_in_estimated_window": 44,
+      "first_reference_positive_zero": 8.039737155681472,
+      "last_reference_positive_zero": 57.58483457831863,
       "S_k_exact_vs_zeros90_rel_diff": {
         "1": 0.1477687963708415,
         "2": 0.0008494450704137919,
@@ -4639,9 +4641,9 @@
       ],
       "max_err_first_3_zeros": 0.0,
       "certified_radius_W_tau_4.5": 55.33671368248789,
-      "num_zeros_certified_simple_in_window": 46,
-      "first_certified_pos_zero": 6.020948904697597,
-      "last_certified_pos_zero": 55.27136996261002,
+      "num_reference_scan_zeros_in_estimated_window": 46,
+      "first_reference_positive_zero": 6.020948904697597,
+      "last_reference_positive_zero": 55.27136996261002,
       "S_k_exact_vs_zeros90_rel_diff": {
         "1": 0.11410105413604708,
         "2": 0.000340198607303651,
@@ -4661,9 +4663,9 @@
       ],
       "max_err_first_3_zeros": 1.7763568394002505e-15,
       "certified_radius_W_tau_4.5": 46.6568989232688,
-      "num_zeros_certified_simple_in_window": 40,
-      "first_certified_pos_zero": 6.1835781954508535,
-      "last_certified_pos_zero": 46.59203149183371,
+      "num_reference_scan_zeros_in_estimated_window": 40,
+      "first_reference_positive_zero": 6.1835781954508535,
+      "last_reference_positive_zero": 46.59203149183371,
       "S_k_exact_vs_zeros90_rel_diff": {
         "1": 0.09121033754340988,
         "2": 0.0001440582918643413,
@@ -4685,9 +4687,9 @@
       ],
       "max_err_first_3_zeros": 1.7763568394002505e-15,
       "certified_radius_W_tau_4.5": 42.505593714928054,
-      "num_zeros_certified_simple_in_window": 38,
-      "first_certified_pos_zero": 4.356401624736286,
-      "last_certified_pos_zero": 40.47595747600053,
+      "num_reference_scan_zeros_in_estimated_window": 38,
+      "first_reference_positive_zero": 4.356401624736286,
+      "last_reference_positive_zero": 40.47595747600053,
       "S_k_exact_vs_zeros90_rel_diff": {
         "1": 0.09078121435763868,
         "2": 0.00017233609450011196,

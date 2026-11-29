@@ -1,4 +1,6 @@
 {
+  "archived_snapshot": {"source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf", "source_sha256": "c4e635e5360fb6ad6d657fe044d0a1619eceaca619bdea7c725c620fb1181ce0", "status": "Historical numerical values annotated during static review. This snapshot was not regenerated."},
+  "numerical_scope": "Finite-window Fejer and Hann peak and mass estimates. Integer atomic masses in the graded construction are infinite-window limits.",
   "module": "04_multiplicity_obstruction_and_fock_lift",
   "elapsed_seconds": 89.059,
   "prime_only_phase": {

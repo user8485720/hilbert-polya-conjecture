@@ -6,12 +6,12 @@ Trace-Power Simplicity Tests for Primitive Dirichlet L-Functions
 Strictly obeys 00_shared_spec/CONVENTIONS.md and anti-circularity rules:
   - All operator Gram matrices G_{tau}, compressed inverse matrices M_{tau},
     eigenvalues, trace powers Tr(B_{chi,tau}^{2k}), Taylor moments S_k(chi; z0),
-    simplicity defects D_{tau,k}(chi), and certified simple windows [-W, W]
+    simplicity defects D_{tau,k}(chi), and estimated simplicity thresholds W
     are constructed PURELY from finite prime powers p^r <= exp(2*tau),
     character values chi(p^r), Gamma'/Gamma, and (for S_k and the complex
     rank-1 boundary entry M_{00}) the Taylor jet of log xi_chi at z_0.
   - ZERO calls to find_l_zeros, mp.zetazero, or reference_zeros_for_validation_only.json
-    occur prior to final matrix diagonalization and certification!
+    occur prior to final matrix diagonalization and threshold estimation.
     Reference zeros are loaded ONLY in the final post-hoc validation step.
 
 Mathematical summary:
@@ -490,7 +490,7 @@ def solve_compressed_operator(
         lam_sub = mp.eigsy(B_sub, eigvals_only=True)
         lam_sub_sorted = sorted([mp.mpf(x) for x in lam_sub], key=lambda v: abs(v), reverse=True)
 
-        # Trace powers, defects D_{tau,k}, and certified simplicity windows
+        # Trace powers, defects D_{tau,k}, and estimated simplicity thresholds
         sym_factor = 2 if (spec.is_real and z0 == 0) else 1
         trace_powers_full: Dict[str, float] = {}
         trace_powers_prime_only: Dict[str, float] = {}
@@ -562,7 +562,7 @@ def solve_compressed_operator(
             "certified_simple_window": [z0_val - W_best, z0_val + W_best],
             "certified_radius_W": W_best,
             "certified_radius_W_prime_only": W_best_prime_only,
-            "S_chi_certified_on_window": 1,
+            "S_chi_certified_on_window": None,
         }
 
 
@@ -611,15 +611,15 @@ def taylor_vs_prime_diagnostic(
 
 
 # ---------------------------------------------------------------------------
-# POST-HOC VALIDATION ONLY (called AFTER all certificates are complete!)
+# POST-HOC VALIDATION ONLY (called after all floating-point matrices have been computed)
 # ---------------------------------------------------------------------------
 
 def validate_against_reference_zeros(results: Dict[str, object]) -> Dict[str, object]:
     """
     STRICTLY POST-HOC VALIDATION ONLY:
     Load reference_zeros_for_validation_only.json (and find_l_zeros up to |gamma|<=120
-    to check all zeros inside certified windows) AFTER all operator runs and
-    simplicity certificates have already been finalized.
+    to check all zeros inside estimated windows) AFTER all operator runs and
+    threshold estimates have already been finalized.
     """
     ref_path = SHARED_DIR / "reference_zeros_for_validation_only.json"
     ref_data = json.loads(ref_path.read_text())
@@ -645,6 +645,8 @@ def validate_against_reference_zeros(results: Dict[str, object]) -> Dict[str, ob
         zeros_scan = conv.find_l_zeros(spec, -scan_bound, scan_bound, step=0.12, dps=20)
         zeros_in_W = [float(z) for z in zeros_scan if abs(float(z)) <= W_cert]
 
+        positive_in_window = [z for z in zeros_in_W if z > 0]
+
         # Post-hoc check of S_1, S_2, S_3 against scanned zeros
         S_from_zeros = {
             str(k): float(sum(z ** (-2 * k) for z in zeros_scan))
@@ -655,11 +657,11 @@ def validate_against_reference_zeros(results: Dict[str, object]) -> Dict[str, ob
         char_val: Dict[str, object] = {
             "tau_4.5_first_3_pos_zero_errors": pos_errs,
             "tau_4.5_first_3_neg_zero_errors": neg_errs,
-            "max_err_first_3_zeros": max(pos_errs + neg_errs),
+            "max_err_first_3_zeros": max(pos_errs + neg_errs, default=None),
             "certified_radius_W_tau_4.5": W_cert,
-            "num_zeros_certified_simple_in_window": len(zeros_in_W),
-            "first_certified_pos_zero": min([z for z in zeros_in_W if z > 0]),
-            "last_certified_pos_zero": max([z for z in zeros_in_W if z > 0]),
+            "num_reference_scan_zeros_in_estimated_window": len(zeros_in_W),
+            "first_reference_positive_zero": min(positive_in_window, default=None),
+            "last_reference_positive_zero": max(positive_in_window, default=None),
             "S_k_exact_vs_zeros90_rel_diff": {
                 str(k): abs(S_exact[str(k)] - S_from_zeros[str(k)]) / S_exact[str(k)]
                 for k in (1, 2, 3)
@@ -707,7 +709,7 @@ def main() -> None:
     # 2. Precompute tau-geometries and assemble + solve compressed operators
     results: Dict[str, object] = {
         "module": "07_suzuki_compressions_simplicity",
-        "anti_circularity": "All operators and simplicity certificates computed strictly from primes p^r <= exp(2*tau), Gamma'/Gamma, and local Taylor jet at z_0 without zero input.",
+        "anti_circularity": "Matrices and floating-point threshold estimates computed strictly from primes p^r <= exp(2*tau), Gamma'/Gamma, and local Taylor jet at z_0 without zero input.",
         "taus": taus,
         "k_values": [1, 2, 3],
         "characters": {},
@@ -747,7 +749,7 @@ def main() -> None:
             print(
                 f"  {name:7s} tau={tau_val}: t={res['elapsed_sec']}s | "
                 f"Tr(B^6)={res['trace_powers_B_2k']['3']:.10e} vs S3={res['S_k_arithmetic_moments']['3']:.10e} | "
-                f"D_3={res['defects_D_tau_k']['3']:.4e} | W_cert={res['certified_radius_W']:.3f} (S_chi=1)",
+                f"D_3={res['defects_D_tau_k']['3']:.4e} | W_est={res['certified_radius_W']:.3f}",
                 flush=True,
             )
 
@@ -773,7 +775,7 @@ def main() -> None:
             char_entry["runs_shifted_z0"][f"tau_{tau_val}"] = res_s
             print(
                 f"  {name:7s} (z0=1.0) tau={tau_val}: t={res_s['elapsed_sec']}s | "
-                f"D_3={res_s['defects_D_tau_k']['3']:.4e} | W_cert={res_s['certified_radius_W']:.3f}",
+                f"D_3={res_s['defects_D_tau_k']['3']:.4e} | W_est={res_s['certified_radius_W']:.3f}",
                 flush=True,
             )
 
@@ -791,14 +793,17 @@ def main() -> None:
     results["total_runtime_sec"] = round(time.time() - t_start, 2)
 
     out_json = OUT_DIR / "suzuki_simplicity.json"
+    results["numerical_scope"] = "Floating-point Galerkin, quadrature and Taylor thresholds. Historical certified_radius and certified_simple_window key names denote estimates. These data give no rigorously enclosed radius."
     out_json.write_text(json.dumps(results, indent=2))
     print(f"\nCompleted in {results['total_runtime_sec']}s. Saved {out_json}")
     print("Post-hoc validation summary:")
     for name, v in results["post_hoc_validation"].items():  # type: ignore[union-attr]
+        max_err = v["max_err_first_3_zeros"]
+        err_text = "unavailable" if max_err is None else f"{max_err:.3e}"
         print(
-            f"  {name:7s}: max_err(first 3 zeros)={v['max_err_first_3_zeros']:.3e}, "
-            f"W_cert={v['certified_radius_W_tau_4.5']:.3f}, "
-            f"zeros_certified_simple={v['num_zeros_certified_simple_in_window']}"
+            f"  {name:7s}: max_err(first 3 zeros)={err_text}, "
+            f"W_est={v['certified_radius_W_tau_4.5']:.3f}, "
+            f"reference_zeros_detected={v['num_reference_scan_zeros_in_estimated_window']}"
         )
 
 

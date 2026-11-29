@@ -1,153 +1,150 @@
 #!/usr/bin/env python3
-"""
-Unified Runner for Zero-Trust 65-Digit Computer-Assisted Interval Certificates (C1-C7)
-======================================================================================
-
-Usage:
-  python3 run_all_certificates.py           # Run C1..C7 in sequence -> certificates_summary.json
-  python3 run_all_certificates.py --part-b  # Run C3..C7 only -> cert_partB.json
-"""
-
+"""Run finite diagnostics in fresh processes. Strict certification remains open."""
 from __future__ import annotations
 
 import argparse
+import fcntl
+import hashlib
 import importlib
+import importlib.metadata
 import json
+import os
+from pathlib import Path
 import subprocess
 import sys
-import time
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+import tempfile
+import uuid
+from datetime import datetime, timezone
 
-OUT_DIR = Path(__file__).resolve().parent
-if str(OUT_DIR) not in sys.path:
-    sys.path.insert(0, str(OUT_DIR))
+HERE = Path(__file__).resolve().parent
+MODULES = {
+    "C1": ("cert_01_weil_cholesky", "certify_weil_cholesky", "cert_01_weil_cholesky", ("results", "summary")),
+    "C2": ("cert_02_hermite_biehler", "certify_hermite_biehler", "cert_02_hermite_biehler", ("results", "summary")),
+    "C3": ("cert_03_suzuki_simplicity", "run_certificate_c3", "C3_suzuki_simplicity", ("screw_function", "trace_power_simplicity")),
+    "C4": ("cert_04_prime_operator_spectra", "run_certificate_c4", "C4_prime_operator_spectra", ("matrix_checks", "spectral_enclosures")),
+    "C5": ("cert_05_landau_theta_barrier", "run_certificate_c5", "C5_landau_theta_barrier", ("theta_gram_chain", "landau_barriers")),
+    "C6": ("cert_06_krein_ghost_elimination", "run_certificate_c6", "C6_krein_ghost_elimination", ("krein_spaces", "lax_phillips_mellin")),
+    "C7": ("cert_07_concrete_l2_dirac_gauge", "run_certificate_c7", "C7_concrete_l2_dirac_gauge", ("symplectic_and_gauge", "witten_susy", "wkb_action")),
+}
+GROUPS = {
+    "cert_partA.json": ("C1", "C2"),
+    "cert_partB.json": ("C3", "C4", "C5", "C6", "C7"),
+    "certificates_summary.json": tuple(MODULES),
+}
 
-CERT_MODULES: List[Tuple[str, str, Optional[str]]] = [
-    ("C1", "cert_01_weil_cholesky", None),
-    ("C2", "cert_02_hermite_biehler", None),
-    ("C3", "cert_03_suzuki_simplicity", "run_certificate_c3"),
-    ("C4", "cert_04_prime_operator_spectra", "run_certificate_c4"),
-    ("C5", "cert_05_landau_theta_barrier", "run_certificate_c5"),
-    ("C6", "cert_06_krein_ghost_elimination", "run_certificate_c6"),
-    ("C7", "cert_07_concrete_l2_dirac_gauge", "run_certificate_c7"),
-]
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
 
 
-def _invoke_certificate(cid: str, mod_name: str, preferred_fn: Optional[str]) -> Dict[str, Any]:
-    """Execute one certificate module cleanly and return its structured dictionary."""
-    t_start = time.time()
-    mod = importlib.import_module(mod_name)
-    candidates = [c for c in (
-        preferred_fn,
-        f"run_certificate_{cid.lower()}",
-        f"run_cert_{cid.lower()}",
-        f"run_{cid.lower()}",
-        "run_certificate",
-        "certify",
-        "run",
-    ) if c]
-    for fn_name in candidates:
-        fn = getattr(mod, fn_name, None)
-        if callable(fn):
-            try:
-                res = fn()
-            except TypeError:
+def validate(cid, value):
+    _, _, name, sections = MODULES[cid]
+    if not isinstance(value, dict) or value.get("certificate") != name:
+        raise ValueError(f"Missing or incorrect result identity for {cid}")
+    if type(value.get("checks_passed")) is not bool:
+        raise ValueError(f"Missing boolean checks_passed for {cid}")
+    for section in sections:
+        if not isinstance(value.get(section), (list, dict)) or not value[section]:
+            raise ValueError(f"Missing diagnostic section {cid}.{section}")
+    if cid in ("C1", "C2") and len(value["results"]) != 5:
+        raise ValueError(f"Expected five character cases for {cid}")
+    return value
+
+
+def worker(cid, destination):
+    if sys.flags.optimize:
+        raise RuntimeError("Numerical checks require Python assertions")
+    module, fn, _, _ = MODULES[cid]
+    value = validate(cid, getattr(importlib.import_module(module), fn)())
+    with destination.open("x", encoding="utf-8") as out:
+        json.dump(value, out, allow_nan=False)
+
+
+def write_manifest(path, data):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8") as out:
+        tmp = Path(out.name)
+        try:
+            json.dump(data, out, indent=2, allow_nan=False)
+            out.write("\n")
+        except BaseException:
+            tmp.unlink(missing_ok=True)
+            raise
+    os.replace(tmp, path)
+
+
+def run(args):
+    selected = GROUPS["cert_partA.json"] if args.part_a else GROUPS["cert_partB.json"] if args.part_b else tuple(MODULES)
+    run_id = str(uuid.uuid4())
+    started = utc_now()
+    sources = [*HERE.glob("*.py"), HERE.parent / "00_shared_spec" / "conventions.py"]
+    digests = {os.path.relpath(p, HERE): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(sources)}
+    versions = {"python": sys.version}
+    for pkg in ("mpmath", "numpy", "scipy", "sympy"):
+        try:
+            versions[pkg] = importlib.metadata.version(pkg)
+        except importlib.metadata.PackageNotFoundError:
+            versions[pkg] = None
+    records = {}
+
+    def publish(final=False):
+        for filename, members in GROUPS.items():
+            if not set(members).issubset(selected):
                 continue
-            if isinstance(res, dict):
-                res.setdefault("elapsed_seconds", round(time.time() - t_start, 3))
-                return res
+            entries = {cid: records[cid] for cid in members if cid in records}
+            complete = len(entries) == len(members)
+            status = "in_progress"
+            passed = None
+            if final:
+                status = "error" if not complete or any(e["status"] == "error" for e in entries.values()) else "completed"
+                passed = complete and all(e["status"] == "passed" for e in entries.values())
+            data = {
+                "schema_version": 2, "certification_status": "not_established", "all_passed": False,
+                "run_status": status, "diagnostics_passed": passed, "run_id": run_id,
+                "started_at_utc": started, "finished_at_utc": utc_now() if final else None,
+                "expected_certificates": list(members), "certificates": entries,
+                "source_sha256": digests, "runtime_versions": versions,
+                "historical_record": f"historical/{filename}",
+            }
+            write_manifest(HERE / filename, data)
 
-    # Subprocess fallback (e.g. script entrypoint populating cert_partA.json)
-    script_path = OUT_DIR / f"{mod_name}.py"
-    proc = subprocess.run([sys.executable, str(script_path)], check=True, cwd=str(OUT_DIR))
-    part_a_path = OUT_DIR / "cert_partA.json"
-    if cid in ("C1", "C2") and part_a_path.exists():
-        part_a = json.loads(part_a_path.read_text(encoding="utf-8"))
-        for key in (cid, cid.lower(), mod_name):
-            if key in part_a and isinstance(part_a[key], dict):
-                return part_a[key]
-        if "certificates" in part_a and isinstance(part_a["certificates"], dict):
-            for k, v in part_a["certificates"].items():
-                if cid.lower() in k.lower() or mod_name in k.lower():
-                    return v
-    return {
-        "certificate": mod_name,
-        "returncode": proc.returncode,
-        "all_passed": proc.returncode == 0,
-        "elapsed_seconds": round(time.time() - t_start, 3),
-    }
+    publish()
+    with tempfile.TemporaryDirectory(prefix="finite-diagnostics-") as scratch:
+        for cid in selected:
+            output = Path(scratch) / cid
+            try:
+                if sys.flags.optimize:
+                    raise RuntimeError("Numerical checks require Python assertions")
+                subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker", cid, str(output)], check=True)
+                result = validate(cid, json.loads(output.read_text(encoding="utf-8")))
+                records[cid] = {"status": "passed" if result["checks_passed"] else "failed", "diagnostic": result}
+            except Exception as exc:
+                records[cid] = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
+            publish()
+    publish(final=True)
+    if not all(records[cid]["status"] == "passed" for cid in selected):
+        print("At least one finite diagnostic failed or stopped.", file=sys.stderr)
+        return 1
+    print("All requested finite diagnostics passed. The theorem-level certification remains open.")
+    return 0 if args.diagnostics_only else 2
 
 
-def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Run 65-digit interval-arithmetic certificates.")
-    parser.add_argument(
-        "--part-b",
-        action="store_true",
-        help="Run Part B certificates (C3..C7) only and write cert_partB.json.",
-    )
-    args = parser.parse_args(argv)
-
-    t0 = time.time()
-    targets = [t for t in CERT_MODULES if t[0] in ("C3", "C4", "C5", "C6", "C7")] if args.part_b else list(CERT_MODULES)
-    results: Dict[str, Dict[str, Any]] = {}
-    all_passed = True
-
-    print("=" * 72)
-    print(
-        "Running Part B Certificates (C3..C7)"
-        if args.part_b
-        else "Running Full Zero-Trust Interval Certificate Suite (C1..C7)"
-    )
-    print("=" * 72)
-
-    for cid, mod_name, preferred_fn in targets:
-        res = _invoke_certificate(cid, mod_name, preferred_fn)
-        passed = bool(res.get("all_passed", False))
-        if not passed:
-            all_passed = False
-        results[cid] = res
-        print(f"[{cid}] all_passed={passed}, elapsed={res.get('elapsed_seconds', '?')}s")
-
-    total_elapsed = round(time.time() - t0, 3)
-
-    if args.part_b:
-        payload = {
-            "suite": "hilbert_polya_alpoge_grh_certificates_partB",
-            "iv_dps": 65,
-            "guaranteed_decimal_digits": 50,
-            "all_passed": all_passed,
-            "total_elapsed_seconds": total_elapsed,
-            "certificates": results,
-        }
-        out_path = OUT_DIR / "cert_partB.json"
-        out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-        print(f"\nSaved Part B summary to {out_path} (all_passed={all_passed}, total={total_elapsed}s)")
-    else:
-        part_b_only = {k: v for k, v in results.items() if k in ("C3", "C4", "C5", "C6", "C7")}
-        part_b_payload = {
-            "suite": "hilbert_polya_alpoge_grh_certificates_partB",
-            "iv_dps": 65,
-            "guaranteed_decimal_digits": 50,
-            "all_passed": all(bool(v.get("all_passed", False)) for v in part_b_only.values()),
-            "total_elapsed_seconds": round(sum(float(v.get("elapsed_seconds", 0.0)) for v in part_b_only.values()), 3),
-            "certificates": part_b_only,
-        }
-        (OUT_DIR / "cert_partB.json").write_text(json.dumps(part_b_payload, indent=2) + "\n", encoding="utf-8")
-
-        summary_payload = {
-            "suite": "hilbert_polya_alpoge_grh_certificates_full",
-            "iv_dps": 65,
-            "guaranteed_decimal_digits": 50,
-            "all_passed": all_passed,
-            "total_elapsed_seconds": total_elapsed,
-            "certificates": results,
-        }
-        out_path = OUT_DIR / "certificates_summary.json"
-        out_path.write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8")
-        print(f"\nSaved full summary to {out_path} (all_passed={all_passed}, total={total_elapsed}s)")
-
-    return 0 if all_passed else 1
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--part-a", action="store_true")
+    scope.add_argument("--part-b", action="store_true")
+    parser.add_argument("--diagnostics-only", action="store_true", help="Return success for the selected finite checks")
+    parser.add_argument("--worker", nargs=2, metavar=("ID", "PATH"), help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.worker:
+        worker(args.worker[0], Path(args.worker[1]))
+        return 0
+    with (HERE / ".run.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.exit(1, "A diagnostic run already holds the output lock.\n")
+        return run(args)
 
 
 if __name__ == "__main__":

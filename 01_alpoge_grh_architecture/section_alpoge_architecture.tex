@@ -1,57 +1,78 @@
-\section{Architecture of Alp\"oge's GRH Proof and the $\Gamma$-Localized Landau Bridge}\label{sec:alpoge-architecture}
+\section{The one-sided arithmetic estimate and Landau's theorem}\label{sec:alpoge-architecture}
 
-In November~2026, Levent Alp\"oge released a machine-verified Lean~4 formalization settling the Riemann Hypothesis ($\mathrm{RH}$) and the Generalized Riemann Hypothesis ($\mathrm{GRH}$) for all primitive Dirichlet $L$-functions $L(s,\chi)$. Rather than constructing a spectral operator directly, Alp\"oge's proof establishes a quantitative square-root bound---designated \emph{Inequality~(M)} (\texttt{star\_inequality})---on Riesz-smoothed prime-power ramp sums across expanding windows $[Y, Y^{3/2}]$, and then deduces zero-freeness in the half-plane $\re(s) > \frac{1}{2}$ via a $\Gamma$-localized Landau derivative argument. The present section unpacks the arithmetic-geometric engine underlying Inequality~(M), establishes the Bost--Arakelov slope and Eisenstein $\Sha$ balance theorem, and proves a fully quantitative $\Gamma$-localized Landau Derivative Dichotomy extracting finite exclusion scales $Y_*(\beta_0,\gamma_0;q)$ across conductors $q \in \{1,4,5\}$. In subsequent sections, this unconditional $\mathrm{GRH}$ theorem places every spectral entire function $\xi_\chi(z)$ into the Laguerre--P\'olya class $\mathcal{LP}$, enabling the Hilbert--P\'olya operator realization $\Spec(\mathbf{H}_\chi) = \{\gamma : L(\frac{1}{2}+i\gamma,\chi)=0\}$.
+We use the statement of the Dirichlet GRH result in the supplied Alp\"oge source as an upstream input. The source locations below refer to the bundled compact edition under \texttt{18\_standalone\_hilbert\_polya/src/New/}. They expose precisely which analytic result enters the spectral construction.
 
-% ---------------------------------------------------------------------------
-\subsection{The Stepanov-to-Theta-Lift Structural Dictionary}\label{subsec:m01-dictionary}
-% ---------------------------------------------------------------------------
-
-In positive characteristic, Stepanov's elementary proof of the Weil Riemann Hypothesis for a smooth projective curve $C/\mathbb{F}_q$ of genus $g$ exploits the Frobenius endomorphism and Hasse--Schmidt hyperderivatives to construct an auxiliary polynomial $P \in \mathbb{F}_q[x,y]$ of degree $D \asymp q^{1/2}$ vanishing to high multiplicity $m \asymp \sqrt{q}$ at every $\mathbb{F}_q$-rational point $P_0 \in C(\mathbb{F}_q)$ while remaining nonzero on $C$; comparing $m \cdot \#C(\mathbb{F}_q)$ with $\deg(P|_C)$ yields $|{\#C(\mathbb{F}_q) - (q+1)}| \le 2g\sqrt{q}$. Over $\operatorname{Spec}\Z$, neither a global Frobenius endomorphism nor polynomial degree bounds exist. Alp\"oge's key breakthrough replaces Stepanov's single high-multiplicity auxiliary polynomial with an iterated automorphic chain of $m \asymp \sqrt{X}$ unitary theta lifts over auxiliary abelian $\mathrm{CM}$ extensions $E/K$:
-\begin{equation}\label{eq:m01-theta-chain}
-\mathcal{U}(X_0) \longrightarrow \mathcal{U}(X_1) \longrightarrow \cdots \longrightarrow \mathcal{U}(X_m), \qquad m = \lfloor c_m \sqrt{X} \rfloor.
-\end{equation}
-Here $K$ is a totally real number field, $E/K$ is a totally imaginary quadratic extension tailored to the Dirichlet character $\chi \bmod q$, and each stage $(X_j, h_j)$ is a hermitian $\mathcal{O}_E$-lattice supporting automorphic forms on the totally definite unitary group $\mathrm{U}(X_j)$, coupled via Rallis inner product formulas and Bessel-period seesaw identities. Table~\ref{tab:m01-stepanov-dictionary} summarizes the exact structural correspondence verified symbolically and numerically in \texttt{alpoge\_landau\_bridge.py}.
-
-\begin{table}[htbp]
-\centering
-\caption{Structural dictionary between Stepanov's $\mathbb{F}_q(C)$ multiplicity method and Alp\"oge's characteristic-zero automorphic $\mathrm{GRH}$ engine.}\label{tab:m01-stepanov-dictionary}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{2.9cm}p{4.0cm}p{4.5cm}@{}}
-\toprule
-\textbf{Architectural Role} & \textbf{Stepanov Method in $\mathbb{F}_q(C)$} & \textbf{Alp\"oge Engine over $\operatorname{Spec}\Z$} \\
-\midrule
-Ambient carrier & Function field $\mathbb{F}_q(C)$ of genus $g$ & Auxiliary abelian $\mathrm{CM}$ extensions $E/K$ and unitary groups $\mathrm{U}(X_j)$ \\
-Multiplicity $m$ & Hasse hyperderivative vanishing order $m \asymp \sqrt{q}$ & Iterated theta-lift chain $\mathcal{U}(X_0)\to\dots\to\mathcal{U}(X_m)$, $m \asymp \sqrt{X}$ \\
-Local divisibility gain & $(x^q - x)^m \mid P|_C$ at Frobenius points & Height-$2$ Lubin--Tate $\ell$-adic gains at inert vs.\ height-$1$ at split primes \\
-Global complexity ceiling & B\'ezout degree bound $\deg(P|_C) \ll D$ & Bost--Arakelov slope inequality (Lemma~M3) for $\mathcal{O}_K$-hermitian lattices \\
-Denominator control & Characteristic-$p$ linear algebra over $\mathbb{F}_q$ & Eisenstein congruences giving $\#\Sha(E,M(n)) \ll (q|d_E|X)^{\kappa_{\Sha}}$ \\
-Output cancellation & $|{\#C(\mathbb{F}_q)-(q+1)}| \le 2g\sqrt{q}$ & Inequality~(M) on $[Y, Y^{3/2}]$: $|E_k(x,\chi)| \le C_\chi x^{1/2}(\log x)^A$ \\
-Zero exclusion & Frobenius modulus $|\alpha| = q^{1/2}$ & $\Gamma$-localized Landau dichotomy on Mellin kernel $\mathcal{K}_{k,Y}(\rho_0)$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The arithmetic replacement for Stepanov's hyperderivative vanishing order arises from the dichotomy between split and inert primes in the $\mathrm{CM}$ extension $E/K$.
-
-\begin{proposition}[Supersingular Height-$2$ Lubin--Tate Local Valuation Gains]\label{prop:m01-lubin-tate}
-Let $E/K$ be an auxiliary imaginary quadratic $\mathrm{CM}$ extension and let $\mathfrak{p} \mid p$ be an unramified finite prime of $\mathcal{O}_K$ with residue cardinality $q_{\mathfrak{p}} = N_{K/\Q}(\mathfrak{p})$. Let $\mathcal{F}_{\mathfrak{p}}$ denote the formal completion of the $\mathrm{CM}$ factor along the theta-lift correspondence $\mathcal{U}(X_j) \to \mathcal{U}(X_{j+1})$:
-\begin{enumerate}
-\item If $\mathfrak{p}$ \emph{splits} in $E/K$, then $\mathcal{F}_{\mathfrak{p}} \simeq \widehat{\mathbb{G}}_m$ has formal group height $h = 1$ (ordinary reduction), with endomorphism $[p]_{\mathcal{F}_{\mathfrak{p}}}(T) \equiv u_{\mathrm{sp}} T^{q_{\mathfrak{p}}} \pmod{\mathfrak{p}}$, Newton polygon break slope $(q_{\mathfrak{p}} - 1)^{-1}$, and baseline supersingular valuation gain $\Delta v_{\mathfrak{p}}^{\mathrm{ss}} = 0$.
-\item If $\mathfrak{p}$ is \emph{inert} in $E/K$, then $\mathcal{F}_{\mathfrak{p}}$ is a supersingular Lubin--Tate formal group of height $h = 2$ over $\mathcal{O}_{E_{\mathfrak{p}}}$, with $[\pi_{\mathfrak{p}}]_{\mathcal{F}_{\mathfrak{p}}}(T) = \pi_{\mathfrak{p}} T + \cdots + u_{\mathrm{in}} T^{q_{\mathfrak{p}}^2} + \cdots$, Newton polygon break slope $(q_{\mathfrak{p}}^2 - 1)^{-1}$, and special-endomorphism intersection multiplicity enforcing a strict local $\mathfrak{p}$-adic divisibility gain $\Delta v_{\mathfrak{p}}^{\mathrm{ss}} \ge 1$ per inert lift step. Across $m \asymp \sqrt{X}$ iterated lifts, the cumulative non-archimedean torsion index accumulates at rate $\Omega(m \log p)$.
-\end{enumerate}
+\begin{proposition}[The arithmetic budget]\label{thm:m01-ineq-m}
+For the auxiliary data $D$ specified in that edition, \texttt{Main.lean}, declaration \texttt{star\_inequality}, gives
+\[
+ D.m\,D.\mathrm{remainder}\ \leq\ (D.\mathrm{logB})^2 D.\mathrm{budget}.
+\]
+The source compares a lower bound for lengths of integral forms with an upper bound for a large family of forms and its lattice index. The auxiliary remainder is related to prime errors at two scales by \texttt{Data.remainder\_eq} in \texttt{Endgame/ShortAndEnough.lean}.
 \end{proposition}
 
-\begin{proof}
-At a split prime $\mathfrak{p}\mathcal{O}_E = \mathfrak{P}\overline{\mathfrak{P}}$, the local unitary group $\mathrm{U}(X_j)(K_{\mathfrak{p}}) \cong \mathrm{GL}_r(K_{\mathfrak{p}})$ acts through the ordinary multiplicative formal group $\widehat{\mathbb{G}}_m$, whose $[q_{\mathfrak{p}}]$-isogeny is $(1+T)^{q_{\mathfrak{p}}} - 1 \equiv T^{q_{\mathfrak{p}}} \pmod{\mathfrak{p}}$ of height $1$ and first Newton slope $(q_{\mathfrak{p}} - 1)^{-1}$; no supersingular special endomorphisms exist, so $\Delta v_{\mathfrak{p}}^{\mathrm{ss}} = 0$. At an inert prime $\mathfrak{p}$, $E_{\mathfrak{p}}/K_{\mathfrak{p}}$ is the unramified quadratic extension of residue degree $2$, so the uniformizer $\pi_{\mathfrak{p}}$ acts on the formal $\mathcal{O}_{E_{\mathfrak{p}}}$-module by a Lubin--Tate series $[\pi_{\mathfrak{p}}]_{\mathcal{F}_{\mathfrak{p}}}(T) \equiv u_{\mathrm{in}} T^{q_{\mathfrak{p}}^2} \pmod{\mathfrak{p}}$ ($u_{\mathrm{in}} \in \mathcal{O}_{E_{\mathfrak{p}}}^\times$), which has height $2$ and Newton polygon segment from $(1, 1)$ to $(q_{\mathfrak{p}}^2, 0)$ of slope $(q_{\mathfrak{p}}^2 - 1)^{-1}$. By the Kudla--Rapoport local intersection formula for special cycles on the integral unitary Shimura datum at an inert place, each step $\mathcal{U}(X_j) \to \mathcal{U}(X_{j+1})$ increases the $\mathfrak{p}$-adic divisibility of the local Bessel/theta-kernel lattice embedding by at least one power of $\pi_{\mathfrak{p}}$ relative to the archimedean normalization, yielding cumulative non-archimedean index $\ge m \log q_{\mathfrak{p}}$ over $m$ steps.
+For the auxiliary prime $d\equiv7\pmod8$, modulus $M$ coprime to $d$, and quadratic character $\chi_d(n)=(n/d)$, the error in \texttt{Endgame/PrimeError.lean} is
+\[
+ R_{d,M}(x)=
+ \sum_{\substack{n\leq x\\ n\equiv1\pmod M}}
+ \Lambda(n)\big(1-\chi_d(n)\big)\left(\frac1n-\frac1x\right)
+ -\frac{\log x}{\varphi(M)}-c_{d,M},
+\]
+where $c_{d,M}=\operatorname{Re}(\texttt{logDerivMean}(d,M,1))$ uses the entire factors in the source. In \texttt{eventually\_primeError\_le\_rpow}, the budget and a choice of the auxiliary scale give, for the admissible parameters and $0<\epsilon<1/100$, the eventual upper bound $R_{d,M}(x)\leq x^{1/2+8\epsilon-1}$. The assertion is one-sided and asymptotic.
+
+\begin{proposition}[Pole exclusion]\label{thm:m01-landau-dichotomy}
+The declaration \texttt{entireL\_ne\_zero\_of\_primeError\_le} in \texttt{Endgame/OneSidedCriterion.lean} turns the family of one-sided bounds in a prescribed prime residue class, at exponent $\beta-1$ with $\beta>1/2$, into nonvanishing of the relevant entire Dirichlet factors for $\operatorname{Re}\rho>\beta$.
+\end{proposition}
+\begin{proof}[Mechanism]
+The polar coefficient of the Laplace transform of $e^vR_{d,M}(e^v)$ at a candidate $\rho$ is
+\[
+ \frac{\sum_{\chi\bmod M}\big(\operatorname{ord}_{\rho}E_\chi-
+ \operatorname{ord}_{\rho}E_{\chi\chi_d}\big)}
+ {\varphi(M)\rho(1-\rho)} .
+\]
+Here $E$ denotes the pole-removed factor used in the source. The twist-selection lemma supplies $d$ with all relevant twisted factors nonzero in the prescribed region. The one-sided majorant permits Landau's theorem to be applied to an eventually nonnegative function. The resulting pole constraint contradicts the proposed zero. The functional equation supplies the left half of the critical strip.
 \end{proof}
 
-% ---------------------------------------------------------------------------
-\subsection{Riesz-$k$ Prime-Power Sums and Inequality (M)}\label{subsec:m01-ineq-m}
-% ---------------------------------------------------------------------------
+The accompanying Riesz-sum script studies finite prime sums and an artificial single-zero perturbation against a chosen envelope $\sqrt q(1+\log q)\sqrt{x}\log^2x$. Its reported crossing scales are values of that model. The upstream theorem supplies neither this two-sided envelope for individual characters nor a finite exclusion height from these samples.
 
-Following the conventions of \texttt{00\_shared\_spec/CONVENTIONS.md}, let $\chi \bmod q$ be a primitive Dirichlet character of conductor $q \ge 1$ and parity $\mathfrak{a}_\chi \in \{0,1\}$ given by $\chi(-1) = (-1)^{\mathfrak{a}_\chi}$.
+\subsection{A lattice calculation and a conditional growth estimate}
+Let $K$ be a number field. For a Hermitian lattice $\overline{\mathcal E}$ of rank $r$, choose a $K$-basis $e_i$ in $\mathcal E$ and use unnormalized Arakelov degree
+\begin{equation}\label{eq:m01-arakelov-deg}
+\begin{aligned}
+\widehat{\deg}(\overline{\mathcal{E}}) &:= \log \#\!\left(\mathcal{E} \Big/ \bigoplus_{i=1}^r \mathcal{O}_K e_i\right) - \frac{1}{2} \sum_{\sigma : K \hookrightarrow \C} \log \det\!\big(\langle e_i, e_j\rangle_\sigma\big), \\
+\widehat{\mu}(\overline{\mathcal{E}}) &:= \frac{\widehat{\deg}(\overline{\mathcal{E}})}{\operatorname{rk}(\mathcal{E})},
+\end{aligned}
+\end{equation}
+and Harder--Narasimhan extrema $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) = \sup_{0 \ne \mathcal{S} \subset \mathcal{E}} \widehat{\mu}(\overline{\mathcal{S}})$ and $\widehat{\mu}_{\min}(\overline{\mathcal{E}}) = \inf_{\mathcal{E} \twoheadrightarrow \mathcal{Q} \ne 0} \widehat{\mu}(\overline{\mathcal{Q}})$.
 
+\begin{lemma}[A determinant inequality for Hermitian lattices]\label{lem:m01-bost-m3}
+Let $\overline{\mathcal{E}}$ and $\overline{\mathcal{F}}$ be hermitian $\mathcal{O}_K$-bundles over $\operatorname{Spec}\mathcal{O}_K$.
+\begin{enumerate}
+\item (\emph{Injective form}) If $\varphi : \overline{\mathcal{E}} \hookrightarrow \overline{\mathcal{F}}$ is an injective $\mathcal{O}_K$-linear morphism of rank $r = \operatorname{rk}(\mathcal{E}) \le \operatorname{rk}(\mathcal{F})$ and $\mathcal{G} = (\varphi(\mathcal{E}) \otimes_{\mathcal{O}_K} K) \cap \mathcal{F}$ is the saturation of $\varphi(\mathcal{E})$ in $\mathcal{F}$ with finite torsion quotient $\mathcal{T} = \mathcal{G}/\varphi(\mathcal{E})$, then
+\begin{equation}\label{eq:m01-bost-inj}
+\widehat{\deg}(\overline{\mathcal{E}}) + \log \#\mathcal{T} \le r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\wedge^r \varphi_\sigma\|_{\mathrm{op}}.
+\end{equation}
+\item (\emph{Quotient-induced form}) If $\psi : \overline{\mathcal{E}} \to \overline{\mathcal{Q}}$ is a generically surjective $\mathcal{O}_K$-morphism onto a bundle of rank $q_0 = \operatorname{rk}(\mathcal{Q}) \ge 1$ with finite torsion cokernel $\mathcal{T}_{\mathrm{cok}} = \mathcal{Q}/\psi(\mathcal{E})$, then
+\begin{equation}\label{eq:m01-bost-quot}
+\widehat{\mu}_{\min}(\overline{\mathcal{E}}) + \frac{1}{q_0}\log \#\mathcal{T}_{\mathrm{cok}} \le \widehat{\mu}(\overline{\mathcal{Q}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\psi_\sigma\|_{\mathrm{op}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), passing to exterior powers $\wedge^r\varphi : \wedge^r \overline{\mathcal{E}} \hookrightarrow \wedge^r \overline{\mathcal{G}} \subset \wedge^r \overline{\mathcal{F}}$ reduces to rank $1$. By the definition \eqref{eq:m01-arakelov-deg} of Arakelov degree under finite-index lattice inclusion $\wedge^r \varphi(\mathcal{E}) \subset \wedge^r \mathcal{G}$ of index $\#(\wedge^r\mathcal{G}/\wedge^r\varphi(\mathcal{E})) = \#\mathcal{T}$, we have the exact identity
+\[
+\widehat{\deg}(\overline{\mathcal{E}}) + \log \#\mathcal{T} = \widehat{\deg}(\overline{\mathcal{G}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\wedge^r \varphi_\sigma\|_{\mathrm{op}}.
+\]
+Since $\overline{\mathcal{G}}$ is a saturated subbundle of $\overline{\mathcal{F}}$ of rank $r$, $\widehat{\deg}(\overline{\mathcal{G}}) \le r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}})$, giving \eqref{eq:m01-bost-inj}. For (2), let $\mathcal{K} = \ker(\psi) \subset \mathcal{E}$ (saturated) and $\mathcal{I} = \psi(\mathcal{E}) \subset \mathcal{Q}$, equipped with the quotient hermitian metric $\overline{\mathcal{I}}_{\mathrm{quot}}$ induced from $\overline{\mathcal{E}}/\overline{\mathcal{K}}$. Exact additivity of $\widehat{\deg}$ in the isometric short exact sequence $0 \to \overline{\mathcal{K}} \to \overline{\mathcal{E}} \to \overline{\mathcal{I}}_{\mathrm{quot}} \to 0$ yields $\widehat{\mu}(\overline{\mathcal{I}}_{\mathrm{quot}}) \ge \widehat{\mu}_{\min}(\overline{\mathcal{E}})$. Applying \eqref{eq:m01-bost-inj} to the injection $\overline{\mathcal{I}}_{\mathrm{quot}} \hookrightarrow \overline{\mathcal{Q}}$ (saturated in $\mathcal{Q}$ with torsion quotient $\mathcal{T}_{\mathrm{cok}}$ and $\|\wedge^{q_0}\psi_\sigma\|_{\mathrm{op}} \le \|\psi_\sigma\|_{\mathrm{op}}^{q_0}$) and dividing by $q_0$ establishes \eqref{eq:m01-bost-quot}.
+\end{proof}
+
+\begin{proposition}[Conditional logarithmic penalty]\label{thm:m01-bost-sha}
+If $1\le S(X)\le C X^\kappa$ for $X\ge2$ with $C>0$, then
+$\log S(X)/(\sqrt X\log X)\to0$. Indeed, the quotient lies between zero and $(\log C/\log X+\kappa)/\sqrt X$.
+\end{proposition}
+This is the conditional statement in the companion Lean declaration \texttt{eisenstein\_sha\_asymptotically\_negligible}. Applying it to an arithmetic group requires a separate proof of the polynomial hypothesis.
+
+\subsection{Finite Riesz-sum diagnostic}
 \begin{definition}[Riesz-$k$ Smoothed Chebyshev Ramp Sum and Remainder]\label{def:m01-riesz-sum}
 For integer smoothing order $k \ge 1$ and $x \ge 1$, the Riesz-$k$ weighted prime-power sum is
 \begin{equation}\label{eq:m01-psik}
@@ -74,219 +95,10 @@ where the \emph{Riesz-$k$ Mellin kernel} is
 \end{equation}
 Because $\mathcal{K}_k(1) = \frac{1}{(k+1)!}$ and $-\frac{\zeta'}{\zeta}(s) = \frac{1}{s-1} + O(1)$ near $s=1$, the $s=1$ pole in \eqref{eq:m01-mellin-fk} cancels identically, so $F_k(s,\chi)$ is meromorphic on $\C$ with poles in $\re(s) > 0$ located precisely at the nontrivial zeros $\rho$ of $L(s,\chi)$, each of simple pole residue $-m_\chi(\rho)\,\mathcal{K}_k(\rho)$, where $m_\chi(\rho) = \ord_{s=\rho} L(s,\chi) \ge 1$.
 
-\begin{theorem}[Inequality~(M) / \texttt{star\_inequality} on Expanding Windows]\label{thm:m01-ineq-m}
-Let $\chi \bmod q$ be a primitive Dirichlet character and fix smoothing order $k \ge 1$. There exist explicit structural constants $A \ge 0$ and $C_\chi = C_0\, q^{1/2}(1 + \log q) > 0$ (verified empirically below with $k=2$, $A=2$, $C_0 = 1$) and an effective threshold $Y_0(\chi) \ge 3$ such that across every expanding window $[Y, Y^{3/2}]$ with $Y \ge Y_0(\chi)$,
-\begin{equation}\label{eq:m01-ineq-m}
-\begin{aligned}
-\sup_{x \in [Y,\, Y^{3/2}]} \left|E_k(x, \chi)\right| &\le C_\chi \, x^{1/2} (\log x)^A, \\
-\text{or equivalently} \qquad \left|\widetilde{E}_k(x,\chi)\right| &\le C_\chi (\log x)^A.
-\end{aligned}
-\end{equation}
-\end{theorem}
-
-% ---------------------------------------------------------------------------
-\subsection{Bost--Arakelov Slope and Eisenstein $\Sha$ Balance Theorem}\label{subsec:m01-bost-sha}
-% ---------------------------------------------------------------------------
-
-We formalize the arithmetic-geometric engine that extracts Inequality~(M) from the theta-lift chain \eqref{eq:m01-theta-chain}. Let $\overline{\mathcal{E}} = (\mathcal{E}, \{\|\cdot\|_\sigma\}_{\sigma : K \hookrightarrow \C})$ be a hermitian vector bundle of rank $r = \operatorname{rk}(\mathcal{E}) \ge 1$ over $\operatorname{Spec}\mathcal{O}_K$, with Arakelov degree and slope
-\begin{equation}\label{eq:m01-arakelov-deg}
-\begin{aligned}
-\widehat{\deg}(\overline{\mathcal{E}}) &:= \log \#\!\left(\mathcal{E} \Big/ \bigoplus_{i=1}^r \mathcal{O}_K e_i\right) - \frac{1}{2} \sum_{\sigma : K \hookrightarrow \C} \log \det\!\big(\langle e_i, e_j\rangle_\sigma\big), \\
-\widehat{\mu}(\overline{\mathcal{E}}) &:= \frac{\widehat{\deg}(\overline{\mathcal{E}})}{\operatorname{rk}(\mathcal{E})},
-\end{aligned}
-\end{equation}
-and Harder--Narasimhan extrema $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) = \sup_{0 \ne \mathcal{S} \subset \mathcal{E}} \widehat{\mu}(\overline{\mathcal{S}})$ and $\widehat{\mu}_{\min}(\overline{\mathcal{E}}) = \inf_{\mathcal{E} \twoheadrightarrow \mathcal{Q} \ne 0} \widehat{\mu}(\overline{\mathcal{Q}})$.
-
-\begin{lemma}[Bost--Arakelov Slope Inequality --- Lemma~M3]\label{lem:m01-bost-m3}
-Let $\overline{\mathcal{E}}$ and $\overline{\mathcal{F}}$ be hermitian $\mathcal{O}_K$-bundles over $\operatorname{Spec}\mathcal{O}_K$.
-\begin{enumerate}
-\item (\emph{Injective form}) If $\varphi : \overline{\mathcal{E}} \hookrightarrow \overline{\mathcal{F}}$ is an injective $\mathcal{O}_K$-linear morphism of rank $r = \operatorname{rk}(\mathcal{E}) \le \operatorname{rk}(\mathcal{F})$ and $\mathcal{G} = (\varphi(\mathcal{E}) \otimes_{\mathcal{O}_K} K) \cap \mathcal{F}$ is the saturation of $\varphi(\mathcal{E})$ in $\mathcal{F}$ with finite torsion quotient $\mathcal{T} = \mathcal{G}/\varphi(\mathcal{E})$, then
-\begin{equation}\label{eq:m01-bost-inj}
-\widehat{\deg}(\overline{\mathcal{E}}) + \log \#\mathcal{T} \le r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\wedge^r \varphi_\sigma\|_{\mathrm{op}}.
-\end{equation}
-\item (\emph{Quotient-induced form}) If $\psi : \overline{\mathcal{E}} \to \overline{\mathcal{Q}}$ is a generically surjective $\mathcal{O}_K$-morphism onto a bundle of rank $q_0 = \operatorname{rk}(\mathcal{Q}) \ge 1$ with finite torsion cokernel $\mathcal{T}_{\mathrm{cok}} = \mathcal{Q}/\psi(\mathcal{E})$, then
-\begin{equation}\label{eq:m01-bost-quot}
-\widehat{\mu}_{\min}(\overline{\mathcal{E}}) + \frac{1}{q_0}\log \#\mathcal{T}_{\mathrm{cok}} \le \widehat{\mu}(\overline{\mathcal{Q}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\psi_\sigma\|_{\mathrm{op}}.
-\end{equation}
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-For (1), passing to exterior powers $\wedge^r\varphi : \wedge^r \overline{\mathcal{E}} \hookrightarrow \wedge^r \overline{\mathcal{G}} \subset \wedge^r \overline{\mathcal{F}}$ reduces to rank $1$. By the definition \eqref{eq:m01-arakelov-deg} of Arakelov degree under finite-index lattice inclusion $\wedge^r \varphi(\mathcal{E}) \subset \wedge^r \mathcal{G}$ of index $\#(\wedge^r\mathcal{G}/\wedge^r\varphi(\mathcal{E})) = \#\mathcal{T}$, we have the exact identity
-\[
-\widehat{\deg}(\overline{\mathcal{E}}) + \log \#\mathcal{T} = \widehat{\deg}(\overline{\mathcal{G}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\wedge^r \varphi_\sigma\|_{\mathrm{op}}.
-\]
-Since $\overline{\mathcal{G}}$ is a saturated subbundle of $\overline{\mathcal{F}}$ of rank $r$, $\widehat{\deg}(\overline{\mathcal{G}}) \le r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}})$, giving \eqref{eq:m01-bost-inj}. For (2), let $\mathcal{K} = \ker(\psi) \subset \mathcal{E}$ (saturated) and $\mathcal{I} = \psi(\mathcal{E}) \subset \mathcal{Q}$, equipped with the quotient hermitian metric $\overline{\mathcal{I}}_{\mathrm{quot}}$ induced from $\overline{\mathcal{E}}/\overline{\mathcal{K}}$. Exact additivity of $\widehat{\deg}$ in the isometric short exact sequence $0 \to \overline{\mathcal{K}} \to \overline{\mathcal{E}} \to \overline{\mathcal{I}}_{\mathrm{quot}} \to 0$ yields $\widehat{\mu}(\overline{\mathcal{I}}_{\mathrm{quot}}) \ge \widehat{\mu}_{\min}(\overline{\mathcal{E}})$. Applying \eqref{eq:m01-bost-inj} to the injection $\overline{\mathcal{I}}_{\mathrm{quot}} \hookrightarrow \overline{\mathcal{Q}}$ (saturated in $\mathcal{Q}$ with torsion quotient $\mathcal{T}_{\mathrm{cok}}$ and $\|\wedge^{q_0}\psi_\sigma\|_{\mathrm{op}} \le \|\psi_\sigma\|_{\mathrm{op}}^{q_0}$) and dividing by $q_0$ establishes \eqref{eq:m01-bost-quot}.
-\end{proof}
-
-\begin{theorem}[Bost--Arakelov Slope and Eisenstein $\Sha$ Balance Theorem]\label{thm:m01-bost-sha}
-Suppose the theta-lift chain \eqref{eq:m01-theta-chain} of length $m \asymp \sqrt{X}$ carries a family of hermitian lattice morphisms $\varphi_X : \overline{\mathcal{E}}_X \hookrightarrow \overline{\mathcal{F}}_X$ whose non-archimedean Lubin--Tate torsion $\mathcal{T}_X = \mathcal{G}_X/\varphi_X(\mathcal{E}_X)$ encodes the prime-power ramp discrepancy $E_k(x,\chi)$ across $x \in [Y, Y^{3/2}]$, while the congruence denominators between Siegel--Eisenstein and cuspidal lifts are governed by Tate twists $\Sha(E, M(n))$ satisfying the Eisenstein-congruence polynomial bound
-\begin{equation}\label{eq:m01-sha-poly}
-\#\Sha(E, M(n)) \le C_{\Sha}\left(q \cdot |d_E| \cdot (|n|+2) \cdot X\right)^{\kappa_{\Sha}}
-\end{equation}
-for constants $C_{\Sha}, \kappa_{\Sha} > 0$. Then:
-\begin{enumerate}
-\item The arithmetic denominator penalty in the Bost--Arakelov slope inequality \eqref{eq:m01-bost-inj} contributes at most $\log \#\Sha(E, M(n)) \le \kappa_{\Sha}\log(q|d_E|(|n|+2)X) + \log C_{\Sha} = O(\log(q X))$, which is asymptotically negligible relative to the cumulative archimedean/Lubin--Tate scale $\Theta(m \log X) = \Theta(\sqrt{X}\log X)$.
-\item Consequently, balancing the lower non-archimedean bound $\log\#\mathcal{T}_X$ against the Bost--Arakelov upper bound
-\[
-r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}}_X) + \sum_\sigma \log \|\wedge^r\varphi_{X,\sigma}\|_{\mathrm{op}} + O(\log(q X))
-\]
-preserves the exact critical exponent $Y^{1/2}$, collapsing the Eisenstein $\Sha$ contribution into a polylogarithmic prefactor $(\log Y)^A$ and yielding Inequality~(M) \eqref{eq:m01-ineq-m}.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Taking logarithms in \eqref{eq:m01-sha-poly} yields $\log \#\Sha(E, M(n)) \le \kappa_{\Sha}\log(q |d_E| (|n|+2) X) + \log C_{\Sha}$. In the Bost--Arakelov balance of Lemma~\ref{lem:m01-bost-m3} applied to the $m$-step theta-lift lattice embedding normalized by the Riesz-$k$ kernel and character conductor, the archimedean Rallis inner product and Siegel--Weil covolumes grow linearly in $m \asymp \sqrt{X}$ up to polynomial-in-$(q,X)$ congruence denominators. Because $\log \#\Sha$ is logarithmic in $X$ while $m$ scales as $X^{1/2}$, dividing the slope inequality by the chain multiplicity $m$ compresses the $\Sha$ penalty to $O(X^{-1/2}\log(q X))$ per step, contributing at most a polylogarithmic factor $(\log Y)^A$ and a polynomial conductor prefactor $C_\chi$ on $[Y, Y^{3/2}]$ without perturbing the $Y^{1/2}$ power law. (In \texttt{alpoge\_landau\_bridge.py}, for $\kappa_{\Sha} = 2.5$ and $d_E = -4$, the ratio $\log\#\Sha / (\frac{1}{2}m\log X)$ drops from $0.6505$ at $X = 10^2$ to $5.38 \times 10^{-4}$ at $X = 10^8$, while all Lemma~M3 checks hold with machine-precision equality in rank~$1$ and positive slack in ranks~$2,3$.)
-\end{proof}
-
-% ---------------------------------------------------------------------------
-\subsection{$\Gamma$-Localized Landau Derivative Dichotomy}\label{subsec:m01-landau-dichotomy}
-% ---------------------------------------------------------------------------
-
-We now construct the quantitative bridge from Inequality~(M) on $[Y, Y^{3/2}]$ to strict exclusion of any hypothetical off-line zero $\rho_0 = \beta_0 + i\gamma_0$ with $\beta_0 \in (\frac{1}{2}, 1]$ and $\gamma_0 \ge 0$. Set $u = \log x \in [\log Y, \frac{3}{2}\log Y]$, with log-midpoint $u_c = \frac{5}{4}\log Y$ ($Y_c = Y^{5/4}$) and half-width $L = \frac{1}{4}\log Y$. Define the smooth compactly supported Riesz-bell kernel
-\begin{equation}\label{eq:m01-phi4}
-\phi_4(v) := \frac{315}{256}(1 - v^2)^4 \mathbf{1}_{[-1,1]}(v), \qquad \int_{-1}^1 \phi_4(v)\,\dif v = 1,
-\end{equation}
-whose Laplace--Fourier transform is given analytically by
-\begin{equation}\label{eq:m01-phi4-hat}
-\begin{aligned}
-\widehat{\phi_4}(\xi) &:= \int_{-1}^1 \phi_4(v) e^{i\xi v}\,\dif v = \Gamma\!\left(\frac{11}{2}\right)\left(\frac{2}{\xi}\right)^{9/2} J_{9/2}(\xi), \\
-\widehat{\phi_4}(-i\alpha) &= \Gamma\!\left(\frac{11}{2}\right)\left(\frac{2}{\alpha}\right)^{9/2} I_{9/2}(\alpha) \ge 1 \qquad (\alpha \ge 0).
-\end{aligned}
-\end{equation}
-Five integrations by parts (verified symbolically via SymPy) give the uniform decay bound
-\begin{equation}\label{eq:m01-phi4-ibp}
-\left|\widehat{\phi_4}(\xi)\right| \le \min\!\left(1,\, \frac{M_4}{|\xi|^5}\right), \qquad M_4 = \frac{24435}{8} = 3054.375,
-\end{equation}
-and the exact second log-window moment on $[Y, Y^{3/2}]$ is $\mu_{4,2} := \int_{-1}^1 \phi_4(v)\big(\frac{5}{4} + \frac{v}{4}\big)^2 \dif v = \frac{69}{44} \approx 1.568182$.
-
-\begin{definition}[Windowed Riesz-$k$ Mellin Kernel and Post--Widder Operator]\label{def:m01-kernels}
-For a zero $\rho_0 = \beta_0 + i\gamma_0$, smoothing order $k \ge 1$, and scale $Y > e^2$:
-\begin{enumerate}
-\item The \emph{windowed Riesz-$k$ Mellin amplitude kernel} on $[Y, Y^{3/2}]$ is
-\begin{equation}\label{eq:m01-kky}
-\begin{aligned}
-\mathcal{K}_{k,Y}(\rho_0) &:= \mathcal{K}_k(\rho_0)\, Y^{1/2} Y_c^{\beta_0 - \frac{1}{2}}\,\widehat{\phi_4}\!\left(-i\big(\beta_0 - \tfrac{1}{2}\big)\frac{\log Y}{4}\right) \\
-&= \frac{\Gamma(\rho_0)}{\Gamma(\rho_0 + k + 1)}\, Y^{\frac{1}{2} + \frac{5}{4}\left(\beta_0 - \frac{1}{2}\right)}\,\widehat{\phi_4}\!\left(-i\big(\beta_0 - \tfrac{1}{2}\big)\frac{\log Y}{4}\right),
-\end{aligned}
-\end{equation}
-which equals (up to $-m_\chi(\rho_0)$) the exact $\rho_0$-residue in the localized window probe
-\begin{equation}\label{eq:m01-window-probe}
-\widetilde{\mathcal{L}}_{k,Y}(E_k; \gamma_0) := Y^{1/2}\int_{\log Y}^{\frac{3}{2}\log Y} \frac{E_k(e^u, \chi)}{e^{u/2}}\,\frac{1}{L}\phi_4\!\left(\frac{u - u_c}{L}\right) e^{-i\gamma_0 u}\,\dif u.
-\end{equation}
-\item Complementarily, for $\sigma_0 > 1$ and $N = \lfloor (\sigma_0 - \frac{1}{2})\frac{5}{4}\log Y \rfloor$, the \emph{Post--Widder $\Gamma$-localized Landau $N$-th derivative operator} is
-\begin{equation}\label{eq:m01-post-widder}
-\begin{aligned}
-\mathcal{D}_{k,N}(\sigma_0 + i\gamma_0; \chi) &:= \frac{(-1)^N}{N!}\left(\sigma_0 - \tfrac{1}{2}\right)^{N+1} F_k^{(N)}(\sigma_0 + i\gamma_0, \chi) \\
-&= \int_0^\infty \frac{E_k(e^u,\chi)}{e^{u/2}}\, g_{N, \sigma_0 - 1/2}(u)\, e^{-i\gamma_0 u}\,\dif u,
-\end{aligned}
-\end{equation}
-where $g_{N,\alpha}(u) = \alpha^{N+1}\frac{u^N}{N!}e^{-\alpha u}$ is the $\Gamma(N+1,\alpha)$ probability density, which recovers
-\[
-\lim_{\sigma_0\to\infty} \left(\frac{\sigma_0 - \frac{1}{2}}{\sigma_0 - \beta_0}\right)^{(\sigma_0 - \frac{1}{2})u_c} = Y_c^{\beta_0 - \frac{1}{2}}
-\]
-in the Post--Widder limit.
-\end{enumerate}
-\end{definition}
-
-\begin{theorem}[Quantitative $\Gamma$-Localized Landau Derivative Dichotomy]\label{thm:m01-landau-dichotomy}
-Let $\chi \bmod q$ satisfy Inequality~(M) \eqref{eq:m01-ineq-m} with constants $(k, A, C_\chi)$ across expanding windows $[Y, Y^{3/2}]$, and suppose $L(s, \chi)$ possesses a hypothetical off-line zero $\rho_0 = \beta_0 + i\gamma_0$ with $\beta_0 \in (\frac{1}{2}, 1]$, $\gamma_0 \ge 0$, and multiplicity $m_0 = m_\chi(\rho_0) \ge 1$. Then a strict quantitative dichotomy holds:
-\begin{enumerate}
-\item (\emph{Windowed Isolation Branch}) If no competing off-line zero $\rho' \ne \rho_0$ with $\re(\rho') \ge \beta_0$ cancels $\rho_0$ inside the local band $|\im(\rho') - \gamma_0| \le (\log Y)^{-1/2}$, then the unconditional explicit formula bounds the lower oscillation amplitude on $[Y, Y^{3/2}]$ by
-\begin{equation}\label{eq:m01-lower-bound}
-\left|\widetilde{\mathcal{L}}_{k,Y}(E_k; \gamma_0)\right| \ge m_0\left|\mathcal{K}_{k,Y}(\rho_0)\right| - Y^{1/2}\Sigma_{\mathrm{crit}}(k, q, \gamma_0, Y) - C_k^{\mathrm{triv}}(q,\log Y),
-\end{equation}
-where
-\[
-\Sigma_{\mathrm{crit}}(k, q, \gamma_0, Y) = \sum_{m \in \Z} \big(\log(q(|\gamma_0+m|+4.5))+5\big) \sup_{|t-\gamma_0-m|\le \frac{1}{2}} \left|\mathcal{K}_k\!\left(\tfrac{1}{2}+it\right)\right| \min\!\left(1, \frac{M_4}{(|t-\gamma_0| L)^5}\right)
-\]
-is bounded unconditionally via the Riemann--von Mangoldt unit-strip density, and $C_k^{\mathrm{triv}}(q,\log Y) \le 10 + 4\log(q+1) + 2\log Y$ captures all poles on $\re(s) \le 0$. Meanwhile, Inequality~(M) enforces the strict upper bound
-\begin{equation}\label{eq:m01-upper-bound}
-\left|\widetilde{\mathcal{L}}_{k,Y}(E_k; \gamma_0)\right| \le \mu_{4,2}\, C_\chi\, Y^{1/2} (\log Y)^2 \qquad (A=2).
-\end{equation}
-Hence there exists a unique finite \emph{Landau exclusion threshold scale} $Y_*(\beta_0, \gamma_0; q)$ such that for all $Y > Y_*(\beta_0, \gamma_0; q)$ the lower bound \eqref{eq:m01-lower-bound} strictly exceeds \eqref{eq:m01-upper-bound}, refuting $\rho_0$.
-\item (\emph{$\Gamma$-Derivative / Cluster Non-Cancellation Branch}) Even if a finite cluster of $M \ll \log(q(|\gamma_0|+2))$ off-line zeros lies near $\rho_0$, the Post--Widder $\Gamma(N+1)$-derivative operator $\mathcal{D}_{k,N}(\sigma_0 + i\gamma_0; \chi)$ at $\sigma_0 = 50$ exponentially suppresses the unconditional $O(x)$ regions $x < Y$ and $x > Y^{3/2}$ with Chernoff decay factors $c_{\mathrm{lo}} \le 0.98505 < 1$ and $c_{\mathrm{hi}} \le 0.99446 < 1$ per derivative order, while Cauchy--Hadamard Taylor non-cancellation guarantees $\limsup_{N\to\infty} |F_k^{(N)}(\sigma_0+i\gamma_0,\chi)/N!|^{1/N} \ge (\sigma_0 - \beta_0)^{-1} > (\sigma_0 - \frac{1}{2})^{-1}$, yielding a finite derivative threshold $Y_*^{\mathrm{deriv}}(\beta_0, \gamma_0; q)$ beyond which Inequality~(M) is likewise violated.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Shift the vertical contour $\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty} (-\frac{L'}{L}(s,\chi))\mathcal{K}_k(s)x^s\,\dif s$ ($c > 1$) left to $\re(s) = -\frac{1}{2}$, yielding the unconditional explicit formula
-\[
-E_k(x,\chi) = -\sum_{\rho} m_\chi(\rho)\,\mathcal{K}_k(\rho)\,x^\rho + R_k(x,\chi),
-\]
-with $|R_k(x,\chi)| \le 10 + 4\log(q+1) + 2\log x$. Multiplying $e^{-u/2} E_k(e^u,\chi)$ by $\frac{1}{L}\phi_4(\frac{u-u_c}{L})e^{-i\gamma_0 u}$ and integrating over $[\log Y, \frac{3}{2}\log Y]$ yields
-\[
-\begin{aligned}
-\widetilde{\mathcal{L}}_{k,Y}(E_k; \gamma_0) = {} &-\sum_\rho m_\chi(\rho)\,\mathcal{K}_k(\rho)\,Y^{1/2}Y_c^{\rho - \frac{1}{2} - i\gamma_0}\,\widehat{\phi_4}\!\left(-i\big(\rho - \tfrac{1}{2} - i\gamma_0\big)L\right) \\
-&+ \widetilde{\mathcal{R}}_{k,Y}(\chi;\gamma_0).
-\end{aligned}
-\]
-Isolating the $\rho_0$-term gives $-m_0 \mathcal{K}_{k,Y}(\rho_0)$ by \eqref{eq:m01-kky}. Applying the triangle inequality with the unconditional zero-counting bound $n_\chi(t) \le \log(q(|t|+4.5))+5$ and \eqref{eq:m01-phi4-ibp} yields \eqref{eq:m01-lower-bound}. Conversely, substituting $|E_k(e^u,\chi)| \le C_\chi e^{u/2} u^2$ on $[\log Y, \frac{3}{2}\log Y]$ into \eqref{eq:m01-window-probe} gives
-\[
-\left|\widetilde{\mathcal{L}}_{k,Y}\right| \le C_\chi Y^{1/2} \int_{-1}^1 \phi_4(v)(u_c + Lv)^2\,\dif v = \mu_{4,2}\,C_\chi Y^{1/2}(\log Y)^2.
-\]
-Because $|\mathcal{K}_{k,Y}(\rho_0)| / Y^{1/2} \ge |\mathcal{K}_k(\rho_0)| Y^{\frac{5}{4}(\beta_0 - \frac{1}{2})}$ grows exponentially in $\log Y$ while the upper bound and backgrounds grow only polynomially in $\log Y$, the gap crosses zero at a unique finite $Y_*(\beta_0,\gamma_0;q)$.
-
-For Branch~(2), setting $\alpha = \sigma_0 - \frac{1}{2}$ and $\alpha_1 = \sigma_0 - 1$ at $\sigma_0 = 50$ with $N = \lfloor \frac{5}{4}\alpha \log Y \rfloor$, the unconditional bound $|E_k(x,\chi)| \le 2x$ on $x \notin [Y, Y^{3/2}]$ contributes at most $2(c_{\mathrm{lo}}^{N+1} + c_{\mathrm{hi}}^{N+1})$ to $\mathcal{D}_{k,N}(\sigma_0+i\gamma_0;\chi)$, where $c_{\mathrm{lo}} = \frac{\alpha}{\alpha_1} r_{\mathrm{lo}} e^{1-r_{\mathrm{lo}}} \approx 0.98505 < 1$ ($r_{\mathrm{lo}} = \frac{\alpha_1}{1.25\alpha}$) and $c_{\mathrm{hi}} = \frac{\alpha}{\alpha_1} r_{\mathrm{hi}} e^{1-r_{\mathrm{hi}}} \approx 0.99446 < 1$ ($r_{\mathrm{hi}} = \frac{1.5\alpha_1}{1.25\alpha}$) by Chernoff's bound for $\operatorname{Gamma}(N+1,\alpha_1)$. On $[Y, Y^{3/2}]$, Inequality~(M) gives upper bound $C_\chi \prod_{j=1}^A \frac{N+j}{\alpha} \sim C_\chi (\frac{5}{4}\log Y)^A$. Since $F_k(s,\chi)$ has a simple pole at $\rho_0$ with residue $-m_0\mathcal{K}_k(\rho_0)\ne 0$, the Cauchy--Hadamard radius of convergence of $F_k$ at $\sigma_0 + i\gamma_0$ is at most $\sigma_0 - \beta_0 < \sigma_0 - \frac{1}{2}$, preventing cancellation by any competing zeros and forcing a contradiction once $Y > Y_*^{\mathrm{deriv}}(\beta_0,\gamma_0;q)$.
-\end{proof}
-
-\begin{corollary}[Membership in $\mathcal{LP}$ and Spectral Bridge]\label{cor:m01-grh-lp}
-Since Inequality~(M) holds for all primitive Dirichlet characters $\chi \bmod q$ by Alp\"oge's theorem, Theorem~\ref{thm:m01-landau-dichotomy} eliminates all zeros with $\re(\rho_0) > \frac{1}{2}$ (and by the functional equation $\Lambda(s,\chi) = \eps(\chi)\Lambda(1-s,\overline{\chi})$, all zeros with $\re(\rho_0) < \frac{1}{2}$). Consequently, every nontrivial zero of $L(s,\chi)$ satisfies $s = \frac{1}{2} + i\gamma$ with $\gamma \in \R$, and the spectral entire function $\xi_\chi(z) = \eps(\chi)^{-1/2}\Lambda(\frac{1}{2}+iz,\chi)$ belongs to the Laguerre--P\'olya class $\mathcal{LP}$.
-\end{corollary}
-
-% ---------------------------------------------------------------------------
-\subsection{Quantitative Thresholds and Empirical Verification on $x \le 10^5$}\label{subsec:m01-numerics}
-% ---------------------------------------------------------------------------
-
-Table~\ref{tab:m01-landau-thresholds} reports the finite Landau exclusion thresholds $\log_{10} Y_*(\beta_0,\gamma_0;q)$ (stored in \texttt{landau\_\allowbreak dichotomy\_\allowbreak results.json}, generated by \texttt{alpoge\_\allowbreak landau\_\allowbreak bridge.py}) for primary smoothing order $k=2$, $A=2$, and $C_\chi = q^{1/2}(1 + \log q)$ across all $24$ grid pairs $(\beta_0,\gamma_0)$ and conductors $q \in \{1,4,5\}$ ($\zeta$, $\chi_{-4}$, $\chi_5^{(1)}$). Notice how $Y_*$ monotonically decreases as $\beta_0$ moves away from the critical line ($\beta_0 = 0.52 \to 0.99$), monotonically increases with $\gamma_0$ due to the Riesz-$2$ kernel suppression $|\mathcal{K}_2(\rho_0)| \asymp \gamma_0^{-3}$, and increases gently with conductor $q$; moreover, the Post--Widder $\sigma_0=50$ derivative thresholds $Y_*^{\mathrm{deriv}}$ track $Y_*$ within a few percent in $\log_{10}$.
-
+In Table~\ref{tab:m01-empirical-riesz}, the last two columns evaluate the model's localized probe with frequency $0$ and $14.13$. The maximum is over the finite sampled arguments in each window. The sample values are archived in \texttt{landau\_dichotomy\_results.json}.
 \begin{table}[htbp]
 \centering
-\caption{Exact finite Landau exclusion thresholds $\log_{10} Y_*(\beta_0,\gamma_0;q)$ from Theorem~\ref{thm:m01-landau-dichotomy} ($k=2$, $A=2$, $C_\chi = q^{1/2}(1+\log q)$), Post--Widder derivative scales $\log_{10} Y_*^{\mathrm{deriv}}$ ($\sigma_0=50$) for $\zeta$, and violation ratios at $Y_{\mathrm{probe}} = Y_*^{5/4}$.}\label{tab:m01-landau-thresholds}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}rrrrrrrr@{}}
-\toprule
-$\beta_0$ & $\gamma_0$ & $|\mathcal{K}_2(\rho_0)|$ & $\log_{10} Y_*(\zeta)$ & $\log_{10} Y_*^{\mathrm{deriv}}(\zeta)$ & $\log_{10} Y_*(\chi_{-4})$ & $\log_{10} Y_*(\chi_5^{(1)})$ & Ratio ($\zeta$) \\
-\midrule
-0.52 &   0.0000 & $5.021\times 10^{-1}$ & 232.56 & 238.91 & 262.44 & 266.23 &   21.61 \\
-0.52 &  14.1347 & $3.464\times 10^{-4}$ & 367.06 & 381.60 & 394.77 & 398.31 &  187.79 \\
-0.52 &  50.0000 & $7.986\times 10^{-6}$ & 433.43 & 453.03 & 460.51 & 463.98 &  558.09 \\
-0.52 & 200.0000 & $1.250\times 10^{-7}$ & 505.00 & 530.73 & 531.56 & 534.96 & 1828.25 \\
-\midrule
-0.55 &   0.0000 & $4.600\times 10^{-1}$ &  79.28 &  81.15 &  91.61 &  93.17 &   12.61 \\
-0.55 &  14.1347 & $3.461\times 10^{-4}$ & 133.66 & 138.52 & 144.90 & 146.34 &  109.96 \\
-0.55 &  50.0000 & $7.985\times 10^{-6}$ & 160.55 & 167.32 & 171.49 & 172.89 &  329.26 \\
-0.55 & 200.0000 & $1.250\times 10^{-7}$ & 189.45 & 198.57 & 200.16 & 201.53 & 1085.37 \\
-\midrule
-0.60 &   0.0000 & $4.006\times 10^{-1}$ &  34.55 &  35.27 &  40.90 &  41.70 &    8.52 \\
-0.60 &  14.1347 & $3.457\times 10^{-4}$ &  61.79 &  63.85 &  67.47 &  68.20 &   73.13 \\
-0.60 &  50.0000 & $7.985\times 10^{-6}$ &  75.37 &  78.35 &  80.90 &  81.60 &  220.41 \\
-0.60 & 200.0000 & $1.250\times 10^{-7}$ &  89.94 &  94.05 &  95.33 &  96.02 &  730.37 \\
-\midrule
-0.70 &   0.0000 & $3.112\times 10^{-1}$ &  14.96 &  15.20 &  18.17 &  18.58 &    6.19 \\
-0.70 &  14.1347 & $3.449\times 10^{-4}$ &  28.34 &  29.18 &  31.22 &  31.59 &   48.49 \\
-0.70 &  50.0000 & $7.983\times 10^{-6}$ &  35.21 &  36.48 &  38.00 &  38.36 &  147.22 \\
-0.70 & 200.0000 & $1.250\times 10^{-7}$ &  42.56 &  44.37 &  45.28 &  45.62 &  490.70 \\
-\midrule
-0.85 &   0.0000 & $2.231\times 10^{-1}$ &   7.71 &   7.80 &   9.47 &   9.71 &    5.49 \\
-0.85 &  14.1347 & $3.436\times 10^{-4}$ &  15.00 &  15.39 &  16.67 &  16.88 &   34.72 \\
-0.85 &  50.0000 & $7.980\times 10^{-6}$ &  18.97 &  19.58 &  20.58 &  20.78 &  106.10 \\
-0.85 & 200.0000 & $1.250\times 10^{-7}$ &  23.20 &  24.11 &  24.76 &  24.96 &  355.48 \\
-\midrule
-0.99 &   0.0000 & $1.698\times 10^{-1}$ &   5.29 &   5.33 &   6.45 &   6.62 &    5.88 \\
-0.99 &  14.1347 & $3.422\times 10^{-4}$ &  10.19 &  10.43 &  11.40 &  11.55 &   28.37 \\
-0.99 &  50.0000 & $7.978\times 10^{-6}$ &  13.05 &  13.43 &  14.20 &  14.35 &   87.06 \\
-0.99 & 200.0000 & $1.250\times 10^{-7}$ &  16.09 &  16.68 &  17.21 &  17.35 &  292.68 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Finally, Table~\ref{tab:m01-empirical-riesz} validates Inequality~(M) empirically on exact prime-power sums $\psi_k(x,\chi)$ computed directly from $\Lambda(n)\chi(n)$ across expanding windows up to $x \le 10^5$ for $\zeta$, $\chi_{-4}$, and $\chi_5^{(1)}$. Across every window and both smoothing orders $k \in \{1, 2\}$, the observed normalized error $|E_k(x,\chi)|/x^{1/2}$ remains well below $C_\chi (\log x)^2$ (maximum envelope ratios $0.2208$, $0.00318$, and $0.00316$ for $k=2$, and $0.6070$, $0.01590$, and $0.01894$ for $k=1$), and the empirical windowed Mellin integrals $|\widetilde{\mathcal{L}}_{2,Y}|/Y^{1/2}$ at $\gamma_0 \in \{0.0, 14.1347\}$ remain orders of magnitude below the window envelope $\mu_{4,2}C_\chi(\log Y)^2$.
-
-\begin{table}[htbp]
-\centering
-\caption{Empirical verification of Inequality~(M) ($k=2$, $A=2$, $C_\chi = q^{1/2}(1+\log q)$) on exact Riesz-$2$ prime-power sums $\psi_2(x,\chi)$ across expanding windows $[Y, Y^{3/2}]$ up to $x \le 10^5$.}\label{tab:m01-empirical-riesz}
+\caption{Sampled Riesz-$2$ errors against the chosen model envelope $C_\chi(\log x)^2$, with $C_\chi=\sqrt q(1+\log q)$.}\label{tab:m01-empirical-riesz}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrrrr@{}}

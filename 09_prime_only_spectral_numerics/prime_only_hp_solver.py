@@ -12,10 +12,10 @@ MATHEMATICAL CONVENTIONS (00_shared_spec/CONVENTIONS.md):
     A_{jk} = T_chi((D_chi phi_k) * phi_j^*) = T_chi(+i d/dx (phi_k * phi_j^*))
     B_{jk} = T_chi((D_chi phi_k) * (D_chi phi_j)^*)
 
-ANTI-CIRCULARITY GUARANTEE:
+MATRIX INPUTS:
 All matrix assembly (G, A, B), Hermiticity verification, Cholesky whitening,
 Hermitian diagonalization (mp.eighe), and Krylov-Bogoliubov residual
-certification depend EXCLUSIVELY on prime powers p^r <= exp(T), character
+estimates depend on prime powers p^r <= exp(T), character
 values chi(p^r), and the archimedean digamma kernel (Gamma'/Gamma).
 Reference zeros from `00_shared_spec/reference_zeros_for_validation_only.json`
 are loaded ONLY in the post-diagonalization function `compare_with_reference_zeros`.
@@ -126,13 +126,13 @@ def build_arch_nodes(T: float) -> Tuple[List[mp.mpf], List[mp.mpf]]:
     Build dyadic-near-zero piecewise Gauss-Legendre quadrature nodes on [0, T]
     for the archimedean integral A_inf(h; a).
     """
-    bounds = [mp.mpf(0), mp.mpf("0.01"), mp.mpf("0.05"), mp.mpf("0.2"), mp.mpf("0.6")]
     T_mp = mp.mpf(T)
-    cur = mp.mpf("0.6")
-    while cur < T_mp - mp.mpf("1e-9"):
-        nxt = min(T_mp, cur + mp.mpf("0.8"))
-        bounds.append(nxt)
-        cur = nxt
+    if not mp.isfinite(T_mp) or T_mp <= 0:
+        raise ValueError("T must be finite and positive")
+    bounds = [mp.mpf(x) for x in ("0", "0.01", "0.05", "0.2", "0.6")
+              if mp.mpf(x) < T_mp]
+    while bounds[-1] < T_mp:
+        bounds.append(min(T_mp, bounds[-1] + mp.mpf("0.8")))
     yq: List[mp.mpf] = []
     wq: List[mp.mpf] = []
     for idx, (a0, b0) in enumerate(zip(bounds[:-1], bounds[1:])):
@@ -154,8 +154,10 @@ def precompute_window_geometry(T: float, N: int, omega_max: float) -> WindowGeom
     t0 = time.time()
     mp.mp.dps = MP_DPS
     T_mp = mp.mpf(T)
+    if not mp.isfinite(T_mp) or T_mp <= 0 or N < 2 or not mp.isfinite(omega_max) or omega_max <= 0:
+        raise ValueError("require finite positive T and omega_max and at least two frequencies")
     alpha = 2 * mp.pi / T_mp
-    domega = 2 * mp.mpf(omega_max) / (N - 1) if N > 1 else mp.mpf(0)
+    domega = 2 * mp.mpf(omega_max) / (N - 1)
     omegas = [-mp.mpf(omega_max) + j * domega for j in range(N)]
 
     # Hann window cos^2(pi*x/T) = 1/4 e^{-i*alpha*x} + 1/2 + 1/4 e^{+i*alpha*x}
@@ -474,19 +476,22 @@ def diagonalize_prime_only(
         lam = eigvals_sorted[col]
         cBc = mp.re(sum(mp.conj(C[r, col]) * BC[r, col] for r in range(N)))
         diff = cBc - lam * lam
-        kb_res = float(mp.sqrt(max(mp.mpf(0), diff)))
+        kb_res = float(mp.sqrt(diff)) if mp.isfinite(diff) and diff >= 0 else None
+        passes = kb_res is not None and kb_res <= kb_threshold
         lam_f = float(lam)
         raw_spectrum.append(
             {
                 "eigenvalue": lam_f,
                 "kb_residual": kb_res,
-                "certified": bool(kb_res <= kb_threshold),
+                "residual_variance_estimate": float(diff) if mp.isfinite(diff) else None,
+                "passes_residual_filter": passes,
+                "certified": passes,  # Legacy spelling for the numerical filter.
             }
         )
 
-    cert_pos = [item for item in raw_spectrum if item["certified"] and item["eigenvalue"] > 0]
+    cert_pos = [item for item in raw_spectrum if item["passes_residual_filter"] and item["eigenvalue"] > 0]
     cert_neg_desc = sorted(
-        [item for item in raw_spectrum if item["certified"] and item["eigenvalue"] < 0],
+        [item for item in raw_spectrum if item["passes_residual_filter"] and item["eigenvalue"] < 0],
         key=lambda item: item["eigenvalue"],
         reverse=True,
     )
@@ -507,9 +512,13 @@ def solve_all_prime_only(
     characters: Sequence[str] = BENCHMARK_ORDER,
 ) -> Dict[str, Any]:
     """Run the strictly prime-only spectral solver across all cutoffs and characters."""
+    cutoffs = [float(T) for T, _, _ in schedule]
+    if len(cutoffs) != len(set(cutoffs)):
+        raise ValueError("the trajectory format requires a distinct cutoff for each pencil")
     t_total_start = time.time()
     results: Dict[str, Any] = {
         "metadata": {
+            "scope": "Fixed-grid arithmetic assembly; reference zeros used only after diagonalization. Legacy certified fields mean passing a numerical residual filter. They have no interval error enclosure or multiplicity guarantee. Comparisons pair equal ranks on each filtered branch; a missed lower ordinate can shift all later comparisons.",
             "basis": "Hann-windowed complex exponentials cos^2(pi*x/T) * 1_{|x|<=T/2} * exp(-i*omega_j*x)",
             "generator": "D_chi = +i d/dx",
             "fourier_convention": "hat{h}(z) = int h(x) exp(+i*z*x) dx",
@@ -541,7 +550,7 @@ def solve_all_prime_only(
 
     for T, N, om in schedule:
         geom = precompute_window_geometry(T, N, om)
-        t_key = f"{T:.1f}"
+        t_key = str(float(T))
         n_max = int(math.floor(math.exp(T)))
         n_primes = len(geom.p_ns)
         for cname in characters:
@@ -594,13 +603,13 @@ def compare_with_reference_zeros(
             asym_recovered = (
                 abs(pos_eigs[0]) - abs(neg_eigs[0]) if pos_eigs and neg_eigs else None
             )
-            asym_reference = abs(ref_pos[0]) - abs(ref_neg[0])
+            asym_reference = abs(ref_pos[0]) - abs(ref_neg[0]) if ref_pos and ref_neg else None
 
             traj["posthoc_validation"] = {
                 "pos_abs_errors": pos_errs,
                 "neg_abs_errors": neg_errs,
-                "max_pos_err_first4": max(pos_errs[:4]) if len(pos_errs) >= 4 else (max(pos_errs) if pos_errs else None),
-                "max_neg_err_first4": max(neg_errs[:4]) if len(neg_errs) >= 4 else (max(neg_errs) if neg_errs else None),
+                "max_pos_err_first4": max(pos_errs[:4]) if len(pos_errs) >= 4 else None,
+                "max_neg_err_first4": max(neg_errs[:4]) if len(neg_errs) >= 4 else None,
                 "lowest_pos_abs_err": pos_errs[0] if pos_errs else None,
                 "lowest_neg_abs_err": neg_errs[0] if neg_errs else None,
                 "asymmetry_gap_recovered": asym_recovered,
@@ -613,7 +622,7 @@ def main() -> int:
     out_path = Path(__file__).resolve().parent / "prime_eigenvalues.json"
     results = solve_all_prime_only()
     results = compare_with_reference_zeros(results)
-    out_path.write_text(json.dumps(results, indent=2))
+    out_path.write_text(json.dumps(results, indent=2, allow_nan=False))
 
     print(
         f"Prime-only spectral computation finished in "
@@ -626,11 +635,13 @@ def main() -> int:
             val = traj["posthoc_validation"]
             pos_str = ", ".join(f"{x['eigenvalue']:.8f}" for x in traj["certified_positive"][:4])
             neg_str = ", ".join(f"{x['eigenvalue']:.8f}" for x in traj["certified_negative_desc"][:4])
+            max_errors = [val["max_pos_err_first4"], val["max_neg_err_first4"]]
+            summaries = [f"{err:.2e}" if err is not None else "n/a" for err in max_errors]
             print(
                 f"  T={t_key} (p^r<={traj['N_max']}, N={traj['N']}): "
                 f"herm=({traj['hermiticity_G_linf']:.1e}, {traj['hermiticity_A_linf']:.1e}), "
                 f"lmin(G)={traj['lambda_min_G']:.2e}, cond(G)={traj['cond_G']:.2e}, "
-                f"max_err4=(+{val['max_pos_err_first4']:.2e}, -{val['max_neg_err_first4']:.2e})"
+                f"max_err4=(+{summaries[0]}, -{summaries[1]})"
             )
             print(f"    neg: [{neg_str}]")
             print(f"    pos: [{pos_str}]")

@@ -1,16 +1,11 @@
-\section{Why the Riemann Hypothesis Holds: Kre\u{\i}n-Ghost Elimination by the Unitary Theta-Lift Intertwiner}\label{sec:why-rh-holds}
-
-In Sections~\ref{sec:alpoge-architecture}--\ref{sec:multiplicity-fock}, Alp\"oge's $\mathrm{GRH}$ theorem was used either through the $\Gamma$-localized Landau derivative argument or post-hoc to ensure that the Guinand--Weil pairing $\Tchi(h_1 * h_2^*)$ is positive-definite. That order of presentation leaves open the explanatory question at the heart of the Hilbert--P\'olya program: \emph{why does the arithmetic operator $\mathbf{H}_\chi = +i\frac{\dif}{\dif x}$ actually forbid off-line zeros, rather than merely encoding critical-line zeros after the fact?} In this section we reverse the post-hoc arrow into the genuine causal Hilbert--P\'olya arrow:
+\section{Indefinite Weil pairings and conditional exclusion of nonreal zeros}\label{sec:why-rh-holds}
+The arithmetic pairing admits a model on pairs of conjugate zeros. A nonreal pair contributes an indefinite plane. A separate growth bound for all translated matrix coefficients would exclude such pairs via analytic continuation,
 \begin{equation}\label{eq:m15-causal-arrow}
-\begin{aligned}
-&\text{Arithmetic Kre\u{\i}n-Symmetric }\mathbf{H}_\chi = +i\frac{\dif}{\dif x}
-\;\Longrightarrow\; \text{Ghost Dichotomy }(z - \overline{z})[\psi_z,\psi_z]_\chi = 0 \\
-&\quad \Longrightarrow\; \text{Theta-Lift Elimination via }\mathcal{J}_m : \mathcal{K}_\chi \to \mathcal{H}_{\mathrm{Rallis}}(\Lambda_m)\succ 0\ (\kappa_- = 0) \\
-&\quad \Longrightarrow\; \text{Self-Adjointness }\overline{\mathbf{H}_\chi} = \mathbf{H}_\chi^*
-\;\Longrightarrow\; \text{Spectral Theorem }\implies \re(\rho) = \frac{1}{2}.
-\end{aligned}
+ \text{polynomial bounds for translated forms}\ \Longrightarrow\
+ \text{holomorphy of their Laplace transforms in }\C_+\
+ \Longrightarrow\ Z_+=\varnothing.
 \end{equation}
-All prime-side operator constructions in \texttt{krein\_ghost\_hp\_operator.py} (stored in \texttt{krein\_ghost\_results.json}) remain strictly anti-circular, assembling matrices and $L^2(0,\infty)$ step wavefunctions exclusively from prime powers $p^r \le e^T$, character values $\chi(p^r)$, and $\psi = \Gamma'/\Gamma$, while $L$-function checks are confined to a separated post-hoc validation routine.
+The Hilbert majorant in this section uses the zero set. The finite experiments compare arithmetic samples and synthetic deformations. They do not establish the global growth hypothesis or an independent proof of GRH.
 
 % -----------------------------------------------------------------------------
 \subsection{Unconditional Kre\u{\i}n Space and the Off-Line Ghost Dichotomy}\label{subsec:m15-krein-dichotomy}
@@ -36,7 +31,7 @@ with fundamental symmetry $J_\chi = J_\chi^* = J_\chi^{-1}$ acting as $+1$ on $\
 \begin{theorem}[Unconditional Kre\u{\i}n Symmetry and Off-Line Ghost Dichotomy]\label{thm:m15-krein-symmetry-dichotomy}
 Let $\chi \bmod q$ be any primitive Dirichlet character (without assuming $\mathrm{RH}$ or $\mathrm{GRH}$). Then:
 \begin{enumerate}
-\item[\textup{(a)}] \textbf{Unconditional Density and Non-Degeneracy:} $\mathcal{F}_\chi(C_c^\infty(\R))$ is dense in $\mathcal{H}_{\mathrm{aux},\chi}$, and the null radical $\mathcal{N}_\chi := \{h \in C_c^\infty(\R) : [h, g]_\chi = 0 \;\forall g \in C_c^\infty(\R)\}$ is trivial ($\mathcal{N}_\chi = \{0\}$).
+\item[\textup{(a)}] The evaluation image is dense in $\mathcal H_{\mathrm{aux},\chi}$ and its radical on test functions is $\ker\mathcal F_\chi$. Thus the auxiliary norm gives a completion after quotienting by this kernel.
 \item[\textup{(b)}] \textbf{Purely Arithmetic Kre\u{\i}n Symmetry:} Under $(U_t h)(x) := h(x-t)$ and $\mathbf{H}_\chi h := +i\frac{\dif h}{\dif x}$, one has the exact $x$-space convolution identities
 \begin{equation}\label{eq:m15-conv-identities}
 (U_t h_1) * (U_t h_2)^* = h_1 * h_2^*, \qquad (\mathbf{H}_\chi h_1) * h_2^* = h_1 * (\mathbf{H}_\chi h_2)^* \qquad \forall h_1, h_2 \in C_c^\infty(\R),
@@ -58,7 +53,7 @@ U_t u_+ &= e^{i\gamma_0 t}\big(\cosh(\delta_0 t)\,u_+ - \sinh(\delta_0 t)\,u_-\b
 \end{aligned}
 \end{equation}
 \end{itemize}
-\item[\textup{(d)}] \textbf{Explicit Odd Wavepacket Exponential Negative-Norm Blow-Up:} For $T > 0$ and $\gamma_0 \in \R$, define the compactly supported $C_c^3([-T/2, T/2])$ odd-envelope wavepacket
+\item[\textup{(d)}] \textbf{Contribution of one conjugate pair to an odd wavepacket:} For $T > 0$ and $\gamma_0 \in \R$, define the compactly supported $C_c^3([-T/2, T/2])$ odd-envelope wavepacket
 \begin{equation}\label{eq:m15-odd-wavepacket}
 h_T(x) := \frac{1}{T}\,\phi_{\mathrm{odd}}\!\left(\frac{x}{T}\right) e^{-i\gamma_0 x}, \qquad \phi_{\mathrm{odd}}(u) := u(1 - 4u^2)^4 \mathbf{1}_{|u| \le 1/2}.
 \end{equation}
@@ -66,7 +61,7 @@ A single conjugate off-line zero pair $z_\pm = \gamma_0 \pm i\delta_0$ ($\delta_
 \begin{equation}\label{eq:m15-I-integral}
 I(\alpha) := \int_{-1/2}^{1/2} u(1 - 4u^2)^4 \sinh(\alpha u)\,\dif u = 2\int_0^{1/2} u(1 - 4u^2)^4 \sinh(\alpha u)\,\dif u > 0 \quad (\alpha > 0),
 \end{equation}
-and as $T\delta_0 \to +\infty$, $I(T\delta_0) \sim 3072\,(T\delta_0)^{-5} e^{T\delta_0/2}$, forcing exponential negative divergence
+and as $T\delta_0 \to +\infty$, $I(T\delta_0) \sim 3072\,(T\delta_0)^{-5} e^{T\delta_0/2}$, so the contribution of this single pair diverges exponentially
 \begin{equation}\label{eq:m15-wavepacket-blowup}
 -2m_0\,I(T\delta_0)^2 \sim -c\,T^{-10} e^{+T\delta_0} \longrightarrow -\infty, \qquad c = \frac{2m_0 \cdot 3072^2}{\delta_0^{10}} = \frac{18{,}874{,}368\, m_0}{\delta_0^{10}}.
 \end{equation}
@@ -74,11 +69,11 @@ and as $T\delta_0 \to +\infty$, $I(T\delta_0) \sim 3072\,(T\delta_0)^{-5} e^{T\d
 \end{theorem}
 
 \begin{proof}
-For~(a), suppose $b \in \mathcal{H}_{\mathrm{aux},\chi}$ is orthogonal to $\mathcal{F}_\chi(C_c^\infty(\R))$, so $\sum_{z \in Z(\xi_\chi)} m_\chi(z)\overline{b(z)}\,\widehat{h}(z) = 0$ for all $h \in C_c^\infty(\R)$. Fix any $w \in \C$ with $\im(w) > 1$, choose an even bump $\eta \in C_c^\infty([-1,1])$ with $\int_\R \eta = 1$, set $\eta_\delta(x) := \delta^{-1}\eta(x/\delta)$, and take a smooth cutoff $\theta \in C_c^\infty(\R)$ with $\theta \equiv 1$ on $[-1, 1]$. For $k_w(x) := +i e^{-iwx}\mathbf{1}_{x > 0}$, the smoothed truncation $h_{\delta, R}(x) := \theta(x/R)\,(k_w * \eta_\delta)(x)$ belongs to $C_c^\infty(\R)$, and as $R \to \infty$ its Fourier transform $\widehat{h_{\delta, R}}(z)$ converges uniformly on $\{|\im z| \le \frac{1}{2}\}$ with uniform $(1+|z|)^{-2}$ majorant to $\widehat{\eta_\delta}(z)/(w - z)$. Since Cauchy--Schwarz gives $\sum_{z \in Z(\xi_\chi)} m_\chi(z)|b(z)|(1+|z|^2)^{-1} < \infty$, dominated convergence yields
+For~(a), suppose $b \in \mathcal{H}_{\mathrm{aux},\chi}$ is orthogonal to $\mathcal{F}_\chi(C_c^\infty(\R))$, so $\sum_{z \in Z(\xi_\chi)} m_\chi(z)\overline{b(z)}\,\widehat{h}(z) = 0$ for all $h \in C_c^\infty(\R)$. Fix any $w \in \C$ with $\im(w) > 1$, choose an even bump $\eta \in C_c^\infty([-1,1])$ with $\int_\R \eta = 1$, set $\eta_\delta(x) := \delta^{-1}\eta(x/\delta)$, and take a smooth cutoff $\theta \in C_c^\infty(\R)$ with $\theta \equiv 1$ on $[-1, 1]$. For $k_w(x) := -i e^{-iwx}\mathbf{1}_{x < 0}$, the smoothed truncation $h_{\delta, R}(x) := \theta(x/R)\,(k_w * \eta_\delta)(x)$ belongs to $C_c^\infty(\R)$, and as $R \to \infty$ its Fourier transform $\widehat{h_{\delta, R}}(z)$ converges uniformly on $\{|\im z| \le \frac{1}{2}\}$ with uniform $(1+|z|)^{-2}$ majorant to $\widehat{\eta_\delta}(z)/(w - z)$. Since Cauchy--Schwarz gives $\sum_{z \in Z(\xi_\chi)} m_\chi(z)|b(z)|(1+|z|^2)^{-1} < \infty$, dominated convergence yields
 \[
 \Phi_\delta(w) := \sum_{z \in Z(\xi_\chi)} \frac{m_\chi(z)\overline{b(z)}\,\widehat{\eta_\delta}(z)}{w - z} = 0 \qquad (\forall \im(w) > 1).
 \]
-Because $Z(\xi_\chi)$ is discrete in $\C$, $\Phi_\delta(w)$ is meromorphic on $\C$ with poles confined to $Z(\xi_\chi)$, so analytic continuation gives $\Phi_\delta \equiv 0$ on $\C \setminus Z(\xi_\chi)$. Choosing $\delta > 0$ small enough that $\widehat{\eta_\delta}(z_0) \ne 0$ for a given $z_0 \in Z(\xi_\chi)$ and taking the residue at $w = z_0$ yields $b(z_0) = 0$. Hence $\mathcal{F}_\chi(C_c^\infty(\R))$ is dense in $\mathcal{H}_{\mathrm{aux},\chi}$; since $J_\chi$ is invertible, $[h, g]_\chi = \langle J_\chi \mathcal{F}_\chi(h), \mathcal{F}_\chi(g)\rangle = 0$ for all $g \in C_c^\infty(\R)$ implies $\mathcal{F}_\chi(h) = 0$, whence $h \equiv 0$ (as $\widehat{h} \equiv 0$ on the discrete infinite set $Z(\xi_\chi)$ contradicts Paley--Wiener exponential type vs.\ $N_\chi(R) \asymp R\log R$ via Jensen's formula).
+Because $Z(\xi_\chi)$ is discrete in $\C$, $\Phi_\delta(w)$ is meromorphic on $\C$ with poles confined to $Z(\xi_\chi)$, so analytic continuation gives $\Phi_\delta \equiv 0$ on $\C \setminus Z(\xi_\chi)$. Choosing $\delta > 0$ small enough that $\widehat{\eta_\delta}(z_0) \ne 0$ for a given $z_0 \in Z(\xi_\chi)$ and taking the residue at $w = z_0$ yields $b(z_0) = 0$. Hence $\mathcal{F}_\chi(C_c^\infty(\R))$ is dense in $\mathcal{H}_{\mathrm{aux},\chi}$; since $J_\chi$ is invertible, $[h, g]_\chi = \langle J_\chi \mathcal{F}_\chi(h), \mathcal{F}_\chi(g)\rangle = 0$ for all $g \in C_c^\infty(\R)$ implies $\mathcal{F}_\chi(h) = 0$, whence the asserted description of the radical. A total count with multiplicities alone does not bound the number of distinct zero constraints from below.
 
 For~(b), substituting $u = y - t$ in $((U_t h_1) * (U_t h_2)^*)(x) = \int_\R h_1(y-t)\overline{h_2(y-t-x)}\,\dif y$ gives $(h_1 * h_2^*)(x)$, while integrating by parts in $((\mathbf{H}_\chi h_1) * h_2^*)(x) = \int_\R (+i h_1'(y))\overline{h_2(y-x)}\,\dif y$ gives $\int_\R h_1(y)\overline{(+ih_2'(y-x))}\,\dif y = (h_1 * (\mathbf{H}_\chi h_2)^*)(x)$. Applying $\Tchi$ yields Kre\u{\i}n-unitarity of $U_t$ and Kre\u{\i}n-symmetry of $\mathbf{H}_\chi$ without spectral input. Since $\widehat{\mathbf{H}_\chi h}(z) = \int_\R (+i h'(x))e^{izx}\,\dif x = z\widehat{h}(z)$ for all $z \in \C$, $\mathcal{F}_\chi$ intertwines $\mathbf{H}_\chi$ with $M_z$. Because $J_\chi$ acts as $+1$ on $\R$ and swaps $(z, \overline{z})$ on $Z_+ \cup \overline{Z_+}$, $(J_\chi M_z^* J_\chi a)(z) = (J_\chi \overline{M_z} J_\chi a)(z)$ multiplies $a(\gamma)$ by $\gamma$ and $a(z_\pm)$ by $\overline{z_\mp} = z_\pm$, so $M_z^{[*]} = M_z$.
 
@@ -90,7 +85,7 @@ m_0\big(\widehat{h_T}(z_+)\overline{\widehat{h_T}(z_-)} + \widehat{h_T}(z_-)\ove
 \]
 Changing variables via $v = 1 - 2u \in [0,1]$ ($u = (1-v)/2$, $1 - 4u^2 = v(2-v)$) gives
 \[
-I(\alpha) = \frac{e^{\alpha/2}}{4}\int_0^1 (1-v)v^4(2-v)^4 e^{-\alpha v/2}\,\dif v + O(e^{-\alpha/2})
+I(\alpha) = \frac{e^{\alpha/2}}{4}\int_0^1 (1-v)v^4(2-v)^4 e^{-\alpha v/2}\,\dif v + O(1)
 = \frac{e^{\alpha/2}}{4}\left(\frac{16 \cdot 4!}{(\alpha/2)^5} + O(\alpha^{-6})\right)
 = \frac{3072}{\alpha^5} e^{\alpha/2}\big(1 + O(\alpha^{-1})\big),
 \]
@@ -101,7 +96,7 @@ establishing~\eqref{eq:m15-wavepacket-blowup}.
 \subsection{Companion $L^2((0,\infty),\dif x)$ Lax--Phillips Defect Formulation}\label{subsec:m15-lax-phillips}
 % -----------------------------------------------------------------------------
 
-The Kre\u{\i}n-ghost instability admits a transparent dual formulation inside the standard positive-definite Hilbert space $L^2((0,\infty), \dif x)$ via the Lax--Phillips / Nyman--Beurling--B\'aez-Duarte backward shift. Let $(S_t f)(x) := f(x - t)\mathbf{1}_{x > t}$ ($t \ge 0$) be the incoming isometric right-shift semigroup on $L^2((0,\infty), \dif x)$, whose adjoint is the contracting backward shift $(S_t^* g)(x) = g(x+t)$ ($x > 0$) with Stone generator $\mathbf{B}_\chi := \frac{1}{i}\frac{\dif}{\dif t}S_t^*\big|_{t=0^+} = -i\frac{\dif}{\dif x}$ on $H^1(0,\infty)$. Define the arithmetic step wavefunctions for $x > 0$:
+The Kre\u{\i}n-ghost instability admits a transparent dual formulation inside the standard positive-definite Hilbert space $L^2((0,\infty), \dif x)$ via the Lax--Phillips / Nyman--Beurling--B\'aez-Duarte backward shift. Let $(S_t f)(x) := f(x - t)\mathbf{1}_{x > t}$ ($t \ge 0$) be the incoming isometric right-shift semigroup on $L^2((0,\infty), \dif x)$, whose adjoint is the contracting backward shift $(S_t^* g)(x) = g(x+t)$ ($x > 0$) with scaled semigroup generator $\mathbf{B}_\chi := \frac{1}{i}\frac{\dif}{\dif t}S_t^*\big|_{t=0^+} = -i\frac{\dif}{\dif x}$ on $H^1(0,\infty)$. Define the arithmetic step wavefunctions for $x > 0$:
 \begin{equation}\label{eq:m15-step-wavefns}
 \begin{aligned}
 \psi_\chi(x) &:= e^{-x/2} \sum_{1 \le n \le e^x} \chi(n) \qquad (q > 1), \\
@@ -116,7 +111,7 @@ For every primitive character $\chi \bmod q$, the functions $\psi_\chi$ ($q > 1$
 \begin{equation}\label{eq:m15-mellin-orthog}
 \langle S_t \psi_\chi, \eta_{\rho_0} \rangle_{L^2(0,\infty)} = e^{-(\delta_0 + i\gamma_0)t}\,\frac{L(\rho_0, \chi)}{\rho_0} \qquad (q > 1,\, t \ge 0),
 \end{equation}
-with $\langle S_t \psi_{\eta, r}, \eta_{\rho_0}\rangle_{L^2(0,\infty)} = e^{-(\delta_0 + i\gamma_0)t}(1 - r^{1-\rho_0})\zeta(\rho_0)/\rho_0$ ($r \in \{2,3\}$) for $q = 1$. Since $\gcd(1 - 2^{1-\rho_0}, 1 - 3^{1-\rho_0}) = 1$ for all $\rho_0 \ne 1$ (as $\log 3 / \log 2 \notin \Q$), we have
+with $\langle S_t \psi_{\eta, r}, \eta_{\rho_0}\rangle_{L^2(0,\infty)} = e^{-(\delta_0 + i\gamma_0)t}(1 - r^{1-\rho_0})\zeta(\rho_0)/\rho_0$ ($r \in \{2,3\}$) for $q = 1$. For $\rho_0\ne1$ the two prefactors have no common zero, since $\log 3/\log 2\notin\Q$. At $\rho_0=1$ the removable products have values $\log r$. Thus
 \begin{equation}\label{eq:m15-defect-iff}
 \eta_{\rho_0} \in \mathcal{K}_\chi^{\mathrm{NB}} \quad\text{and}\quad \mathbf{B}_\chi|_{\mathcal{K}_\chi^{\mathrm{NB}}}\,\eta_{\rho_0} = (\gamma_0 + i\delta_0)\eta_{\rho_0}
 \qquad \Longleftrightarrow \qquad L(\rho_0, \chi) = 0.
@@ -134,15 +129,15 @@ For each $n \ge 1$, $\int_{\log n}^\infty e^{-\rho_0 y}\,\dif y = n^{-\rho_0}/\r
 \end{proof}
 
 % -----------------------------------------------------------------------------
-\subsection{Ghost Elimination via Alp\"oge's Rallis--Theta Intertwiner $\mathcal{J}_m$ (Without Landau)}\label{subsec:m15-theta-elimination}
+\subsection{A conditional bound for translated Weil forms}\label{subsec:m15-theta-elimination}
 % -----------------------------------------------------------------------------
 
-We now establish the central causal step of~\eqref{eq:m15-causal-arrow}: Alp\"oge's unitary theta-lift intertwiner $\mathcal{J}_m : \mathcal{K}_\chi|_{[-T/2, T/2]} \to \mathcal{H}_{\mathrm{Rallis}}(\Lambda_m) \succ 0$ ($m \asymp e^{T/2}$) eliminates every Kre\u{\i}n ghost directly via Pontryagin--Bochner--Schwartz temperedness and Kre\u{\i}n-resolvent holomorphy, \emph{without} invoking Landau's derivative or non-negative Dirichlet-series argument.
+The following implication uses the stated global two-sided estimate as a hypothesis. A positive theta-space inner product or a one-sided estimate for a twisted family does not establish this bound for each $\chi$. No isometric map from the Weil space into that theta space is constructed here.
 
-\begin{theorem}[Theta-Lift Ghost Elimination Without Landau's Argument]\label{thm:m15-theta-ghost-elimination}
-Let $\chi \bmod q$ be a primitive Dirichlet character. At each logarithmic scale $T > 0$ ($X = e^T$), let Alp\"oge's $m$-step unitary theta-lift chain $\mathcal{J}_m$ ($m = \lfloor c_m e^{T/2} \rfloor$) into the positive-definite Rallis--Petersson Hilbert space $\mathcal{H}_{\mathrm{Rallis}}(\Lambda_m) \succ 0$ enforce Inequality~\textup{(M)} of Theorem~\ref{thm:m01-ineq-m}: $|E_2(u,\chi)| \le C_\chi u^{1/2}(\log u)^A$ ($A = 2$, $C_\chi = q^{1/2}(1+\log q)$) for all $u \ge 2$. Then:
+\begin{theorem}[Conditional exclusion by a two-sided arithmetic bound]\label{thm:m15-theta-ghost-elimination}
+Assume for $\chi$ (and hence its complex conjugate) that $|E_2(u,\chi)|\le C_\chi u^{1/2}(1+\log u)^A$ for all $u\ge2$, with finite constants $C_\chi,A$. Then:
 \begin{enumerate}
-\item[\textup{(a)}] \textbf{Direct Rallis--Theta Temperedness Cap on $\Tchi$ and $U_t$:} Without assuming $\mathrm{RH}$, three integrations by parts on $u \in [1, e^T]$ show that $\Tchi \in \mathcal{S}'(\R)$ is a tempered distribution of Sobolev order at most $3$ with polynomial weight $(1+|x|)^A$; specifically, for every $h_1, h_2 \in C_c^\infty(\R)$ and all $t \in \R$,
+\item[\textup{(a)}] \textbf{Conditional temperedness estimate on $\Tchi$ and $U_t$:} Without assuming $\mathrm{RH}$, three integrations by parts on $u \in [1, e^T]$ show that $\Tchi \in \mathcal{S}'(\R)$ is a tempered distribution of Sobolev order at most $3$ with polynomial weight $(1+|x|)^A$; specifically, for every $h_1, h_2 \in C_c^\infty(\R)$ and all $t \in \R$,
 \begin{equation}\label{eq:m15-rallis-dilation-cap}
 \big|[U_t h_1, h_2]_\chi\big| = \big|\Tchi((U_t h_1)*h_2^*)\big| \le C_\chi(h_1, h_2)\,(1 + |t|)^{A+1} \le C_{\chi,\eps}(h_1, h_2)\,e^{\eps |t|} \qquad (\forall \eps > 0),
 \end{equation}
@@ -170,38 +165,33 @@ where $|B_f| \le C_0 (\|f\|_{L^\infty} + \|f'\|_{L^\infty} + \|f''\|_{L^\infty})
 \[
 \varphi'''(u) = u^{-7/2}\Big(-\tfrac{15}{8} f(\log u) + \tfrac{23}{4} f'(\log u) - \tfrac{9}{2} f''(\log u) + f'''(\log u)\Big).
 \]
-Substituting $y = \log u \in [0, R]$ ($\dif u = u\,\dif y$) and applying $|E_2(u,\chi)| \le C_\chi u^{1/2}(\log u)^A$ cancels all powers of $u$ identically:
+Substituting $y = \log u \in [0, R]$ ($\dif u = u\,\dif y$) and applying $|E_2(u,\chi)| \le C_\chi u^{1/2}(1+\log u)^A$ cancels all powers of $u$ identically:
 \begin{equation}\label{eq:m15-ibp-cancellation}
 \big|\varphi'''(u)\,u^2 E_2(u,\chi)\big|\,\dif u
-\le C_\chi\, u^{-7/2 + 2 + 1/2 + 1} y^A \sum_{j=0}^3 c_j |f^{(j)}(y)|\,\dif y
-= C_\chi\, y^A \sum_{j=0}^3 c_j |f^{(j)}(y)|\,\dif y.
+\le C_\chi\, u^{-7/2 + 2 + 1/2 + 1} (1+y)^A \sum_{j=0}^3 c_j |f^{(j)}(y)|\,\dif y
+= C_\chi\, (1+y)^A \sum_{j=0}^3 c_j |f^{(j)}(y)|\,\dif y.
 \end{equation}
-All remaining terms in $\Tchi(f)$ (conductor $\log(q/\pi)f(0)$ and archimedean $\mathcal{A}_\infty(f;\mathfrak{a}_\chi)$) are bounded by $C_1(q)(\|f\|_{L^1} + \|f\|_{L^\infty} + \|f'\|_{L^\infty} + \int_0^R |f(y)|\,\dif y)$, proving $\Tchi \in \mathcal{S}'(\R)$ of order $\le 3$. Taking $f = (U_t h_1) * h_2^*$ (supported in $[-R_0 - |t|, R_0 + |t|]$ with $\|(f)^{(j)}\|_{L^1} \le \|h_1^{(j)}\|_{L^1}\|h_2\|_{L^1}$ independent of $t$) yields $\big|[U_t h_1, h_2]_\chi\big| \le C_\chi(h_1,h_2)(1 + |t|)^{A+1} \le C_{\chi,\eps}(h_1,h_2)e^{\eps|t|}$. Similarly, for $h_T$ in~\eqref{eq:m15-odd-wavepacket}, $\|h_T^{(j)}\|_{L^\infty} \|h_T\|_{L^1} = O((1+|\gamma_0|^j)/T)$ integrates against $y^A\,\dif y$ on $[0, T]$ to $O_{\chi,\gamma_0}(T^A) \le C_{\chi,\eps}(\gamma_0) e^{\eps T}$.
+The contribution of the negative half-line follows by the same calculation with $f(-y)$ and $\overline\chi$, with the integral over $1\le u\le2$ absorbed into a fixed bound. All remaining terms in $\Tchi(f)$ (conductor $\log(q/\pi)f(0)$ and archimedean $\mathcal{A}_\infty(f;\mathfrak{a}_\chi)$) are bounded by $C_1(q)(\|f\|_{L^1} + \|f\|_{L^\infty} + \|f'\|_{L^\infty} + \int_0^R |f(y)|\,\dif y)$, proving $\Tchi \in \mathcal{S}'(\R)$ of order $\le 3$. Taking $f = (U_t h_1) * h_2^*$ (supported in $[-R_0 - |t|, R_0 + |t|]$ with $\|(f)^{(j)}\|_{L^1} \le \|h_1^{(j)}\|_{L^1}\|h_2\|_{L^1}$ independent of $t$) yields $\big|[U_t h_1, h_2]_\chi\big| \le C_\chi(h_1,h_2)(1 + |t|)^{A+1} \le C_{\chi,\eps}(h_1,h_2)e^{\eps|t|}$. Similarly, for $h_T$ in~\eqref{eq:m15-odd-wavepacket}, $\|h_T^{(j)}\|_{L^\infty} \|h_T\|_{L^1} = O((1+|\gamma_0|^j)/T)$ integrates against $y^A\,\dif y$ on $[0, T]$ to $O_{\chi,\gamma_0}(T^A) \le C_{\chi,\eps}(\gamma_0) e^{\eps T}$.
 
 For~(b), since $h \in C_c^\infty([-R,R])$, Paley--Wiener gives $|\widehat{h}(z)| \le C_M (1+|z|)^{-M} e^{R|\im z|}$ for every $M \ge 1$. On the strip $|\im z| \le \frac{1}{2}$, $|\widehat{h}(z)\overline{\widehat{h}(\overline{z})}| \le C_M^2 e^R (1+|z|)^{-2M}$, so the partial-fraction series in~\eqref{eq:m15-krein-resolvent} converges absolutely and locally uniformly on $\C \setminus Z(\xi_\chi)$ by $N_\chi(T) = O(T\log(qT))$. For $\im(\lambda) > \frac{1}{2}$ and $t \ge 0$, $\widehat{U_{-t}h}(z) = e^{-izt}\widehat{h}(z)$ gives $-i\int_0^\infty e^{+i(\lambda - z)t}\,\dif t = (\lambda - z)^{-1}$, proving~\eqref{eq:m15-krein-resolvent} by Fubini--Tonelli. By~(a), $|e^{+i\lambda t}[U_{-t}h, h]_\chi| \le C_{\chi,\eps}(h) e^{-(\im\lambda - \eps)t}$, so the Laplace integral is holomorphic on $\{\im(\lambda) > \eps\}$ for every $\eps > 0$, hence on $\C_+$. If $z_0 \in Z_+$, choosing $h \in C_c^\infty(\R)$ with $\widehat{h}(z_0) \ne 0$ and $\widehat{h}(\overline{z_0}) \ne 0$ (e.g.\ translating/modulating a nonzero bump away from zeros of $\widehat{h}$) forces $R_h(\lambda)$ to have a nonzero residue $m_\chi(z_0)\widehat{h}(z_0)\overline{\widehat{h}(\overline{z_0})} \ne 0$ at the isolated point $z_0 \in \C_+$, contradicting holomorphy on $\C_+$. Thus $Z_+ = \emptyset$ and $\kappa_-(\mathcal{K}_\chi) = \# Z_+ = 0$.
 
 Part~(c) follows immediately: $\kappa_- = 0$ gives $J_\chi = +I$, so $[\cdot,\cdot]_\chi$ is a positive-definite inner product on $\mathcal{K}_\chi = \Hilb_{\mathrm{Weil},\chi}$ whose Bochner--Schwartz spectral measure $\mu_\chi = \sum_{\gamma \in Z_{\R}} m_\chi(\gamma)\delta_\gamma$ is supported strictly on $\R$, and Theorem~\ref{thm:m15-lax-phillips-defect} implies that no off-line eigenvector $\eta_{\rho_0}$ ($\delta_0 > 0$) can exist in $\mathcal{K}_\chi^{\mathrm{NB}}$.
 \end{proof}
 
-\begin{corollary}[Causal Self-Adjointness Proof of $\mathrm{RH}$ and Dirichlet $\mathrm{GRH}$]\label{cor:m15-causal-rh-proof}
-For every primitive Dirichlet character $\chi \bmod q$, combining Theorems~\ref{thm:m15-krein-symmetry-dichotomy} and~\ref{thm:m15-theta-ghost-elimination} completes the causal Hilbert--P\'olya proof of $\mathrm{GRH}$:
-\[
-\mathbf{H}_\chi\text{ Kre\u{\i}n-symmetric} \;\xrightarrow{\;\kappa_-(\mathcal{K}_\chi)=0\text{ via }\mathcal{J}_m\;}\;
-\mathcal{K}_\chi = \Hilb_{\mathrm{Weil},\chi} \succ 0 \;\xrightarrow{\;\text{Stone / Nelson}\;}\;
-\overline{\mathbf{H}_\chi} = \mathbf{H}_\chi^* \;\xrightarrow{\;\text{Spectral Theorem}\;}\;
-\Spec(\overline{\mathbf{H}_\chi}) \subset \R.
-\]
-Hence every nontrivial zero $\rho = \frac{1}{2} + iz$ of $L(s,\chi)$ satisfies $[\psi_z, \psi_z]_\chi > 0$ and $z \in \R$, i.e.\ $\re(\rho) = \frac{1}{2}$.
+\begin{corollary}[Conditional spectral realization]\label{cor:m15-causal-rh-proof}
+If the two-sided estimate in Theorem~\ref{thm:m15-theta-ghost-elimination} holds, its Laplace argument excludes nonreal zeros. The explicit formula then gives a positive Weil pairing and the scalar self-adjoint generator of Section~\ref{sec:weil-gns}. Alternatively the cited Dirichlet GRH theorem supplies zero exclusion directly. Neither inference constructs a theta-to-Weil isometry.
 \end{corollary}
 
 % -----------------------------------------------------------------------------
-\subsection{Quantitative Verification: Kre\u{\i}n Positivity, Hamiltonian-Hopf Bifurcation, and Shield Scales}\label{subsec:m15-numerics}
+\subsection{Quantitative Verification: Kre\u{\i}n Positivity, Hamiltonian-Hopf Bifurcation, and Model Envelope Crossings}\label{subsec:m15-numerics}
 % -----------------------------------------------------------------------------
 
-We implement all four causal stages numerically in \texttt{krein\_ghost\_hp\_operator.py} (\texttt{krein\_ghost\_results.json}) across \texttt{zeta} ($q=1$), \texttt{chi\_m4} ($q=4$), and complex \texttt{chi\_5\_1} ($q=5$).
+We sample the finite Weil forms, synthetic perturbations and Mellin projections in \texttt{krein\_ghost\_hp\_operator.py} (\texttt{krein\_ghost\_results.json}) across \texttt{zeta} ($q=1$), \texttt{chi\_m4} ($q=4$), and complex \texttt{chi\_5\_1} ($q=5$).
 
 \paragraph{Experiment 1 (True Prime-Only Kre\u{\i}n Gramian \& Real Spectrum, $\delta_0 = 0$).}
 On $[-T/2, T/2]$ for $T \in \{4.0, 6.0, 7.5\}$ ($24$, $98$, and $308$ prime powers $p^r \le e^T$), we assemble $G_{\chi, T}[j,k] = \Tchi(\phi_j * \phi_k^*)$ and $A_{\chi, T}[j,k] = \Tchi((+i\phi_j') * \phi_k^*)$ purely from prime powers and $\Gamma'/\Gamma$ on both the canonical $C_c^2$ cosine-tapered Legendre basis ($N = 8$, \texttt{mpmath} \texttt{dps=50}) and a zero-free $C_c^2$ carrier-tapered basis $\phi_{w,p}(x) = T^{-1}(x/T)^p(1-4(x/T)^2)^3 e^{-iwx}\mathbf{1}_{|x|\le T/2}$ ($N = 7$). Table~\ref{tab:m15-exp1-true} confirms exact Hermiticity ($\|G-G^*\|_\infty \le 3.80\times 10^{-50}$, $\|A-A^*\|_\infty \le 3.38\times 10^{-32}$ in \texttt{dps=50}), $\kappa_-(G_{\chi,T}) = 0$ ($\lambda_{\min}(G) > 0$), and $100\%$ real generalized eigenvalues ($\max |\im \lambda_k| \le 4.99\times 10^{-72}$ for Legendre and $\le 9.46\times 10^{-11}$ for float64 carrier \texttt{eig}), recovering the leading critical-line zeros post-hoc (e.g.\ $14.13527$, $6.02097$, and asymmetric $-4.13290$, $+6.18354$).
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
 
 \begin{table}[htbp]
 \centering
@@ -227,11 +217,11 @@ Char. & $T$ (primes) & $\|G-G^*\|_\infty$ (Leg) & $\|A-A^*\|_\infty$ (Leg) & $\l
 \end{tabular}
 \end{table}
 
-\paragraph{Experiment 2 (Ghost Deformation, Hamiltonian-Hopf Bifurcation, and Rallis--Theta Shield).}
-Injecting a synthetic off-line conjugate pair $z_\pm = \gamma_0 \pm i\delta_0$ ($\gamma_0 = 17.5$ for \texttt{zeta}, plus wavepacket check at $\gamma_0 = 14.1347251417$; $\gamma_0 = 10.0$ for \texttt{chi\_m4} and \texttt{chi\_5\_1}) via the exact Hermitian Kre\u{\i}n-pair perturbation $\Delta G_{jk} = \widehat{\phi_j}(z_+)\overline{\widehat{\phi_k}(z_-)} + \widehat{\phi_j}(z_-)\overline{\widehat{\phi_k}(z_+)}$ and $\Delta A_{jk} = z_+\widehat{\phi_j}(z_+)\overline{\widehat{\phi_k}(z_-)} + z_-\widehat{\phi_j}(z_-)\overline{\widehat{\phi_k}(z_+)}$ ($\|\Delta G - \Delta G^*\|_\infty < 10^{-16}$, $\|\Delta A - \Delta A^*\|_\infty < 10^{-15}$) reproduces every prediction of Theorem~\ref{thm:m15-krein-symmetry-dichotomy} (Table~\ref{tab:m15-exp2-bifurcation}):
+\paragraph{Experiment 2 (Ghost Deformation, Hamiltonian-Hopf Bifurcation, and illustrative exponential envelope).}
+Injecting a synthetic off-line conjugate pair $z_\pm = \gamma_0 \pm i\delta_0$ ($\gamma_0 = 17.5$ for \texttt{zeta}, plus wavepacket check at $\gamma_0 = 14.1347251417$; $\gamma_0 = 10.0$ for \texttt{chi\_m4} and \texttt{chi\_5\_1}) via the exact Hermitian Kre\u{\i}n-pair perturbation $\Delta G_{jk} = \widehat{\phi_j}(z_+)\overline{\widehat{\phi_k}(z_-)} + \widehat{\phi_j}(z_-)\overline{\widehat{\phi_k}(z_+)}$ and $\Delta A_{jk} = z_+\widehat{\phi_j}(z_+)\overline{\widehat{\phi_k}(z_-)} + z_-\widehat{\phi_j}(z_-)\overline{\widehat{\phi_k}(z_+)}$ ($\|\Delta G - \Delta G^*\|_\infty < 10^{-16}$, $\|\Delta A - \Delta A^*\|_\infty < 10^{-15}$) illustrates the finite-matrix behavior associated with Theorem~\ref{thm:m15-krein-symmetry-dichotomy} (Table~\ref{tab:m15-exp2-bifurcation}):
 \begin{itemize}
 \item On the odd real wavepacket $h_T$ in~\eqref{eq:m15-odd-wavepacket}, $[h_T, h_T]_{\mathrm{true}} > 0$ at $\delta_0 = 0$ ($4.99\times 10^{-8}$ at $\gamma_0=17.5$ and $2.66\times 10^{-11}$ at $\gamma_0=14.1347$ for \texttt{zeta}; $2.69\times 10^{-4}$ for \texttt{chi\_m4}; $6.57\times 10^{-4}$ for \texttt{chi\_5\_1} at $T=7.5$), while subtracting $2I(T\delta_0)^2$ drives $[h_T,h_T]_{\mathrm{pert}}$ strictly negative (reaching $-1.341\times 10^{-3}$ for \texttt{zeta}, $-1.072\times 10^{-3}$ for \texttt{chi\_m4}, and $-6.839\times 10^{-4}$ for \texttt{chi\_5\_1} at $T=7.5,\delta_0=0.35$, with $I(\alpha)/(3072\alpha^{-5}e^{\alpha/2}) \to 0.818$ already by $\alpha=150$ and $2I^2 = 3.05\times 10^{50}$).
-\item Solving \texttt{scipy.linalg.eig(A\_pert, G\_pert)} resolves the exact two-stage \emph{Hamiltonian-Hopf / Kre\u{\i}n-collision} bifurcation: $\kappa_-(G_{\mathrm{pert}})$ jumps from $0$ to $1$ at $\delta_{\mathrm{sign}}$ ($0.005$ for \texttt{zeta}, $0.140$ for \texttt{chi\_m4}, $0.185$ for \texttt{chi\_5\_1} at $T=7.5$), producing a negative-Kre\u{\i}n real eigenvalue that coalesces with an adjacent positive-Kre\u{\i}n eigenvalue at $\delta_{\mathrm{HH}}$ ($0.005$ for \texttt{zeta}, $0.250$ for \texttt{chi\_m4}, $0.325$ for \texttt{chi\_5\_1}) and splits into the complex conjugate pair $\approx \gamma_0 \pm i\delta_0$ (e.g.\ $17.5000 \pm 0.2000i$ for \texttt{zeta} at $\delta_0=0.20$, $9.9394 \pm 0.2469i$ for \texttt{chi\_m4} at $\delta_0=0.35$, and $10.0036 \pm 0.2020i$ for \texttt{chi\_5\_1} at $T=10.0,\delta_0=0.20$).
+\item Solving \texttt{scipy.linalg.eig(A\_pert, G\_pert)} displays a sampled two-stage \emph{Hamiltonian-Hopf / Kre\u{\i}n-collision} pattern: $\kappa_-(G_{\mathrm{pert}})$ jumps from $0$ to $1$ at $\delta_{\mathrm{sign}}$ ($0.005$ for \texttt{zeta}, $0.140$ for \texttt{chi\_m4}, $0.185$ for \texttt{chi\_5\_1} at $T=7.5$), producing a negative-Kre\u{\i}n real eigenvalue that coalesces with an adjacent positive-Kre\u{\i}n eigenvalue at $\delta_{\mathrm{HH}}$ ($0.005$ for \texttt{zeta}, $0.250$ for \texttt{chi\_m4}, $0.325$ for \texttt{chi\_5\_1}) and splits into the complex conjugate pair $\approx \gamma_0 \pm i\delta_0$ (e.g.\ $17.5000 \pm 0.2000i$ for \texttt{zeta} at $\delta_0=0.20$, $9.9394 \pm 0.2469i$ for \texttt{chi\_m4} at $\delta_0=0.35$, and $10.0036 \pm 0.2020i$ for \texttt{chi\_5\_1} at $T=10.0,\delta_0=0.20$).
 \end{itemize}
 
 \begin{table}[htbp]
@@ -269,11 +259,11 @@ Char.\ ($\gamma_0$) & Parameter & $[h_T, h_T]_{\mathrm{pert}}$ & $\lambda_{\min}
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:m15-exp2-shield} pinpoints the exact \emph{Rallis--Theta shield crossing scales} $T_{\mathrm{shield}}(\delta_0)$ (Experiment~2(c)) where the odd ghost wavepacket's exponential deficit $2I(T\delta_0)^2$ overtakes the Alp\"oge $m \asymp e^{T/2}$ Rallis--Theta Hilbert ceiling $C_\chi e^{\eps T}$ ($C_\chi = q^{1/2}(1+\log q)$, $\eps = 0.01$), forcing $\kappa_- = 0$ by Theorem~\ref{thm:m15-theta-ghost-elimination}.
+Table~\ref{tab:m15-exp2-shield} solves a scalar equation between the contribution of an injected pair and an assumed envelope. The choices $C_\chi=\sqrt q(1+\log q)$ and $\epsilon=0.01$ are illustrative. The values do not measure a theta-lift norm or an established arithmetic threshold.
 
 \begin{table}[htbp]
 \centering
-\caption{Experiment 2(c): Exact Rallis--Theta shield crossing scales $T_{\mathrm{shield}}(\delta_0)$, $\log_{10} X_{\mathrm{shield}} = T_{\mathrm{shield}}/\log 10$, and Alp\"oge theta-lift chain length $\log_{10} m_{\mathrm{shield}} = \frac{1}{2}\log_{10} X_{\mathrm{shield}}$ ($\eps = 0.01$).}\label{tab:m15-exp2-shield}
+\caption{Synthetic crossing scales for the assumed envelope $C_\chi e^{\epsilon T}$.}\label{tab:m15-exp2-shield}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccc@{}}

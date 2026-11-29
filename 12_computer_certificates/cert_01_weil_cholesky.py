@@ -1,31 +1,10 @@
 #!/usr/bin/env python3
 """
-12_computer_certificates/cert_01_weil_cholesky.py
-
-50+ Digit Interval Certificate 01: Prime-Only Weil Gram Positivity (kappa_- = 0).
-
-Constructs purely prime-only interval Weil Gram matrices G_{chi, T} at
-mpmath.iv.dps = 65 on the C^2_c([-T/2, T/2]) cosine-tapered Legendre basis
-(N = 8) at T = 4.0 (p^r <= 54) and T = 5.5 (p^r <= 244) across all 5 primary
-primitive characters:
-  zeta, chi_m3, chi_m4, chi_5_1, chi_7_1.
-
-Certifies via rigorous complex Hermitian LDL* factorization:
-  - Hermiticity residuals G_{jk} - conj(G_{kj}) enclose 0,
-  - Every LDL* pivot satisfies inf(D_{ii}) > 0 with >50 certified digits,
-  - Reconstruction residual L D L* - H encloses 0,
-  - Certified enclosures of lambda_min(G) > 0, lambda_max(G), and cond(G).
-
-ANTI-CIRCULARITY:
-  Zero calls to zetazero, find_l_zeros, or any L-function / xi_chi routine
-  appear anywhere in this module. Only prime powers p^r <= exp(T), chi(p^r),
-  and the archimedean digamma/x-space functional A_inf (with Gamma(0, 2T) tail)
-  are used.
+Finite interval diagnostics for ten 8-by-8 Weil Gram matrices. The output describes the selected characters, windows and tests. Review the analytic enclosures independently before using any sign or accuracy claim.
 """
 
 from __future__ import annotations
 
-import json
 import math
 import sys
 import time
@@ -694,9 +673,9 @@ def certify_weil_cholesky() -> Dict[str, Any]:
             ldl = core.iv_hermitian_ldl_certify(G_iv)
             eigs = core.iv_certify_eigs_and_cond(ldl)
 
-            min_pivot_digits = min(p["certified_digits"] for p in ldl["pivots"])
-            lmin_digits = eigs["lambda_min"]["certified_digits"]
-            cond_digits = eigs["cond"]["certified_digits"]
+            min_pivot_digits = min(p["width_digits"] for p in ldl["pivots"])
+            lmin_digits = eigs["lambda_min"]["width_digits"]
+            cond_digits = eigs["cond"]["width_digits"]
 
             case_rec = {
                 "character": cname,
@@ -713,19 +692,19 @@ def certify_weil_cholesky() -> Dict[str, Any]:
                 "reconstruction_encloses_zero": ldl["reconstruction_encloses_zero"],
                 "reconstruction_residual_max": ldl["reconstruction_residual_max"],
                 "min_pivot": ldl["min_pivot"],
-                "min_pivot_certified_digits": min_pivot_digits,
+                "min_pivot_width_digits": min_pivot_digits,
                 "pivots": ldl["pivots"],
                 "lambda_min_G": eigs["lambda_min"],
                 "lambda_max_G": eigs["lambda_max"],
                 "cond_G": eigs["cond"],
                 "all_pivots_strictly_positive": all(core.iv_pos(d) for d in ldl["pivots_iv"]),
-                "all_enclosures_ge_50_digits": (
+                "all_reported_widths_ge_50_digits": (
                     min_pivot_digits >= 50.0 and lmin_digits >= 50.0 and cond_digits >= 50.0
                 ),
             }
             assert case_rec["certified_spd"], f"SPD failed for {cname} T={T_str}"
             assert case_rec["all_pivots_strictly_positive"], f"Pivot <= 0 for {cname} T={T_str}"
-            assert case_rec["all_enclosures_ge_50_digits"], (
+            assert case_rec["all_reported_widths_ge_50_digits"], (
                 f"Sub-50 digit enclosure for {cname} T={T_str}: "
                 f"pivots={min_pivot_digits}, lmin={lmin_digits}, cond={cond_digits}"
             )
@@ -748,7 +727,7 @@ def certify_weil_cholesky() -> Dict[str, Any]:
         and all(c["hermiticity_encloses_zero"] for c in all_cases)
         and all(c["reconstruction_encloses_zero"] for c in all_cases)
         and all(c["all_pivots_strictly_positive"] for c in all_cases)
-        and all(c["all_enclosures_ge_50_digits"] for c in all_cases)
+        and all(c["all_reported_widths_ge_50_digits"] for c in all_cases)
     )
 
     return {
@@ -763,9 +742,9 @@ def certify_weil_cholesky() -> Dict[str, Any]:
         "summary": {
             "total_cases": len(all_cases),
             "all_certified_spd": all(c["certified_spd"] for c in all_cases),
-            "all_enclosures_ge_50_digits": all(c["all_enclosures_ge_50_digits"] for c in all_cases),
-            "min_certified_digits_overall": min(
-                min(c["min_pivot_certified_digits"], c["lambda_min_G"]["certified_digits"], c["cond_G"]["certified_digits"])
+            "all_reported_widths_ge_50_digits": all(c["all_reported_widths_ge_50_digits"] for c in all_cases),
+            "min_width_digits_overall": min(
+                min(c["min_pivot_width_digits"], c["lambda_min_G"]["width_digits"], c["cond_G"]["width_digits"])
                 for c in all_cases
             ),
             "max_hermiticity_residual": max(c["hermiticity_residual_max"] for c in all_cases),
@@ -773,29 +752,12 @@ def certify_weil_cholesky() -> Dict[str, Any]:
             "min_lambda_min_lo_bound": min(c["lambda_min_G"]["lo_bound"] for c in all_cases),
             "max_cond_hi_bound": max(c["cond_G"]["hi_bound"] for c in all_cases),
         },
-        "all_passed": all_passed,
+        "checks_passed": all_passed,
         "results": results,
     }
 
 
-def update_partA_json(cert_key: str, cert_payload: Dict[str, Any]) -> Path:
-    """Safely update cert_partA.json with cert_key and recompute overall all_passed."""
-    out_path = MODULE_DIR / "cert_partA.json"
-    if out_path.exists():
-        data = json.loads(out_path.read_text())
-    else:
-        data = {"metadata": {"part": "A", "dps": core.IV_DPS, "characters": list(TARGET_CHARACTERS)}}
-    data[cert_key] = cert_payload
-    c1_ok = bool(data.get("cert_01_weil_cholesky", {}).get("all_passed", False))
-    c2_ok = bool(data.get("cert_02_hermite_biehler", {}).get("all_passed", False))
-    data["metadata"]["dps"] = core.IV_DPS
-    data["all_passed"] = c1_ok and c2_ok
-    out_path.write_text(json.dumps(data, indent=2) + "\n")
-    return out_path
-
-
 if __name__ == "__main__":
-    payload = certify_weil_cholesky()
-    out_file = update_partA_json("cert_01_weil_cholesky", payload)
-    print(f"[Cert 01] Finished in {payload['runtime_seconds']}s; all_passed={payload['all_passed']}; saved {out_file}")
-    assert payload["all_passed"], "Cert 01 failed!"
+    result = certify_weil_cholesky()
+    print("Finite diagnostic predicates:", result["checks_passed"])
+    raise SystemExit(0 if result["checks_passed"] is True else 1)

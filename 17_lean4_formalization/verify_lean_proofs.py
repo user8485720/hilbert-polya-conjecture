@@ -3,6 +3,7 @@
 Independent Lean 4 kernel & source verification script for `17_lean4_formalization/`.
 
 Checks:
+0. Checks the selected Lean version and runs the package default Lake build.
 1. Scans every `.lean` source file (with comments and string literals stripped)
    for zero occurrences of `sorry`, `admit`, `axiom`, `unsafe`, `sorryAx`,
    `@[extern]`, and `@[implemented_by]`.
@@ -21,11 +22,11 @@ Checks:
 from __future__ import annotations
 
 import json
-import os
 import re
 import shutil
 import subprocess
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
@@ -94,31 +95,31 @@ def strip_lean_comments_and_strings(text: str) -> str:
     return "".join(out)
 
 
-def find_lake_executable() -> tuple[str, Dict[str, str]]:
-    """Locate `lake` and configure clean sandbox-compatible environment variables."""
-    env = os.environ.copy()
-    extracted_bin = Path("/tmp/lean_extract/lean-4.35.0-darwin_aarch64/bin")
-    elan_hp = Path("/tmp/elan_hp")
-    if elan_hp.exists():
-        env["ELAN_HOME"] = str(elan_hp)
-    if extracted_bin.exists() and (extracted_bin / "lake").exists():
-        env["PATH"] = f"{extracted_bin}:{env.get('PATH', '/usr/bin:/bin')}"
-        return str(extracted_bin / "lake"), env
-    lake_which = shutil.which("lake", path=env.get("PATH"))
-    if lake_which:
-        return lake_which, env
-    raise FileNotFoundError("Could not locate `lake` executable.")
+def build_with_pinned_lean(toolchain: str) -> tuple[str, str]:
+    """Build with the Lake on PATH and verify the project's requested Lean version."""
+    lake = shutil.which("lake")
+    if lake is None:
+        raise FileNotFoundError("Lake is missing from PATH.")
+    version = subprocess.run(
+        [lake, "env", "lean", "--version"], cwd=HERE, capture_output=True,
+        text=True, check=True, timeout=180,
+    ).stdout.strip()
+    requested = toolchain.removeprefix("leanprover/lean4:v")
+    if not re.search(r"\bversion " + re.escape(requested) + r"(?=[,)\s]|$)", version):
+        raise ValueError(f"Expected {toolchain}, got {version!r}")
+    subprocess.run([lake, "build", "--fail-fast"], cwd=HERE, check=True)
+    return lake, version
 
 
 def scan_lean_files() -> Dict[str, Any]:
     """Scan all project `.lean` files for forbidden constructs, declaration counts, and `.olean` freshness."""
     root_file = HERE / "HilbertPolyaAlpoge.lean"
-    sub_files = sorted((HERE / "HilbertPolyaAlpoge").glob("*.lean"))
-    lean_files = ([root_file] if root_file.exists() else []) + sub_files
+    sub_files = sorted((HERE / "HilbertPolyaAlpoge").rglob("*.lean"))
+    lean_files = [root_file, *sub_files]
 
     decl_re = re.compile(
         r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial)\s+)*"
-        r"(theorem|lemma|def|abbrev|structure)\s+([A-Za-z_][A-Za-z0-9_'.]*)",
+        r"(theorem|lemma|def|abbrev|structure)[ \t]+(?=\S)",
         re.MULTILINE,
     )
     forbidden_patterns = {
@@ -207,17 +208,15 @@ def scan_lean_files() -> Dict[str, Any]:
     }
 
 
-def run_axiom_audit() -> Dict[str, Any]:
+def run_axiom_audit(lake: str) -> Dict[str, Any]:
     """Run `lake env lean HilbertPolyaAlpoge/AxiomAudit.lean` and verify all kernel axioms."""
     audit_file = HERE / "HilbertPolyaAlpoge" / "AxiomAudit.lean"
     audit_stripped = strip_lean_comments_and_strings(audit_file.read_text(encoding="utf-8"))
-    expected_decls = re.findall(r"^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)\s*$", audit_stripped, re.MULTILINE)
+    expected_decls = re.findall(r"^\s*#print\s+axioms\s+(\S+)[ \t]*$", audit_stripped, re.MULTILINE)
 
-    lake_bin, env = find_lake_executable()
     proc = subprocess.run(
-        [lake_bin, "env", "lean", "HilbertPolyaAlpoge/AxiomAudit.lean"],
+        [lake, "env", "lean", "HilbertPolyaAlpoge/AxiomAudit.lean"],
         cwd=str(HERE),
-        env=env,
         capture_output=True,
         text=True,
         timeout=180,
@@ -225,8 +224,9 @@ def run_axiom_audit() -> Dict[str, Any]:
     combined = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
 
     axiom_re = re.compile(
-        r"(?:info:[^\n]*:\s*)?'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)",
-        re.DOTALL,
+        r"^(?:[^'\n]*\binfo:[^'\n]*)?'([^\n]+?)'[ \t]+"
+        r"(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+        re.MULTILINE,
     )
     audited: List[Dict[str, Any]] = []
     disallowed: List[Dict[str, Any]] = []
@@ -247,8 +247,17 @@ def run_axiom_audit() -> Dict[str, Any]:
     warning_lines = [ln for ln in combined.splitlines() if ": warning:" in ln or ln.startswith("warning:")]
     has_sorry_ax = ("sorryAx" in combined)
 
-    audited_names = {r["declaration"] for r in audited}
-    missing_expected = [d for d in expected_decls if d not in audited_names]
+    expected = Counter(expected_decls)
+    observed = Counter(r["declaration"] for r in audited)
+    missing_expected = sorted((expected - observed).elements())
+    unexpected = sorted((observed - expected).elements())
+    duplicates = sorted(name for name, count in expected.items() if count > 1)
+    required = {
+        "HilbertPolyaAlpoge.causal_hilbert_polya_arrow_to_rh_and_dirichlet_grh",
+        "HilbertPolyaAlpoge.unconditional_hilbert_polya_structural_bundle",
+        "HilbertPolyaAlpoge.alpoge_grh_yields_four_tier_hilbert_polya_realizations",
+    }
+    missing_headlines = sorted(required - expected.keys())
 
     passed = (
         proc.returncode == 0
@@ -256,7 +265,7 @@ def run_axiom_audit() -> Dict[str, Any]:
         and len(warning_lines) == 0
         and not has_sorry_ax
         and len(disallowed) == 0
-        and len(expected_decls) > 0
+        and not unexpected and not duplicates and not missing_headlines
         and len(missing_expected) == 0
     )
 
@@ -266,6 +275,9 @@ def run_axiom_audit() -> Dict[str, Any]:
         "expected_count": len(expected_decls),
         "audited_count": len(audited),
         "missing_expected_declarations": missing_expected,
+        "unexpected_or_repeated_output": unexpected,
+        "duplicate_directives": duplicates,
+        "missing_headline_directives": missing_headlines,
         "disallowed_axiom_entries": disallowed,
         "contains_sorryAx": has_sorry_ax,
         "error_lines": error_lines,
@@ -277,9 +289,21 @@ def run_axiom_audit() -> Dict[str, Any]:
 
 def main() -> int:
     t0 = time.time()
-    toolchain = (HERE / "lean-toolchain").read_text(encoding="utf-8").strip()
-    source_audit = scan_lean_files()
-    axiom_audit = run_axiom_audit()
+    try:
+        toolchain = (HERE / "lean-toolchain").read_text(encoding="utf-8").strip()
+        lake, version = build_with_pinned_lean(toolchain)
+        source_audit = scan_lean_files()
+        axiom_audit = run_axiom_audit(lake)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        failure = {
+            "suite": "hilbert_polya_alpoge_lean4_verification",
+            "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "all_passed": False,
+            "error": str(exc),
+        }
+        REPORT_PATH.write_text(json.dumps(failure, indent=2) + "\n", encoding="utf-8")
+        print(f"Verification failed: {exc}")
+        return 1
     all_passed = bool(source_audit["passed"] and axiom_audit["passed"])
     elapsed = round(time.time() - t0, 3)
 
@@ -288,6 +312,8 @@ def main() -> int:
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_seconds": elapsed,
         "lean_toolchain": toolchain,
+        "lean_version_output": version,
+        "lake_build_passed": True,
         "all_passed": all_passed,
         "source_and_build_audit": source_audit,
         "kernel_axiom_audit": axiom_audit,

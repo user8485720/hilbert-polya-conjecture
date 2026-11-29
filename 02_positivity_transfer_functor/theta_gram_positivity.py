@@ -1,21 +1,4 @@
-"""
-Module 02: The Positivity-Transfer Functor (Alpoge Theta-Lift Gramians -> Weil Positivity).
-
-This script implements and numerically verifies the Positivity-Transfer Functor:
-  1. Finite-dimensional adelic Weil-Schwartz model of the m-step unitary theta-lift
-     chain T_m = Theta_m o ... o Theta_1 on definite unitary lattice spaces
-     U(V_0) -> U(V_1) -> ... -> U(V_m) over E = Q(i), verifying exact Hermitian
-     positivity of the Rallis-Petersson Gram operator G_m = T_m^* T_m >= 0 and
-     measuring Bost slope & Cauchy-Schwarz multiplicity amplification for m = 1..24.
-  2. Purely arithmetic verification of Inequality (M) (windowed Riesz-ramp upper
-     bounds on [Y, Y^(3/2)]) and Gamma-localized Landau exclusion (Re s = 1/2).
-  3. Mellin/Bochner positivity transfer establishing unconditional strict
-     positivity W_chi(h, h) = T_chi(h * h^*) > 0 for explicit oscillatory and
-     asymmetric complex-valued test functions h in C_c^infty(R) on zeta,
-     chi_{-4}, chi_5^(1), chi_7^(1) (and chi_{-3}, chi_5^real), plus full 4x4
-     Hermitian Weil-Bochner Gram matrix positive-definiteness.
-  4. Strictly separated post-hoc spectral validation against L-function zeros.
-"""
+"""Finite theta-chain Gram examples, selected arithmetic Weil matrices and post-hoc zero comparisons. These do not supply an intertwiner or an all-tests positivity proof."""
 
 from __future__ import annotations
 
@@ -133,7 +116,7 @@ def run_theta_gram_chain(
     """
     Simulate the m-step unitary theta-lift chain T_m = Theta_m o ... o Theta_1
     for m = 1..m_max in high-precision mpmath arithmetic (dps = 135).
-    Compute the Rallis-Petersson Hermitian Gram operator G_m = T_m^* T_m,
+    Compute the finite-model Hermitian Gram operator G_m = T_m^* T_m,
     verify lambda_min(G_m) > 0, and extract Bost slope & Cauchy-Schwarz
     multiplicity amplification metrics.
     """
@@ -199,7 +182,7 @@ def run_theta_gram_chain(
             Th_norm = Th / hs_scale
             T_chain = Th_norm * T_chain
 
-            # Rallis-Petersson Hermitian Gram operator G_m = T_m^* T_m
+            # finite-model Hermitian Gram operator G_m = T_m^* T_m
             G_m = T_chain.transpose_conj() * T_chain
             herm_err = max(
                 abs(G_m[a, b] - mp.conj(G_m[b, a])) for a in range(6) for b in range(6)
@@ -792,19 +775,20 @@ def main() -> None:
     print("[1/4] Building finite-dimensional adelic Hermitian lattice homomorphisms...")
     _, agg = build_hermitian_lattice_system()
 
-    print("[2/4] Running 24-step unitary theta-lift chain & Rallis-Petersson Gramians (dps=135)...")
+    print("[2/4] Running finite 24-step theta-chain Gram example (dps=135)...")
     theta_gram = run_theta_gram_chain(agg, ALL_CHARS, m_max=24, dps=135)
 
-    print("[3/4] Verifying Inequality (M) on [Y, Y^(3/2)] and Gamma-localized Landau integrals...")
+    print("[3/4] Sampling the model envelope on [Y, Y^(3/2)] and Gamma-localized Landau integrals...")
     ineq_M = verify_inequality_M_and_landau(ALL_CHARS)
 
-    print("[4/4] Computing unconditional Weil positivity W_chi(h, h) > 0 (purely arithmetic)...")
+    print("[4/4] Computing arithmetic Weil forms for the selected tests...")
     weil_pos = verify_weil_positivity(ALL_CHARS)
 
     print("[Post-Hoc] Running separated spectral validation against L-zeros in [-60, 60]...")
     post_hoc = post_hoc_spectral_validation(weil_pos)
 
     payload = {
+        "scope": "Finite theta-chain Gram examples, selected arithmetic Weil matrices and post-hoc zero comparisons. These do not supply an intertwiner or an all-tests positivity proof.",
         "module": "02_positivity_transfer_functor",
         "elapsed_seconds": time.time() - t0,
         "theta_gram_chain": theta_gram,
