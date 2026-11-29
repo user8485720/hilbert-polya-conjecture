@@ -80,6 +80,60 @@ $$
 $$
 On the layer at $a$ the residual cutoff factor is the ratio of the sums of $n^{-2a}$ through $Y/m$ and $Y$. It tends to $1$ for $a\ge1/2$ and to $m^{2a-1}$ for $a<1/2$. Thus saturation of the isometry bound at even one prime coprime to $q$ would suffice. The contraction itself follows for all layers.
 
+### Measuring the grading by additive correlations
+
+For ordinary zeta let $S_h e_n=e_{n+h}$ for integers $h\ge1$. The diagonal observable $\Gamma S_h^*\Gamma S_h$ reads $\lambda(n)\lambda(n+h)$ at $n$. Write $C_{h,Y}=\Phi_Y(\Gamma S_h^*\Gamma S_h)$. The ordinary two-point Liouville theorem in OpenAI's September 2026 preprint implies the operator-norm limit
+$$
+ \lim_{\min(M,Y)\to\infty}
+ \left\|\frac1M\sum_{h=1}^M C_{h,Y}^2-G\right\|=0 .
+$$
+The shift range $M$ and the integer cutoff $Y$ can grow at unrelated rates. The hypothesis used here is $\sum_{k\le X}\lambda(k)\lambda(k+d)=o_d(X)$ for each fixed $d\ge1$. With a logarithmic average over $h$ taken first at fixed $Y$, Tao's logarithmic two-point theorem already gives the same iterated limit. [OpenAI, ordinary two-point theorem and formalization scope](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/007.md) · [Tao, logarithmic two-point correlations](https://arxiv.org/abs/1509.05422)
+
+On a layer with $s=2a$ let $w_n=n^{-s}/Q_Y(s)$ for $n\le Y$, where $Q_Y(s)=\sum_{k\le Y}k^{-s}$. Then $C_{h,Y}=\sum_{n\le Y}w_n\lambda(n)\lambda(n+h)$. At fixed $Y$, the off-diagonal terms of its squared shift average tend to zero by the two-point theorem. The remaining $\sum_n w_n^2$ tends to zero for $s\le1$ and to $\zeta(2s)/\zeta(s)^2$ for $s>1$, precisely the value of $G$. This convergence is uniform on $[0,2]$ by Dini's theorem, since adding the smallest weight decreases the normalized sum of squares and the limit is continuous.
+
+**Joint convergence.** For arbitrary coefficients $|u_i|,|v_j|\le1$, the rectangular averages
+$$
+ \frac1{LK}\sum_{i\le L,\,j\le K}u_i v_j\lambda(i+j)
+$$
+tend to zero uniformly in those coefficients as $\min(L,K)\to\infty$. Interchange the two sides so $K\le L$. Partition $[1,K]$ into blocks of fixed length $J$. For each full block $B$,
+$$
+ \frac1L\sum_{i\le L}\left|\sum_{j\in B}v_j\lambda(i+j)\right|^2
+ \le J+J^2\delta_J(L),
+ \qquad
+ \delta_J(L)=\frac2L\max_{1\le d<J,\,t\le2L}
+       \left|\sum_{k\le t}\lambda(k)\lambda(k+d)\right| .
+$$
+Here $J\ge2$ and $\delta_J(L)\to0$ for fixed $J$. Cauchy–Schwarz on each block bounds the rectangle by $(1/J+\delta_J(L))^{1/2}+J/K$. Send $L,K$ to infinity and then $J$ to infinity. Taking $u_n=\lambda(n)$ and choosing the sign of the sum as the coefficient in the $h$ variable bounds the mean absolute correlation for uniform prefixes.
+
+For the weighted assertion, consider any sequence $M,Y\to\infty$ and pass to a subsequence where the layer parameters tend to $s_*\in[0,2]$. If $s_*\le1$, then $Q_Y(s)\to\infty$ by comparison with each fixed prefix. Abel summation expresses the decreasing probability weights $w_n$ as a mixture of uniform prefix weights, putting mass $j(w_j-w_{j+1})$ on length $j$ with $w_{Y+1}=0$. The mass on lengths at most $T$ is at most $T/Q_Y(s)$. The rectangular bound handles all longer prefixes once $M,T$ are large. Thus the mean absolute correlation, and hence its mean square, tends to zero even for $s$ approaching 1 from above. If $s_*>1$, truncate the weights at a fixed $T$ with uniform error $O(\sum_{n>T}n^{-1-\eta})$ for some $\eta>0$. Fixed-shift orthogonality handles the finite sum. The subsequence argument proves uniformity in $s$, hence convergence in operator norm.
+
+There is a quantitative estimate near the critical layer. Guo's preprint, Theorem 1.6 with moment order two, gives for every fixed $\theta>1/3$ and $M\ge Y^\theta$
+$$
+ \frac1M\sum_{h\le M}|C_{h,Y}(s)|^2
+ \ll_\theta \left(|s-1|+\frac1{\log Y}\right)^2
+ \qquad (Y\ge 2,\ 0\le s\le2).
+$$
+Indeed the cited theorem bounds the shift mean square of $\sup_{v\le Y}|\sum_{n\le v}\lambda(n)\lambda(n+h)/n|$ by a constant. Partial summation with $n^{1-s}$ costs at most $2\max(1,Y^{1-s})/Q_Y(s)\le2(|s-1|+1/\log Y)$, using the integral lower bound for $Q_Y(s)$. At $s=1$ the squared mean thus decays as $O_\theta((\log Y)^{-2})$. This order is attained in the limit $M\to\infty$ for fixed $Y$, where the exact diagonal is $\sum_{n\le Y}n^{-2}/Q_Y(1)^2$. On the right its limiting value is asymptotic to $\zeta(2)(s-1)^2$ as $s\downarrow1$. The bound has precisely enough room for that positive contribution. [Guo, *Logarithmic Chowla Correlations Across All Shift Scales*, Theorem 1.6](https://arxiv.org/html/2608.23500v4)
+
+The mixed shifts give more information. For fixed positive integers $r,t$ and $g=\gcd(r,t)$, the joint limit of $M^{-1}\sum_{h\le M}C_{rh,Y}C_{th,Y}$ on a layer is
+$$
+ \begin{cases}
+ 0, & s\le1,\\
+ \displaystyle G(s)\left(\frac{g^2}{rt}\right)^s,&s>1,
+ \end{cases}
+$$
+where $G(s)$ denotes the value of the grading on that layer. On diffuse layers the mean square along $rh$ is bounded by $r$ times the full mean through $rM$, so the previous uniform bound applies. For $s$ bounded away from 1 on the right, truncate as above. The ordinary two-point theorem for nonproportional affine forms cancels a term unless $n+rh$ and $m+th$ are proportional. This requires $n=(r/g)k$ and $m=(t/g)k$. Complete multiplicativity makes $\lambda(n)\lambda(m)\lambda(n+rh)\lambda(m+th)=1$ on these terms. Summing their weights gives the formula, with the same uniform convergence argument. For $r=1,t=2$ the mixed mean divided by the squared mean on a right-hand layer gives $2^{-s}$. Thus two additive correlations recover the horizontal coordinate there.
+
+The mixed means also give an exact obstruction to cancellation by linear combinations of dilations. For fixed $s>1$ their Gram matrix is realized in $\ell^2(\mathbb N)$ by
+$$
+ u_r(k)=\frac{r^s k^{-s}}{\zeta(s)}\,\mathbf1_{r\mid k}.
+$$
+The squared distance from $u_1$ to the closed span of all $u_r$ with $r\ge2$ is exactly $1/\zeta(s)^2$. Every such $u_r$ vanishes at $k=1$, giving the lower bound. For the reverse inequality take $P$ to be a product of the first primes. Möbius inversion gives $\sum_{r\mid P}\mu(r)r^{-s}u_r(k)=k^{-s}\mathbf1_{(k,P)=1}/\zeta(s)$, which tends to the vector supported at $k=1$ by dominated convergence. The residual is exactly the square of the mass already measured by $A$. Even infinitely many additive dilation correlations retain this contribution on a right-hand layer.
+
+At fixed conductor $q$, use $S_{qrh}$ and sum over $(n,q)=1$. The diffuse estimate still holds by inserting the unit indicator into the bounded coefficients, since the ratio of the full weight to the weight on units is bounded in terms of $q$ on $0\le s\le2$ (group consecutive integers into blocks starting at $1\bmod q$). On the right the same computation replaces $\zeta$ by $\zeta_q$, and the mixed mean is zero if $(rt/g^2,q)>1$. The diagonal observables commute with every character phase $U_\eta$; hence the measurements respect the twist law above.
+
+Consequently a joint sequence along which the squared correlations vanish strongly on the arithmetic space would force $G=0$ and, by reflection, $D=0$. The positive diagonal retained on a layer with $s>1$ identifies the remaining issue. Fixed-shift cancellation controls every off-diagonal term while an atom at any finite integer contributes its squared weight.
+
 ## A prime-only upper bound on the displacement
 
 For zeta fix $b>0$, let $\alpha=b+1/2$, $L=\xi'(1+b)/\xi(1+b)$, and set
@@ -111,6 +165,8 @@ Only the proof of the infimum used root vectors. In its evaluation one can restr
 At $b=15$ the identity metric gives $\epsilon_{15}<0.000471527$. Scaling the normalized kernel at $x=32$ by $2/3$ and keeping its orthogonal complement fixed gives **$\epsilon_{15}<0.000286117$**. To reproduce this bound, let $P$ be the kernel projection. Scaling by $u$ changes the squared norm by $(u^2-1)\|PC(I-P)\|_2^2+(u^{-2}-1)\|(I-P)CP\|_2^2$. The two block norms follow from the two rank-one defects of the compressed Blaschke multiplier $T=I-2bR_b$. In $I-TT^*$ the defect vector is $\sqrt{2b}K(\cdot,b)$. For $I-T^*T$ it is $\sqrt{2b}(\Theta(s)-\Theta(b))/(s-b)$, as one sees by projecting the discarded component of $((s-b)/(s+b))f$ onto the line $\Theta(s)/(s+b)$. The certificate uses no zero ordinates. [Euler calculation](certify_hardy_compression.py)
 
 There is also a prescribed sequence of upper bounds. At dyadic $n=1,2,4,\ldots$ put $U_n=\operatorname{Tr}|C^n|^{2/n}$. Then $U_n\downarrow \|N\|_2^2$. Indeed Schatten Hölder gives $U_{2n}\le U_n$. For each $j$, the $n$th root of the $j$th singular value of $C^n$ tends to the $j$th eigenvalue modulus of $C$ in decreasing order. The exterior-power norm bounds its square by $(\prod_{i=1}^j s_i(C)^2)^{1/j}$. This is a summable majorant by Carleman's inequality, so one can take the limit of the traces. At each fixed $n\ge2$ replacing $C$ by the Euler compression $C_M$ changes $U_n$ by at most $n(\|C-C_M\|_2\|C\|_2^{n-1})^{2/n}$. Expand the difference of the powers, use ideal Hölder on each product and the Schatten $2/n$ power triangle inequality. The needed truncation error is given in the dilation construction. Proving $U_n\to L/\alpha$ would establish $D=0$. [Bhat and Bala, compact operator power limits](https://arxiv.org/abs/2408.16994)
+
+At every power, a [finite determinant formula](singular_dilation_determinants.md) computes the singular trace from the untwisted completed zeta function by a scalar integral. The same analysis gives the large-parameter precision needed to detect any nonzero $D$.
 
 **What finite-height verification controls.** If all zeros through height $T$ lie on the line, the exact defect gives a uniform upper bound for every $b>0$,
 $$
