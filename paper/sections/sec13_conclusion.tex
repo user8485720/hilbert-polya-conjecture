@@ -1,0 +1,79 @@
+\section{Synthesis: The Four Hilbert--P\'olya Realizations and Open Frontiers}
+\label{sec:conclusion}
+
+We close by synthesizing the four unconditional Hilbert--P\'olya realizations constructed across this monograph, highlighting the structural parity dichotomy between real and complex characters, and isolating the precise mathematical frontier separating Dirichlet $\mathrm{GRH}$ from the Grand Riemann Hypothesis on $\mathrm{GL}_d$ and global zero simplicity.
+
+\subsection{Unified Verdict Across the Four Unconditional Realizations}
+\label{subsec:conclusion-taxonomy}
+
+Guided by Alp\"oge's Lean-verified proof of Inequality~\textup{(M)}~\cite{Alpoge2026,Sernau2026}, the classical Hilbert--P\'olya dream~\cite{HilbertPolya1914} is realized unconditionally not by a single isolated construction, but by a tightly interlocked four-tier hierarchy—moving from concrete unweighted $L^2$ differential operators to causal Kre\u{\i}n-ghost elimination, multiplicity-exact arithmetic Fock--Weil operators, and global adelic spectral triples. Table~\ref{tab:hp-synthesis-matrix} and Figures~\ref{fig:concrete-l2-dirac}--\ref{fig:dedekind-weyl-gue} summarize how each tier answers a distinct structural demand of the Hilbert--P\'olya program.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Synthesis of the four unconditional Hilbert--P\'olya realizations constructed from Alp\"oge's GRH proof across Hilbert-space carriers, prime-only generators, multiplicity behavior, and causal roles.}
+\label{tab:hp-synthesis-matrix}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}p{1.55cm}p{2.80cm}p{2.65cm}p{2.40cm}X@{}}
+\toprule
+\textbf{Tier} & \textbf{Hilbert Space Carrier} & \textbf{Prime-Only Generator} & \textbf{Multiplicity Fidelity} & \textbf{Explanatory \& Spectral Role} \\
+\midrule
+\textbf{HP-I} \newline (Sec.~\ref{sec:concrete-l2}) &
+Standard unweighted $L^2((0,\infty), \dif s; \C^2)$ &
+$2\times 2$ KGL Dirac $\mathbf{H}_{\mathrm{Dirac},\chi}$ &
+Scalar $1$-channel (multiplicity $1$ per $\gamma$) &
+Eliminates weighted quotient spaces; real $v_{1,\chi}\equiv 0$ gives Witten SUSY; no finite-$s$ KGL solitons (Fig.~\ref{fig:concrete-l2-dirac}) \\
+
+\textbf{HP-II} \newline (Sec.~\ref{sec:why-rh-holds}) &
+Unconditional Kre\u{\i}n $\mathcal{K}_\chi$ \& $L^2((0,\infty),\dif x)$ $\mathcal{K}_\chi^{\mathrm{NB}}$ &
+Kre\u{\i}n-symmetric $+i\frac{\dif}{\dif x}$ \& Lax--Phillips $\mathbf{B}_\chi$ &
+Determines $\kappa_- = 0$ directly &
+Explains \emph{why} RH holds: Rallis--Theta $O((1+|t|)^{A+1})$ cap blocks Minkowski $e^{\delta_0|t|}$ ghosts without Landau (Figs.~\ref{fig:why-rh-holds}--\ref{fig:alpoge-functor}) \\
+
+\textbf{HP-III} \newline (Secs.~\ref{sec:weil-gns}--\ref{sec:multiplicity-fock}, \ref{sec:prime-numerics}--\ref{sec:berry-keating}) &
+Graded Fock--Weil $\widehat{\mathcal{H}}_{\mathrm{HP},\chi} = \bigoplus_{r\ge 1} L^2(\R, \dif\mu_\chi^{(r)})$ &
+$\mathbf{H}_\chi = \bigoplus_{r\ge 1} \mathcal{D}_\chi^{(r)}$, $\Dchi = +i\frac{\dif}{\dif x}$ &
+\textbf{Exact} $m_\chi(\gamma)$ via prime-only Fej\'er--Weil $\mathfrak{m}_\chi(\lambda; T)$ &
+Resolves GNS/Connes multiplicity drop without assuming simplicity; $\tr(\widehat{h}(\mathbf{H}_\chi)) = \Tchi(h)$; GUE \& $\det_\zeta = \xi_\chi/\xi_\chi(0)$ (Figs.~\ref{fig:fejer-suzuki}(a)--(b), \ref{fig:prime-spectra}, \ref{fig:dedekind-weyl-gue}(b)--(c)) \\
+
+\textbf{HP-IV} \newline (Secs.~\ref{sec:de-branges}--\ref{sec:connes-adelic}) &
+de Branges $\mathcal{H}(E_{\chi,\mathrm{red}})$, $L^2([-\tau,\tau])$, \& Adelic $\mathcal{H}_{\mathbb{A}}$ &
+Canonical $\mathcal{M}_\chi(t)$, inverse $B_{\chi,\tau}$, \& $\mathbf{H}_{\mathbb{A}} = \bigoplus_\chi^* \mathbf{H}_\chi$ &
+Jet-tower \& $\mathbf{H}_{\zeta_K}$ exact; $B_{\chi,\tau}$ certifies local $m_\chi=1$ &
+Proves $\Theta_{\chi,\omega} \in \mathcal{I}(\C_+)$, cures CCM parasitic spectrum, and unifies all abelian Dedekind $\zeta_K$ (Figs.~\ref{fig:hermite-biehler}, \ref{fig:canonical-kgl}, \ref{fig:fejer-suzuki}(c), \ref{fig:dedekind-weyl-gue}(a)) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Together, these four tiers resolve every classical objection to the Hilbert--P\'olya program for Dirichlet $L$-functions:
+\begin{enumerate}
+  \item \emph{Non-circularity:} Every Gram matrix, KGL accelerant, Dirac potential, Fej\'er--Weil multiplicity detector, and CCM compression is constructed strictly from prime powers $p^r \le e^T$, $\chi(p^r)$, and $\Gamma'/\Gamma$, recovering critical ordinates to $8$--$14$ digits purely from arithmetic inputs (Sections~\ref{sec:prime-numerics} and~\ref{sec:computer-certificates}; Figure~\ref{fig:prime-spectra}).
+  \item \emph{Physical $L^2$ concreteness:} Through KGL inversion on $I + \mathcal{K}_{\chi,r} \ge I \succ 0$ (Theorem~\ref{thm:m06-kgl-reconstruction} and Section~\ref{sec:concrete-l2}, Theorem~\ref{thm:m16-l2-dirac-gauge}; Figures~\ref{fig:concrete-l2-dirac} and~\ref{fig:canonical-kgl}), the spectral measure $\sum_\gamma m_\chi(\gamma)\delta_\gamma$ is no longer confined to an abstract GNS completion, but acts as the spectral measure of a concrete self-adjoint Dirac Hamiltonian $\mathbf{H}_{\mathrm{Dirac},\chi}$ on unweighted $L^2((0,\infty), \dif s; \C^2)$ whose Kre\u{\i}n positivity is guaranteed causally by Alp\"oge's Rallis--Theta functor (Figures~\ref{fig:why-rh-holds} and~\ref{fig:alpoge-functor}).
+  \item \emph{Multiplicity fidelity:} Wherever scalar GNS or Connes $L^2$ spaces drop multiplicity from $m_\chi(\gamma) \ge 2$ to $1$ (Theorem~\ref{thm:m04-multiplicity-drop}), the graded Fock--Weil construction $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ (Theorem~\ref{thm:m04-graded-fock-hp}; Figure~\ref{fig:fejer-suzuki}(a)--(b)), the de Branges jet-tower $\mathbf{H}_\chi^{\mathrm{jet}}$ (Theorem~\ref{thm:m05-canonical-obstruction}; Figure~\ref{fig:hermite-biehler}), and the Galois-sectorized Dedekind direct sum $\mathbf{H}_{\zeta_K} = \bigoplus_{\chi\in\mathcal{X}_K}\mathbf{H}_\chi$ (Theorem~\ref{thm:m08-dedekind-splitting}; Figure~\ref{fig:dedekind-weyl-gue}(a)) preserve exact analytic multiplicity without assuming zero simplicity.
+  \item \emph{Formal machine verification:} Alongside $65$-digit outward-rounded interval enclosures C1--C7 (Section~\ref{sec:computer-certificates}), the entire analytical architecture is machine-checked in Lean~\texttt{4} (\texttt{v4.35.0}, pinned Mathlib~\cite{Mathlib2020}) in Section~\ref{sec:lean4-formalization} ($315$ theorems and lemmas across $7{,}084$ lines in $11$ files, $0$ \texttt{sorry}, $0$ custom axioms, and $64/64$ \texttt{\#print axioms} checks confined to $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$), bridged directly to Mathlib's \texttt{RiemannHypothesis} and \texttt{grh-lean}~\cite{Alpoge2026,Sernau2026}.
+\end{enumerate}
+
+\subsection{The Real-vs-Complex Parity Asymmetry: Witten SUSY vs.\ $p=2$ Chiral-Mass Turn-On}
+\label{subsec:conclusion-asymmetry}
+
+A striking structural motif cuts across all analytical, numerical, and formalized sections of this monograph: \emph{reality of the spectrum $\Spec(\mathbf{H}_\chi) \subset \R$ does not require spectral parity $\gamma \leftrightarrow -\gamma$}, and breaking parity in complex primitive characters induces an exact algebraic-to-analytic phase transition precisely at the smallest prime $p = 2$:
+\begin{itemize}
+  \item \textbf{Real Characters ($\chi = \overline{\chi}$): Exact $\gamma \leftrightarrow -\gamma$ Symmetry and Witten Supersymmetry.} For $\zeta$, $\chi_{-3}$, $\chi_{-4}$, and $\chi_5^{\mathrm{real}}$, $\xi_\chi(-z) = \xi_\chi(z)$ is even ($B_\chi = 0$, $N_+(T) - N_-(T) \equiv 0$ in Theorem~\ref{thm:m10-weyl-law}), and $\Tchi(h)$ is real-valued on real even tests. Consequently, the KGL reflection coefficient $\gamma_\chi(r) = \alpha_\chi(r) + i\beta_\chi(r)$ of Theorem~\ref{thm:m06-kgl-reconstruction} has identically vanishing imaginary part ($\beta_\chi(r) \equiv 0$, $m_{12}(t) \equiv 0$), and the concrete Dirac potential on $L^2((0,\infty), \dif s; \C^2)$ obeys $v_{1,\chi}(s) \equiv 0$ (Section~\ref{sec:concrete-l2}, Corollary~\ref{cor:m16-witten-susy}; Figures~\ref{fig:concrete-l2-dirac}(a)--(b) and~\ref{fig:canonical-kgl}(b)). Squaring $\mathbf{H}_{\mathrm{Dirac},\chi}$ therefore annihilates off-diagonal Dirac couplings and decouples the system into supersymmetric Witten--Schr\"odinger partner Hamiltonians $-\partial_s^2 + W_\chi'(s)^2 \pm W_\chi''(s)$ sharing identical positive-energy spectra.
+  \item \textbf{Complex Primitive Characters ($\chi \neq \overline{\chi}$): Asymmetric Real Spectra and the $p = 2$ Chiral-Mass Turn-On.} For complex odd $\chi_5^{(1)}$ ($\chi_5^{(1)}(2) = +i$) and complex even cubic $\chi_7^{(1)}$ ($\chi_7^{(1)}(3) = e^{2\pi i/3}$, $\chi_7^{(1)}(2) = e^{4\pi i/3}$), the completed function $\xi_\chi$ still obeys the universal Schwarz-reflection identity $\xi_\chi^\#(z) = \xi_\chi(z)$ (Theorems~\ref{thm:m05-lp-class} and~\ref{thm:m08-dedekind-splitting})—so every zero remains strictly real—yet $\xi_\chi(-z) = \xi_{\overline{\chi}}(z) \ne \xi_\chi(z)$ produces genuinely asymmetric spectra ($B_{\chi_5^{(1)}} \approx +0.090731$, $\gamma_1^+ = +6.183578$ vs.\ $\gamma_1^- = -4.132904$; $B_{\chi_7^{(1)}} \approx -0.074118$, $\gamma_1^+ = +4.356402$ vs.\ $\gamma_1^- = -6.201230$; Figures~\ref{fig:prime-spectra}(c) and~\ref{fig:dedekind-weyl-gue}(b)). In the $x$-space Guinand--Weil functional, $\chi(n)$ enters only at $n \ge 2$ ($\log n \ge \log 2$); hence both Suzuki's screw function $\Psi_\chi(t)$ and the KGL chiral coupling $\beta_\chi(r)$, $m_{12}(t)$, $v_{1,\chi}(s)$ vanish identically on the sub-prime horizon before turning on sharply at the $p = 2$ prime threshold (Remark~\ref{rem:m06-asymmetry}, Section~\ref{sec:concrete-l2}, Theorem~\ref{thm:m16-causal-locality}; Figures~\ref{fig:concrete-l2-dirac}(b) and~\ref{fig:canonical-kgl}(a)--(b)), encoding asymmetric zero spacings inside a strictly real-symmetric $2\times 2$ canonical Hamiltonian and lifting the Weyl constant asymmetry $c_+(\chi) - c_-(\chi) \ne 0$ (Theorem~\ref{thm:m10-weyl-law}). Upon taking the Dedekind direct sum $\mathbf{H}_{\zeta_K} = \bigoplus_{\chi\in\mathcal{X}_K}\mathbf{H}_\chi$ over an abelian field such as $\Q(\zeta_5)$, conjugate characters $\{\chi, \overline{\chi}\}$ re-pair into a $\gamma \leftrightarrow -\gamma$ symmetric spectrum while preserving exact Artin multiplicity even across gaps as tight as $1.87 \times 10^{-4}$ (Section~\ref{sec:connes-adelic} and Figure~\ref{fig:dedekind-weyl-gue}(a)).
+\end{itemize}
+
+\subsection{The Sharp Open Frontier Beyond Dirichlet GRH}
+\label{subsec:conclusion-open-frontier}
+
+Making the boundary between proved theorems and open conjectures completely transparent yields four sharp frontiers at the edge of modern analytic number theory and spectral theory:
+
+\begin{enumerate}
+  \item \textbf{Non-Abelian $\mathrm{GL}_d$ Grand RH ($d \ge 2$) and the Four CM Obstructions:} Theorem~\ref{thm:m11-gln-equiv} proves unconditionally that for every unitary cuspidal automorphic representation $\pi$ on $\mathrm{GL}_d(\mathbb{A}_\Q)$ (including non-self-dual $\pi \not\simeq \widetilde{\pi}$), Generalized Inequality~\textup{(M)}, Selberg--Rudnick--Sarnak--Weil positivity~\cite{RudnickSarnak1996}, strict Hermite--Biehler positivity of $E_\pi$, and self-adjointness of $(\widehat{\mathcal{H}}_{\mathrm{HP},\pi}, \mathbf{H}_\pi)$ are strictly equivalent—and every structural diagnostic holds to $>44$--$60$ digits on Ramanujan's $\Delta$ form and non-self-dual $\mathrm{GL}_3$ benchmarks. However, Alp\"oge's $m \asymp \sqrt{X}$ unitary theta-lift engine halts precisely at the abelian CM boundary (Remark~\ref{rem:m11-obstruction}): (I)~loss of abelian CM / Chowla--Selberg period algebraicity, (II)~non-abelian Sato--Tate Satake spectra and archimedean Maass kernel annihilation in compact $\mathrm{U}(n)$, (III)~unproved Ramanujan--Petersson temperedness for Maass and $\mathrm{GL}_d$ ($d \ge 3$) forms, and (IV)~higher symmetric-power $\mathrm{Sym}^k$ functoriality and conductor growth. Overcoming any of these for non-CM $\mathrm{GL}_2$ cusp forms would immediately transfer positivity through Theorem~\ref{thm:m11-gln-equiv} to yield a genuine $\mathrm{GL}_2$ Hilbert--P\'olya operator.
+
+  \item \textbf{Global Simplicity of Zeros Beyond Prime-Certified Finite Windows:} While $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ and $\mathbf{H}_\chi^{\mathrm{jet}}$ build multiplicity-exact Hilbert--P\'olya operators unconditionally without assuming simplicity, and Suzuki's compressed inverse-differentiation trace powers $\tr(B_{\chi,\tau}^{2k}) \le S_k(\chi; z_0)$ (Section~\ref{sec:suzuki-simplicity}, Theorem~\ref{thm:m07-trace-power-simplicity}; Figure~\ref{fig:fejer-suzuki}(c)) certify $m_\chi(\gamma) = 1$ inside concrete finite windows $(-W, W)$ purely from finite prime data, proving $m_\chi(\gamma) = 1$ globally for \emph{all} $\gamma \in \R$ (as well as $\Q$-linear independence of positive ordinates) lies beyond Weil positivity alone~\cite{Suzuki2023,Suzuki2026}. Establishing global simplicity requires quantitative control of off-diagonal prime correlations, Montgomery--Odlyzko pair-correlation bounds~\cite{Montgomery1973,Odlyzko1987}, or an explicit exclusion of coalescing eigenvalues in the canonical Dirac potential of Section~\ref{sec:concrete-l2}.
+
+  \item \textbf{Global Limit-Point Rate Estimates for Standard-$L^2$ and CCM Spectral Approximations:} Although Theorem~\ref{thm:m08-ccm-convergence} eliminates parasitic spectrum in Connes--Consani--Moscovici spectral triples~\cite{CCM2021} and Theorem~\ref{thm:m09-ritz-convergence} establishes $O(T^{-3})$ graph-norm and $O(T^{-6})$ eigenvalue convergence for fixed target zeros $\gamma_*$, establishing uniform-in-$\gamma$ norm-resolvent convergence rates across the entire real line as $T \to \infty$—along with an explicit prime-asymptotic characterization of the large-$s$ decay of the KGL Dirac potential on $L^2((0,\infty), \dif s; \C^2)$—remains an active analytical problem.
+
+  \item \textbf{Non-Abelian Artin and Dedekind Factorizations:} Section~\ref{sec:connes-adelic} lifts the Hilbert--P\'olya construction functorially across all abelian number fields $K/\Q$ via Kronecker--Weber, whereas Section~\ref{sec:multiplicity-fock} already detects natural double zeros of the $2$-dimensional Artin factor $L(s, \rho_2)^2$ in the $S_3$ Galois closure $\mathrm{Spl}(x^3-x-1)$ directly from prime-ideal Frobenius orders. Extending Theorem~\ref{thm:m08-dedekind-splitting} and the global adelic operator $\mathbf{H}_{\mathbb{A}}$ to non-abelian Galois extensions awaits both unconditional Artin holomorphy and non-abelian $\mathrm{GL}_d$ positivity transfer.
+\end{enumerate}

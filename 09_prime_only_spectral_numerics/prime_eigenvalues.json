@@ -1,0 +1,4943 @@
+{
+  "metadata": {
+    "basis": "Hann-windowed complex exponentials cos^2(pi*x/T) * 1_{|x|<=T/2} * exp(-i*omega_j*x)",
+    "generator": "D_chi = +i d/dx",
+    "fourier_convention": "hat{h}(z) = int h(x) exp(+i*z*x) dx",
+    "mp_dps": 36,
+    "kb_residual_threshold": 2.0,
+    "cutoff_schedule": [
+      {
+        "T": 4.0,
+        "N": 19,
+        "omega_max": 25.0,
+        "N_max": 54,
+        "num_prime_powers": 24
+      },
+      {
+        "T": 5.5,
+        "N": 19,
+        "omega_max": 25.0,
+        "N_max": 244,
+        "num_prime_powers": 68
+      },
+      {
+        "T": 7.0,
+        "N": 21,
+        "omega_max": 25.0,
+        "N_max": 1096,
+        "num_prime_powers": 209
+      },
+      {
+        "T": 8.5,
+        "N": 21,
+        "omega_max": 25.0,
+        "N_max": 4914,
+        "num_prime_powers": 698
+      }
+    ],
+    "total_runtime_seconds": 29.772
+  },
+  "characters": {
+    "zeta": {
+      "q": 1,
+      "a": 0,
+      "is_real": true,
+      "description": "Riemann zeta function (q=1, trivial character, a=0)",
+      "trajectories": {
+        "4.0": {
+          "T": 4.0,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 54,
+          "num_prime_powers": 24,
+          "runtime_seconds": 0.2982,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 1.9271403362265982e-35,
+          "lambda_min_G": 1.4396550921049154e-19,
+          "lambda_max_G": 4.016000016252619,
+          "cond_G": 2.7895570531277996e+19,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -74.62502853598366,
+              "kb_residual": 33.01093165088458,
+              "certified": false
+            },
+            {
+              "eigenvalue": -60.31274017844404,
+              "kb_residual": 28.036638604351445,
+              "certified": false
+            },
+            {
+              "eigenvalue": -43.837400535064475,
+              "kb_residual": 9.832550546379846,
+              "certified": false
+            },
+            {
+              "eigenvalue": -39.48879106237733,
+              "kb_residual": 8.989155965126617,
+              "certified": false
+            },
+            {
+              "eigenvalue": -33.00545265942415,
+              "kb_residual": 2.5075765901099345,
+              "certified": false
+            },
+            {
+              "eigenvalue": -30.425054735400384,
+              "kb_residual": 0.16749319503467996,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.010857593250808,
+              "kb_residual": 0.001639399949066246,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039638773897,
+              "kb_residual": 2.6735663246860432e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.134725141734695,
+              "kb_residual": 8.134720492094601e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": 2.5496196128197463e-17,
+              "kb_residual": 89.35731906440891,
+              "certified": false
+            },
+            {
+              "eigenvalue": 14.134725141734695,
+              "kb_residual": 8.134720492094601e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039638773897,
+              "kb_residual": 2.6735663246860432e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.010857593250808,
+              "kb_residual": 0.001639399949066246,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.425054735400384,
+              "kb_residual": 0.16749319503467996,
+              "certified": true
+            },
+            {
+              "eigenvalue": 33.00545265942415,
+              "kb_residual": 2.5075765901099345,
+              "certified": false
+            },
+            {
+              "eigenvalue": 39.48879106237733,
+              "kb_residual": 8.989155965126617,
+              "certified": false
+            },
+            {
+              "eigenvalue": 43.837400535064475,
+              "kb_residual": 9.832550546379846,
+              "certified": false
+            },
+            {
+              "eigenvalue": 60.31274017844404,
+              "kb_residual": 28.036638604351445,
+              "certified": false
+            },
+            {
+              "eigenvalue": 74.62502853598366,
+              "kb_residual": 33.01093165088458,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 14.134725141734695,
+              "kb_residual": 8.134720492094601e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039638773897,
+              "kb_residual": 2.6735663246860432e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.010857593250808,
+              "kb_residual": 0.001639399949066246,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.425054735400384,
+              "kb_residual": 0.16749319503467996,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -14.134725141734695,
+              "kb_residual": 8.134720492094601e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039638773897,
+              "kb_residual": 2.6735663246860432e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.010857593250808,
+              "kb_residual": 0.001639399949066246,
+              "certified": true
+            },
+            {
+              "eigenvalue": -30.425054735400384,
+              "kb_residual": 0.16749319503467996,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              0.0,
+              2.34123831432953e-12,
+              1.3105118767953172e-08,
+              0.0001786095408711219
+            ],
+            "neg_abs_errors": [
+              0.0,
+              2.34123831432953e-12,
+              1.3105118767953172e-08,
+              0.0001786095408711219
+            ],
+            "max_pos_err_first4": 0.0001786095408711219,
+            "max_neg_err_first4": 0.0001786095408711219,
+            "lowest_pos_abs_err": 0.0,
+            "lowest_neg_abs_err": 0.0,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "5.5": {
+          "T": 5.5,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 244,
+          "num_prime_powers": 68,
+          "runtime_seconds": 0.3698,
+          "hermiticity_G_linf": 5.289724578700294e-38,
+          "hermiticity_A_linf": 6.047060365471879e-35,
+          "lambda_min_G": 9.342726613835877e-17,
+          "lambda_max_G": 7.566972711641268,
+          "cond_G": 8.099319421843243e+16,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -73.50088094751575,
+              "kb_residual": 36.65057061904311,
+              "certified": false
+            },
+            {
+              "eigenvalue": -58.2832949451025,
+              "kb_residual": 23.80273964608019,
+              "certified": false
+            },
+            {
+              "eigenvalue": -44.49805774652599,
+              "kb_residual": 14.916811021282475,
+              "certified": false
+            },
+            {
+              "eigenvalue": -39.71300276373462,
+              "kb_residual": 12.748365057449872,
+              "certified": false
+            },
+            {
+              "eigenvalue": -33.017411251942676,
+              "kb_residual": 2.9568823407148495,
+              "certified": false
+            },
+            {
+              "eigenvalue": -30.43404690720088,
+              "kb_residual": 1.00071788675443,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.010857638757727,
+              "kb_residual": 0.003122902867211079,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039645034692,
+              "kb_residual": 0.0012285321361233104,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.13472514173578,
+              "kb_residual": 2.1041681782371625e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 5.263523261670258e-20,
+              "kb_residual": 80.17591199487173,
+              "certified": false
+            },
+            {
+              "eigenvalue": 14.13472514173578,
+              "kb_residual": 2.1041681782371625e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039645034692,
+              "kb_residual": 0.0012285321361233104,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.010857638757727,
+              "kb_residual": 0.003122902867211079,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.43404690720088,
+              "kb_residual": 1.00071788675443,
+              "certified": true
+            },
+            {
+              "eigenvalue": 33.017411251942676,
+              "kb_residual": 2.9568823407148495,
+              "certified": false
+            },
+            {
+              "eigenvalue": 39.71300276373462,
+              "kb_residual": 12.748365057449872,
+              "certified": false
+            },
+            {
+              "eigenvalue": 44.49805774652599,
+              "kb_residual": 14.916811021282475,
+              "certified": false
+            },
+            {
+              "eigenvalue": 58.2832949451025,
+              "kb_residual": 23.80273964608019,
+              "certified": false
+            },
+            {
+              "eigenvalue": 73.50088094751575,
+              "kb_residual": 36.65057061904311,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 14.13472514173578,
+              "kb_residual": 2.1041681782371625e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039645034692,
+              "kb_residual": 0.0012285321361233104,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.010857638757727,
+              "kb_residual": 0.003122902867211079,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.43404690720088,
+              "kb_residual": 1.00071788675443,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -14.13472514173578,
+              "kb_residual": 2.1041681782371625e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039645034692,
+              "kb_residual": 0.0012285321361233104,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.010857638757727,
+              "kb_residual": 0.003122902867211079,
+              "certified": true
+            },
+            {
+              "eigenvalue": -30.43404690720088,
+              "kb_residual": 1.00071788675443,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.085354028873553e-12,
+              6.263135787776264e-09,
+              5.861203788981584e-08,
+              0.009170781341367729
+            ],
+            "neg_abs_errors": [
+              1.085354028873553e-12,
+              6.263135787776264e-09,
+              5.861203788981584e-08,
+              0.009170781341367729
+            ],
+            "max_pos_err_first4": 0.009170781341367729,
+            "max_neg_err_first4": 0.009170781341367729,
+            "lowest_pos_abs_err": 1.085354028873553e-12,
+            "lowest_neg_abs_err": 1.085354028873553e-12,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "7.0": {
+          "T": 7.0,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 1096,
+          "num_prime_powers": 209,
+          "runtime_seconds": 0.6724,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 3.5296376017598895e-35,
+          "lambda_min_G": 2.5049619755105337e-23,
+          "lambda_max_G": 12.249213216632452,
+          "cond_G": 4.889979702839981e+23,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -76.50206545932791,
+              "kb_residual": 35.46313599020884,
+              "certified": false
+            },
+            {
+              "eigenvalue": -65.41217921666048,
+              "kb_residual": 35.65592023431267,
+              "certified": false
+            },
+            {
+              "eigenvalue": -48.590168522592656,
+              "kb_residual": 18.847949397627282,
+              "certified": false
+            },
+            {
+              "eigenvalue": -43.79663057803032,
+              "kb_residual": 11.859271623969038,
+              "certified": false
+            },
+            {
+              "eigenvalue": -37.74907503422413,
+              "kb_residual": 2.9186078610797352,
+              "certified": false
+            },
+            {
+              "eigenvalue": -32.95933842223634,
+              "kb_residual": 1.8744398674142104,
+              "certified": true
+            },
+            {
+              "eigenvalue": -30.42564305793602,
+              "kb_residual": 0.3090155646190158,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.01085758015671,
+              "kb_residual": 4.02133312632911e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039638771556,
+              "kb_residual": 6.973733311498993e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.134725141734695,
+              "kb_residual": 1.5303952655690594e-08,
+              "certified": true
+            },
+            {
+              "eigenvalue": -4.063958621846425e-13,
+              "kb_residual": 103.22735680341954,
+              "certified": false
+            },
+            {
+              "eigenvalue": 14.134725141734695,
+              "kb_residual": 1.530395265569127e-08,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039638771556,
+              "kb_residual": 6.973733311499274e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.01085758015671,
+              "kb_residual": 4.021333126329218e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.42564305793602,
+              "kb_residual": 0.3090155646190132,
+              "certified": true
+            },
+            {
+              "eigenvalue": 32.95933842223634,
+              "kb_residual": 1.8744398674141802,
+              "certified": true
+            },
+            {
+              "eigenvalue": 37.74907503422413,
+              "kb_residual": 2.918607861079777,
+              "certified": false
+            },
+            {
+              "eigenvalue": 43.79663057803031,
+              "kb_residual": 11.85927162396892,
+              "certified": false
+            },
+            {
+              "eigenvalue": 48.59016852259266,
+              "kb_residual": 18.847949397627467,
+              "certified": false
+            },
+            {
+              "eigenvalue": 65.41217921666046,
+              "kb_residual": 35.65592023431247,
+              "certified": false
+            },
+            {
+              "eigenvalue": 76.5020654593279,
+              "kb_residual": 35.46313599020906,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 14.134725141734695,
+              "kb_residual": 1.530395265569127e-08,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039638771556,
+              "kb_residual": 6.973733311499274e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.01085758015671,
+              "kb_residual": 4.021333126329218e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.42564305793602,
+              "kb_residual": 0.3090155646190132,
+              "certified": true
+            },
+            {
+              "eigenvalue": 32.95933842223634,
+              "kb_residual": 1.8744398674141802,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -14.134725141734695,
+              "kb_residual": 1.5303952655690594e-08,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039638771556,
+              "kb_residual": 6.973733311498993e-07,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.01085758015671,
+              "kb_residual": 4.02133312632911e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -30.42564305793602,
+              "kb_residual": 0.3090155646190158,
+              "certified": true
+            },
+            {
+              "eigenvalue": -32.95933842223634,
+              "kb_residual": 1.8744398674142104,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              0.0,
+              0.0,
+              1.1020517831639154e-11,
+              0.0007669320765089083,
+              0.0242768344971509
+            ],
+            "neg_abs_errors": [
+              0.0,
+              0.0,
+              1.1020517831639154e-11,
+              0.0007669320765089083,
+              0.0242768344971509
+            ],
+            "max_pos_err_first4": 0.0007669320765089083,
+            "max_neg_err_first4": 0.0007669320765089083,
+            "lowest_pos_abs_err": 0.0,
+            "lowest_neg_abs_err": 0.0,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "8.5": {
+          "T": 8.5,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 4914,
+          "num_prime_powers": 698,
+          "runtime_seconds": 1.3574,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 4.669904374535799e-35,
+          "lambda_min_G": 2.5443118606533815e-19,
+          "lambda_max_G": 18.05887152917098,
+          "cond_G": 7.09774293334208e+19,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -80.99080992156104,
+              "kb_residual": 41.64461404045049,
+              "certified": false
+            },
+            {
+              "eigenvalue": -64.9597682841236,
+              "kb_residual": 30.243097679597508,
+              "certified": false
+            },
+            {
+              "eigenvalue": -48.683721303096064,
+              "kb_residual": 15.62331357676683,
+              "certified": false
+            },
+            {
+              "eigenvalue": -42.547828637093794,
+              "kb_residual": 10.317345619634978,
+              "certified": false
+            },
+            {
+              "eigenvalue": -37.76045532819794,
+              "kb_residual": 3.9227918424243526,
+              "certified": false
+            },
+            {
+              "eigenvalue": -32.95155069774319,
+              "kb_residual": 1.553323503278394,
+              "certified": true
+            },
+            {
+              "eigenvalue": -30.425003583329673,
+              "kb_residual": 0.1671155849173203,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.010857580316785,
+              "kb_residual": 0.0002120554800908529,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039638776484,
+              "kb_residual": 4.110744566199875e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.134725141734704,
+              "kb_residual": 2.2507098365934677e-06,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.208534032914921e-18,
+              "kb_residual": 91.89747043129408,
+              "certified": false
+            },
+            {
+              "eigenvalue": 14.134725141734704,
+              "kb_residual": 2.2507098365934677e-06,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039638776484,
+              "kb_residual": 4.110744566199875e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.010857580316785,
+              "kb_residual": 0.0002120554800908529,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.425003583329673,
+              "kb_residual": 0.1671155849173203,
+              "certified": true
+            },
+            {
+              "eigenvalue": 32.95155069774319,
+              "kb_residual": 1.553323503278394,
+              "certified": true
+            },
+            {
+              "eigenvalue": 37.76045532819794,
+              "kb_residual": 3.9227918424243526,
+              "certified": false
+            },
+            {
+              "eigenvalue": 42.547828637093794,
+              "kb_residual": 10.317345619634978,
+              "certified": false
+            },
+            {
+              "eigenvalue": 48.683721303096064,
+              "kb_residual": 15.62331357676683,
+              "certified": false
+            },
+            {
+              "eigenvalue": 64.9597682841236,
+              "kb_residual": 30.243097679597508,
+              "certified": false
+            },
+            {
+              "eigenvalue": 80.99080992156104,
+              "kb_residual": 41.64461404045049,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 14.134725141734704,
+              "kb_residual": 2.2507098365934677e-06,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.022039638776484,
+              "kb_residual": 4.110744566199875e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.010857580316785,
+              "kb_residual": 0.0002120554800908529,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.425003583329673,
+              "kb_residual": 0.1671155849173203,
+              "certified": true
+            },
+            {
+              "eigenvalue": 32.95155069774319,
+              "kb_residual": 1.553323503278394,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -14.134725141734704,
+              "kb_residual": 2.2507098365934677e-06,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.022039638776484,
+              "kb_residual": 4.110744566199875e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.010857580316785,
+              "kb_residual": 0.0002120554800908529,
+              "certified": true
+            },
+            {
+              "eigenvalue": -30.425003583329673,
+              "kb_residual": 0.1671155849173203,
+              "certified": true
+            },
+            {
+              "eigenvalue": -32.95155069774319,
+              "kb_residual": 1.553323503278394,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              8.881784197001252e-15,
+              4.927613872496295e-12,
+              1.7109513805735332e-10,
+              0.0001274574701604081,
+              0.016489110003995222
+            ],
+            "neg_abs_errors": [
+              8.881784197001252e-15,
+              4.927613872496295e-12,
+              1.7109513805735332e-10,
+              0.0001274574701604081,
+              0.016489110003995222
+            ],
+            "max_pos_err_first4": 0.0001274574701604081,
+            "max_neg_err_first4": 0.0001274574701604081,
+            "lowest_pos_abs_err": 8.881784197001252e-15,
+            "lowest_neg_abs_err": 8.881784197001252e-15,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        }
+      },
+      "reference_first_5_pos": [
+        14.134725141734695,
+        21.022039638771556,
+        25.01085758014569,
+        30.424876125859512,
+        32.93506158773919
+      ],
+      "reference_first_5_neg_desc": [
+        -14.134725141734695,
+        -21.022039638771556,
+        -25.01085758014569,
+        -30.424876125859512,
+        -32.93506158773919
+      ]
+    },
+    "chi_m3": {
+      "q": 3,
+      "a": 1,
+      "is_real": true,
+      "description": "Odd real Kronecker character (-3/.), q=3, a=1",
+      "trajectories": {
+        "4.0": {
+          "T": 4.0,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 54,
+          "num_prime_powers": 24,
+          "runtime_seconds": 0.3228,
+          "hermiticity_G_linf": 1.88079096131566e-37,
+          "hermiticity_A_linf": 1.6898098635055015e-35,
+          "lambda_min_G": 4.782327767512674e-13,
+          "lambda_max_G": 5.335448283020697,
+          "cond_G": 11156592651941.348,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -35.33528560020605,
+              "kb_residual": 12.025825069360765,
+              "certified": false
+            },
+            {
+              "eigenvalue": -31.112951326121518,
+              "kb_residual": 9.138833946024077,
+              "certified": false
+            },
+            {
+              "eigenvalue": -26.578695919015125,
+              "kb_residual": 0.09014495441749346,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.05950925446744,
+              "kb_residual": 0.07040806632539755,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.455776803241903,
+              "kb_residual": 0.018958430812554092,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.26199835882201,
+              "kb_residual": 0.008787025707748253,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.704620225309823,
+              "kb_residual": 0.007916651379855717,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206227252243,
+              "kb_residual": 0.0010969169904549753,
+              "certified": true
+            },
+            {
+              "eigenvalue": -8.039737156684106,
+              "kb_residual": 0.0002795959124440067,
+              "certified": true
+            },
+            {
+              "eigenvalue": -1.8985638340170185e-23,
+              "kb_residual": 52.27990117318134,
+              "certified": false
+            },
+            {
+              "eigenvalue": 8.039737156684106,
+              "kb_residual": 0.0002795959124440067,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206227252243,
+              "kb_residual": 0.0010969169904549753,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.704620225309823,
+              "kb_residual": 0.007916651379855717,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.26199835882201,
+              "kb_residual": 0.008787025707748253,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.455776803241903,
+              "kb_residual": 0.018958430812554092,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.05950925446744,
+              "kb_residual": 0.07040806632539755,
+              "certified": true
+            },
+            {
+              "eigenvalue": 26.578695919015125,
+              "kb_residual": 0.09014495441749346,
+              "certified": true
+            },
+            {
+              "eigenvalue": 31.112951326121518,
+              "kb_residual": 9.138833946024077,
+              "certified": false
+            },
+            {
+              "eigenvalue": 35.33528560020605,
+              "kb_residual": 12.025825069360765,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 8.039737156684106,
+              "kb_residual": 0.0002795959124440067,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206227252243,
+              "kb_residual": 0.0010969169904549753,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.704620225309823,
+              "kb_residual": 0.007916651379855717,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.26199835882201,
+              "kb_residual": 0.008787025707748253,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.455776803241903,
+              "kb_residual": 0.018958430812554092,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.05950925446744,
+              "kb_residual": 0.07040806632539755,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -8.039737156684106,
+              "kb_residual": 0.0002795959124440067,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206227252243,
+              "kb_residual": 0.0010969169904549753,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.704620225309823,
+              "kb_residual": 0.007916651379855717,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.26199835882201,
+              "kb_residual": 0.008787025707748253,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.455776803241903,
+              "kb_residual": 0.018958430812554092,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.05950925446744,
+              "kb_residual": 0.07040806632539755,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.0026397490037198e-09,
+              1.947930705625822e-08,
+              1.048588197605227e-06,
+              8.631288821447924e-07,
+              5.9954994107158655e-06
+            ],
+            "neg_abs_errors": [
+              1.0026397490037198e-09,
+              1.947930705625822e-08,
+              1.048588197605227e-06,
+              8.631288821447924e-07,
+              5.9954994107158655e-06
+            ],
+            "max_pos_err_first4": 1.048588197605227e-06,
+            "max_neg_err_first4": 1.048588197605227e-06,
+            "lowest_pos_abs_err": 1.0026397490037198e-09,
+            "lowest_neg_abs_err": 1.0026397490037198e-09,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "5.5": {
+          "T": 5.5,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 244,
+          "num_prime_powers": 68,
+          "runtime_seconds": 0.3636,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 5.540793641646626e-35,
+          "lambda_min_G": 1.251726247174727e-11,
+          "lambda_max_G": 7.55916190899759,
+          "cond_G": 603898969607.7224,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -36.64531651634802,
+              "kb_residual": 12.227437965872685,
+              "certified": false
+            },
+            {
+              "eigenvalue": -31.622234449385562,
+              "kb_residual": 9.69035170127535,
+              "certified": false
+            },
+            {
+              "eigenvalue": -26.585131108088895,
+              "kb_residual": 0.3734854544240468,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.059985224597895,
+              "kb_residual": 0.1425120657382134,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.45577109254193,
+              "kb_residual": 0.005879246379591571,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.26200500001564,
+              "kb_residual": 0.02575320249411772,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.704621211813421,
+              "kb_residual": 0.014593915539171708,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206208378721,
+              "kb_residual": 0.00025494506060789866,
+              "certified": true
+            },
+            {
+              "eigenvalue": -8.039737157054656,
+              "kb_residual": 0.0005710615210462279,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.763876022029302e-25,
+              "kb_residual": 47.05657533275303,
+              "certified": false
+            },
+            {
+              "eigenvalue": 8.039737157054656,
+              "kb_residual": 0.0005710615210462279,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206208378721,
+              "kb_residual": 0.00025494506060789866,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.704621211813421,
+              "kb_residual": 0.014593915539171708,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.26200500001564,
+              "kb_residual": 0.02575320249411772,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.45577109254193,
+              "kb_residual": 0.005879246379591571,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.059985224597895,
+              "kb_residual": 0.1425120657382134,
+              "certified": true
+            },
+            {
+              "eigenvalue": 26.585131108088895,
+              "kb_residual": 0.3734854544240468,
+              "certified": true
+            },
+            {
+              "eigenvalue": 31.622234449385562,
+              "kb_residual": 9.69035170127535,
+              "certified": false
+            },
+            {
+              "eigenvalue": 36.64531651634802,
+              "kb_residual": 12.227437965872685,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 8.039737157054656,
+              "kb_residual": 0.0005710615210462279,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206208378721,
+              "kb_residual": 0.00025494506060789866,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.704621211813421,
+              "kb_residual": 0.014593915539171708,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.26200500001564,
+              "kb_residual": 0.02575320249411772,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.45577109254193,
+              "kb_residual": 0.005879246379591571,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.059985224597895,
+              "kb_residual": 0.1425120657382134,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -8.039737157054656,
+              "kb_residual": 0.0005710615210462279,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206208378721,
+              "kb_residual": 0.00025494506060789866,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.704621211813421,
+              "kb_residual": 0.014593915539171708,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.26200500001564,
+              "kb_residual": 0.02575320249411772,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.45577109254193,
+              "kb_residual": 0.005879246379591571,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.059985224597895,
+              "kb_residual": 0.1425120657382134,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.3731895620594514e-09,
+              6.057856438701492e-10,
+              2.035091796415145e-06,
+              7.504322514506612e-06,
+              2.8479943736670066e-07
+            ],
+            "neg_abs_errors": [
+              1.3731895620594514e-09,
+              6.057856438701492e-10,
+              2.035091796415145e-06,
+              7.504322514506612e-06,
+              2.8479943736670066e-07
+            ],
+            "max_pos_err_first4": 7.504322514506612e-06,
+            "max_neg_err_first4": 7.504322514506612e-06,
+            "lowest_pos_abs_err": 1.3731895620594514e-09,
+            "lowest_neg_abs_err": 1.3731895620594514e-09,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "7.0": {
+          "T": 7.0,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 1096,
+          "num_prime_powers": 209,
+          "runtime_seconds": 0.6816,
+          "hermiticity_G_linf": 1.1754943508222875e-37,
+          "hermiticity_A_linf": 4.5197206776140007e-35,
+          "lambda_min_G": 6.907546663425651e-15,
+          "lambda_max_G": 8.751941809474443,
+          "cond_G": 1267011608595359.5,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -46.48189695118349,
+              "kb_residual": 19.247653259875396,
+              "certified": false
+            },
+            {
+              "eigenvalue": -36.48561476265196,
+              "kb_residual": 9.423820875416379,
+              "certified": false
+            },
+            {
+              "eigenvalue": -29.095303580501735,
+              "kb_residual": 3.877250278059479,
+              "certified": false
+            },
+            {
+              "eigenvalue": -26.59374775782633,
+              "kb_residual": 0.5888856927181405,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.05946070517167,
+              "kb_residual": 0.042743700705209574,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.45577083943701,
+              "kb_residual": 0.0016759614796589665,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.26199750453748,
+              "kb_residual": 0.0010458594455905231,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.7046191772925,
+              "kb_residual": 0.00030464115807008504,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206207804841,
+              "kb_residual": 8.99092466800879e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -8.03973715568192,
+              "kb_residual": 1.297503481881005e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -2.9740994385439807e-21,
+              "kb_residual": 55.93700957444504,
+              "certified": false
+            },
+            {
+              "eigenvalue": 8.03973715568192,
+              "kb_residual": 1.297503481881005e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206207804841,
+              "kb_residual": 8.99092466800879e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.7046191772925,
+              "kb_residual": 0.00030464115807008504,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.26199750453748,
+              "kb_residual": 0.0010458594455905231,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.45577083943701,
+              "kb_residual": 0.0016759614796589665,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.05946070517167,
+              "kb_residual": 0.042743700705209574,
+              "certified": true
+            },
+            {
+              "eigenvalue": 26.59374775782633,
+              "kb_residual": 0.5888856927181405,
+              "certified": true
+            },
+            {
+              "eigenvalue": 29.095303580501735,
+              "kb_residual": 3.877250278059479,
+              "certified": false
+            },
+            {
+              "eigenvalue": 36.48561476265196,
+              "kb_residual": 9.423820875416379,
+              "certified": false
+            },
+            {
+              "eigenvalue": 46.48189695118349,
+              "kb_residual": 19.247653259875396,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 8.03973715568192,
+              "kb_residual": 1.297503481881005e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206207804841,
+              "kb_residual": 8.99092466800879e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.7046191772925,
+              "kb_residual": 0.00030464115807008504,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.26199750453748,
+              "kb_residual": 0.0010458594455905231,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.45577083943701,
+              "kb_residual": 0.0016759614796589665,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.05946070517167,
+              "kb_residual": 0.042743700705209574,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -8.03973715568192,
+              "kb_residual": 1.297503481881005e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206207804841,
+              "kb_residual": 8.99092466800879e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.7046191772925,
+              "kb_residual": 0.00030464115807008504,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.26199750453748,
+              "kb_residual": 0.0010458594455905231,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.45577083943701,
+              "kb_residual": 0.0016759614796589665,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.05946070517167,
+              "kb_residual": 0.042743700705209574,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              4.5297099404706387e-13,
+              3.19051451924679e-11,
+              5.708749029054161e-10,
+              8.84435280568141e-09,
+              3.169451900930653e-08
+            ],
+            "neg_abs_errors": [
+              4.5297099404706387e-13,
+              3.19051451924679e-11,
+              5.708749029054161e-10,
+              8.84435280568141e-09,
+              3.169451900930653e-08
+            ],
+            "max_pos_err_first4": 8.84435280568141e-09,
+            "max_neg_err_first4": 8.84435280568141e-09,
+            "lowest_pos_abs_err": 4.5297099404706387e-13,
+            "lowest_neg_abs_err": 4.5297099404706387e-13,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "8.5": {
+          "T": 8.5,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 4914,
+          "num_prime_powers": 698,
+          "runtime_seconds": 1.3988,
+          "hermiticity_G_linf": 1.410593220986745e-37,
+          "hermiticity_A_linf": 2.610886634729855e-35,
+          "lambda_min_G": 2.6479059744445256e-14,
+          "lambda_max_G": 10.946700681086972,
+          "cond_G": 413409720236888.56,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -43.51736781266614,
+              "kb_residual": 17.689501881791394,
+              "certified": false
+            },
+            {
+              "eigenvalue": -36.19514235403557,
+              "kb_residual": 12.461235836929623,
+              "certified": false
+            },
+            {
+              "eigenvalue": -28.917104648461788,
+              "kb_residual": 4.44596935108678,
+              "certified": false
+            },
+            {
+              "eigenvalue": -26.708441350742174,
+              "kb_residual": 1.8043023529560773,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.059734575884256,
+              "kb_residual": 0.11414479386578671,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.455770816485042,
+              "kb_residual": 0.0008655514335022073,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.261997496147593,
+              "kb_residual": 0.00023357858584749957,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.704619178888183,
+              "kb_residual": 0.0005511331395106345,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206212638953,
+              "kb_residual": 0.001049152921842024,
+              "certified": true
+            },
+            {
+              "eigenvalue": -8.03973715570939,
+              "kb_residual": 9.814068003014785e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -2.6586097773556597e-21,
+              "kb_residual": 55.21423658391776,
+              "certified": false
+            },
+            {
+              "eigenvalue": 8.03973715570939,
+              "kb_residual": 9.814068003014785e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206212638953,
+              "kb_residual": 0.001049152921842024,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.704619178888183,
+              "kb_residual": 0.0005511331395106345,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.261997496147593,
+              "kb_residual": 0.00023357858584749957,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.455770816485042,
+              "kb_residual": 0.0008655514335022073,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.059734575884256,
+              "kb_residual": 0.11414479386578671,
+              "certified": true
+            },
+            {
+              "eigenvalue": 26.708441350742174,
+              "kb_residual": 1.8043023529560773,
+              "certified": true
+            },
+            {
+              "eigenvalue": 28.917104648461788,
+              "kb_residual": 4.44596935108678,
+              "certified": false
+            },
+            {
+              "eigenvalue": 36.19514235403557,
+              "kb_residual": 12.461235836929623,
+              "certified": false
+            },
+            {
+              "eigenvalue": 43.51736781266614,
+              "kb_residual": 17.689501881791394,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 8.03973715570939,
+              "kb_residual": 9.814068003014785e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.249206212638953,
+              "kb_residual": 0.001049152921842024,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.704619178888183,
+              "kb_residual": 0.0005511331395106345,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.261997496147593,
+              "kb_residual": 0.00023357858584749957,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.455770816485042,
+              "kb_residual": 0.0008655514335022073,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.059734575884256,
+              "kb_residual": 0.11414479386578671,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -8.03973715570939,
+              "kb_residual": 9.814068003014785e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.249206212638953,
+              "kb_residual": 0.001049152921842024,
+              "certified": true
+            },
+            {
+              "eigenvalue": -15.704619178888183,
+              "kb_residual": 0.0005511331395106345,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.261997496147593,
+              "kb_residual": 0.00023357858584749957,
+              "certified": true
+            },
+            {
+              "eigenvalue": -20.455770816485042,
+              "kb_residual": 0.0008655514335022073,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.059734575884256,
+              "kb_residual": 0.11414479386578671,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              2.7924329515371937e-11,
+              4.866016922733252e-09,
+              2.166558488170267e-09,
+              4.544666865058389e-10,
+              8.742549795215382e-09
+            ],
+            "neg_abs_errors": [
+              2.7924329515371937e-11,
+              4.866016922733252e-09,
+              2.166558488170267e-09,
+              4.544666865058389e-10,
+              8.742549795215382e-09
+            ],
+            "max_pos_err_first4": 4.866016922733252e-09,
+            "max_neg_err_first4": 4.866016922733252e-09,
+            "lowest_pos_abs_err": 2.7924329515371937e-11,
+            "lowest_neg_abs_err": 2.7924329515371937e-11,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        }
+      },
+      "reference_first_5_pos": [
+        8.039737155681467,
+        11.249206207772936,
+        15.704619176721625,
+        18.261997495693127,
+        20.455770807742493
+      ],
+      "reference_first_5_neg_desc": [
+        -8.039737155681467,
+        -11.249206207772936,
+        -15.704619176721625,
+        -18.261997495693127,
+        -20.455770807742493
+      ]
+    },
+    "chi_m4": {
+      "q": 4,
+      "a": 1,
+      "is_real": true,
+      "description": "Odd real character mod 4 (-4/.), q=4, a=1",
+      "trajectories": {
+        "4.0": {
+          "T": 4.0,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 54,
+          "num_prime_powers": 24,
+          "runtime_seconds": 0.3317,
+          "hermiticity_G_linf": 1.88079096131566e-37,
+          "hermiticity_A_linf": 1.833881389878158e-35,
+          "lambda_min_G": 2.0703730045846836e-09,
+          "lambda_max_G": 5.967376673745013,
+          "cond_G": 2882271291.468113,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -30.709997718218084,
+              "kb_residual": 8.791585456640254,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.729433522465733,
+              "kb_residual": 0.10887700552452943,
+              "certified": true
+            },
+            {
+              "eigenvalue": -23.279841634007017,
+              "kb_residual": 0.26075358933268633,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.451607010852058,
+              "kb_residual": 0.23075617873309587,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.29237102354769,
+              "kb_residual": 0.16381833689104364,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.342718052889154,
+              "kb_residual": 0.0942769532373843,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988098891850765,
+              "kb_residual": 0.010389360493910444,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.243773084146488,
+              "kb_residual": 0.02018965977177916,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.0209489737051785,
+              "kb_residual": 0.004278781778919112,
+              "certified": true
+            },
+            {
+              "eigenvalue": -1.4211774670711164e-29,
+              "kb_residual": 40.598944878505364,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.0209489737051785,
+              "kb_residual": 0.004278781778919112,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.243773084146488,
+              "kb_residual": 0.02018965977177916,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988098891850765,
+              "kb_residual": 0.010389360493910444,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.342718052889154,
+              "kb_residual": 0.0942769532373843,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.29237102354769,
+              "kb_residual": 0.16381833689104364,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.451607010852058,
+              "kb_residual": 0.23075617873309587,
+              "certified": true
+            },
+            {
+              "eigenvalue": 23.279841634007017,
+              "kb_residual": 0.26075358933268633,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.729433522465733,
+              "kb_residual": 0.10887700552452943,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.709997718218084,
+              "kb_residual": 8.791585456640254,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.0209489737051785,
+              "kb_residual": 0.004278781778919112,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.243773084146488,
+              "kb_residual": 0.02018965977177916,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988098891850765,
+              "kb_residual": 0.010389360493910444,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.342718052889154,
+              "kb_residual": 0.0942769532373843,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.29237102354769,
+              "kb_residual": 0.16381833689104364,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.451607010852058,
+              "kb_residual": 0.23075617873309587,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.0209489737051785,
+              "kb_residual": 0.004278781778919112,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.243773084146488,
+              "kb_residual": 0.02018965977177916,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988098891850765,
+              "kb_residual": 0.010389360493910444,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.342718052889154,
+              "kb_residual": 0.0942769532373843,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.29237102354769,
+              "kb_residual": 0.16381833689104364,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.451607010852058,
+              "kb_residual": 0.23075617873309587,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              6.900758187100564e-08,
+              2.7799799333649844e-06,
+              8.795383426019043e-07,
+              0.00011094830193059124,
+              0.0003778274241561519
+            ],
+            "neg_abs_errors": [
+              6.900758187100564e-08,
+              2.7799799333649844e-06,
+              8.795383426019043e-07,
+              0.00011094830193059124,
+              0.0003778274241561519
+            ],
+            "max_pos_err_first4": 0.00011094830193059124,
+            "max_neg_err_first4": 0.00011094830193059124,
+            "lowest_pos_abs_err": 6.900758187100564e-08,
+            "lowest_neg_abs_err": 6.900758187100564e-08,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "5.5": {
+          "T": 5.5,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 244,
+          "num_prime_powers": 68,
+          "runtime_seconds": 0.3669,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 5.935723009324451e-35,
+          "lambda_min_G": 2.3192022337615932e-11,
+          "lambda_max_G": 7.251922463424838,
+          "cond_G": 312690388007.3752,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -32.50824679898289,
+              "kb_residual": 13.533144138628307,
+              "certified": false
+            },
+            {
+              "eigenvalue": -26.32641215676294,
+              "kb_residual": 9.94968036121023,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.447347290503036,
+              "kb_residual": 5.760303190330112,
+              "certified": false
+            },
+            {
+              "eigenvalue": -21.993283576109878,
+              "kb_residual": 2.7077881928086645,
+              "certified": false
+            },
+            {
+              "eigenvalue": -18.301991136690557,
+              "kb_residual": 0.5329358523813706,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.34353216585031,
+              "kb_residual": 0.19168569615216,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988103816060432,
+              "kb_residual": 0.019662870242096953,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.243771339186306,
+              "kb_residual": 0.011291052105409932,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.02094891718394,
+              "kb_residual": 0.0020059886250419316,
+              "certified": true
+            },
+            {
+              "eigenvalue": -5.7942275973316345e-25,
+              "kb_residual": 45.07502317707934,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.02094891718394,
+              "kb_residual": 0.0020059886250419316,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.243771339186306,
+              "kb_residual": 0.011291052105409932,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988103816060432,
+              "kb_residual": 0.019662870242096953,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.34353216585031,
+              "kb_residual": 0.19168569615216,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.301991136690557,
+              "kb_residual": 0.5329358523813706,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.993283576109878,
+              "kb_residual": 2.7077881928086645,
+              "certified": false
+            },
+            {
+              "eigenvalue": 25.447347290503036,
+              "kb_residual": 5.760303190330112,
+              "certified": false
+            },
+            {
+              "eigenvalue": 26.32641215676294,
+              "kb_residual": 9.94968036121023,
+              "certified": false
+            },
+            {
+              "eigenvalue": 32.50824679898289,
+              "kb_residual": 13.533144138628307,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.02094891718394,
+              "kb_residual": 0.0020059886250419316,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.243771339186306,
+              "kb_residual": 0.011291052105409932,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988103816060432,
+              "kb_residual": 0.019662870242096953,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.34353216585031,
+              "kb_residual": 0.19168569615216,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.301991136690557,
+              "kb_residual": 0.5329358523813706,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.02094891718394,
+              "kb_residual": 0.0020059886250419316,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.243771339186306,
+              "kb_residual": 0.011291052105409932,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988103816060432,
+              "kb_residual": 0.019662870242096953,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.34353216585031,
+              "kb_residual": 0.19168569615216,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.301991136690557,
+              "kb_residual": 0.5329358523813706,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.2486343514694909e-08,
+              1.035019751682853e-06,
+              5.803748010180243e-06,
+              0.0009250612630857802,
+              0.009997940567021857
+            ],
+            "neg_abs_errors": [
+              1.2486343514694909e-08,
+              1.035019751682853e-06,
+              5.803748010180243e-06,
+              0.0009250612630857802,
+              0.009997940567021857
+            ],
+            "max_pos_err_first4": 0.0009250612630857802,
+            "max_neg_err_first4": 0.0009250612630857802,
+            "lowest_pos_abs_err": 1.2486343514694909e-08,
+            "lowest_neg_abs_err": 1.2486343514694909e-08,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "7.0": {
+          "T": 7.0,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 1096,
+          "num_prime_powers": 209,
+          "runtime_seconds": 0.6853,
+          "hermiticity_G_linf": 1.410593220986745e-37,
+          "hermiticity_A_linf": 4.4639948985453316e-35,
+          "lambda_min_G": 1.3760243085341553e-12,
+          "lambda_max_G": 11.14861633944728,
+          "cond_G": 8102048975663.537,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -33.152916349391795,
+              "kb_residual": 8.993533760971575,
+              "certified": false
+            },
+            {
+              "eigenvalue": -30.808411135747644,
+              "kb_residual": 10.081932719772908,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.72885054840845,
+              "kb_residual": 0.04986549875909701,
+              "certified": true
+            },
+            {
+              "eigenvalue": -23.278404138651407,
+              "kb_residual": 0.03847553748731321,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.450633317126854,
+              "kb_residual": 0.037751791824227894,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.291993423964485,
+              "kb_residual": 0.003570063397602103,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.342607316792204,
+              "kb_residual": 0.003557815430630787,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988098014081407,
+              "kb_residual": 0.0004323335075212915,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.24377030431036,
+              "kb_residual": 0.00015886310525638727,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.020948904707509,
+              "kb_residual": 6.140138687661742e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 1.0555978864658448e-24,
+              "kb_residual": 49.34388446186786,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.020948904707509,
+              "kb_residual": 6.140138687661742e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.24377030431036,
+              "kb_residual": 0.00015886310525638727,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988098014081407,
+              "kb_residual": 0.0004323335075212915,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.342607316792204,
+              "kb_residual": 0.003557815430630787,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.291993423964485,
+              "kb_residual": 0.003570063397602103,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.450633317126854,
+              "kb_residual": 0.037751791824227894,
+              "certified": true
+            },
+            {
+              "eigenvalue": 23.278404138651407,
+              "kb_residual": 0.03847553748731321,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.72885054840845,
+              "kb_residual": 0.04986549875909701,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.808411135747644,
+              "kb_residual": 10.081932719772908,
+              "certified": false
+            },
+            {
+              "eigenvalue": 33.152916349391795,
+              "kb_residual": 8.993533760971575,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.020948904707509,
+              "kb_residual": 6.140138687661742e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.24377030431036,
+              "kb_residual": 0.00015886310525638727,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988098014081407,
+              "kb_residual": 0.0004323335075212915,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.342607316792204,
+              "kb_residual": 0.003557815430630787,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.291993423964485,
+              "kb_residual": 0.003570063397602103,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.450633317126854,
+              "kb_residual": 0.037751791824227894,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.020948904707509,
+              "kb_residual": 6.140138687661742e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.24377030431036,
+              "kb_residual": 0.00015886310525638727,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988098014081407,
+              "kb_residual": 0.0004323335075212915,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.342607316792204,
+              "kb_residual": 0.003557815430630787,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.291993423964485,
+              "kb_residual": 0.003570063397602103,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.450633317126854,
+              "kb_residual": 0.037751791824227894,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              9.912071163853398e-12,
+              1.4380496793364728e-10,
+              1.7689849585167394e-09,
+              2.12204980698516e-07,
+              2.2784094966254997e-07
+            ],
+            "neg_abs_errors": [
+              9.912071163853398e-12,
+              1.4380496793364728e-10,
+              1.7689849585167394e-09,
+              2.12204980698516e-07,
+              2.2784094966254997e-07
+            ],
+            "max_pos_err_first4": 2.12204980698516e-07,
+            "max_neg_err_first4": 2.12204980698516e-07,
+            "lowest_pos_abs_err": 9.912071163853398e-12,
+            "lowest_neg_abs_err": 9.912071163853398e-12,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "8.5": {
+          "T": 8.5,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 4914,
+          "num_prime_powers": 698,
+          "runtime_seconds": 1.3928,
+          "hermiticity_G_linf": 1.7632415262334313e-37,
+          "hermiticity_A_linf": 3.647301831212316e-35,
+          "lambda_min_G": 9.973333635225208e-12,
+          "lambda_max_G": 15.684160261198624,
+          "cond_G": 1572609604255.404,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -35.44636045453732,
+              "kb_residual": 12.921668799706342,
+              "certified": false
+            },
+            {
+              "eigenvalue": -31.059500796408688,
+              "kb_residual": 8.651570950552987,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.728844357109494,
+              "kb_residual": 0.04657904039879301,
+              "certified": true
+            },
+            {
+              "eigenvalue": -23.27853648624089,
+              "kb_residual": 0.08366407570595548,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.451592876652274,
+              "kb_residual": 0.23187217442220948,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.291993393350943,
+              "kb_residual": 0.0035930882168972,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.342607476299463,
+              "kb_residual": 0.00509357989065429,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988098013441185,
+              "kb_residual": 0.0003825291408416829,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.243770304283798,
+              "kb_residual": 0.00011941046744103875,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.020948904773893,
+              "kb_residual": 0.0001524525446783434,
+              "certified": true
+            },
+            {
+              "eigenvalue": -4.966812100406841e-24,
+              "kb_residual": 46.82602029302484,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.020948904773893,
+              "kb_residual": 0.0001524525446783434,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.243770304283798,
+              "kb_residual": 0.00011941046744103875,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988098013441185,
+              "kb_residual": 0.0003825291408416829,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.342607476299463,
+              "kb_residual": 0.00509357989065429,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.291993393350943,
+              "kb_residual": 0.0035930882168972,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.451592876652274,
+              "kb_residual": 0.23187217442220948,
+              "certified": true
+            },
+            {
+              "eigenvalue": 23.27853648624089,
+              "kb_residual": 0.08366407570595548,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.728844357109494,
+              "kb_residual": 0.04657904039879301,
+              "certified": true
+            },
+            {
+              "eigenvalue": 31.059500796408688,
+              "kb_residual": 8.651570950552987,
+              "certified": false
+            },
+            {
+              "eigenvalue": 35.44636045453732,
+              "kb_residual": 12.921668799706342,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.020948904773893,
+              "kb_residual": 0.0001524525446783434,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.243770304283798,
+              "kb_residual": 0.00011941046744103875,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.988098013441185,
+              "kb_residual": 0.0003825291408416829,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.342607476299463,
+              "kb_residual": 0.00509357989065429,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.291993393350943,
+              "kb_residual": 0.0035930882168972,
+              "certified": true
+            },
+            {
+              "eigenvalue": 21.451592876652274,
+              "kb_residual": 0.23187217442220948,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.020948904773893,
+              "kb_residual": 0.0001524525446783434,
+              "certified": true
+            },
+            {
+              "eigenvalue": -10.243770304283798,
+              "kb_residual": 0.00011941046744103875,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.988098013441185,
+              "kb_residual": 0.0003825291408416829,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.342607476299463,
+              "kb_residual": 0.00509357989065429,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.291993393350943,
+              "kb_residual": 0.0035930882168972,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.451592876652274,
+              "kb_residual": 0.23187217442220948,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              7.629630260908016e-11,
+              1.1724310411409533e-10,
+              1.128762860957977e-09,
+              3.717122396551531e-07,
+              1.972274077388647e-07
+            ],
+            "neg_abs_errors": [
+              7.629630260908016e-11,
+              1.1724310411409533e-10,
+              1.128762860957977e-09,
+              3.717122396551531e-07,
+              1.972274077388647e-07
+            ],
+            "max_pos_err_first4": 3.717122396551531e-07,
+            "max_neg_err_first4": 3.717122396551531e-07,
+            "lowest_pos_abs_err": 7.629630260908016e-11,
+            "lowest_neg_abs_err": 7.629630260908016e-11,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        }
+      },
+      "reference_first_5_pos": [
+        6.020948904697597,
+        10.243770304166555,
+        12.988098012312422,
+        16.342607104587223,
+        18.291993196123535
+      ],
+      "reference_first_5_neg_desc": [
+        -6.020948904697597,
+        -10.243770304166555,
+        -12.988098012312422,
+        -16.342607104587223,
+        -18.291993196123535
+      ]
+    },
+    "chi_5_real": {
+      "q": 5,
+      "a": 0,
+      "is_real": true,
+      "description": "Even real Legendre character (./5), q=5, a=0",
+      "trajectories": {
+        "4.0": {
+          "T": 4.0,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 54,
+          "num_prime_powers": 24,
+          "runtime_seconds": 0.3549,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 1.7448578652954428e-35,
+          "lambda_min_G": 3.92012514173539e-09,
+          "lambda_max_G": 6.7006615649857215,
+          "cond_G": 1709297872.5723593,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -30.064691236814006,
+              "kb_residual": 8.109848148816862,
+              "certified": false
+            },
+            {
+              "eigenvalue": -24.88437693971919,
+              "kb_residual": 1.312838695027119,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.2431683248895,
+              "kb_residual": 0.41119226317081753,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.540738406887108,
+              "kb_residual": 0.016147193709308696,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.567005664819998,
+              "kb_residual": 0.024510121364181472,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.033831285077014,
+              "kb_residual": 0.024168529996316766,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958846008522782,
+              "kb_residual": 0.0060941521027668595,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.831445661203572,
+              "kb_residual": 0.013180357552456421,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.648453484421415,
+              "kb_residual": 0.005684480888222516,
+              "certified": true
+            },
+            {
+              "eigenvalue": 2.0082519621227397e-28,
+              "kb_residual": 40.47751725162198,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.648453484421415,
+              "kb_residual": 0.005684480888222516,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.831445661203572,
+              "kb_residual": 0.013180357552456421,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958846008522782,
+              "kb_residual": 0.0060941521027668595,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.033831285077014,
+              "kb_residual": 0.024168529996316766,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.567005664819998,
+              "kb_residual": 0.024510121364181472,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.540738406887108,
+              "kb_residual": 0.016147193709308696,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.2431683248895,
+              "kb_residual": 0.41119226317081753,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.88437693971919,
+              "kb_residual": 1.312838695027119,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.064691236814006,
+              "kb_residual": 8.109848148816862,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.648453484421415,
+              "kb_residual": 0.005684480888222516,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.831445661203572,
+              "kb_residual": 0.013180357552456421,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958846008522782,
+              "kb_residual": 0.0060941521027668595,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.033831285077014,
+              "kb_residual": 0.024168529996316766,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.567005664819998,
+              "kb_residual": 0.024510121364181472,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.540738406887108,
+              "kb_residual": 0.016147193709308696,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.648453484421415,
+              "kb_residual": 0.005684480888222516,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.831445661203572,
+              "kb_residual": 0.013180357552456421,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958846008522782,
+              "kb_residual": 0.0060941521027668595,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.033831285077014,
+              "kb_residual": 0.024168529996316766,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.567005664819998,
+              "kb_residual": 0.024510121364181472,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.540738406887108,
+              "kb_residual": 0.016147193709308696,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.3969370016297944e-07,
+              1.2283169024129847e-06,
+              3.8243926780978654e-07,
+              1.0156692777485432e-05,
+              1.1372494441275194e-05
+            ],
+            "neg_abs_errors": [
+              1.3969370016297944e-07,
+              1.2283169024129847e-06,
+              3.8243926780978654e-07,
+              1.0156692777485432e-05,
+              1.1372494441275194e-05
+            ],
+            "max_pos_err_first4": 1.0156692777485432e-05,
+            "max_neg_err_first4": 1.0156692777485432e-05,
+            "lowest_pos_abs_err": 1.3969370016297944e-07,
+            "lowest_neg_abs_err": 1.3969370016297944e-07,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "5.5": {
+          "T": 5.5,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 244,
+          "num_prime_powers": 68,
+          "runtime_seconds": 0.3701,
+          "hermiticity_G_linf": 4.70197740328915e-38,
+          "hermiticity_A_linf": 6.382677185575779e-35,
+          "lambda_min_G": 1.8199919759114067e-09,
+          "lambda_max_G": 8.482713587987629,
+          "cond_G": 4660852190.702488,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -30.558286495839095,
+              "kb_residual": 8.589130713693503,
+              "certified": false
+            },
+            {
+              "eigenvalue": -24.64019896540901,
+              "kb_residual": 0.4533926986117528,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.22742506704433,
+              "kb_residual": 0.020734296520563418,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.540735213713205,
+              "kb_residual": 0.01101846466290663,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.56852269186231,
+              "kb_residual": 0.2595170325590584,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.034971085939443,
+              "kb_residual": 0.24282498943767927,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958846902072,
+              "kb_residual": 0.010381741473416618,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.83144460146967,
+              "kb_residual": 0.004334405212784351,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.648453673606719,
+              "kb_residual": 0.007685350798830725,
+              "certified": true
+            },
+            {
+              "eigenvalue": 5.815699033742288e-28,
+              "kb_residual": 35.57422451544932,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.648453673606719,
+              "kb_residual": 0.007685350798830725,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.83144460146967,
+              "kb_residual": 0.004334405212784351,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958846902072,
+              "kb_residual": 0.010381741473416618,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.034971085939443,
+              "kb_residual": 0.24282498943767927,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.56852269186231,
+              "kb_residual": 0.2595170325590584,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.540735213713205,
+              "kb_residual": 0.01101846466290663,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.22742506704433,
+              "kb_residual": 0.020734296520563418,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.64019896540901,
+              "kb_residual": 0.4533926986117528,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.558286495839095,
+              "kb_residual": 8.589130713693503,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.648453673606719,
+              "kb_residual": 0.007685350798830725,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.83144460146967,
+              "kb_residual": 0.004334405212784351,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958846902072,
+              "kb_residual": 0.010381741473416618,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.034971085939443,
+              "kb_residual": 0.24282498943767927,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.56852269186231,
+              "kb_residual": 0.2595170325590584,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.540735213713205,
+              "kb_residual": 0.01101846466290663,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.648453673606719,
+              "kb_residual": 0.007685350798830725,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.83144460146967,
+              "kb_residual": 0.004334405212784351,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958846902072,
+              "kb_residual": 0.010381741473416618,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.034971085939443,
+              "kb_residual": 0.24282498943767927,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.56852269186231,
+              "kb_residual": 0.2595170325590584,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.540735213713205,
+              "kb_residual": 0.01101846466290663,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              3.288790040301137e-07,
+              1.6858300000421877e-07,
+              1.2759884864266269e-06,
+              0.0011499575552065266,
+              0.001528399536752545
+            ],
+            "neg_abs_errors": [
+              3.288790040301137e-07,
+              1.6858300000421877e-07,
+              1.2759884864266269e-06,
+              0.0011499575552065266,
+              0.001528399536752545
+            ],
+            "max_pos_err_first4": 0.0011499575552065266,
+            "max_neg_err_first4": 0.0011499575552065266,
+            "lowest_pos_abs_err": 3.288790040301137e-07,
+            "lowest_neg_abs_err": 3.288790040301137e-07,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "7.0": {
+          "T": 7.0,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 1096,
+          "num_prime_powers": 209,
+          "runtime_seconds": 0.7267,
+          "hermiticity_G_linf": 1.410593220986745e-37,
+          "hermiticity_A_linf": 3.1063356575440527e-35,
+          "lambda_min_G": 3.219661853616879e-13,
+          "lambda_max_G": 12.384516942346629,
+          "cond_G": 38465272147863.0,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -33.69835731890691,
+              "kb_residual": 12.977267845956721,
+              "certified": false
+            },
+            {
+              "eigenvalue": -29.44365452729072,
+              "kb_residual": 7.463967453210513,
+              "certified": false
+            },
+            {
+              "eigenvalue": -24.58851410344412,
+              "kb_residual": 0.03331828216894877,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.227415648392807,
+              "kb_residual": 0.018611196613719273,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.54073429992551,
+              "kb_residual": 0.009316565983678447,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.566994467603777,
+              "kb_residual": 0.003355159273658043,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.033821251393892,
+              "kb_residual": 0.00297551562625242,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958845629396572,
+              "kb_residual": 0.0005359125050619311,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.831444432998596,
+              "kb_residual": 0.00010948837379657509,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.648453344737621,
+              "kb_residual": 4.336831332859104e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -3.0018914327406784e-23,
+              "kb_residual": 43.800474269230875,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.648453344737621,
+              "kb_residual": 4.336831332859104e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.831444432998596,
+              "kb_residual": 0.00010948837379657509,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958845629396572,
+              "kb_residual": 0.0005359125050619311,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.033821251393892,
+              "kb_residual": 0.00297551562625242,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.566994467603777,
+              "kb_residual": 0.003355159273658043,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.54073429992551,
+              "kb_residual": 0.009316565983678447,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.227415648392807,
+              "kb_residual": 0.018611196613719273,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.58851410344412,
+              "kb_residual": 0.03331828216894877,
+              "certified": true
+            },
+            {
+              "eigenvalue": 29.44365452729072,
+              "kb_residual": 7.463967453210513,
+              "certified": false
+            },
+            {
+              "eigenvalue": 33.69835731890691,
+              "kb_residual": 12.977267845956721,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.648453344737621,
+              "kb_residual": 4.336831332859104e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.831444432998596,
+              "kb_residual": 0.00010948837379657509,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958845629396572,
+              "kb_residual": 0.0005359125050619311,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.033821251393892,
+              "kb_residual": 0.00297551562625242,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.566994467603777,
+              "kb_residual": 0.003355159273658043,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.54073429992551,
+              "kb_residual": 0.009316565983678447,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.648453344737621,
+              "kb_residual": 4.336831332859104e-05,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.831444432998596,
+              "kb_residual": 0.00010948837379657509,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958845629396572,
+              "kb_residual": 0.0005359125050619311,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.033821251393892,
+              "kb_residual": 0.00297551562625242,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.566994467603777,
+              "kb_residual": 0.003355159273658043,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.54073429992551,
+              "kb_residual": 0.009316565983678447,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              9.905853914915497e-12,
+              1.1192646809377038e-10,
+              3.3130582721696555e-09,
+              1.2300965579470358e-07,
+              1.7527822038232443e-07
+            ],
+            "neg_abs_errors": [
+              9.905853914915497e-12,
+              1.1192646809377038e-10,
+              3.3130582721696555e-09,
+              1.2300965579470358e-07,
+              1.7527822038232443e-07
+            ],
+            "max_pos_err_first4": 1.2300965579470358e-07,
+            "max_neg_err_first4": 1.2300965579470358e-07,
+            "lowest_pos_abs_err": 9.905853914915497e-12,
+            "lowest_neg_abs_err": 9.905853914915497e-12,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        },
+        "8.5": {
+          "T": 8.5,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 4914,
+          "num_prime_powers": 698,
+          "runtime_seconds": 1.4023,
+          "hermiticity_G_linf": 1.410593220986745e-37,
+          "hermiticity_A_linf": 3.971962267909887e-35,
+          "lambda_min_G": 1.0391059178947513e-12,
+          "lambda_max_G": 17.87705399645528,
+          "cond_G": 17204265406046.902,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -33.45487255609549,
+              "kb_residual": 11.316280931349933,
+              "certified": false
+            },
+            {
+              "eigenvalue": -29.21073059454193,
+              "kb_residual": 8.384518401222257,
+              "certified": false
+            },
+            {
+              "eigenvalue": -24.590091012875988,
+              "kb_residual": 0.15411551181076488,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.227407238708924,
+              "kb_residual": 0.006533305646956428,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.540732883875112,
+              "kb_residual": 0.004007566138823867,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.56699432893634,
+              "kb_residual": 0.0016139128267258639,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.033821181670067,
+              "kb_residual": 0.001749891216536567,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958845628559963,
+              "kb_residual": 0.0006079584432398048,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.831444433122916,
+              "kb_residual": 0.00018656135425472147,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.648453344851828,
+              "kb_residual": 0.00012618660655572885,
+              "certified": true
+            },
+            {
+              "eigenvalue": -1.9654468066149703e-23,
+              "kb_residual": 45.63359815562411,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.648453344851828,
+              "kb_residual": 0.00012618660655572885,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.831444433122916,
+              "kb_residual": 0.00018656135425472147,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958845628559963,
+              "kb_residual": 0.0006079584432398048,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.033821181670067,
+              "kb_residual": 0.001749891216536567,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.56699432893634,
+              "kb_residual": 0.0016139128267258639,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.540732883875112,
+              "kb_residual": 0.004007566138823867,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.227407238708924,
+              "kb_residual": 0.006533305646956428,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.590091012875988,
+              "kb_residual": 0.15411551181076488,
+              "certified": true
+            },
+            {
+              "eigenvalue": 29.21073059454193,
+              "kb_residual": 8.384518401222257,
+              "certified": false
+            },
+            {
+              "eigenvalue": 33.45487255609549,
+              "kb_residual": 11.316280931349933,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.648453344851828,
+              "kb_residual": 0.00012618660655572885,
+              "certified": true
+            },
+            {
+              "eigenvalue": 9.831444433122916,
+              "kb_residual": 0.00018656135425472147,
+              "certified": true
+            },
+            {
+              "eigenvalue": 11.958845628559963,
+              "kb_residual": 0.0006079584432398048,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.033821181670067,
+              "kb_residual": 0.001749891216536567,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.56699432893634,
+              "kb_residual": 0.0016139128267258639,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.540732883875112,
+              "kb_residual": 0.004007566138823867,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.648453344851828,
+              "kb_residual": 0.00012618660655572885,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.831444433122916,
+              "kb_residual": 0.00018656135425472147,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.958845628559963,
+              "kb_residual": 0.0006079584432398048,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.033821181670067,
+              "kb_residual": 0.001749891216536567,
+              "certified": true
+            },
+            {
+              "eigenvalue": -17.56699432893634,
+              "kb_residual": 0.0016139128267258639,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.540732883875112,
+              "kb_residual": 0.004007566138823867,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.241131641904758e-10,
+              2.362465778560363e-10,
+              2.476449267874159e-09,
+              5.32858308588402e-08,
+              3.661078196159906e-08
+            ],
+            "neg_abs_errors": [
+              1.241131641904758e-10,
+              2.362465778560363e-10,
+              2.476449267874159e-09,
+              5.32858308588402e-08,
+              3.661078196159906e-08
+            ],
+            "max_pos_err_first4": 5.32858308588402e-08,
+            "max_neg_err_first4": 5.32858308588402e-08,
+            "lowest_pos_abs_err": 1.241131641904758e-10,
+            "lowest_neg_abs_err": 1.241131641904758e-10,
+            "asymmetry_gap_recovered": 0.0,
+            "asymmetry_gap_reference": 0.0
+          }
+        }
+      },
+      "reference_first_5_pos": [
+        6.648453344727715,
+        9.83144443288667,
+        11.958845626083514,
+        16.033821128384236,
+        17.566994292325557
+      ],
+      "reference_first_5_neg_desc": [
+        -6.648453344727715,
+        -9.83144443288667,
+        -11.958845626083514,
+        -16.033821128384236,
+        -17.566994292325557
+      ]
+    },
+    "chi_5_1": {
+      "q": 5,
+      "a": 1,
+      "is_real": false,
+      "description": "Odd complex primitive character mod 5 with chi(2)=+i, q=5, a=1",
+      "trajectories": {
+        "4.0": {
+          "T": 4.0,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 54,
+          "num_prime_powers": 24,
+          "runtime_seconds": 0.3553,
+          "hermiticity_G_linf": 2.350988701644575e-38,
+          "hermiticity_A_linf": 2.059452327316224e-35,
+          "lambda_min_G": 1.6235141944647193e-08,
+          "lambda_max_G": 7.2831113969520835,
+          "cond_G": 448601645.8484591,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -27.463358607296215,
+              "kb_residual": 7.80410979929409,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.437059125380298,
+              "kb_residual": 7.431987683766754,
+              "certified": false
+            },
+            {
+              "eigenvalue": -22.23539530011301,
+              "kb_residual": 3.190275983544556,
+              "certified": false
+            },
+            {
+              "eigenvalue": -19.89156343095678,
+              "kb_residual": 2.0097478528315187,
+              "certified": false
+            },
+            {
+              "eigenvalue": -16.996072143626968,
+              "kb_residual": 0.12228719957110872,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.115785261206664,
+              "kb_residual": 0.32571171743936217,
+              "certified": true
+            },
+            {
+              "eigenvalue": -12.1548355628265,
+              "kb_residual": 27.74279122248368,
+              "certified": false
+            },
+            {
+              "eigenvalue": -11.282797996909741,
+              "kb_residual": 0.30378537695029273,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442928190126679,
+              "kb_residual": 0.03131294383003774,
+              "certified": true
+            },
+            {
+              "eigenvalue": -4.132903470162458,
+              "kb_residual": 0.005433197484784119,
+              "certified": true
+            },
+            {
+              "eigenvalue": 6.183578348863698,
+              "kb_residual": 0.002885615609615285,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.45723001236547,
+              "kb_residual": 0.0061750584383371354,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.674952898717084,
+              "kb_residual": 0.01578429027455031,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.825027155736272,
+              "kb_residual": 0.008254680259859428,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.33781100295337,
+              "kb_residual": 0.019493869187299676,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.99863142413714,
+              "kb_residual": 0.025633842802983215,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.527859494850354,
+              "kb_residual": 0.9478479936103023,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.798659347134503,
+              "kb_residual": 2.8598882984234617,
+              "certified": false
+            },
+            {
+              "eigenvalue": 26.375854569927238,
+              "kb_residual": 7.328640477272093,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.183578348863698,
+              "kb_residual": 0.002885615609615285,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.45723001236547,
+              "kb_residual": 0.0061750584383371354,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.674952898717084,
+              "kb_residual": 0.01578429027455031,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.825027155736272,
+              "kb_residual": 0.008254680259859428,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.33781100295337,
+              "kb_residual": 0.019493869187299676,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.99863142413714,
+              "kb_residual": 0.025633842802983215,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -4.132903470162458,
+              "kb_residual": 0.005433197484784119,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442928190126679,
+              "kb_residual": 0.03131294383003774,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282797996909741,
+              "kb_residual": 0.30378537695029273,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.115785261206664,
+              "kb_residual": 0.32571171743936217,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.996072143626968,
+              "kb_residual": 0.12228719957110872,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.5341284420600232e-07,
+              8.379422382631674e-07,
+              6.481705728589304e-06,
+              1.5854078441179809e-06,
+              8.896100329280898e-06
+            ],
+            "neg_abs_errors": [
+              2.350503933712389e-07,
+              2.939601829510252e-06,
+              9.844467185970984e-05,
+              0.00032099463701840136,
+              0.0001682010366828024
+            ],
+            "max_pos_err_first4": 6.481705728589304e-06,
+            "max_neg_err_first4": 0.00032099463701840136,
+            "lowest_pos_abs_err": 1.5341284420600232e-07,
+            "lowest_neg_abs_err": 2.350503933712389e-07,
+            "asymmetry_gap_recovered": 2.0506748787012397,
+            "asymmetry_gap_reference": 2.050674490238002
+          }
+        },
+        "5.5": {
+          "T": 5.5,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 244,
+          "num_prime_powers": 68,
+          "runtime_seconds": 0.3971,
+          "hermiticity_G_linf": 1.88079096131566e-37,
+          "hermiticity_A_linf": 6.465600046831637e-35,
+          "lambda_min_G": 4.822881070037201e-09,
+          "lambda_max_G": 10.743482915944334,
+          "cond_G": 2227606851.5746055,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -26.48930188087238,
+              "kb_residual": 0.8028898286586327,
+              "certified": true
+            },
+            {
+              "eigenvalue": -24.452594359240255,
+              "kb_residual": 6.521716331978952,
+              "certified": false
+            },
+            {
+              "eigenvalue": -22.03171563888668,
+              "kb_residual": 2.5829640824499545,
+              "certified": false
+            },
+            {
+              "eigenvalue": -19.739519239532903,
+              "kb_residual": 0.35384276179885876,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.995906487418598,
+              "kb_residual": 0.008703611999035365,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.11546686996618,
+              "kb_residual": 0.009479994032415498,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282896602307813,
+              "kb_residual": 0.0030303720413001767,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442931851184161,
+              "kb_residual": 0.0070503578430040565,
+              "certified": true
+            },
+            {
+              "eigenvalue": -4.132904137895765,
+              "kb_residual": 0.007439053776363202,
+              "certified": true
+            },
+            {
+              "eigenvalue": 4.8648722816783545,
+              "kb_residual": 34.48653232972849,
+              "certified": false
+            },
+            {
+              "eigenvalue": 6.183578204911676,
+              "kb_residual": 0.0031764320864226254,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.457229355281065,
+              "kb_residual": 0.0075364244133394355,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.67494739879518,
+              "kb_residual": 0.013956944425772756,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.82502754982976,
+              "kb_residual": 0.013904043788442707,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.337804705323876,
+              "kb_residual": 0.013722720314201348,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.998608174327554,
+              "kb_residual": 0.037065579103809226,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.48828623671494,
+              "kb_residual": 0.1480947899198247,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.835059369447514,
+              "kb_residual": 3.7600161928059643,
+              "certified": false
+            },
+            {
+              "eigenvalue": 26.35842941729507,
+              "kb_residual": 11.077162653432136,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.183578204911676,
+              "kb_residual": 0.0031764320864226254,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.457229355281065,
+              "kb_residual": 0.0075364244133394355,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.67494739879518,
+              "kb_residual": 0.013956944425772756,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.82502754982976,
+              "kb_residual": 0.013904043788442707,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.337804705323876,
+              "kb_residual": 0.013722720314201348,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.998608174327554,
+              "kb_residual": 0.037065579103809226,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -4.132904137895765,
+              "kb_residual": 0.007439053776363202,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442931851184161,
+              "kb_residual": 0.0070503578430040565,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282896602307813,
+              "kb_residual": 0.0030303720413001767,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.11546686996618,
+              "kb_residual": 0.009479994032415498,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.995906487418598,
+              "kb_residual": 0.008703611999035365,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.739519239532903,
+              "kb_residual": 0.35384276179885876,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              9.460822347762132e-09,
+              1.8085783359822472e-07,
+              9.81783824016702e-07,
+              1.9795013326273647e-06,
+              2.598470835835087e-06
+            ],
+            "neg_abs_errors": [
+              4.3268291349818355e-07,
+              7.214556525525495e-07,
+              1.6072621278340193e-07,
+              2.6033965347949106e-06,
+              2.5448283125228954e-06
+            ],
+            "max_pos_err_first4": 1.9795013326273647e-06,
+            "max_neg_err_first4": 2.6033965347949106e-06,
+            "lowest_pos_abs_err": 9.460822347762132e-09,
+            "lowest_neg_abs_err": 4.3268291349818355e-07,
+            "asymmetry_gap_recovered": 2.050674067015911,
+            "asymmetry_gap_reference": 2.050674490238002
+          }
+        },
+        "7.0": {
+          "T": 7.0,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 1096,
+          "num_prime_powers": 209,
+          "runtime_seconds": 0.7407,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 4.1353340248951127e-35,
+          "lambda_min_G": 1.4106135271947227e-11,
+          "lambda_max_G": 14.014053430092131,
+          "cond_G": 993472213325.6288,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -31.71961973553053,
+              "kb_residual": 9.138872935080833,
+              "certified": false
+            },
+            {
+              "eigenvalue": -26.480229006042137,
+              "kb_residual": 0.5887520619755754,
+              "certified": true
+            },
+            {
+              "eigenvalue": -23.45925649684849,
+              "kb_residual": 8.765228977332713,
+              "certified": false
+            },
+            {
+              "eigenvalue": -22.564036863969203,
+              "kb_residual": 6.315793394196165,
+              "certified": false
+            },
+            {
+              "eigenvalue": -19.773120549452514,
+              "kb_residual": 1.3569389761755246,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.995928309455696,
+              "kb_residual": 0.044120017212268776,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.115464911487523,
+              "kb_residual": 0.008876775936336375,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282897853761575,
+              "kb_residual": 0.018059776539537435,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442931378273403,
+              "kb_residual": 0.00958101303167657,
+              "certified": true
+            },
+            {
+              "eigenvalue": -5.363996976366901,
+              "kb_residual": 42.82311864349775,
+              "certified": false
+            },
+            {
+              "eigenvalue": -4.132903705020831,
+              "kb_residual": 0.0005397124028108187,
+              "certified": true
+            },
+            {
+              "eigenvalue": 6.183578196008435,
+              "kb_residual": 0.00029662029788556565,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.457229175916995,
+              "kb_residual": 0.0004336171770634826,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.674946423886711,
+              "kb_residual": 0.0007452073447211074,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.825025656038246,
+              "kb_residual": 0.002336941566249775,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.337802866072376,
+              "kb_residual": 0.005947032224343459,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.998592238751254,
+              "kb_residual": 0.012326762376827593,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.487811313706064,
+              "kb_residual": 0.06762762838378257,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.854950152713844,
+              "kb_residual": 2.279045989649779,
+              "certified": false
+            },
+            {
+              "eigenvalue": 26.583819566877974,
+              "kb_residual": 6.028634131685892,
+              "certified": false
+            },
+            {
+              "eigenvalue": 33.377629046832226,
+              "kb_residual": 8.866694453534206,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.183578196008435,
+              "kb_residual": 0.00029662029788556565,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.457229175916995,
+              "kb_residual": 0.0004336171770634826,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.674946423886711,
+              "kb_residual": 0.0007452073447211074,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.825025656038246,
+              "kb_residual": 0.002336941566249775,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.337802866072376,
+              "kb_residual": 0.005947032224343459,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.998592238751254,
+              "kb_residual": 0.012326762376827593,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -4.132903705020831,
+              "kb_residual": 0.0005397124028108187,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442931378273403,
+              "kb_residual": 0.00958101303167657,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282897853761575,
+              "kb_residual": 0.018059776539537435,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.115464911487523,
+              "kb_residual": 0.008876775936336375,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.995928309455696,
+              "kb_residual": 0.044120017212268776,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.773120549452514,
+              "kb_residual": 1.3569389761755246,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              5.575815364977643e-10,
+              1.4937633352474222e-09,
+              6.875355396118721e-09,
+              8.57098179096738e-08,
+              7.592193362881972e-07
+            ],
+            "neg_abs_errors": [
+              1.9202062162548827e-10,
+              2.485448948874591e-07,
+              1.41217997473575e-06,
+              6.449178773237918e-07,
+              2.4366865410740957e-05
+            ],
+            "max_pos_err_first4": 8.57098179096738e-08,
+            "max_neg_err_first4": 1.41217997473575e-06,
+            "lowest_pos_abs_err": 5.575815364977643e-10,
+            "lowest_neg_abs_err": 1.9202062162548827e-10,
+            "asymmetry_gap_recovered": 2.0506744909876042,
+            "asymmetry_gap_reference": 2.050674490238002
+          }
+        },
+        "8.5": {
+          "T": 8.5,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 4914,
+          "num_prime_powers": 698,
+          "runtime_seconds": 1.4014,
+          "hermiticity_G_linf": 8.228460455756013e-38,
+          "hermiticity_A_linf": 3.195930367595789e-35,
+          "lambda_min_G": 1.909809416303941e-11,
+          "lambda_max_G": 18.073865097004273,
+          "cond_G": 946370090267.0524,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -32.44890911771422,
+              "kb_residual": 8.840095002331344,
+              "certified": false
+            },
+            {
+              "eigenvalue": -27.71531456063824,
+              "kb_residual": 1.8748602056492016,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.9770490020138,
+              "kb_residual": 0.7177068603356495,
+              "certified": true
+            },
+            {
+              "eigenvalue": -21.801163822584993,
+              "kb_residual": 4.081256381382388,
+              "certified": false
+            },
+            {
+              "eigenvalue": -19.73141090738325,
+              "kb_residual": 0.24650241972389902,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.995904475386236,
+              "kb_residual": 0.004487120136529137,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.11546478080797,
+              "kb_residual": 0.004976897230149085,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282896465499116,
+              "kb_residual": 0.0012000376057593033,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442931132316904,
+              "kb_residual": 0.00041174803711149885,
+              "certified": true
+            },
+            {
+              "eigenvalue": -4.1329037056360685,
+              "kb_residual": 0.0001964212020357711,
+              "certified": true
+            },
+            {
+              "eigenvalue": 6.183578184076374,
+              "kb_residual": 0.0014785445268181785,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.457229164102962,
+              "kb_residual": 0.0016076804833109765,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.674946413499326,
+              "kb_residual": 0.001466185700741175,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.825025489311361,
+              "kb_residual": 0.010003604441389152,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.070910323826407,
+              "kb_residual": 37.62991838403126,
+              "certified": false
+            },
+            {
+              "eigenvalue": 17.337802485457082,
+              "kb_residual": 0.019462446222262786,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.9985931429561,
+              "kb_residual": 0.04001821992771788,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.488030004339702,
+              "kb_residual": 0.19696203021582712,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.926788100643662,
+              "kb_residual": 4.06224558337322,
+              "certified": false
+            },
+            {
+              "eigenvalue": 26.82388626243464,
+              "kb_residual": 10.807267943725822,
+              "certified": false
+            },
+            {
+              "eigenvalue": 32.12868311491362,
+              "kb_residual": 13.521417498263698,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 6.183578184076374,
+              "kb_residual": 0.0014785445268181785,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.457229164102962,
+              "kb_residual": 0.0016076804833109765,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.674946413499326,
+              "kb_residual": 0.001466185700741175,
+              "certified": true
+            },
+            {
+              "eigenvalue": 14.825025489311361,
+              "kb_residual": 0.010003604441389152,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.337802485457082,
+              "kb_residual": 0.019462446222262786,
+              "certified": true
+            },
+            {
+              "eigenvalue": 18.9985931429561,
+              "kb_residual": 0.04001821992771788,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -4.1329037056360685,
+              "kb_residual": 0.0001964212020357711,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.442931132316904,
+              "kb_residual": 0.00041174803711149885,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.282896465499116,
+              "kb_residual": 0.0012000376057593033,
+              "certified": true
+            },
+            {
+              "eigenvalue": -14.11546478080797,
+              "kb_residual": 0.004976897230149085,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.995904475386236,
+              "kb_residual": 0.004487120136529137,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.73141090738325,
+              "kb_residual": 0.24650241972389902,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.1374479136350146e-08,
+              1.0320269083763378e-08,
+              3.512029778107717e-09,
+              8.101706683305565e-08,
+              3.786040423392478e-07
+            ],
+            "neg_abs_errors": [
+              4.2321701698710967e-10,
+              2.5883952758931628e-09,
+              2.3917515079574514e-08,
+              5.142383248113447e-07,
+              5.327959513579117e-07
+            ],
+            "max_pos_err_first4": 8.101706683305565e-08,
+            "max_neg_err_first4": 5.142383248113447e-07,
+            "lowest_pos_abs_err": 1.1374479136350146e-08,
+            "lowest_neg_abs_err": 4.2321701698710967e-10,
+            "asymmetry_gap_recovered": 2.050674478440306,
+            "asymmetry_gap_reference": 2.050674490238002
+          }
+        }
+      },
+      "reference_first_5_pos": [
+        6.1835781954508535,
+        8.457229174423231,
+        12.674946417011355,
+        14.825025570328428,
+        17.33780210685304
+      ],
+      "reference_first_5_neg_desc": [
+        -4.132903705212851,
+        -9.442931129728509,
+        -11.2828964415816,
+        -14.115464266569646,
+        -16.995903942590285
+      ]
+    },
+    "chi_7_1": {
+      "q": 7,
+      "a": 0,
+      "is_real": false,
+      "description": "Even complex primitive cubic character mod 7 with chi(3)=exp(2pi i/3), q=7, a=0",
+      "trajectories": {
+        "4.0": {
+          "T": 4.0,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 54,
+          "num_prime_powers": 24,
+          "runtime_seconds": 0.3474,
+          "hermiticity_G_linf": 6.465218929522581e-38,
+          "hermiticity_A_linf": 2.1053287494219485e-35,
+          "lambda_min_G": 3.150636364928177e-08,
+          "lambda_max_G": 7.150916762791819,
+          "cond_G": 226967378.4760887,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -25.182112959495964,
+              "kb_residual": 0.9816354542078236,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.954479380221827,
+              "kb_residual": 0.638715055797013,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.108179456021432,
+              "kb_residual": 3.248817878724318,
+              "certified": false
+            },
+            {
+              "eigenvalue": -18.100456501607756,
+              "kb_residual": 5.2198296234815,
+              "certified": false
+            },
+            {
+              "eigenvalue": -16.08148669271457,
+              "kb_residual": 2.783982359548247,
+              "certified": false
+            },
+            {
+              "eigenvalue": -13.83813503467751,
+              "kb_residual": 0.8208906589286227,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.010484298720906,
+              "kb_residual": 0.03721627156661819,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927432886163468,
+              "kb_residual": 0.011541003140536995,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.201230123950011,
+              "kb_residual": 0.003408210416251676,
+              "certified": true
+            },
+            {
+              "eigenvalue": 3.5975407975190175,
+              "kb_residual": 30.523274125583395,
+              "certified": false
+            },
+            {
+              "eigenvalue": 4.356402439048074,
+              "kb_residual": 0.025006236750341825,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.785699791291368,
+              "kb_residual": 0.11573602203221608,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.741314121905093,
+              "kb_residual": 0.5421767871141594,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.542018539852002,
+              "kb_residual": 0.5929218079255435,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.963069562776667,
+              "kb_residual": 0.7207983827598908,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.6436758780266,
+              "kb_residual": 0.6312399950792362,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.15573150925996,
+              "kb_residual": 0.7048888718536389,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.355172138921407,
+              "kb_residual": 1.4746623468713902,
+              "certified": true
+            },
+            {
+              "eigenvalue": 25.677536164241058,
+              "kb_residual": 1.82130069054931,
+              "certified": true
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 4.356402439048074,
+              "kb_residual": 0.025006236750341825,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.785699791291368,
+              "kb_residual": 0.11573602203221608,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.741314121905093,
+              "kb_residual": 0.5421767871141594,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.542018539852002,
+              "kb_residual": 0.5929218079255435,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.963069562776667,
+              "kb_residual": 0.7207983827598908,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.6436758780266,
+              "kb_residual": 0.6312399950792362,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.201230123950011,
+              "kb_residual": 0.003408210416251676,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927432886163468,
+              "kb_residual": 0.011541003140536995,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.010484298720906,
+              "kb_residual": 0.03721627156661819,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.83813503467751,
+              "kb_residual": 0.8208906589286227,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.954479380221827,
+              "kb_residual": 0.638715055797013,
+              "certified": true
+            },
+            {
+              "eigenvalue": -25.182112959495964,
+              "kb_residual": 0.9816354542078236,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              8.143117895542673e-07,
+              0.0001450767922914764,
+              0.0051941344117008015,
+              0.009470717165728004,
+              0.025621358088708135
+            ],
+            "neg_abs_errors": [
+              8.119412964191497e-08,
+              1.988071431036076e-06,
+              3.943664841443706e-05,
+              0.008267134816142274,
+              6.940752246071419
+            ],
+            "max_pos_err_first4": 0.009470717165728004,
+            "max_neg_err_first4": 0.008267134816142274,
+            "lowest_pos_abs_err": 8.143117895542673e-07,
+            "lowest_neg_abs_err": 8.119412964191497e-08,
+            "asymmetry_gap_recovered": -1.8448276849019374,
+            "asymmetry_gap_reference": -1.8448284180195973
+          }
+        },
+        "5.5": {
+          "T": 5.5,
+          "N": 19,
+          "omega_max": 25.0,
+          "N_max": 244,
+          "num_prime_powers": 68,
+          "runtime_seconds": 0.4009,
+          "hermiticity_G_linf": 9.4039548065783e-38,
+          "hermiticity_A_linf": 6.521706943209362e-35,
+          "lambda_min_G": 7.6777215589948e-09,
+          "lambda_max_G": 7.933301281418848,
+          "cond_G": 1033288485.4523833,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -25.65351771079274,
+              "kb_residual": 8.220192225230758,
+              "certified": false
+            },
+            {
+              "eigenvalue": -24.402937178517025,
+              "kb_residual": 9.3741701758645,
+              "certified": false
+            },
+            {
+              "eigenvalue": -22.771371948114947,
+              "kb_residual": 1.1748846879996486,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.00425578146449,
+              "kb_residual": 0.7041116759732474,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.350202750418454,
+              "kb_residual": 1.6794775040925944,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.829968724703162,
+              "kb_residual": 0.044117316586262494,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.010455764733884,
+              "kb_residual": 0.026579228440900063,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927433088293894,
+              "kb_residual": 0.02381687388449549,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.201241403437139,
+              "kb_residual": 0.14867057764206607,
+              "certified": true
+            },
+            {
+              "eigenvalue": -5.909795502187625,
+              "kb_residual": 23.98764011430589,
+              "certified": false
+            },
+            {
+              "eigenvalue": 4.356403474418592,
+              "kb_residual": 0.010475074599011081,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.785560909765218,
+              "kb_residual": 0.01357325201350611,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.738658382529236,
+              "kb_residual": 0.23452196591315377,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.54475381298803,
+              "kb_residual": 0.44961291468129216,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.489822701469507,
+              "kb_residual": 1.9363049742957972,
+              "certified": true
+            },
+            {
+              "eigenvalue": 19.747091967855464,
+              "kb_residual": 5.8610919001498,
+              "certified": false
+            },
+            {
+              "eigenvalue": 20.108673527963077,
+              "kb_residual": 3.3562385956503307,
+              "certified": false
+            },
+            {
+              "eigenvalue": 22.2710376550062,
+              "kb_residual": 1.845767065996132,
+              "certified": true
+            },
+            {
+              "eigenvalue": 26.062761347675497,
+              "kb_residual": 0.8095413648099672,
+              "certified": true
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 4.356403474418592,
+              "kb_residual": 0.010475074599011081,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.785560909765218,
+              "kb_residual": 0.01357325201350611,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.738658382529236,
+              "kb_residual": 0.23452196591315377,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.54475381298803,
+              "kb_residual": 0.44961291468129216,
+              "certified": true
+            },
+            {
+              "eigenvalue": 16.489822701469507,
+              "kb_residual": 1.9363049742957972,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.2710376550062,
+              "kb_residual": 1.845767065996132,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.201241403437139,
+              "kb_residual": 0.14867057764206607,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927433088293894,
+              "kb_residual": 0.02381687388449549,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.010455764733884,
+              "kb_residual": 0.026579228440900063,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.829968724703162,
+              "kb_residual": 0.044117316586262494,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.350202750418454,
+              "kb_residual": 1.6794775040925944,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.00425578146449,
+              "kb_residual": 0.7041116759732474,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              1.8496823077640556e-06,
+              6.195266141872935e-06,
+              0.0025383950358435214,
+              0.012205990301756842,
+              0.5523744967815478
+            ],
+            "neg_abs_errors": [
+              1.1360681257954752e-05,
+              2.19020185632246e-06,
+              1.0902661392364621e-05,
+              0.00010082484179463336,
+              0.33647561626804645
+            ],
+            "max_pos_err_first4": 0.012205990301756842,
+            "max_neg_err_first4": 0.00010082484179463336,
+            "lowest_pos_abs_err": 1.8496823077640556e-06,
+            "lowest_neg_abs_err": 1.1360681257954752e-05,
+            "asymmetry_gap_recovered": -1.8448379290185475,
+            "asymmetry_gap_reference": -1.8448284180195973
+          }
+        },
+        "7.0": {
+          "T": 7.0,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 1096,
+          "num_prime_powers": 209,
+          "runtime_seconds": 0.7858,
+          "hermiticity_G_linf": 1.88079096131566e-37,
+          "hermiticity_A_linf": 4.839154379787745e-35,
+          "lambda_min_G": 7.810575122016035e-11,
+          "lambda_max_G": 12.852520715186571,
+          "cond_G": 164552808396.3826,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -35.48089515034846,
+              "kb_residual": 14.137236697833622,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.26644253536455,
+              "kb_residual": 0.8689184664237244,
+              "certified": true
+            },
+            {
+              "eigenvalue": -22.76979403505646,
+              "kb_residual": 0.1572198323921326,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.11406641492027,
+              "kb_residual": 0.04090824433406427,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.044860105628988,
+              "kb_residual": 0.005810573590538252,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.013731725357115,
+              "kb_residual": 0.011853635291201365,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.829874969145767,
+              "kb_residual": 0.01650232098777827,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.010445524316196,
+              "kb_residual": 0.005973400580659699,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927430980441005,
+              "kb_residual": 0.0025238499870711,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.2012301067085875,
+              "kb_residual": 0.0024746321220953313,
+              "certified": true
+            },
+            {
+              "eigenvalue": 3.4124074132878337,
+              "kb_residual": 30.426898829930487,
+              "certified": false
+            },
+            {
+              "eigenvalue": 4.356401724531316,
+              "kb_residual": 0.009780851039823782,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.7855576050482,
+              "kb_residual": 0.020328247913295364,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.73612234113225,
+              "kb_residual": 0.014767539005709492,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.532548674032883,
+              "kb_residual": 0.007002782547751084,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.937450483087911,
+              "kb_residual": 0.007462019670666183,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.61605680850859,
+              "kb_residual": 0.007209674590488854,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.07176062127977,
+              "kb_residual": 0.3720746543585773,
+              "certified": true
+            },
+            {
+              "eigenvalue": 22.935372192162337,
+              "kb_residual": 0.97928135619551,
+              "certified": true
+            },
+            {
+              "eigenvalue": 26.17041115316299,
+              "kb_residual": 0.09747115906770655,
+              "certified": true
+            },
+            {
+              "eigenvalue": 30.279289150925937,
+              "kb_residual": 8.377229099149986,
+              "certified": false
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 4.356401724531316,
+              "kb_residual": 0.009780851039823782,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.7855576050482,
+              "kb_residual": 0.020328247913295364,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.73612234113225,
+              "kb_residual": 0.014767539005709492,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.532548674032883,
+              "kb_residual": 0.007002782547751084,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.937450483087911,
+              "kb_residual": 0.007462019670666183,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.61605680850859,
+              "kb_residual": 0.007209674590488854,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.2012301067085875,
+              "kb_residual": 0.0024746321220953313,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927430980441005,
+              "kb_residual": 0.0025238499870711,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.010445524316196,
+              "kb_residual": 0.005973400580659699,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.829874969145767,
+              "kb_residual": 0.01650232098777827,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.013731725357115,
+              "kb_residual": 0.011853635291201365,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.044860105628988,
+              "kb_residual": 0.005810573590538252,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              9.979503179380345e-08,
+              2.8905491245012627e-06,
+              2.3536388571443467e-06,
+              8.513466092097133e-07,
+              2.2783999522602016e-06
+            ],
+            "neg_abs_errors": [
+              6.395270624182103e-08,
+              8.23489676449185e-08,
+              6.622437052072883e-07,
+              7.069284398752984e-06,
+              4.591206707260653e-06
+            ],
+            "max_pos_err_first4": 2.8905491245012627e-06,
+            "max_neg_err_first4": 7.069284398752984e-06,
+            "lowest_pos_abs_err": 9.979503179380345e-08,
+            "lowest_neg_abs_err": 6.395270624182103e-08,
+            "asymmetry_gap_recovered": -1.8448283821772717,
+            "asymmetry_gap_reference": -1.8448284180195973
+          }
+        },
+        "8.5": {
+          "T": 8.5,
+          "N": 21,
+          "omega_max": 25.0,
+          "N_max": 4914,
+          "num_prime_powers": 698,
+          "runtime_seconds": 1.4938,
+          "hermiticity_G_linf": 1.6456920911512025e-37,
+          "hermiticity_A_linf": 4.5140951795024727e-35,
+          "lambda_min_G": 3.9802670412306114e-10,
+          "lambda_max_G": 18.18873611556157,
+          "cond_G": 45697275904.2268,
+          "is_strictly_positive_definite": true,
+          "raw_spectrum": [
+            {
+              "eigenvalue": -28.229509632434077,
+              "kb_residual": 12.546838757543368,
+              "certified": false
+            },
+            {
+              "eigenvalue": -25.419039647629283,
+              "kb_residual": 2.012657638703181,
+              "certified": false
+            },
+            {
+              "eigenvalue": -22.75646031737926,
+              "kb_residual": 0.02550078136443636,
+              "certified": true
+            },
+            {
+              "eigenvalue": -19.113986903474128,
+              "kb_residual": 0.06202846763339161,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.04485831665737,
+              "kb_residual": 0.007577289160777052,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.013747036026338,
+              "kb_residual": 0.05104260079210479,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.829933727298258,
+              "kb_residual": 0.1217670424555881,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.0104450530922,
+              "kb_residual": 0.012045886280277153,
+              "certified": true
+            },
+            {
+              "eigenvalue": -9.541387682156035,
+              "kb_residual": 34.27390287480581,
+              "certified": false
+            },
+            {
+              "eigenvalue": -7.927430778718309,
+              "kb_residual": 0.009519347615579671,
+              "certified": true
+            },
+            {
+              "eigenvalue": -6.201229383031523,
+              "kb_residual": 0.015808559021722898,
+              "certified": true
+            },
+            {
+              "eigenvalue": 4.356401630801666,
+              "kb_residual": 0.000749268969562076,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.785555872643805,
+              "kb_residual": 0.008549539446104062,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.736120051861866,
+              "kb_residual": 0.0017452406461137438,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.5325478604509,
+              "kb_residual": 0.0012890715013742235,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.937453381738084,
+              "kb_residual": 0.010443914010633586,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.616053748463973,
+              "kb_residual": 0.0025837464672200145,
+              "certified": true
+            },
+            {
+              "eigenvalue": 20.033450667584102,
+              "kb_residual": 0.1321251413977745,
+              "certified": true
+            },
+            {
+              "eigenvalue": 23.040802549358812,
+              "kb_residual": 1.8152047084906193,
+              "certified": true
+            },
+            {
+              "eigenvalue": 24.639211068228807,
+              "kb_residual": 7.431639361251827,
+              "certified": false
+            },
+            {
+              "eigenvalue": 26.18184590345969,
+              "kb_residual": 0.7763150352558829,
+              "certified": true
+            }
+          ],
+          "certified_positive": [
+            {
+              "eigenvalue": 4.356401630801666,
+              "kb_residual": 0.000749268969562076,
+              "certified": true
+            },
+            {
+              "eigenvalue": 8.785555872643805,
+              "kb_residual": 0.008549539446104062,
+              "certified": true
+            },
+            {
+              "eigenvalue": 10.736120051861866,
+              "kb_residual": 0.0017452406461137438,
+              "certified": true
+            },
+            {
+              "eigenvalue": 12.5325478604509,
+              "kb_residual": 0.0012890715013742235,
+              "certified": true
+            },
+            {
+              "eigenvalue": 15.937453381738084,
+              "kb_residual": 0.010443914010633586,
+              "certified": true
+            },
+            {
+              "eigenvalue": 17.616053748463973,
+              "kb_residual": 0.0025837464672200145,
+              "certified": true
+            }
+          ],
+          "certified_negative_desc": [
+            {
+              "eigenvalue": -6.201229383031523,
+              "kb_residual": 0.015808559021722898,
+              "certified": true
+            },
+            {
+              "eigenvalue": -7.927430778718309,
+              "kb_residual": 0.009519347615579671,
+              "certified": true
+            },
+            {
+              "eigenvalue": -11.0104450530922,
+              "kb_residual": 0.012045886280277153,
+              "certified": true
+            },
+            {
+              "eigenvalue": -13.829933727298258,
+              "kb_residual": 0.1217670424555881,
+              "certified": true
+            },
+            {
+              "eigenvalue": -16.013747036026338,
+              "kb_residual": 0.05104260079210479,
+              "certified": true
+            },
+            {
+              "eigenvalue": -18.04485831665737,
+              "kb_residual": 0.007577289160777052,
+              "certified": true
+            }
+          ],
+          "posthoc_validation": {
+            "pos_abs_errors": [
+              6.065381974451611e-09,
+              1.1581447285635704e-06,
+              6.43684732182237e-08,
+              3.776462698112937e-08,
+              5.1770501254821966e-06
+            ],
+            "neg_abs_errors": [
+              6.597243586980994e-07,
+              1.1937372867976137e-07,
+              1.9101970849533245e-07,
+              6.582743688987591e-05,
+              1.9901875930372626e-05
+            ],
+            "max_pos_err_first4": 1.1581447285635704e-06,
+            "max_neg_err_first4": 6.582743688987591e-05,
+            "lowest_pos_abs_err": 6.065381974451611e-09,
+            "lowest_neg_abs_err": 6.597243586980994e-07,
+            "asymmetry_gap_recovered": -1.8448277522298566,
+            "asymmetry_gap_reference": -1.8448284180195973
+          }
+        }
+      },
+      "reference_first_5_pos": [
+        4.356401624736284,
+        8.785554714499076,
+        10.736119987493392,
+        12.532547822686274,
+        15.937448204687959
+      ],
+      "reference_first_5_neg_desc": [
+        -6.201230042755881,
+        -7.927430898092037,
+        -11.010444862072491,
+        -13.829867899861368,
+        -16.013727134150407
+      ]
+    }
+  }
+}

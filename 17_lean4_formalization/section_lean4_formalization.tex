@@ -1,0 +1,87 @@
+\section{Machine-Checked Lean~4 Formalization of the Hilbert--P\'olya Architecture}\label{sec:lean4-formalization}
+
+To establish the highest possible standard of logical rigor alongside the $65$-digit interval-arithmetic certificates of Section~\ref{sec:computer-certificates}, we formalize and machine-verify the entire mathematical backbone of the Hilbert--P\'olya architecture in \textbf{Lean~4} (\texttt{leanprover/lean4:v4.35.0})~\cite{MouraUllrich2021} built atop Mathlib~\cite{Mathlib2020} (directory \texttt{17\_lean4\_formalization/}). Every definition, spectral bridge, positivity functor, operator construction, multiplicity theorem, causal light-cone bound, and conditional $\mathrm{GL}_d$ equivalence compiles under strict kernel checking with \emph{zero} \texttt{sorry}, \emph{zero} \texttt{admit}, \emph{zero} custom \texttt{axiom} declarations, \emph{zero} \texttt{unsafe} blocks, and compiler options \texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false}.
+
+\begin{remark}[Exact Compatibility with Mathlib and \texttt{grh-lean}]\label{rem:m17-toolchain}
+Our formalization is aligned verbatim with both Mathlib's canonical \texttt{RiemannHypothesis} definition and the pinned Mathlib commit (\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}) and theorem signatures of Sernau et~al.'s \texttt{grh-lean}~\cite{Alpoge2026,Sernau2026}. In particular, module \texttt{CompletedXiAndMathlibBridge.lean} proves exact equivalence between Mathlib's \texttt{RiemannHypothesis}, \texttt{RiemannZetaZerosOnLine}, and critical-line reality in spectral coordinate $z = (s - \frac{1}{2})/i$, together with the bridge from \texttt{DirichletLNonvanishingRightOfHalf} to \texttt{DirichletLZerosOnLine} and \texttt{PrimitiveDirichletLZerosOnLine}. All eleven source modules use Lean~\texttt{v4.35} explicit \texttt{module} headers and compile cleanly offline into verified \texttt{.olean} artifacts under \texttt{lake build}.
+\end{remark}
+
+\subsection{Module Architecture and Code Metrics}\label{subsec:m17-modules}
+
+The formalization comprises $11$ Lean~4 files totaling $7{,}084$ lines of code, $315$ machine-checked theorems and lemmas ($288$ \texttt{theorem}s and $27$ \texttt{lemma}s), and $106$ formal definitions, abbreviations, and structures ($98$ definitions/abbreviations and $8$ structures). Table~\ref{tab:m17-lean-modules} records the exact per-module structure and correspondence with the analytical sections of the monograph.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Verified Lean~4 module breakdown in \texttt{17\_lean4\_formalization/} under \texttt{leanprover/lean4:v4.35.0} (\texttt{0} \texttt{sorry}, \texttt{0} \texttt{admit}, \texttt{0} custom axioms, \texttt{0} warnings). Counts reflect the automated verification report \texttt{lean\_verification\_report.json}.}
+\label{tab:m17-lean-modules}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}p{4.35cm}rrrp{1.95cm}X@{}}
+\toprule
+\textbf{Lean~4 File} & \textbf{Lines} & \textbf{Thms/Lem.} & \textbf{Defs/Str.} & \textbf{Monograph Sec.} & \textbf{Principal Formalized Content} \\
+\midrule
+\texttt{HilbertPolyaAlpoge.lean} & 11 & 0 & 0 & Umbrella root & Re-exports the complete verified library \\
+\texttt{CoreDefs.lean} & 323 & 39 & 9 & Rem.~\ref{rem:intro-conventions} & Spectral map $s \leftrightarrow z$, $f^\#$, Pauli algebra $J_2,\sigma_z,\sigma_x$, $h^*$, $+i\frac{\dif}{\dif x}$ \\
+\texttt{CompletedXiAndMathlibBridge.lean} & 361 & 19 & 7 & Secs.~\ref{sec:alpoge-architecture}, \ref{sec:de-branges}, \ref{sec:gln-extension} & Universal $\xi^\#=\xi$, $\xi(-z)=\xi_{\mathrm{dual}}(z)$, \texttt{grh-lean} \& Mathlib \texttt{RiemannHypothesis} bridges \\
+\texttt{KreinGhostElimination.lean} & 1{,}114 & 44 & 11 & Sec.~\ref{sec:why-rh-holds} & Kre\u{\i}n symmetry, Minkowski $(+,-)$ ghost deficit, 3-fold IBP, Rallis cap $\Rightarrow\kappa_-=0$, LP defect \\
+\texttt{AlpogeThetaPositivity.lean} & 934 & 48 & 19 & Secs.~\ref{sec:alpoge-architecture}--\ref{sec:positivity-transfer} & Rallis Gram SPD, Bost slope, Eisenstein $\Sha$, $69/44$ Bell test, Functor $\mathsf{PT}$ \\
+\texttt{WeilGNSAndMultiplicity.lean} & 950 & 31 & 21 & Secs.~\ref{sec:weil-gns}--\ref{sec:multiplicity-fock} & Weil--GNS injection, Multiplicity Drop ($\le 1$), Fej\'er--Weil limit, Graded Fock--Weil \\
+\texttt{HermiteBiehlerAndSuzuki.lean} & 965 & 42 & 8 & Secs.~\ref{sec:de-branges}--\ref{sec:suzuki-simplicity} & Strict $\mathcal{HB}$, de Branges phase $\varphi'>0$, Lagrange identity, Blaschke inner, trace-power simplicity \\
+\texttt{ConcreteL2DiracSchrodinger.lean} & 884 & 45 & 11 & Secs.~\ref{sec:canonical-systems}, \ref{sec:concrete-l2} & $\mathrm{SL}_2/\mathrm{SO}(2)$ gauge, Witten SUSY squaring, KGL horizon, soliton blow-up, $16\pi^2 q^{-2}e^{4s}$ WKB \\
+\texttt{AdelicGLdAndNumerics.lean} & 1{,}252 & 44 & 19 & Secs.~\ref{sec:connes-adelic}--\ref{sec:gln-extension} & Berry--Keating No-Go, Krylov--Bogoliubov \& Ritz bounds, Artin splitting, Weyl law, $\mathrm{GL}_d$ TFAE \\
+\texttt{MainTheorems.lean} & 193 & 3 & 1 & Secs.~\ref{sec:why-rh-holds}, \ref{sec:conclusion} & Master synthesis theorems unifying causal RH, structural core, and tiers \textbf{HP-I}--\textbf{HP-IV} \\
+\texttt{AxiomAudit.lean} & 97 & --- & --- & Sec.~\ref{sec:computer-certificates} & Kernel \texttt{\#print axioms} check across $64$ headline declarations \\
+\midrule
+\textbf{Total verified library} & \textbf{7{,}084} & \textbf{315} & \textbf{106} & All sections & \textbf{288 thms, 27 lemmas, 98 defs, 8 structs; 0 sorry; 64/64 axiom-clean} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Theorem-by-Theorem Formal Correspondence and Master Synthesis}\label{subsec:m17-theorems}
+
+Table~\ref{tab:m17-theorem-map} exhibits the direct correspondence between principal theorems proved in Sections~\ref{sec:concrete-l2}--\ref{sec:gln-extension} and their exact machine-checked counterparts in \texttt{HilbertPolyaAlpoge}. Every entry is included in the $64$-theorem kernel audit in \texttt{AxiomAudit.lean}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Correspondence between monograph results and kernel-checked Lean~4 declarations (all audited in \texttt{AxiomAudit.lean}).}
+\label{tab:m17-theorem-map}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}p{2.35cm}p{5.55cm}X@{}}
+\toprule
+\textbf{Monograph Ref.} & \textbf{Lean~4 Declaration (\texttt{HilbertPolyaAlpoge.*})} & \textbf{Formalized Mathematical Content} \\
+\midrule
+Thm.~\ref{thm:m15-krein-symmetry-dichotomy} & \texttt{convStar\_dilationGen\_symm}, \texttt{krein\_eigenvalue\_ghost\_dichotomy}, \texttt{U\_pair\_u\_plus\_normSq} & Kre\u{\i}n symmetry of $+i\frac{\dif}{\dif x}$, vanishing real-pairing on $\im z \ne 0$, Lorentzian $(+,-)$ ghost subspace \\
+Thm.~\ref{thm:m15-theta-ghost-elimination}, Cor.~\ref{cor:m15-causal-rh-proof} & \texttt{I\_ghost\_exp\_lower}, \texttt{ibp\_threefold\_phi\_deriv3}, \texttt{causal\_rallis\_theta\_ghost\_elimination}, \texttt{causal\_critical\_line\_of\_rallis\_theta\_cap} & $O(T^{-10}e^{T\delta_0})$ odd-wavepacket lower bound vs.\ $3$-IBP $O(e^{\eps T})$ Rallis ceiling forcing $\kappa_-=0$ and $s.\re = \frac{1}{2}$ \\
+Thm.~\ref{thm:m15-lax-phillips-defect} & \texttt{lpDefectMode\_l2\_normSq}, \texttt{mellin\_tail\_eval}, \texttt{coprime\_two\_three\_euler\_factor\_ne\_zero} & Normalizable $L^2((0,\infty))$ backward-shift defect vectors and arithmetic Euler-factor shift obstruction \\
+Thm.~\ref{thm:m01-bost-sha}, Cor.~\ref{cor:m02-weil-positivity} & \texttt{rallisGram\_strict\_pos\_iff\_injective}, \texttt{bostChainSlope\_le\_uniform}, \texttt{eisenstein\_sha\_asymptotically\_negligible}, \texttt{phi4Bell\_second\_moment}, \texttt{positivityTransfer\_weil\_strict\_pos} & Rallis Gram SPD, uniform Bost slope, Eisenstein $\Sha$ dominance, exact $69/44$ Bell test, strict Weil positivity transfer \\
+Thm.~\ref{thm:m04-multiplicity-drop}, \ref{thm:m04-fejer-multiplicity}, \ref{thm:m04-graded-fock-hp} & \texttt{weilGNSQuotientMap\_injective}, \texttt{multiplicity\_drop\_scalar\_le\_one}, \texttt{fejer\_weil\_multiplicity\_limit}, \texttt{H\_fock\_symmetric}, \texttt{H\_fock\_exact\_multiplicity}, \texttt{H\_fock\_exact\_trace\_formula} & Scalar multiplicity drop ($\dim \le 1$), prime Fej\'er--Weil convergence to exact $m(\gamma)$, Fock symmetry, HS resolvent, and trace identity \\
+Thm.~\ref{thm:m05-lp-class}, \ref{thm:m05-strict-hb}, Prop.~\ref{prop:m05-kernel-phase} & \texttt{xi\_schwarz\_reflection\_universal}, \texttt{xi\_neg\_reflection\_dual}, \texttt{strict\_hb\_of\_hadamard\_real\_zeros}, \texttt{deBrangesKernel\_diag\_pos}, \texttt{phase\_deriv\_at\_zero} & Universal $\xi_\chi^\#=\xi_\chi$ and $\xi_\chi(-z)=\xi_{\overline{\chi}}(z)$, strict $\mathcal{HB}$ inequality, reproducing kernel positivity, $\varphi'(0)>0$ \\
+Thm.~\ref{thm:m06-suzuki-inner}, \ref{thm:m07-trace-power-simplicity} & \texttt{symplectic\_pairing\_invariant}, \texttt{blaschkeFactor\_norm\_lt\_one}, \texttt{blaschkeFactor\_norm\_eq\_one\_real}, \texttt{jensen\_bessel\_even\_power\_trace}, \texttt{suzuki\_simplicity\_window\_certificate\_of\_defect} & Canonical Lagrange identity, Blaschke inner contractivity ($<1$ on $\C_+$) and boundary unimodularity ($=1$ on $\R$), certified simple windows $m_i=1$ \\
+Thm.~\ref{thm:m16-l2-dirac-gauge}, Cor.~\ref{cor:m16-witten-susy} & \texttt{diracPotentialV\_eq\_gauge\_conjugate}, \texttt{dirac\_ode\_iff\_canonical\_ode}, \texttt{symplectic\_wronskian\_constant}, \texttt{witten\_susy\_square\_factorization} & Exact $\mathrm{SL}_2(\R)$ Iwasawa + $\mathrm{SO}(2)$ gauge equivalence on unweighted $L^2((0,\infty),\dif s;\C^2)$ and Witten SUSY decoupling \\
+Thm.~\ref{thm:m16-causal-locality}, \ref{thm:m16-soliton-vs-alpoge}, Prop.~\ref{prop:m16-semiclassical-wall} & \texttt{kgl\_causal\_lightcone\_agreement}, \texttt{soliton\_susy\_wall\_blowup}, \texttt{global\_kgl\_coercivity}, \texttt{confining\_wkb\_exact\_action} & Causal prime horizon invariance, $(s-s_c)^{-2}$ soliton breakdown, global $L^2$ coercivity, exact $16\pi^2 q^{-2}e^{4s}$ WKB quantization \\
+Thm.~\ref{thm:m10-bk-nogo}, Prop.~\ref{prop:m09-kb-certificate}, Thm.~\ref{thm:m08-dedekind-splitting}, \ref{thm:m11-gln-equiv} & \texttt{bk\_no\_point\_spectrum}, \texttt{krylov\_bogoliubov\_spectral\_distance}, \texttt{artin\_dedekind\_direct\_sum\_multiplicity}, \texttt{weyl\_asymmetric\_branch\_cancellation}, \texttt{AutomorphicSpectralPackage.gl\_d\_automorphic\_hilbert\_polya\_tfae} & Berry--Keating No-Go on $L^2(\R_+)$, non-circular KB spectral intervals, Artin--Dedekind multiplicity preservation, 4-way $\mathrm{GL}_d$ \texttt{List.TFAE} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These module components synthesize inside \texttt{MainTheorems.lean} into three headline machine-checked theorems establishing (i)~the causal explanatory implication from Rallis--Theta temperedness to Mathlib's \texttt{RiemannHypothesis} and \texttt{grh-lean}'s Dirichlet $\mathrm{GRH}$ statements, (ii)~the unconditional pre-RH structural core, and (iii)~the simultaneous realization of all four Hilbert--P\'olya tiers from Alp\"oge's theorem.
+
+\begin{theorem}[Master Lean~4 Synthesis Theorems (\texttt{MainTheorems.lean})]\label{thm:m17-master-synthesis}
+The following three compound theorems are kernel-verified without \texttt{sorry} in \texttt{HilbertPolyaAlpoge.MainTheorems}:
+\begin{enumerate}
+  \item \emph{Causal RH/GRH Arrow (\texttt{causal\_hilbert\_polya\_arrow\_to\_rh\_and\_dirichlet\_grh}):} Given \texttt{RallisThetaCapWitness} bounds for nontrivial zeros of $\zeta(s)$ and Dirichlet $L(s,\chi)$ (via three-fold integration by parts and $O((1+|t|)^B)$ capping of $I_{\mathrm{ghost}}(T\delta_0)^2$), off-line ghost modes vanish ($\kappa_- = 0$), proving the conjunction \texttt{RiemannHypothesis $\land$ RiemannZetaZerosOnLine $\land$ DirichletLZerosOnLine $\land$ PrimitiveDirichletLZerosOnLine}.
+  \item \emph{Unconditional Pre-RH Structural Bundle (\texttt{unconditional\_hilbert\_polya\_structural\_bundle}):} Without assuming RH or GRH, every \texttt{CompletedLSystem} and \texttt{AutomorphicSpectralPackage} simultaneously satisfies universal Schwarz reflection ($\xi^\# = \xi$) and dual symmetry ($\xi(-z)=\xi_{\mathrm{dual}}(z)$), translation unitarity and Kre\u{\i}n symmetry of $+i\frac{\dif}{\dif x}$, symmetric traceless Dirac reduction ($V^T=V$, $\tr V = 0$), Witten SUSY squaring when $b = 0$, the $L^2(\R_+)$ Berry--Keating No-Go theorem, and the conditional four-way \texttt{List.TFAE} equivalence across \texttt{GRHCondition}, \texttt{WeilPositivity}, \texttt{StrictHermiteBiehler}, and \texttt{SelfAdjointRealization}.
+  \item \emph{Four-Tier Realization from Alp\"oge's GRH (\texttt{alpoge\_grh\_yields\_four\_tier\_hilbert\_polya\_realizations}):} Taking \texttt{DirichletLNonvanishingRightOfHalf} together with \texttt{ThetaPosData} and prime-side spectral certificate inputs yields simultaneously \texttt{RiemannHypothesis}, \texttt{DirichletLZerosOnLine}, \texttt{PrimitiveDirichletLZerosOnLine}, concrete $L^2$ Dirac coercivity (\textbf{HP-I}), strict Weil positivity transfer (\textbf{HP-II}), scalar multiplicity drop ($\le 1$) alongside Fej\'er--Weil convergence and Graded Fock--Weil exact multiplicity and trace identity (\textbf{HP-III}), and strict Hermite--Biehler positivity, Blaschke inner contractivity/unimodularity, and finite simplicity window certification $m_i = 1$ (\textbf{HP-IV}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Zero-Trust Axiom Audit and Independent Reproducibility}\label{subsec:m17-axiom-audit}
+
+Every declaration verified in \texttt{HilbertPolyaAlpoge} is audited both within Lean via \texttt{AxiomAudit.lean} and externally by \texttt{verify\_lean\_proofs.py} (coupled with Pillar~6 of \texttt{14\_referee\_audit/independent\_hp\_audit.py}). Across all $64$ audited declarations---including the three master synthesis theorems of Theorem~\ref{thm:m17-master-synthesis}---the Lean~4 kernel reports axiom dependencies confined strictly to the standard constructive-classical Mathlib triple
+\[
+  \{\texttt{propext},\; \texttt{Classical.choice},\; \texttt{Quot.sound}\},
+\]
+with $0$ occurrences of \texttt{sorryAx}, $0$ custom axioms, $0$ \texttt{@[extern]} or \texttt{@[implemented\_by]} bypasses, and $0$ compiler warnings across the full $3{,}688$-job \texttt{lake build}.

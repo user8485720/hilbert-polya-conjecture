@@ -1,0 +1,222 @@
+\section{Zero-Trust 50-Digit Computer-Assisted Interval Certificates}\label{sec:computer-certificates}
+
+To remove all floating-point rounding uncertainty from the numerical and structural claims of the preceding sections, we implement a zero-trust, self-contained suite of seven interval-arithmetic verification scripts (\texttt{cert\_01}--\texttt{cert\_07}) orchestrated by \texttt{run\_all\_certificates.py} inside \texttt{12\_computer\_certificates/}. Every script operates in \texttt{mpmath.iv} at active interval working precision \texttt{mp.iv.dps = 65} (219-bit significands, with internal high-precision stages at \texttt{WORK\_DPS = 85}--\texttt{110}), guaranteeing rigorous outward-rounded enclosures with at least $50$ certified decimal digits on every primary theorem invariant.
+
+\begin{remark}[Zero-Trust Interval Architecture and Anti-Circularity]\label{m12-rem-architecture}
+All quadrature rules are constructed via verified interval-Newton-enclosed Gauss--Legendre nodes and weights with explicit Cauchy/Bernstein-ellipse remainder bounds, and small-$y$ digamma/Weil singularities are evaluated via exact Bernoulli/Stirling or Euler--Maclaurin Taylor jets with explicit tail intervals. In keeping with the strict anti-circularity discipline of the program, prime-only operator certificates (C1, C3, C4, and C6a--b) never invoke \texttt{zetazero}, \texttt{find\_l\_zeros}, or $L(s,\chi)$ prior to matrix assembly and spectral/Cholesky certification; exact zero enclosures appear solely post-hoc to verify spectral inclusion or defect annihilation.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Master summary of the seven 65-digit interval-arithmetic certificates C1--C7 (\texttt{mp.iv.dps = 65}). Part~A (\texttt{cert\_partA.json}, total $82.949\,\mathrm{s}$) covers C1--C2; Part~B (\texttt{cert\_partB.json}, total $115.151\,\mathrm{s}$) covers C3--C7.}
+\label{m12-tab-master}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccp{6.4cm}@{}}
+\toprule
+ID & Module (\texttt{12\_computer\_certificates/}) & Time (s) & Status & Primary Certified Theorem / Invariant Enclosures \\
+\midrule
+C1 & \texttt{cert\_01\_weil\_cholesky.py} & 74.323 & PASS & Prime-only Weil Gram $G_{\chi,T} > 0$ ($N=8$, $T\in\{4.0,5.5\}$, 5 chars); pre-whitened interval Cholesky, $\ge 52.0$ digits \\
+C2 & \texttt{cert\_02\_hermite\_biehler.py} & 8.626 & PASS & Real-axis reality $\im\xi_\chi \ni 0$ ($[-10,15]$), $\varphi_\chi' > 0$, HB positivity $|E_\chi(z)|^2 - |E_\chi^\#(z)|^2 > 0$ on $\C_+$ ($\ge 57.77$ digits) \\
+C3 & \texttt{cert\_03\_suzuki\_simplicity.py} & 25.501 & PASS & Suzuki screw Hermiticity \& Gram $>0$; trace defects $D_{\tau,k}>0$ ($k=1,2,3$) \& simplicity $\inf W_{\mathrm{cert}} > \gamma_1(\chi)$ \\
+C4 & \texttt{cert\_04\_prime\_operator\_spectra.py} & 18.799 & PASS & Hann $T=5.5, N=10$ prime-only Rayleigh quotients, KB \& Kato--Temple enclosures strictly containing $\gamma_1(\chi)$ \\
+C5 & \texttt{cert\_05\_landau\_theta\_barrier.py} & 13.493 & PASS & $U(2)$ CM $6\times 6$ theta-Gram chain $G_m > 0$ ($m=1..8$, 4 chars); $\log_{10} Y_*(\beta_0,\gamma_0;q)$ ($>60$ digits) \& Post--Widder barriers \\
+C6 & \texttt{cert\_06\_krein\_ghost\_elimination.py} & 56.403 & PASS & Exact Kre\u{\i}n symmetry, true $\kappa_-=0$, synthetic ghost $\delta_0\in\{0.05,0.10,0.20\}$: $[h_T,h_T]_{\mathrm{pert}}<0$, $\kappa_-\ge 1$; LP Mellin match \\
+C7 & \texttt{cert\_07\_concrete\_l2\_dirac\_gauge.py} & 0.800 & PASS & $\mathrm{SL}_2$ symplectic invariance, $\mathrm{SO}(2)$ gauge $V_\chi$ symmetries, Witten SUSY vs chiral breaking, WKB actions ($>62$ digits) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Certificates C1--C2: Prime-Only Weil Positivity and Hermite--Biehler Structure}\label{m12-subsec-parta}
+% -----------------------------------------------------------------------------
+
+Certificates C1 and C2 establish the foundational interval-arithmetic baselines recorded in \texttt{cert\_partA.json} across the five benchmark characters $\chi \in \{\texttt{zeta}, \texttt{chi\_m3}, \texttt{chi\_m4}, \texttt{chi\_5\_1}, \texttt{chi\_7\_1}\}$.
+
+\begin{proposition}[Certified Weil Gram Positivity (C1) and Hermite--Biehler Positivity (C2)]\label{m12-prop-c1-c2}
+At \texttt{mp.iv.dps = 65}:
+\begin{enumerate}
+\item \emph{(C1: Prime-only Weil Cholesky).} Across all 10 pairs $(\chi, T)$ with $N=8$ $C_c^2$ cosine-tapered Legendre test functions and $T \in \{4.0, 5.5\}$, the prime-only Weil Gram matrix satisfies $0 \in G_{\chi,T} - G_{\chi,T}^H$ (maximum Hermiticity residual width $1.19 \times 10^{-66}$), strict positive-definiteness via pre-whitened interval Cholesky with reconstruction residual $\le 8.19 \times 10^{-62}$, minimum certified precision $52.0$ decimal digits overall (and $54.4$--$57.98$ digits on minimum Cholesky pivots), $\inf \lambda_{\min}(G_{\chi,T}) \ge 2.2429 \times 10^{-16}$, and condition numbers up to $2.0145 \times 10^{11}$ (\texttt{chi\_5\_1}, $T=5.5$).
+\item \emph{(C2: Hermite--Biehler reality and de Branges positivity).} Across all five characters: (i) on 26 real grid points $x \in [-10, 15] \cap \Z$, every interval jet encloses $\im \xi_\chi(x) = 0$ (width $\le 1.11 \times 10^{-62}$) and Schwarz reflection residuals vanish; (ii) real-axis phase monotonicity holds ($\inf \varphi_\chi' \ge 0.046210$); and (iii) on the 12 upper half-plane sample grid points $(x,y) \in \{-8, 0, 5, 14\} \times \{0.1, 0.5, 1.5\}$, the Hermite--Biehler difference $|E_\chi(z)|^2 - |E_\chi^\#(z)|^2$ and reproducing kernel $K_\chi(z,z)$ remain strictly positive ($\inf \mathrm{HB} \ge 6.9978 \times 10^{-9}$, $\inf K_\chi(z,z) \ge 5.5687 \times 10^{-9}$) with at least $57.77$ certified decimal digits throughout.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Part~A interval certificates C1 ($N=8$ Weil Gram $G_{\chi,T}$) and C2 (Hermite--Biehler structure) from \texttt{cert\_partA.json} at \texttt{mp.iv.dps = 65}.}
+\label{m12-tab-c1-c2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Character & C1 $T=4.0$ min piv. & Dig. & C1 $T=5.5$ min piv. & Dig. & C2 $\xi_\chi(0)$ (mid) & C2 min HB margin & C2 min $K_\chi(z,z)$ \\
+\midrule
+\texttt{zeta}    & $2.7479\times 10^{-12}$ & 56.31 & $5.2802\times 10^{-14}$ & 55.40 & $0.4971207782$ (62.04d) & $8.9522\times 10^{-7}$ & $7.1239\times 10^{-7}$ \\
+\texttt{chi\_m3} & $1.0948\times 10^{-8}$  & 57.65 & $8.7020\times 10^{-10}$ & 57.48 & $0.5692300384$ (61.96d) & $1.0550\times 10^{-8}$ & $8.3953\times 10^{-9}$ \\
+\texttt{chi\_m4} & $1.3252\times 10^{-7}$  & 57.98 & $3.4465\times 10^{-9}$  & 57.08 & $0.9807136141$ (62.00d) & $1.5852\times 10^{-8}$ & $1.2615\times 10^{-8}$ \\
+\texttt{chi\_5\_1}& $1.6571\times 10^{-6}$  & 55.50 & $3.9478\times 10^{-8}$  & 54.40 & $1.3786425212$ (62.00d) & $1.4746\times 10^{-8}$ & $1.1735\times 10^{-8}$ \\
+\texttt{chi\_7\_1}& $2.4932\times 10^{-7}$  & 54.88 & $1.1056\times 10^{-7}$  & 55.24 & $1.4107698651$ (61.84d) & $6.9978\times 10^{-9}$ & $5.5687\times 10^{-9}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Certificate C3: Suzuki Screw-Function Positivity and Simplicity Windows}\label{m12-subsec-c3}
+% -----------------------------------------------------------------------------
+
+For $\chi \in \{\texttt{zeta}, \texttt{chi\_m4}, \texttt{chi\_5\_1}\}$, \texttt{cert\_03\_suzuki\_simplicity.py} evaluates the Suzuki screw function $\Psi_\chi(t)$ in \texttt{mp.iv} (\texttt{dps = 65}) across sample arguments $t \in \{0.3, 0.7, 1.25, 1.8, 2.5\}$ and assembles the $8 \times 8$ screw-increment Gram matrix $G_{\mathrm{screw}}(u_j, u_k) = \Psi_\chi(u_j) + \overline{\Psi_\chi(u_k)} - \Psi_\chi(u_j - u_k)$ on a symmetric grid inside $[-2.5, 2.5]$. Simultaneously, on the compressed prime-only inverse-differentiation operator $B_{\chi,\tau}$ at $\tau = 2.5$ ($p^r \le 148$, $N=19$ for \texttt{zeta}, $N=21$ for \texttt{chi\_m4} and \texttt{chi\_5\_1}), C3 encloses the Taylor moments $S_k(\chi; 0)$ ($k=1,2,3$) via Hurwitz-zeta and Stirling-LogGamma differential jets and encloses $\tr(B_{\chi,\tau}^{2k})$ via Rump--Ostrowski orthogonal congruence ($Q^H Q - I_N$ width $\le 5.42 \times 10^{-45}$).
+
+\begin{theorem}[Certified Screw Positivity and Simplicity Windows (C3)]\label{m12-thm-c3}
+For all three benchmark characters at $\tau = 2.5$:
+\begin{enumerate}
+\item Screw Hermiticity $\Psi_\chi(-t) - \overline{\Psi_\chi(t)} \ni 0$ holds with interval width $\le 4.04 \times 10^{-59}$ (\texttt{zeta}) and $\le 2.66 \times 10^{-59}$ (\texttt{chi\_m4}, \texttt{chi\_5\_1}), and the $8\times 8$ screw-increment Gram matrix is Hermitian positive definite with interval $LDL^H$ minimum pivots $\ge 0.041005$ (\texttt{zeta}), $\ge 0.120253$ (\texttt{chi\_m4}), and $\ge 0.135635$ (\texttt{chi\_5\_1}), each enclosed to $\ge 56$ decimal digits (max pivot width $\le 2.33 \times 10^{-57}$).
+\item All arithmetic trace-power defects $D_{\tau, k}(\chi) = S_k(\chi; 0) - \tr(B_{\chi,\tau}^{2k})$ satisfy $\inf D_{\tau, k} > 0$ for $k = 1, 2, 3$, yielding certified $k=3$ simplicity windows $[-W_{\mathrm{cert}}, W_{\mathrm{cert}}]$ with $\inf W_{\mathrm{cert}} > \gamma_1(\chi)$ (and even strictly prime-only codimension-1 compressions $B_{\mathrm{sub}}$ without Taylor data satisfy $\inf W_{\mathrm{prime}} > \gamma_1(\chi)$), rigorously proving simplicity $m_\chi(\gamma) = 1$ on $[-W_{\mathrm{cert}}, W_{\mathrm{cert}}]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate C3 interval enclosures for Suzuki screw Gram positivity and $k=3$ trace-power simplicity at $\tau = 2.5$ ($p^r \le 148$). Every lower bound $\inf W_{\mathrm{cert}}$ strictly exceeds $\gamma_1(\chi)$.}
+\label{m12-tab-c3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Character & Screw min piv.\ (lo) & $S_3(\chi;0)$ (lo) & $\tr(B_{\chi,\tau}^6)$ (hi) & $D_{\tau,3}$ (lo) & $W_{\mathrm{cert}}$ (lo) vs $\gamma_1$ & $W_{\mathrm{prime}}$ (lo) \\
+\midrule
+\texttt{zeta}    & $0.0410052562$ & $2.883479\times 10^{-7}$ & $2.874433\times 10^{-7}$ & $9.045147\times 10^{-10}$ ($w=1.93\times 10^{-52}$) & $36.094059 > 14.134725$ & $35.203571$ \\
+\texttt{chi\_m4} & $0.1202532232$ & $4.433923\times 10^{-5}$ & $4.430929\times 10^{-5}$ & $2.994563\times 10^{-8}$ ($w=5.54\times 10^{-57}$)  & $20.142626 > 6.020949$  & $19.558237$ \\
+\texttt{chi\_5\_1}& $0.1356350380$ & $2.238090\times 10^{-4}$ & $2.232961\times 10^{-4}$ & $5.128614\times 10^{-7}$ ($w=7.40\times 10^{-57}$)  & $11.177208 > 6.183578$  & $10.566138$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Certificate C4: Purely Prime-Only Operator Spectra and Kato--Temple Enclosures}\label{m12-subsec-c4}
+% -----------------------------------------------------------------------------
+
+In \texttt{cert\_04\_prime\_operator\_spectra.py}, we assemble the prime-only Hermitian matrix triple $(G_{\chi,T}, A_{\chi,T}, B_{\chi,T})$ on the Hann-windowed exponential basis ($T = 5.5$, $N = 10$, $\omega_{\max} = 16.0$, $p^r \le 244$) purely in \texttt{mp.iv} (\texttt{dps = 65}), where $B_{\chi,T}$ encodes the exact second-moment quadratic form $\langle \Dchi \phi_j, \Dchi \phi_k \rangle_{\Tchi}$. For the Cholesky-whitened eigenvectors $v$, we enclose both the Rayleigh quotient $\lambda_{\mathrm{iv}} = (v^* A_{\chi,T} v)/(v^* G_{\chi,T} v)$ and the Krylov--Bogoliubov second-moment residual $\eps_{\mathrm{iv}} = \sqrt{(v^* B_{\chi,T} v)/(v^* G_{\chi,T} v) - \lambda_{\mathrm{iv}}^2}$, producing unconditional spectral enclosures via Krylov--Bogoliubov $[\lambda - \eps, \lambda + \eps]$ and Kato--Temple $[\lambda - \eps^2 / (\beta - \lambda), \lambda + \eps^2 / (\lambda - \alpha)]$ on verified isolation gaps $(\alpha, \beta)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate C4 purely prime-only spectral enclosures (Hann $T=5.5$, $N=10$, $p^r \le 244$) vs.\ post-hoc interval-Newton zero enclosures $\xi_\chi(\gamma)=0$. Both KB and KT intervals strictly contain the true critical zero in all four cases.}
+\label{m12-tab-c4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Character (branch) & Prime Rayleigh $\lambda_{\mathrm{iv}}$ (width) & KB $\eps_{\mathrm{iv}}$ (width) & Isolation $(\alpha,\beta)$ & KT enclosure $[\mathrm{KT}_{\mathrm{lo}}, \mathrm{KT}_{\mathrm{hi}}]$ & KT radius & $\xi_\chi=0$ in KB \& KT \\
+\midrule
+\texttt{zeta} ($\gamma_1^+$)    & $14.134725141811$ ($1.81\times 10^{-52}$)  & $2.462489\times 10^{-4}$ ($1.48\times 10^{-47}$) & $(10, 18)$ & $[14.13472512612, 14.13472515647]$ & $1.52\times 10^{-8}$ & True ($14.134725141735$) \\
+\texttt{chi\_m4} ($\gamma_1^+$) & $6.020948913351$ ($2.23\times 10^{-57}$)   & $1.281155\times 10^{-3}$ ($1.51\times 10^{-53}$) & $(2, 9)$   & $[6.020948362384, 6.020949321552]$ & $4.80\times 10^{-7}$ & True ($6.020948904698$) \\
+\texttt{chi\_5\_1} ($\gamma_1^+$)& $6.183578141239$ ($5.80\times 10^{-57}$)   & $4.138343\times 10^{-3}$ ($1.24\times 10^{-53}$) & $(2, 8)$   & $[6.183568712876, 6.183582234836]$ & $6.76\times 10^{-6}$ & True ($6.183578195451$) \\
+\texttt{chi\_5\_1} ($\gamma_1^-$)& $-4.132903880486$ ($5.94\times 10^{-57}$)  & $3.925341\times 10^{-3}$ ($9.27\times 10^{-54}$) & $(-8, 0)$  & $[-4.13290760868, -4.13289989602]$ & $3.86\times 10^{-6}$ & True ($-4.132903705213$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Certificate C5: Unitary Theta-Lift Positivity and Landau Pole Barriers}\label{m12-subsec-c5}
+% -----------------------------------------------------------------------------
+
+Certificate C5 verifies the two quantitative pillars connecting Sections~\ref{sec:alpoge-architecture} and~\ref{sec:positivity-transfer}:
+\begin{enumerate}
+\item \emph{CM Hermitian-lattice theta-lift chain.} Starting from an exact integer construction of the 6 index-$(2+i)$ Hermitian sublattices $L_0,\dots,L_5 \subset \Z[i]^2$ (avoiding any floating-point discretization), \texttt{cert\_05\_landau\_theta\_barrier.py} executes the $m=1\dots 8$ unitary theta-lift chain $T_m = \Theta_m \circ \dots \circ \Theta_1$ in \texttt{mp.iv} (\texttt{dps=65}) across $\chi \in \{\texttt{zeta}, \texttt{chi\_m4}, \texttt{chi\_5\_1}, \texttt{chi\_7\_1}\}$. At every step $m \in \{1,\dots,8\}$ and every character, $G_m = T_m^H T_m$ encloses Hermiticity and exhibits strictly positive interval $LDL^H$ pivots $\inf D_{ii} > 0$, verified both directly on raw $G_m$ and under pre-whitening $W G_m W^H$.
+\item \emph{Quantitative $\Gamma$-localized Landau barrier.} Using an exact positive hypergeometric series enclosure for the $\phi_4$ Laplace transform and 210-step 219-bit interval bisection, C5 encloses the critical window threshold $u_* = \log Y_*(\beta_0, \gamma_0; q)$ for $(\beta_0,\gamma_0) \in \{(0.70, 14.1347), (0.85, 0.0), (0.99, 0.0)\}$ and conductors $q \in \{1, 4, 5, 7\}$ to width $\le 8.86 \times 10^{-61}$ ($>60$ decimal digits), strictly certifying negative normalized margin at $u_*^{\mathrm{lo}}$, positive barrier crossing at $u_*^{\mathrm{hi}}$, violation ratios $> 5.4$--$89.1$ at $Y_{\mathrm{probe}} = Y_*^{5/4}$, and strict Post--Widder $N$-th derivative crossing at $\sigma_0 = 50$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate C5(a) interval results for the $U(2)$ CM index-$(2+i)$ Hermitian-lattice theta-lift Gram chain $G_m = T_m^H T_m$ ($6\times 6$, $m=1\dots 8$) at \texttt{mp.iv.dps = 65}.}
+\label{m12-tab-c5a}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Character & $m=1$ min piv.\ (direct rel.\ width) & $m=6$ min piv.\ (direct) & $m=8$ min piv.\ (whitened rel.\ width) \\
+\midrule
+\texttt{zeta}     & $2.3309\times 10^{-4}$ ($2.63\times 10^{-56}$) & $2.7907\times 10^{-24}$ & $2.7619\times 10^{-32}$ ($1.63\times 10^{-25}$) \\
+\texttt{chi\_m4}  & $1.0773\times 10^{-3}$ ($2.16\times 10^{-56}$) & $7.5684\times 10^{-21}$ & $8.3517\times 10^{-28}$ ($8.23\times 10^{-30}$) \\
+\texttt{chi\_5\_1} & $8.6820\times 10^{-4}$ ($6.86\times 10^{-57}$) & $2.8195\times 10^{-21}$ & $1.9291\times 10^{-28}$ ($1.41\times 10^{-28}$) \\
+\texttt{chi\_7\_1} & $1.9927\times 10^{-3}$ ($6.07\times 10^{-57}$) & $6.3861\times 10^{-19}$ & $2.7908\times 10^{-25}$ ($7.58\times 10^{-32}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate C5(b) representative $\Gamma$-localized Landau exclusion thresholds $\log_{10} Y_*(\beta_0,\gamma_0;q)$ ($k=2, A=2$; all 12 $((\beta_0,\gamma_0),q)$ combinations achieve $u$-width $\le 8.86\times 10^{-61}$).}
+\label{m12-tab-c5b}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$(\beta_0,\gamma_0; q)$ & $\log_{10} Y_*$ (lo) & $u$-width & Violation ratio@$1.25 u_*$ & PW $N_{\mathrm{deriv}}$ ($\sigma_0=50$) \\
+\midrule
+$(0.70, 14.1347; 1)$ & $28.33564338$ & $8.86\times 10^{-61}$ & $48.4899$ & 4158 \\
+$(0.70, 14.1347; 4)$ & $31.22068863$ & $6.65\times 10^{-61}$ & $77.1039$ & 4593 \\
+$(0.85, 0.0000; 1)$  & $7.70507428$  & $5.25\times 10^{-61}$ & $5.4865$  & 1112 \\
+$(0.99, 0.0000; 7)$  & $6.85263751$  & $5.25\times 10^{-61}$ & $8.1459$  & 990  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Certificate C6: Kre\u{\i}n Ghost Elimination and Lax--Phillips Orthogonality}\label{m12-subsec-c6}
+% -----------------------------------------------------------------------------
+
+Using closed-form Leibniz integration-by-parts convolutions on the zero-free $C_c^2([-T/2, T/2])$ carrier basis ($T=7.5$, $N=7$, $p^r \le 1808$) centered inside verified zero-free gaps ($\gamma_0 = 17.5$ for \texttt{zeta}, $2.5$ for \texttt{chi\_m4}, $1.0$ for \texttt{chi\_5\_1}), \texttt{cert\_06\_krein\_ghost\_elimination.py} establishes three sharp interval witnesses:
+\begin{enumerate}
+\item \emph{Exact Kre\u{\i}n symmetry and true positivity.} $0 \in G_{\chi,T} - G_{\chi,T}^H$ and $0 \in A_{\chi,T} - A_{\chi,T}^H$ (residual widths $\le 9.89 \times 10^{-48}$), and direct symmetrically-pivoted interval $LDL^H$ factorization proves $\kappa_-(G_{\chi,T}) = 0$ with minimum positive pivots $\ge 1.976 \times 10^{-8}$ (and whitened pivots $1.0$).
+\item \emph{Strict ghost elimination for $\delta_0 \in \{0.05, 0.10, 0.20\}$.} Injecting a synthetic off-line pair $\gamma_0 \pm i\delta_0$ strictly forces BOTH the odd wavepacket norm $[h_T, h_T]_{\mathrm{pert}} = [h_T, h_T]_{\mathrm{true}} - 2 I(T\delta_0)^2 < 0$ (width $\le 5.72 \times 10^{-50}$) AND a strict negative interval pivot $D_{kk}(G_{\mathrm{pert},T}) < 0$ ($\kappa_- = 1$, width $\le 8.51 \times 10^{-50}$) across all nine $(\chi, \delta_0)$ pairs.
+\item \emph{$L^2(0,\infty)$ Lax--Phillips identity and defect annihilation.} Direct periodic-block Euler--Maclaurin summation on $[1,\infty)$ for $\langle S_t \psi_\chi, \eta_{\rho_0}\rangle$ ($t=0.75$) matches $e^{-(\delta_0+i\gamma_0)t} L(\rho_0,\chi)/\rho_0$ (twisted $\eta$ for $q=1$) with zero inside the difference interval (width $\le 4.12 \times 10^{-56}$ for $\delta_0 \in \{0.05, 0.20\}$), and strictly encloses $0$ at the critical zero $\rho_1 = \frac{1}{2} + i\gamma_1(\chi)$ (width $\le 1.42 \times 10^{-57}$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate C6 Kre\u{\i}n ghost elimination ($T=7.5$, $N=7$) across $\delta_0 \in \{0.05, 0.10, 0.20\}$ and $L^2(0,\infty)$ Lax--Phillips verification.}
+\label{m12-tab-c6}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Character ($\gamma_0$) & True $\kappa_-$ (min piv.) & $\delta_0 = 0.05$ $[h_T,h_T]_{\mathrm{pert}}$ (hi) & $\delta_0 = 0.05$ $D_{\mathrm{neg}}$ (hi) & $\delta_0 = 0.20$ $D_{\mathrm{neg}}$ (hi) & $\kappa_-$ & LP $\gamma_1$ annih.\ width \\
+\midrule
+\texttt{zeta} ($17.5$)    & 0 ($1.9782\times 10^{-8}$) & $-2.398888\times 10^{-5}$ & $-4.555368\times 10^{-5}$ & $-7.858865\times 10^{-4}$ & 1 & $1.42\times 10^{-57}$ \\
+\texttt{chi\_m4} ($2.5$)  & 0 ($1.9761\times 10^{-8}$) & $-2.402731\times 10^{-5}$ & $-4.546670\times 10^{-5}$ & $-7.634301\times 10^{-4}$ & 1 & $3.54\times 10^{-60}$ \\
+\texttt{chi\_5\_1} ($1.0$)& 0 ($1.9769\times 10^{-8}$) & $-2.403770\times 10^{-5}$ & $-4.547647\times 10^{-5}$ & $-7.635911\times 10^{-4}$ & 1 & $5.55\times 10^{-60}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Certificate C7: Concrete $L^2$ Dirac Gauge, Witten SUSY, and WKB Action}\label{m12-subsec-c7}
+% -----------------------------------------------------------------------------
+
+Finally, \texttt{cert\_07\_concrete\_l2\_dirac\_gauge.py} certifies in $0.800\,\mathrm{s}$ at \texttt{mp.iv.dps = 65} the four structural identities of the $L^2(\R_+,\C^2)$ Dirac--Schr\"odinger framework:
+\begin{enumerate}
+\item \emph{$\mathrm{SL}_2(\R)$ symplectic invariance.} Across character-calibrated point metrics and genuine wide interval boxes (half-width $0.015$--$0.020$) in $\mathrm{SL}_2(\R)$, $R_\chi^T R_\chi - \widetilde{\mathcal{M}}_\chi \ni 0$, $\det R_\chi - 1 \ni 0$, $(R_\chi^T)^{-1} J R_\chi^{-1} - J \ni 0$, and $R_\chi^T J R_\chi - J \ni 0$ hold identically (point residual widths $\le 3.56 \times 10^{-65}$).
+\item \emph{$\mathrm{SO}(2)$ gauge-potential symmetry.} The rotated potential $V_\chi(s) = e^{\theta J}(V_0 - \frac{1}{2}(\tr V_0) I_2) e^{-\theta J}$ satisfies $\tr V_\chi \ni 0$, $V_\chi - V_\chi^T \ni 0$, and $V_\chi - (v_1 \sigma_z + v_2 \sigma_x) \ni 0$ (point widths $\le 2.46 \times 10^{-65}$), with $v_1 \equiv 0$ for real characters and strict chiral mass $v_1 \ne 0$ for complex characters.
+\item \emph{Witten supersymmetry vs.\ chiral breaking.} On arbitrary $C^2$ spinor jets $(\psi_1, \psi_1', \psi_1'', \psi_2, \psi_2', \psi_2'')$ (both point values and wide interval boxes of half-width $0.020$--$0.025$), $\Hhp_{\mathrm{Dirac}}^2 = \operatorname{diag}(-\partial_s^2 + w^2 + w', -\partial_s^2 + w^2 - w')$ holds with zero residual whenever $v_1 \equiv 0$ ($w \in \R$, point width $\le 2.85 \times 10^{-65}$), whereas for complex gauge ($v_1 \ne 0$) the chiral-breaking anticommutator identity $\{\Hhp_{\mathrm{Dirac}}, \sigma_z\}\Psi = 2 v_1(s)\Psi$ encloses zero residual (point width $\le 2.49 \times 10^{-65}$).
+\item \emph{Turning-point WKB action integrals.} Using a 4-panel $n=80$ Gauss--Legendre rule on the desingularized turning-point coordinate $s = s_*(\gamma)(1 - t^2)$ ($t \in [0, 1]$), $\Phi_{\mathrm{WKB}}(\gamma; q) = \frac{1}{\pi}\int_0^{s_*(\gamma)} \sqrt{\gamma^2 - 16\pi^2 q^{-2} e^{4s}}\,\dif s$ matches its exact closed form to $\le 8.51 \times 10^{-63}$ across all 10 pairs $(q,\gamma) \in \{1,4\}\times\{14.134725, 25, 50, 100, 500\}$, strictly satisfying the asymptotic remainder bound $0 < \Phi_{\mathrm{WKB}}(\gamma;q) - \frac{\gamma}{2\pi}\log\frac{q\gamma}{2\pi e} < \frac{4\pi}{q^2\gamma}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected Certificate C7 65-digit enclosures of the WKB phase-space action integral $\Phi_{\mathrm{WKB}}(\gamma; q)$ and Riemann--von Mangoldt remainder $R_{\mathrm{WKB}}(\gamma; q)$.}
+\label{m12-tab-c7}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$q$ & $\gamma$ & $s_*(\gamma)$ (lo) & $\Phi_{\mathrm{WKB}}(\gamma;q)$ (exact $\ni$ quad) & $|\text{Exact} - \text{Quad}|$ width & $R_{\mathrm{WKB}}(\gamma;q)$ (lo) \\
+\midrule
+1 & $14.134725$ & $0.0588051444$ & $0.082630389648255010\dots$ & $5.71\times 10^{-65}$ & $0.5083525352$ \\
+1 & $50.0$      & $0.6904993792$ & $8.674459229125851018\dots$ & $2.85\times 10^{-64}$ & $0.1266774393$ \\
+1 & $500.0$     & $1.8417919257$ & $268.7242849813449610\dots$ & $4.86\times 10^{-63}$ & $0.0125673630$ \\
+4 & $14.134725$ & $0.7519523249$ & $2.720858413424746506\dots$ & $8.55\times 10^{-65}$ & $0.0279570256$ \\
+4 & $100.0$     & $1.7302201501$ & $50.19483107804002672\dots$ & $9.12\times 10^{-64}$ & $0.0039274754$ \\
+4 & $500.0$     & $2.5349391063$ & $379.0303030966858065\dots$ & $8.51\times 10^{-63}$ & $0.0007854020$ \\
+\bottomrule
+\end{tabular}
+\end{table}

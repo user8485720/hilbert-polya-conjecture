@@ -1,0 +1,25 @@
+# Lean 4 / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+golf_staging/
+
+# Python caches
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# OS metadata
+.DS_Store
+
+# LaTeX build intermediates (keep paper/main.pdf, paper/main.tex, paper/sections/**)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

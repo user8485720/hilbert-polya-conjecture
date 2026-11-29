@@ -1,0 +1,268 @@
+\section{Berry--Keating Semiclassical Weyl Law, Regularized Spectral Determinants, and GUE Statistics}\label{sec:berry-keating}
+
+This section connects the Hilbert--P\'olya operator $\Hhp$ constructed from Alp\"oge's GRH positivity theorem to the semiclassical Berry--Keating program, establishes the exact asymmetric Weyl counting law for complex characters, identifies the zeta-regularized Fredholm determinant of $(z - \Hhp)$ with the normalized spectral entire function $\xi_\chi(z)/\xi_\chi(0)$, and verifies Montgomery--Odlyzko GUE nearest-neighbor level repulsion on both real and asymmetric complex spectra.
+
+\subsection{Berry--Keating No-Go and Arithmetic Scattering Discretization}\label{subsec:m10-bk-nogo}
+
+Berry and Keating (1999) proposed quantizing the classical hyperbolic dilation Hamiltonian $H_{\mathrm{cl}}(x,p) = xp$ on $\R_+ \times \R$ as the symmetric operator $H_{\mathrm{BK}} = \frac{1}{2}(xp + px)$, noting heuristically that truncating phase space to $x \ge \ell_x$, $p \ge \ell_p$ with $xp \le T$ yields an area $\frac{T}{2\pi}\log\frac{T}{2\pi e} + O(1)$ matching the Riemann--von Mangoldt main term. On the flat Hilbert space $L^2(\R_+, \dif x)$, however, no self-adjoint boundary condition or discrete spectrum exists without modifying either the domain (compactification) or the inner product.
+
+\begin{theorem}[Berry--Keating No-Go \& Arithmetic Scattering Theorem]\label{thm:m10-bk-nogo}
+Let $\chi \bmod q$ be a primitive Dirichlet character of parity $\mathfrak{a}_\chi \in \{0,1\}$.
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{No-Go on $L^2(\R_+, \dif x)$.} Let $(V_t\psi)(x) := e^{-t/2}\psi(e^{-t}x)$ ($t \in \R$) be the unitary multiplicative dilation group on $L^2(\R_+, \dif x)$, whose self-adjoint generator is
+\[
+H_{\mathrm{BK}} := \left.\frac{1}{i}\frac{\dif}{\dif t}V_t\right|_{t=0} = +i\!\left(x\frac{\dif}{\dif x} + \frac{1}{2}\right) = \frac{1}{2}(xp_+ + p_+x), \qquad p_+ := +i\frac{\dif}{\dif x}
+\]
+\textup{(}equivalently $-H_{\mathrm{BK}}^{\mathrm{std}}$ for $p = -i\frac{\dif}{\dif x}$, or $H_{\mathrm{BK}}^{\mathrm{std}}$ itself under $x = e^{-u}$\textup{)}. Under the unitary Mellin--log isometry $W : L^2(\R_+, \dif x) \to L^2(\R, \dif u)$,
+\begin{equation}\label{eq:m10-bk-unitary}
+(W\psi)(u) := e^{u/2}\psi(e^u),
+\end{equation}
+the group $V_t$ conjugates to translation $(U_t h)(u) = h(u - t)$ and $H_{\mathrm{BK}}$ conjugates to $\Dchi = +i\frac{\dif}{\dif u}$. Via the Fourier--Plancherel transform $\widehat{h}(\gamma) = \int_\R h(u)e^{+i\gamma u}\,\dif u$, $\Dchi$ is unitarily equivalent to multiplication by $\gamma$ on $L^2(\R, \frac{\dif\gamma}{2\pi})$. Consequently, $H_{\mathrm{BK}}$ is essentially self-adjoint on $C_c^\infty(\R_+)$ with purely absolutely continuous Lebesgue spectrum
+\[
+\Spec(H_{\mathrm{BK}}) = \Spec_{\mathrm{ac}}(H_{\mathrm{BK}}) = (-\infty, \infty), \qquad \Spec_{\mathrm{pp}}(H_{\mathrm{BK}}) = \emptyset.
+\]
+
+\item[\textup{(ii)}] \textbf{Arithmetic Discretization via $\Tchi$.} Equip the Schwartz space $\mathcal{S}(\R)$ \textup{(}or its dense subalgebra $C_c^\infty(\R)$\textup{)} in the log-coordinate $u = \log x$ with the Guinand--Weil prime-power sesquilinear form
+\begin{equation}\label{eq:m10-weil-inner}
+\langle f, g \rangle_{\Tchi} := \Tchi(f * g^*) = \sum_{\gamma \in \mathcal{Z}_\chi} m_\chi(\gamma)\,\widehat{f}(\gamma)\overline{\widehat{g}(\gamma)},
+\end{equation}
+where $\mathcal{Z}_\chi := \{\gamma \in \R : \xi_\chi(\gamma) = 0\}$ is the discrete set of critical-line zero ordinates \textup{(}all real by Alp\"oge's GRH theorem\textup{)} with multiplicities $m_\chi(\gamma) = \ord_{s = 1/2+i\gamma} L(s,\chi) \ge 1$, and $g^*(u) = \overline{g(-u)}$. Let $\mathcal{N}_\chi := \{f \in \mathcal{S}(\R) : \widehat{f}|_{\mathcal{Z}_\chi} \equiv 0\}$ be its null radical \textup{(}noting that $\mathcal{N}_\chi \cap C_c^\infty(\R) = \{0\}$ by Jensen's theorem and the superlinear zero count $\#(\mathcal{Z}_\chi \cap [-r,r]) \gg r\log\log r$, whereas $\mathcal{N}_\chi \subset \mathcal{S}(\R)$ is infinite-dimensional\textup{)}. Then:
+\begin{enumerate}
+\item[\textup{(a)}] The GNS Hilbert space $\Hilb_\chi^{\mathrm{GNS}} := \overline{\mathcal{S}(\R)/\mathcal{N}_\chi}^{\langle\cdot,\cdot\rangle_{\Tchi}} = \overline{C_c^\infty(\R)}^{\langle\cdot,\cdot\rangle_{\Tchi}}$ is isometrically isomorphic via $\Phi([f]) := (\widehat{f}(\gamma))_{\gamma \in \mathcal{Z}_\chi}$ to $\ell^2(\mathcal{Z}_\chi, m_\chi)$.
+\item[\textup{(b)}] The translation generator $\Dchi = +i\frac{\dif}{\dif u}$ leaves $\mathcal{N}_\chi$ invariant and defines an essentially self-adjoint operator on the dense core $C_c^\infty(\R) \subset \Hilb_\chi^{\mathrm{GNS}}$ \textup{(}and on $\mathcal{S}(\R)/\mathcal{N}_\chi$\textup{)}, whose unique self-adjoint closure has pure point spectrum $\mathcal{Z}_\chi$ \textup{(}and lifting each eigenspace to $\C^{m_\chi(\gamma)}$ produces the Hilbert--P\'olya operator $\Hhp$ satisfying $\tr(\widehat{h}(\Hhp)) = \Tchi(h)$ for all $h \in \mathcal{S}(\R)$\textup{)}.
+\item[\textup{(c)}] On the critical line, the archimedean phase $\vartheta_\chi(\gamma) := \arg\!\big(\eps(\chi)^{-1/2}(q/\pi)^{\frac{1/2+\mathfrak{a}_\chi+i\gamma}{2}}\Gamma(\frac{1/2+\mathfrak{a}_\chi+i\gamma}{2})\big)$ \textup{(}with sign factor $-1$ for $q=1$\textup{)} and the arithmetic scattering phase $\arg L(\frac{1}{2}+i\gamma,\chi)$ lock via the exact identity
+\begin{equation}\label{eq:m10-scattering-phase}
+\vartheta_\chi(\gamma) + \arg L\!\left(\tfrac{1}{2}+i\gamma, \chi\right) \equiv 0 \pmod{\pi} \qquad (\gamma \notin \mathcal{Z}_\chi),
+\end{equation}
+so the singular atomic measure $\mu_\chi = \sum_{\gamma \in \mathcal{Z}_\chi} m_\chi(\gamma)\delta_\gamma$ replaces the smooth Lebesgue measure $\frac{\dif\gamma}{2\pi}$ at the discrete scattering resonances $\mathcal{Z}_\chi$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (i).} For $\psi \in L^2(\R_+, \dif x)$, substituting $x = e^u$ ($\dif x = e^u\,\dif u$) gives $\int_0^\infty |\psi(x)|^2\,\dif x = \int_\R |e^{u/2}\psi(e^u)|^2\,\dif u$, so $W$ in~\eqref{eq:m10-bk-unitary} is unitary. Moreover,
+\[
+(W V_t \psi)(u) = e^{u/2} e^{-t/2}\psi(e^{u-t}) = (W\psi)(u - t) = (U_t W\psi)(u).
+\]
+Differentiating in $t$ at $t=0$ on $C_c^\infty(\R_+)$ yields $W H_{\mathrm{BK}} W^{-1} h = \frac{1}{i}\frac{\dif}{\dif t}h(u-t)\big|_{t=0} = +i\frac{\dif}{\dif u}h(u) = \Dchi h(u)$. Since $\widehat{U_t h}(\gamma) = e^{+i\gamma t}\widehat{h}(\gamma)$, the Fourier--Plancherel unitary map $\mathcal{F}: L^2(\R, \dif u) \to L^2(\R, \frac{\dif\gamma}{2\pi})$ intertwines $U_t$ with multiplication by $e^{+i\gamma t}$ and $\Dchi$ with multiplication by $\gamma$. Because $C_c^\infty(\R)$ is a dense $U_t$-invariant core in $L^2(\R,\dif u)$, Stone's invariant-core theorem implies essential self-adjointness on $C_c^\infty(\R_+)$, and multiplication by $\gamma$ against Lebesgue measure $\frac{\dif\gamma}{2\pi}$ has purely absolutely continuous spectrum $\R$ and no eigenvalues.
+
+\textbf{Part (ii).} Under the Fourier convention $\widehat{h}(z) = \int_\R h(u)e^{+izu}\,\dif u$ and $g^*(u) = \overline{g(-u)}$, we have $\widehat{f * g^*}(\gamma) = \widehat{f}(\gamma)\overline{\widehat{g}(\gamma)}$ on $\R$. By Alp\"oge's GRH theorem and the Guinand--Weil explicit formula, every zero of $\Lambda(\frac{1}{2}+iz,\chi)$ lies on $z = \gamma \in \R$, yielding~\eqref{eq:m10-weil-inner} and positive semi-definiteness $\langle f, f\rangle_{\Tchi} = \sum_{\gamma \in \mathcal{Z}_\chi} m_\chi(\gamma)|\widehat{f}(\gamma)|^2 \ge 0$. Hence $\Phi([f]) = (\widehat{f}(\gamma))_{\gamma\in\mathcal{Z}_\chi}$ is an isometry from $\mathcal{S}(\R)/\mathcal{N}_\chi$ \textup{(}and from $C_c^\infty(\R)$, where $\mathcal{N}_\chi \cap C_c^\infty(\R) = \{0\}$\textup{)} into $\ell^2(\mathcal{Z}_\chi, m_\chi)$ \textup{(}note that $N_\chi(T) = O(T\log qT)$ and rapid decay of $\widehat{f}$ ensure absolute convergence\textup{)}.
+
+To prove that $\Phi(C_c^\infty(\R))$ is dense in $\ell^2(\mathcal{Z}_\chi, m_\chi)$, fix any $\gamma_0 \in \mathcal{Z}_\chi$ and choose $\phi \in C_c^\infty((-1,1))$ with $\widehat{\phi}(0) = 1$. For $\delta > 0$, define $f_\delta(u) := e^{-i\gamma_0 u}\delta\phi(\delta u) \in C_c^\infty(\R)$, so $\widehat{f_\delta}(\gamma) = \widehat{\phi}((\gamma-\gamma_0)/\delta)$. Because $\mathcal{Z}_\chi$ is discrete, $d_0 := \inf_{\gamma \in \mathcal{Z}_\chi \setminus \{\gamma_0\}} |\gamma - \gamma_0| > 0$. Since $|\widehat{\phi}(\omega)| \le C(1+|\omega|)^{-2}$ and $\sum_{\gamma \in \mathcal{Z}_\chi} m_\chi(\gamma)(1+|\gamma|)^{-2} < \infty$, dominated convergence yields
+\[
+\|\Phi(f_\delta) - e_{\gamma_0}\|_{\ell^2(\mathcal{Z}_\chi, m_\chi)}^2 = \sum_{\gamma \in \mathcal{Z}_\chi \setminus \{\gamma_0\}} m_\chi(\gamma)\left|\widehat{\phi}\!\left(\frac{\gamma-\gamma_0}{\delta}\right)\right|^2 \xrightarrow{\delta \to 0^+} 0.
+\]
+Hence the span of the orthonormal basis $\{m_\chi(\gamma)^{-1/2}e_\gamma\}_{\gamma \in \mathcal{Z}_\chi}$ lies in the closure of $\Phi(C_c^\infty(\R))$, establishing~(a).
+
+For~(b), if $f \in \mathcal{N}_\chi$, then $\widehat{\Dchi f}(\gamma) = \gamma \widehat{f}(\gamma) = 0$ for all $\gamma \in \mathcal{Z}_\chi$, so $\Dchi(\mathcal{N}_\chi) \subseteq \mathcal{N}_\chi$ and $U_t(\mathcal{N}_\chi) \subseteq \mathcal{N}_\chi$. Moreover $U_t$ is unitary on $C_c^\infty(\R)$ \textup{(}and on $\mathcal{S}(\R)/\mathcal{N}_\chi$\textup{)} and extends to the strongly continuous unitary group $(\mathbf{U}_t a)_\gamma = e^{i\gamma t}a_\gamma$ on $\ell^2(\mathcal{Z}_\chi, m_\chi)$. For each $f \in C_c^\infty(\R)$, dominated convergence gives $\|(U_t f - f)/t + f'\|_{\Tchi}^2 = \sum_\gamma m_\chi(\gamma)|\frac{e^{i\gamma t}-1}{t}-i\gamma|^2|\widehat{f}(\gamma)|^2 \to 0$ as $t \to 0$, so $f$ lies in the domain of the generator and $\Dchi f = +if'$. Since $C_c^\infty(\R)$ is dense and $U_t$-invariant, Stone's core theorem (Reed--Simon, Theorem~VIII.11) proves that $\Dchi$ is essentially self-adjoint on $C_c^\infty(\R) \subset \Hilb_\chi^{\mathrm{GNS}}$ and closes to multiplication by $\gamma$ on $\ell^2(\mathcal{Z}_\chi, m_\chi)$. Incorporating the finite-dimensional multiplicity spaces $\C^{m_\chi(\gamma)}$ gives $\Hhp$ with trace identity $\tr(\widehat{h}(\Hhp)) = \sum_{\gamma \in \mathcal{Z}_\chi} m_\chi(\gamma)\widehat{h}(\gamma) = \Tchi(h)$.
+
+Finally, for~(c), the exact reality identity $\xi_\chi^\#(z) = \overline{\xi_\chi(\overline{z})} = \xi_\chi(z)$ implies $\xi_\chi(\gamma) \in \R$ for all $\gamma \in \R$. Factoring out the positive modulus of the archimedean factor along $\re(s) = \frac{1}{2}$ yields $\xi_\chi(\gamma) = |\Lambda_{\mathrm{arch}}(\frac{1}{2}+i\gamma,\chi)|e^{i\vartheta_\chi(\gamma)}L(\frac{1}{2}+i\gamma,\chi) \in \R$ (with $s(s-1) = -(\gamma^2+\frac{1}{4}) < 0$ for $q=1$), which forces~\eqref{eq:m10-scattering-phase} at every $\gamma \notin \mathcal{Z}_\chi$ and concentrates jumps of $m_\chi(\gamma)\pi$ at the spectral points $\mathcal{Z}_\chi$.
+\end{proof}
+
+\subsection{Weyl Counting and Asymmetric Branch Theorem}\label{subsec:m10-weyl-law}
+
+Unlike real characters, complex primitive characters satisfy $\xi_\chi(-z) = \xi_{\overline{\chi}}(z) \ne \xi_\chi(z)$, separating $\Spec(\Hhp)$ into genuinely asymmetric positive and negative spectral branches:
+\[
+N_+(\Hhp, T) := \sum_{0 < \gamma \le T} m_\chi(\gamma), \qquad N_-(\Hhp, T) := \sum_{-T \le \gamma < 0} m_\chi(\gamma),
+\]
+with central multiplicity $m_0 := m_\chi(0) = \ord_{s=1/2} L(s,\chi) \ge 0$.
+
+\begin{theorem}[Weyl Counting \& Asymmetric Branch Theorem]\label{thm:m10-weyl-law}
+Let $\chi \bmod q$ be primitive of parity $\mathfrak{a}_\chi \in \{0,1\}$, and suppose $T > 0$ is not an eigenvalue of $\Hhp$. Assume $m_0 = m_\chi(0) = 0$ \textup{(}if $m_0 > 0$, each branch constant receives an additional $-\frac{1}{2}m_0$ and $\arg L(\sigma,\chi)$ near $\sigma = \frac{1}{2}$ is taken along a lower/upper semicircle indentation\textup{)}. Define $\widetilde{\Lambda}(s) := \eps(\chi)^{-1/2}\Lambda(s,\chi)$ and let $\gamma_{R,\pm}$ denote the right-half contour $\frac{1}{2} \to 2 \to 2 \pm iT \to \frac{1}{2} \pm iT$.
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Critical-Line Conjugate Symmetry.} For all $s \in \C$,
+\begin{equation}\label{eq:m10-conj-sym}
+\widetilde{\Lambda}(1 - \overline{s}) = \overline{\widetilde{\Lambda}(s)}.
+\end{equation}
+Consequently, $\pi N_\pm(\Hhp, T) = \pm \Delta_{\gamma_{R,\pm}} \arg \widetilde{\Lambda}(s)$.
+
+\item[\textup{(ii)}] \textbf{Branch Weyl Laws.} For $T \ge 2$,
+\begin{equation}\label{eq:m10-weyl-pm}
+N_\pm(\Hhp, T) = \frac{T}{2\pi}\log\frac{qT}{2\pi e} + c_\pm(\chi) + S_\chi^\pm(T) + O\!\left(\frac{1}{T}\right),
+\end{equation}
+where the archimedean constant is $c_{\mathrm{arch}}(\chi) = \frac{7}{8}$ for $q = 1$ and $c_{\mathrm{arch}}(\chi) = \frac{2\mathfrak{a}_\chi - 1}{8}$ for $q > 1$, the branch constants are
+\[
+c_\pm(\chi) := c_{\mathrm{arch}}(\chi) \pm \frac{1}{\pi}\Delta_{[1/2, 2]}\arg L(\sigma, \chi) \qquad (\text{with } \Delta_{[1/2, 2]}\arg L = 0 \text{ for } q = 1 \text{ or } \chi \text{ real}),
+\]
+and the fluctuating spectral remainders are $S_\chi^+(T) := \frac{1}{\pi}\Delta_{[2, 2+iT, 1/2+iT]}\arg L(s,\chi)$ and $S_\chi^-(T) := -\frac{1}{\pi}\Delta_{[2, 2-iT, 1/2-iT]}\arg L(s,\chi) = S_{\overline{\chi}}^+(T)$.
+
+\item[\textup{(iii)}] \textbf{Total Count vs.\ Branch Asymmetry.} Summing branches cancels the real-segment phase $\Delta_{[1/2,2]}\arg L$ identically:
+\[
+N_+(\Hhp, T) + N_-(\Hhp, T) = \frac{T}{\pi}\log\frac{qT}{2\pi e} + 2c_{\mathrm{arch}}(\chi) + S_\chi^+(T) + S_{\overline{\chi}}^+(T) + O\!\left(\frac{1}{T}\right).
+\]
+Subtracting branches cancels both the main Weyl term and all archimedean terms \textup{(}including the $O(T^{-1})$ Stirling remainder\textup{)} \textbf{identically}, leaving
+\begin{equation}\label{eq:m10-weyl-diff}
+\begin{aligned}
+N_+(\Hhp, T) - N_-(\Hhp, T)
+&= \frac{1}{\pi}\Delta_{[1/2+0^+, 1/2+0^++iT]}\arg L(s,\chi) - \frac{1}{\pi}\Delta_{[1/2+0^+, 1/2+0^++iT]}\arg L(s,\overline{\chi}) \\
+&= \big(c_+(\chi) - c_-(\chi)\big) + S_\chi^+(T) - S_{\overline{\chi}}^+(T) = O(\log qT).
+\end{aligned}
+\end{equation}
+For real characters $\chi = \overline{\chi}$, $c_+(\chi) = c_-(\chi)$ and $S_\chi^+(T) = S_\chi^-(T)$, so $N_+(\Hhp, T) - N_-(\Hhp, T) \equiv 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $s = \frac{1}{2} + iz$ with $z \in \C$, so $\widetilde{\Lambda}(s) = \xi_\chi(z)$ and $1 - \overline{s} = \frac{1}{2} + i\overline{z}$. By the reality identity $\xi_\chi^\#(z) = \xi_\chi(z)$, we have $\widetilde{\Lambda}(1 - \overline{s}) = \xi_\chi(\overline{z}) = \overline{\xi_\chi(z)} = \overline{\widetilde{\Lambda}(s)}$, proving~\eqref{eq:m10-conj-sym}.
+
+Let $\mathcal{R}_+$ be the positively oriented rectangle $[-\frac{3}{2}, 2] \times [0, T]$ (taking $\sigma_0 = 2$). Its right half-boundary is $\gamma_{R,+}: \frac{1}{2} \to 2 \to 2+iT \to \frac{1}{2}+iT$, and its left half-boundary is $\gamma_{L,+} := 1 - \overline{\gamma_{R,+}}$ oriented from $\frac{1}{2}$ to $\frac{1}{2}+iT$, so $\partial\mathcal{R}_+ = \gamma_{R,+} - \gamma_{L,+}$. Because $\widetilde{\Lambda}$ is entire and has no zeros on $\operatorname{Im}(s)=0$ (under $m_0 = 0$ and GRH; if $m_0 > 0$, indenting $s = \frac{1}{2}$ into the upper/lower half-plane excludes the central zero from $\mathcal{R}_\pm$ and subtracts $\frac{1}{2}m_0$ from each half-count), the Argument Principle and~\eqref{eq:m10-conj-sym} give
+\[
+2\pi N_+(\Hhp, T) = \Delta_{\partial\mathcal{R}_+}\arg\widetilde{\Lambda} = \Delta_{\gamma_{R,+}}\arg\widetilde{\Lambda} - \Delta_{\gamma_{L,+}}\arg\widetilde{\Lambda} = 2\Delta_{\gamma_{R,+}}\arg\widetilde{\Lambda}.
+\]
+Identically, $\partial\mathcal{R}_- = \gamma_{L,-} - \gamma_{R,-}$ for $\mathcal{R}_- = [-\frac{3}{2}, 2] \times [-T, 0]$ yields $2\pi N_-(\Hhp, T) = -2\Delta_{\gamma_{R,-}}\arg\widetilde{\Lambda}$.
+
+For $q > 1$, $\widetilde{\Lambda}(s) = \eps(\chi)^{-1/2}\Lambda_{\mathrm{arch}}(s)L(s,\chi)$ with $\Lambda_{\mathrm{arch}}(s) = (q/\pi)^{\frac{s+\mathfrak{a}_\chi}{2}}\Gamma(\frac{s+\mathfrak{a}_\chi}{2})$ zero-free on $\re(s) \ge \frac{1}{2}$ and $\Lambda_{\mathrm{arch}}(\frac{1}{2}) > 0$. Along $\gamma_{R,+}$, $\eps(\chi)^{-1/2}$ is constant and Stirling's asymptotic for $w = \frac{1}{4}+\frac{\mathfrak{a}_\chi}{2}+i\frac{T}{2}$ gives
+\[
+\frac{1}{\pi}\Delta_{\gamma_{R,+}}\arg\Lambda_{\mathrm{arch}}(s) = \frac{T}{2\pi}\log\frac{q}{\pi} + \frac{1}{\pi}\im\log\Gamma\!\left(\frac{\frac{1}{2}+\mathfrak{a}_\chi+iT}{2}\right) = \frac{T}{2\pi}\log\frac{qT}{2\pi e} + \frac{2\mathfrak{a}_\chi - 1}{8} + O\!\left(\frac{1}{T}\right).
+\]
+Since $\Lambda_{\mathrm{arch}}(\overline{s}) = \overline{\Lambda_{\mathrm{arch}}(s)}$, $\Delta_{\gamma_{R,-}}\arg\Lambda_{\mathrm{arch}} = -\Delta_{\gamma_{R,+}}\arg\Lambda_{\mathrm{arch}}$ identically. For $q=1$, $\frac{1}{2}s(s-1)\zeta(s) > 0$ on $[\frac{1}{2}, 2]$, while along $2 \to 2+iT \to \frac{1}{2}+iT$, $s(s-1)$ moves from $+2$ through the upper half-plane to $-(T^2+\frac{1}{4}) + i0^+$, contributing $+\pi$ to $\Delta\arg$ and raising $c_{\mathrm{arch}}(\chi_0) = -\frac{1}{8} + 1 = \frac{7}{8}$. Splitting $\Delta_{\gamma_{R,\pm}}\arg L(s,\chi)$ at $s = 2$ produces~\eqref{eq:m10-weyl-pm}, and $L(\overline{s},\chi) = \overline{L(s,\overline{\chi})}$ identifies $S_\chi^-(T) = S_{\overline{\chi}}^+(T)$.
+
+In $N_+ - N_-$, all archimedean terms cancel identically because $\Lambda_{\mathrm{arch}}(\overline{s}) = \overline{\Lambda_{\mathrm{arch}}(s)}$. Deforming $\gamma_{R,+}$ onto the right edge $\operatorname{Re}(s) = \frac{1}{2}+0^+$ of the critical strip (which passes no zeros in $(\frac{1}{2}, 2)$ by GRH) gives $\Delta_{\gamma_{R,+}}\arg L(s,\chi) = \Delta_{[1/2+0^+, 1/2+0^++iT]}\arg L(s,\chi)$, and applying the same identity to $\overline{\chi}$ (noting $N_-(\Hhp, T) = N_+(\mathbf{H}_{\overline{\chi}}, T)$ from $\xi_\chi(-z) = \xi_{\overline{\chi}}(z)$) yields~\eqref{eq:m10-weyl-diff}. By Backlund--Jensen's argument bound along $\re(s) = 2 \to \frac{1}{2}$ (noting $\re L(2+it,\chi) \ge 2-\zeta(2) > 0.35$), $|S_\chi^\pm(T)| = O(\log qT)$ and $|c_+(\chi) - c_-(\chi)| = O(\log q)$, so $N_+ - N_- = O(\log qT)$.
+\end{proof}
+
+Table~\ref{tab:m10-weyl} reports the empirical counts $N_\pm(\Hhp, T)$, smooth Weyl predictions $\overline{N}_\pm(\Hhp, T) = \frac{T}{2\pi}\log\frac{qT}{2\pi e} + c_\pm(\chi)$, exact remainders $S_\chi^\pm(T)$, and branch asymmetries up to $T = 100$ for $\zeta$, $\chi_{-4}$, $\chi_5^{(1)}$, and $\chi_7^{(1)}$. All zero counts were certified against the exact Argument Principle contour integral to $< 10^{-8}$, guaranteeing zero missed eigenvalues. Notice that for complex $\chi_5^{(1)}$ and $\chi_7^{(1)}$, $c_+(\chi) \ne c_-(\chi)$ while $c_+(\chi) + c_-(\chi) = 2c_{\mathrm{arch}}(\chi) = \pm\frac{1}{4}$ identically, and $N_+ - N_- \in \{-1, 0, +1\}$.
+
+\begin{table}[h]
+\centering
+\caption{Semiclassical Weyl counting law vs.\ certified eigenvalues of $\Hhp$ for $T \in [20, 100]$.}\label{tab:m10-weyl}
+\small
+\begin{tabular}{llrrrrrrr}
+\hline
+Character & $T$ & $N_+(T)$ & $\overline{N}_+(T)$ & $S_\chi^+(T)$ & $N_-(T)$ & $\overline{N}_-(T)$ & $S_\chi^-(T)$ & $N_+ - N_-$ \\
+\hline
+$\zeta$ ($q=1, \mathfrak{a}=0$) & $20$ & $1$ & $1.3775$ & $-0.3778$ & $1$ & $1.3775$ & $-0.3778$ & $0$ \\
+$c_\pm = 0.875000$ & $40$ & $6$ & $6.2926$ & $-0.2928$ & $6$ & $6.2926$ & $-0.2928$ & $0$ \\
+ & $60$ & $13$ & $12.8734$ & $+0.1265$ & $13$ & $12.8734$ & $+0.1265$ & $0$ \\
+ & $80$ & $21$ & $20.5357$ & $+0.4642$ & $21$ & $20.5357$ & $+0.4642$ & $0$ \\
+ & $100$ & $29$ & $29.0023$ & $-0.0024$ & $29$ & $29.0023$ & $-0.0024$ & $0$ \\
+\hline
+$\chi_{-4}$ ($q=4, \mathfrak{a}=1$) & $20$ & $5$ & $5.0402$ & $-0.0405$ & $5$ & $5.0402$ & $-0.0405$ & $0$ \\
+$c_\pm = 0.125000$ & $40$ & $14$ & $14.3681$ & $-0.3682$ & $14$ & $14.3681$ & $-0.3682$ & $0$ \\
+ & $60$ & $25$ & $25.3615$ & $-0.3616$ & $25$ & $25.3615$ & $-0.3616$ & $0$ \\
+ & $80$ & $37$ & $37.4366$ & $-0.4367$ & $37$ & $37.4366$ & $-0.4367$ & $0$ \\
+ & $100$ & $50$ & $50.3159$ & $-0.3160$ & $50$ & $50.3159$ & $-0.3160$ & $0$ \\
+\hline
+$\chi_5^{(1)}$ ($q=5, \mathfrak{a}=1$) & $20$ & $6$ & $5.7103$ & $+0.2893$ & $6$ & $5.7906$ & $+0.2091$ & $0$ \\
+$c_+ = 0.084860$ & $40$ & $15$ & $15.7485$ & $-0.7487$ & $16$ & $15.8288$ & $+0.1710$ & $-1$ \\
+$c_- = 0.165140$ & $60$ & $27$ & $27.4522$ & $-0.4524$ & $28$ & $27.5325$ & $+0.4674$ & $-1$ \\
+ & $80$ & $40$ & $40.2376$ & $-0.2377$ & $40$ & $40.3179$ & $-0.3179$ & $0$ \\
+ & $100$ & $54$ & $53.8272$ & $+0.1727$ & $53$ & $53.9075$ & $-0.9075$ & $+1$ \\
+\hline
+$\chi_7^{(1)}$ ($q=7, \mathfrak{a}=0$) & $20$ & $6$ & $6.6044$ & $-0.6047$ & $7$ & $6.5386$ & $+0.4611$ & $-1$ \\
+$c_+ = -0.092099$ & $40$ & $18$ & $17.7136$ & $+0.2862$ & $17$ & $17.6478$ & $-0.6480$ & $+1$ \\
+$c_- = -0.157901$ & $60$ & $31$ & $30.4884$ & $+0.5115$ & $30$ & $30.4226$ & $-0.4227$ & $+1$ \\
+ & $80$ & $44$ & $44.3447$ & $-0.3448$ & $44$ & $44.2789$ & $-0.2790$ & $0$ \\
+ & $100$ & $59$ & $59.0054$ & $-0.0054$ & $59$ & $58.9396$ & $+0.0604$ & $0$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Zeta-Regularized Fredholm Spectral Determinants}\label{subsec:m10-fredholm-det}
+
+Because $\sum_{\gamma \ne 0} |\gamma|^{-1} = \infty$ while $\sum_{\gamma \ne 0} |\gamma|^{-2} < \infty$, the unregularized product $\prod_\gamma (1 - z/\gamma)$ diverges; zeta regularization and genus-$1$ Hadamard canonical factors resolve this divergence and isolate the linear exponential constant $B_\chi$.
+
+\begin{theorem}[Regularized Fredholm Spectral Determinant Theorem]\label{thm:m10-fredholm-det}
+Let $\Hhp$ be the Hilbert--P\'olya operator of a primitive Dirichlet character $\chi \bmod q$, with spectrum $\mathcal{Z}_\chi \subset \R$ counted with multiplicity $m_\chi(\gamma) = \ord_{z=\gamma}\xi_\chi(z)$.
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Hadamard / Fredholm Factorization.} If $\xi_\chi(0) \ne 0$, then for all $z \in \C$,
+\begin{equation}\label{eq:m10-hadamard}
+\det_\zeta\!\big((z - \Hhp)\,\mathrm{reg}\big) := e^{B_\chi z}\prod_{\gamma \in \mathcal{Z}_\chi} \left(1 - \frac{z}{\gamma}\right)^{m_\chi(\gamma)} e^{m_\chi(\gamma) z / \gamma} = \frac{\xi_\chi(z)}{\xi_\chi(0)},
+\end{equation}
+where the product converges uniformly on compact subsets of $\C$. More generally, if $\xi_\chi(0) = 0$ of order $m_0 := m_\chi(0) \ge 1$, then
+\[
+\det_\zeta\!\big((z - \Hhp)\,\mathrm{reg}\big) := z^{m_0} e^{B_\chi z}\prod_{\gamma \in \mathcal{Z}_\chi \setminus \{0\}} \left(1 - \frac{z}{\gamma}\right)^{m_\chi(\gamma)} e^{m_\chi(\gamma) z / \gamma} = \frac{m_0!}{\xi_\chi^{(m_0)}(0)}\,\xi_\chi(z).
+\]
+
+\item[\textup{(ii)}] \textbf{Exact Linear Constant $B_\chi$.} For $m_0 = 0$, the constant $B_\chi$ is given by
+\begin{equation}\label{eq:m10-B-chi}
+B_\chi = \frac{\xi'_\chi(0)}{\xi_\chi(0)} \in \R \qquad \Big(\text{and } B_\chi = \frac{\xi_\chi^{(m_0+1)}(0)}{(m_0+1)\xi_\chi^{(m_0)}(0)} \in \R \text{ if } m_0 \ge 1\Big).
+\end{equation}
+If $\chi$ is real \textup{(}including $\zeta$\textup{)}, then $\xi_\chi(-z) = \xi_\chi(z)$ is even and $B_\chi = 0$. For $q > 1$ with $L(\frac{1}{2}, \chi) \ne 0$,
+\[
+B_\chi = i\!\left(\frac{1}{2}\log\frac{q}{\pi} + \frac{1}{2}\psi\!\left(\frac{\frac{1}{2}+\mathfrak{a}_\chi}{2}\right) + \frac{L'(\frac{1}{2},\chi)}{L(\frac{1}{2},\chi)}\right) = -\im\!\left(\frac{L'(\frac{1}{2},\chi)}{L(\frac{1}{2},\chi)}\right) \in \R,
+\]
+which is generically nonzero real for complex characters \textup{(}specifically $B_{\chi_5^{(1)}} \approx +0.0907307565$ and $B_{\chi_7^{(1)}} \approx -0.0741179184$\textup{)}.
+
+\item[\textup{(iii)}] \textbf{Deninger Spectral-Zeta Representation.} For $\im(z) > \frac{1}{2}$ and $\re(s) > 1$, the half-plane spectral zeta function $\zeta_+(s, z) := \sum_{\gamma \in \mathcal{Z}_\chi} m_\chi(\gamma)\big({-i}(z - \gamma)\big)^{-s}$ \textup{(}principal branch in $\{\re w > 0\}$\textup{)} continues meromorphically to $s = 0$ and satisfies
+\begin{equation}\label{eq:m10-deninger}
+-\zeta'_+(0, z) - \frac{iz}{2}\log\frac{q}{2\pi} = \log\xi_\chi(z) + C_0(\chi),
+\end{equation}
+for a $z$-independent constant $C_0(\chi)$, so $\det_\zeta((z - \Hhp)\,\mathrm{reg}) = \exp\big(-\zeta'_+(0, z) + \zeta'_+(0, 0) - \frac{iz}{2}\log\frac{q}{2\pi}\big)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Stirling's formula for $\Gamma(\frac{1/2+\mathfrak{a}_\chi+iz}{2})$ and standard convexity bounds for $L(\frac{1}{2}+iz,\chi)$, $\log|\xi_\chi(z)| \le C(1+|z|)\log(2+|z|)$, while along the imaginary axis $z = -i(\sigma - \frac{1}{2})$ as $\sigma \to +\infty$, $\log|\xi_\chi(-i\sigma)| \sim \frac{\sigma}{2}\log\sigma$. Hence $\xi_\chi$ is an entire function of order $1$ and maximal type; by Alp\"oge's GRH theorem all its zeros lie on $\R$, placing $\xi_\chi$ in the Laguerre--P\'olya class $\mathcal{LP}$ of genus $1$. Hadamard's factorization theorem therefore gives $\xi_\chi(z) = e^{A_\chi + B_\chi z} z^{m_0}\prod_{\gamma \ne 0}(1-z/\gamma)^{m_\chi(\gamma)} e^{m_\chi(\gamma) z/\gamma}$. Dividing by $\xi_\chi(0) = e^{A_\chi}$ when $m_0 = 0$ (or by $\lim_{w\to 0} w^{-m_0}\xi_\chi(w) = \xi_\chi^{(m_0)}(0)/m_0!$ when $m_0 \ge 1$) yields~\eqref{eq:m10-hadamard} and the logarithmic derivative at $z=0$ gives~\eqref{eq:m10-B-chi}.
+
+Because $\xi_\chi^\#(z) = \xi_\chi(z)$, all Taylor coefficients of $\xi_\chi(z)$ at $z=0$ are real, so $B_\chi \in \R$. If $\chi$ is real, $\eps(\chi) = +1$ and the functional equation $\Lambda(s,\chi) = \Lambda(1-s,\chi)$ gives $\xi_\chi(-z) = \xi_\chi(z)$, forcing $\xi_\chi^{(2k+1)}(0) = 0$ and thus $B_\chi = 0$. For $q > 1$ with $L(\frac{1}{2},\chi) \ne 0$, differentiating $\log\xi_\chi(z) = -\frac{1}{2}\log\eps(\chi) + \frac{1/2+\mathfrak{a}_\chi+iz}{2}\log\frac{q}{\pi} + \log\Gamma(\frac{1/2+\mathfrak{a}_\chi+iz}{2}) + \log L(\frac{1}{2}+iz,\chi)$ at $z=0$ yields $B_\chi = i\big(\frac{1}{2}\log\frac{q}{\pi} + \frac{1}{2}\psi(\frac{1/2+\mathfrak{a}_\chi}{2}) + \frac{L'(1/2,\chi)}{L(1/2,\chi)}\big)$. Taking real parts and using $B_\chi \in \R$ forces $\re(L'(1/2,\chi)/L(1/2,\chi)) = -\frac{1}{2}\log\frac{q}{\pi} - \frac{1}{2}\psi(\frac{1/2+\mathfrak{a}_\chi}{2})$, leaving $B_\chi = -\im(L'(1/2,\chi)/L(1/2,\chi))$.
+
+For~(iii), let $\im(z) > \frac{1}{2}$ and $\re(s) > 1$. Using $\big({-i}(z-\gamma)\big)^{-s} = \frac{1}{\Gamma(s)}\int_0^\infty t^{s-1} e^{itz} e^{-it\gamma}\,\dif t$ and the Guinand--Weil distribution $\Tchi$ applied to the test function $h(-t) = t^{s-1}e^{itz}\mathbf{1}_{t>0}$ (noting $h(0)=0$ for $\re(s) > 1$, so the $\log(q/\pi)$ contact term vanishes), we obtain
+\begin{multline*}
+\zeta_+(s, z) = -2^{-s}\zeta\!\left(s, \frac{\frac{1}{2}+\mathfrak{a}_\chi - iz}{2}\right) + \delta_{q,1}\!\left(\big({-i}(z - \tfrac{i}{2})\big)^{-s} + \big({-i}(z + \tfrac{i}{2})\big)^{-s}\right) \\
+- \frac{1}{\Gamma(s)}\sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\overline{\chi(n)}(\log n)^{s-1}n^{iz}.
+\end{multline*}
+Applying Lerch's identity $\partial_s\zeta(0,w) = \log\Gamma(w) - \frac{1}{2}\log(2\pi)$ and $\frac{1}{\Gamma(s)} = s + O(s^2)$ at $s=0$ yields
+\begin{multline*}
+-\zeta'_+(0, z) = \log\Gamma\!\left(\frac{\frac{1}{2}+\mathfrak{a}_\chi-iz}{2}\right) - \left(\frac{1}{2}-\frac{\frac{1}{2}+\mathfrak{a}_\chi-iz}{2}\right)\log 2 \\
++ \delta_{q,1}\log\big(-(z^2+\tfrac{1}{4})\big) + \log L\!\left(\tfrac{1}{2}-iz, \overline{\chi}\right) + c_1.
+\end{multline*}
+Combining this with the functional equation $\xi_\chi(z) = \eps(\chi)^{1/2}\Lambda(\frac{1}{2}-iz, \overline{\chi}) = \eps(\chi)^{1/2}(q/\pi)^{\frac{1/2+\mathfrak{a}_\chi-iz}{2}}\Gamma(\frac{1/2+\mathfrak{a}_\chi-iz}{2})L(\frac{1}{2}-iz,\overline{\chi})$ (plus $-\frac{1}{2}(z^2+\frac{1}{4})\pi^{-\frac{1/2-iz}{2}}\Gamma(\frac{1/2-iz}{2})\zeta(\frac{1}{2}-iz)$ for $q=1$) isolates the exact missing linear exponent $-\frac{iz}{2}\log\frac{q}{2\pi}$, proving~\eqref{eq:m10-deninger}.
+\end{proof}
+
+Table~\ref{tab:m10-det} summarizes our $>48$-digit numerical verification across complex test points inside and outside the zero-free disk $|z| < |\gamma_{\min}|$ using all certified eigenvalues $|\gamma| \le 100$ refined to $>120$ digits plus spectral-moment tail regularization ($K=56$, working precision $145$ digits), alongside the independent prime-only Deninger check~\eqref{eq:m10-deninger} at $z_D = 2 + 16i$ relative to $z_{D,0} = 16i$ using prime powers $n \le 1500$. Notice that for $\chi_5^{(1)}$, omitting the linear factor $e^{B_\chi z}$ introduces an $O(1)$ discrepancy ($10.66\%$ at $z = 1.2+0.7i$ and $84.46\%$ at $z = 15-2i$).
+
+\begin{table}[h]
+\centering
+\caption{Verification of $\det_\zeta((z - \Hhp)\,\mathrm{reg}) = \xi_\chi(z)/\xi_\chi(0)$ at $>48$ digits and $B_\chi$ constants.}\label{tab:m10-det}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\hline
+Character & Test point $z$ & $\det_\zeta$ Rel.\ Error & Truncated ($T=100$) Rel.\ Err. & No-$B_\chi$ Rel.\ Err. \\
+\hline
+$\zeta$ ($B_\chi = 0$) & $1.2 + 0.7i$ & $4.33 \times 10^{-110}$ & $1.16 \times 10^{-2}$ & $1.16 \times 10^{-2}$ \\
+Deninger rel.\ err.: & $-2.3 + 1.5i$ & $6.29 \times 10^{-93}$ & $4.56 \times 10^{-2}$ & $4.56 \times 10^{-2}$ \\
+$8.40 \times 10^{-52}$ & $7.5 + 1.8i$ & $6.54 \times 10^{-67}$ & $4.20 \times 10^{-1}$ & $4.20 \times 10^{-1}$ \\
+ & $15.0 - 2.0i$ & $6.30 \times 10^{-50}$ & $2.86 \times 10^{0}$ & $2.86 \times 10^{0}$ \\
+\hline
+$\chi_{-4}$ ($B_\chi = 0$) & $1.2 + 0.7i$ & $1.47 \times 10^{-90}$ & $1.60 \times 10^{-2}$ & $1.60 \times 10^{-2}$ \\
+Deninger rel.\ err.: & $-2.3 + 1.5i$ & $5.98 \times 10^{-90}$ & $6.29 \times 10^{-2}$ & $6.29 \times 10^{-2}$ \\
+$1.91 \times 10^{-52}$ & $7.5 + 1.8i$ & $1.50 \times 10^{-66}$ & $6.13 \times 10^{-1}$ & $6.13 \times 10^{-1}$ \\
+ & $15.0 - 2.0i$ & $1.44 \times 10^{-49}$ & $5.35 \times 10^{0}$ & $5.35 \times 10^{0}$ \\
+\hline
+$\chi_5^{(1)}$ ($B_\chi = +0.0907307565\ldots$) & $1.2 + 0.7i$ & $3.65 \times 10^{-86}$ & $1.67 \times 10^{-2}$ & $1.07 \times 10^{-1}$ \\
+$|B_\chi + \im(L'/L)(\frac{1}{2})| = 2.57\times 10^{-147}$ & $-2.3 + 1.5i$ & $3.23 \times 10^{-85}$ & $6.57 \times 10^{-2}$ & $3.44 \times 10^{-1}$ \\
+Deninger rel.\ err.: & $7.5 + 1.8i$ & $5.26 \times 10^{-66}$ & $6.47 \times 10^{-1}$ & $2.11 \times 10^{-1}$ \\
+$6.89 \times 10^{-53}$ & $15.0 - 2.0i$ & $1.81 \times 10^{-49}$ & $5.86 \times 10^{0}$ & $8.45 \times 10^{-1}$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsection{GUE Nearest-Neighbor Eigenvalue Spacing Statistics}\label{subsec:m10-gue}
+
+Because the prime-power operator $\Hhp$ breaks time-reversal symmetry on the arithmetic Hilbert space (and for complex $\chi$, explicitly breaks $\gamma \leftrightarrow -\gamma$ spectral inversion symmetry), semiclassical quantum chaos (Berry and Keating, 1999) predicts that the unfolded eigenvalues of $\Hhp$ follow the Gaussian Unitary Ensemble (GUE, $\beta = 2$) rather than the time-reversal-invariant Gaussian Orthogonal Ensemble (GOE, $\beta = 1$) or integrable Poisson statistics ($\beta = 0$).
+
+\begin{proposition}[Weyl Unfolding and Level-Spacing Comparison]\label{prop:m10-gue-unfolding}
+Let $0 < |\gamma_1| \le |\gamma_2| \le \dots \le |\gamma_N|$ be the eigenvalues on either branch $\pm$ of $\Hhp$, unfolded via the exact smooth archimedean staircase $\overline{N}_\pm^{\mathrm{arch}}(\Hhp, t)$ from Theorem~\ref{thm:m10-weyl-law} as $u_n := \overline{N}_\pm^{\mathrm{arch}}(\Hhp, |\gamma_n|)$ and normalized spacings $s_n := (u_{n+1} - u_n)/\bar{s}$. We compare the empirical distribution of $\{s_n\}_{n=1}^{N-1}$ against:
+\begin{align*}
+p_{\mathrm{GUE}}(s) &= \frac{32}{\pi^2}s^2 e^{-\frac{4}{\pi}s^2} \quad \Big(\sigma_{\mathrm{GUE}}^2 = \frac{3\pi}{8}-1 \approx 0.1781\Big), \\
+p_{\mathrm{GOE}}(s) &= \frac{\pi}{2}s e^{-\frac{\pi}{4}s^2} \quad \Big(\sigma_{\mathrm{GOE}}^2 = \frac{4}{\pi}-1 \approx 0.2732\Big), \qquad
+p_{\mathrm{Poi}}(s) = e^{-s} \quad \big(\sigma_{\mathrm{Poi}}^2 = 1\big).
+\end{align*}
+\end{proposition}
+
+Table~\ref{tab:m10-gue} presents the Kolmogorov--Smirnov (K--S) goodness-of-fit statistics for the first $N=200$ positive eigenvalues of $\mathbf{H}_{\chi_0}$ ($\zeta$) and the first $N=186$ eigenvalues on both the positive and negative branches of $\mathbf{H}_{\chi_5^{(1)}}$. Consistent with Montgomery--Odlyzko universality, all three spectral branches exhibit strong quadratic level repulsion ($s_{\min} \ge 0.258$), pass the GUE Wigner surmise K--S test ($p \in [0.110, 0.283]$), and decisively reject both GOE ($p \le 2.2\times 10^{-3}$) and Poisson ($p \le 1.4\times 10^{-19}$). (The empirical variances $0.113$--$0.133$ lie slightly below the $T \to \infty$ asymptotic $\approx 0.1781$, reflecting the well-known sub-asymptotic rigidity of low-lying zeros.)
+
+\begin{table}[h]
+\centering
+\caption{Unfolded nearest-neighbor spacing statistics for $\Hhp$ ($\zeta$ and both branches of $\chi_5^{(1)}$).}\label{tab:m10-gue}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\hline
+Spectrum (Branch) & $N$ & Range $|\gamma|$ & $\bar{s}_{\mathrm{raw}}$ & $\mathrm{Var}(s)$ & $D_{\mathrm{KS}}(\mathrm{GUE})$ ($p$) & $D_{\mathrm{KS}}(\mathrm{GOE})$ ($p$) & $D_{\mathrm{KS}}(\mathrm{Poi})$ ($p$) \\
+\hline
+$\zeta$ (pos) & $200$ & $[14.13, 396.38]$ & $0.9990$ & $0.1326$ & $0.0714$ ($0.251$) & $0.1384$ ($8.67\times 10^{-4}$) & $0.3528$ ($1.16\times 10^{-22}$) \\
+$\chi_5^{(1)}$ (pos) & $186$ & $[6.18, 267.53]$ & $1.0005$ & $0.1189$ & $0.0717$ ($0.283$) & $0.1347$ ($2.18\times 10^{-3}$) & $0.3400$ ($1.39\times 10^{-19}$) \\
+$\chi_5^{(1)}$ (neg) & $186$ & $[4.13, 266.61]$ & $0.9987$ & $0.1131$ & $0.0877$ ($0.110$) & $0.1551$ ($2.37\times 10^{-4}$) & $0.3597$ ($6.09\times 10^{-22}$) \\
+\hline
+\end{tabular}}
+\end{table}

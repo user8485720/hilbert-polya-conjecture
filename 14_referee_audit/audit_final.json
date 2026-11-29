@@ -1,0 +1,1063 @@
+{
+  "audit_suite": "hilbert_polya_alpoge_grh_hostile_referee_audit",
+  "timestamp_utc": "2026-11-29T00:32:21Z",
+  "elapsed_seconds": 15.035,
+  "all_passed": true,
+  "pillar_summary": {
+    "pillar_1_ast_anti_circularity": true,
+    "pillar_2_independent_50dps_math": true,
+    "pillar_3_certificates_and_module_jsons": true,
+    "pillar_4_figures_and_latex_integrity": true,
+    "pillar_5_conventions_and_reconciliation": true,
+    "pillar_6_lean4_kernel_verification": true
+  },
+  "pillars": {
+    "pillar_1_ast_anti_circularity": {
+      "passed": true,
+      "conventions_prime_helpers_leaks": {},
+      "primary_operator_constructors": {
+        "03_weil_gns_dilation_operator/weil_gns_operator.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {},
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": null
+        },
+        "04_multiplicity_obstruction_and_fock_lift/fejer_weil_multiplicity.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {
+            "post_hoc_validation_against_reference_zeros": [
+              {
+                "line": 1031,
+                "kind": "string_literal",
+                "symbol": "reference_zeros_for_validation_only"
+              }
+            ]
+          },
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": null
+        },
+        "06_canonical_dirac_hamiltonians/canonical_hamiltonian_kgl.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {
+            "xi_chi_safe": [
+              {
+                "line": 484,
+                "kind": "attr",
+                "symbol": "xi_chi_mp"
+              }
+            ]
+          },
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": null
+        },
+        "07_suzuki_compressions_simplicity/suzuki_simplicity_test.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {
+            "compute_taylor_moments": [
+              {
+                "line": 207,
+                "kind": "attr",
+                "symbol": "xi_chi_mp"
+              },
+              {
+                "line": 222,
+                "kind": "attr",
+                "symbol": "xi_chi_mp"
+              }
+            ],
+            "validate_against_reference_zeros": [
+              {
+                "line": 624,
+                "kind": "string_literal",
+                "symbol": "reference_zeros_for_validation_only"
+              },
+              {
+                "line": 645,
+                "kind": "attr",
+                "symbol": "find_l_zeros"
+              }
+            ]
+          },
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": {
+            "codim1_variables_checked": [
+              "B_sub",
+              "G_sub",
+              "Ls",
+              "Lsinv",
+              "M_sub",
+              "lam_sub",
+              "lam_sub_sorted",
+              "sub_indices"
+            ],
+            "sub_variable_dependencies": {
+              "G_sub": [
+                "N_sub",
+                "mp"
+              ],
+              "M_sub": [
+                "N_sub",
+                "mp"
+              ],
+              "sub_indices": [
+                "N",
+                "i",
+                "idx0",
+                "range"
+              ],
+              "Ls": [
+                "G_sub",
+                "mp"
+              ],
+              "Lsinv": [
+                "Ls"
+              ],
+              "B_sub": [
+                "B_sub",
+                "mp"
+              ],
+              "lam_sub": [
+                "B_sub",
+                "mp"
+              ],
+              "lam_sub_sorted": [
+                "abs",
+                "lam_sub",
+                "mp",
+                "sorted",
+                "v",
+                "x"
+              ]
+            },
+            "excludes_idx0_m0": true,
+            "leaks_into_codim1_subspace": {},
+            "codim1_strictly_zero_free": true
+          }
+        },
+        "09_prime_only_spectral_numerics/prime_only_hp_solver.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {
+            "compare_with_reference_zeros": [
+              {
+                "line": 574,
+                "kind": "string_literal",
+                "symbol": "reference_zeros_for_validation_only"
+              }
+            ]
+          },
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": null
+        },
+        "15_explanatory_krein_ghost_operator/krein_ghost_hp_operator.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {
+            "posthoc_validate_with_l_functions": [
+              {
+                "line": 978,
+                "kind": "import_from",
+                "symbol": "conventions.dirichlet_L_mp"
+              },
+              {
+                "line": 978,
+                "kind": "import_from",
+                "symbol": "conventions.find_l_zeros"
+              },
+              {
+                "line": 987,
+                "kind": "name",
+                "symbol": "dirichlet_L_mp"
+              },
+              {
+                "line": 1015,
+                "kind": "name",
+                "symbol": "dirichlet_L_mp"
+              },
+              {
+                "line": 1009,
+                "kind": "name",
+                "symbol": "find_l_zeros"
+              },
+              {
+                "line": 1039,
+                "kind": "name",
+                "symbol": "find_l_zeros"
+              },
+              {
+                "line": 1029,
+                "kind": "name",
+                "symbol": "dirichlet_L_mp"
+              }
+            ]
+          },
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": null
+        },
+        "16_concrete_l2_dirac_schrodinger/concrete_l2_hamiltonians.py": {
+          "passed": true,
+          "top_level_forbidden_hits": [],
+          "unexpected_function_hits": {},
+          "constructor_transitive_leaks": {},
+          "documented_posthoc_or_taylor_hits": {
+            "posthoc_validate_zeros": [
+              {
+                "line": 1209,
+                "kind": "attr",
+                "symbol": "find_l_zeros"
+              },
+              {
+                "line": 1210,
+                "kind": "attr",
+                "symbol": "find_l_zeros"
+              }
+            ]
+          },
+          "entry_execution_order_verified": true,
+          "codim1_zero_free_check": null
+        }
+      },
+      "prime_certificate_scripts": {
+        "12_computer_certificates/cert_01_weil_cholesky.py": {
+          "passed": true,
+          "top_level_import_notes": [],
+          "unexpected_function_hits": {},
+          "posthoc_zero_enclosure_hits": {}
+        },
+        "12_computer_certificates/cert_03_suzuki_simplicity.py": {
+          "passed": true,
+          "top_level_import_notes": [],
+          "unexpected_function_hits": {},
+          "posthoc_zero_enclosure_hits": {
+            "iv_enclose_lowest_zero": [
+              {
+                "line": 621,
+                "kind": "import_from",
+                "symbol": "conventions.xi_chi_mp"
+              },
+              {
+                "line": 623,
+                "kind": "name",
+                "symbol": "xi_chi_mp"
+              }
+            ]
+          }
+        },
+        "12_computer_certificates/cert_04_prime_operator_spectra.py": {
+          "passed": true,
+          "top_level_import_notes": [],
+          "unexpected_function_hits": {},
+          "posthoc_zero_enclosure_hits": {
+            "iv_enclose_zero": [
+              {
+                "line": 426,
+                "kind": "import_from",
+                "symbol": "conventions.xi_chi_mp"
+              },
+              {
+                "line": 428,
+                "kind": "name",
+                "symbol": "xi_chi_mp"
+              }
+            ]
+          }
+        },
+        "12_computer_certificates/cert_06_krein_ghost_elimination.py": {
+          "passed": true,
+          "top_level_import_notes": [
+            {
+              "line": 40,
+              "kind": "import_from",
+              "symbol": "conventions.find_l_zeros"
+            },
+            {
+              "line": 40,
+              "kind": "import_from",
+              "symbol": "conventions.xi_chi_mp"
+            }
+          ],
+          "unexpected_function_hits": {},
+          "posthoc_zero_enclosure_hits": {
+            "iv_enclose_zero": [
+              {
+                "line": 1124,
+                "kind": "name",
+                "symbol": "xi_chi_mp"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "pillar_2_independent_50dps_math": {
+      "passed": true,
+      "dps": 55,
+      "2a_reality_and_asymmetry": {
+        "passed": true,
+        "characters": {
+          "zeta": {
+            "max_abs_im_xi": 2.1117685850931586e-57,
+            "reality_below_1e50": true
+          },
+          "chi_m4": {
+            "max_abs_im_xi": 1.2796742266188323e-56,
+            "reality_below_1e50": true
+          },
+          "chi_5_1": {
+            "max_abs_im_xi": 7.714527827063773e-57,
+            "reality_below_1e50": true,
+            "min_abs_xi_minus_x_minus_xi_x": 0.0017872963647644344,
+            "max_abs_xi_minus_x_minus_xi_x": 0.3520626220002249,
+            "min_relative_asymmetry": 0.036485646035484515,
+            "max_xi_neg_vs_conj_chi_err": 7.05048323035454e-56,
+            "genuine_asymmetry_verified": true
+          },
+          "chi_7_1": {
+            "max_abs_im_xi": 1.3110660057359502e-56,
+            "reality_below_1e50": true,
+            "min_abs_xi_minus_x_minus_xi_x": 0.00020001363353509144,
+            "max_abs_xi_minus_x_minus_xi_x": 0.28640927682326084,
+            "min_relative_asymmetry": 0.029801232844389524,
+            "max_xi_neg_vs_conj_chi_err": 1.0456796922126249e-55,
+            "genuine_asymmetry_verified": true
+          }
+        }
+      },
+      "2b_hermite_biehler_Cplus": {
+        "passed": true,
+        "characters": {
+          "zeta": {
+            "min_hb_margin": 6.523116605971037e-05,
+            "strictly_positive": true,
+            "max_hb_identity_err": 1.1470261760153656e-56
+          },
+          "chi_m4": {
+            "min_hb_margin": 2.2140012829975876e-06,
+            "strictly_positive": true,
+            "max_hb_identity_err": 4.078315292499078e-56
+          },
+          "chi_5_1": {
+            "min_hb_margin": 6.46425621540934e-06,
+            "strictly_positive": true,
+            "max_hb_identity_err": 2.039157646249539e-56
+          },
+          "chi_7_1": {
+            "min_hb_margin": 6.055894440609046e-07,
+            "strictly_positive": true,
+            "max_hb_identity_err": 4.078315292499078e-56
+          }
+        }
+      },
+      "2c_independent_6x6_weil_gram": {
+        "passed": true,
+        "characters": {
+          "zeta": {
+            "T_supp": 5.0,
+            "prime_power_cutoff": 148,
+            "num_prime_powers": 47,
+            "hermiticity_G_linf": 6.689990344311842e-56,
+            "hermiticity_A_linf": 3.783276219670047e-54,
+            "lambda_min_G": 8.231350921170214e-11,
+            "kappa_minus": 0,
+            "eigenvalues_H": [
+              -27.85063624,
+              -21.27670637,
+              -14.13472541,
+              14.13472541,
+              21.27670637,
+              27.85063624
+            ],
+            "lowest_pos": 14.134725409363627,
+            "lowest_neg": -14.134725409363627
+          },
+          "chi_5_1": {
+            "T_supp": 5.0,
+            "prime_power_cutoff": 148,
+            "num_prime_powers": 47,
+            "hermiticity_G_linf": 6.779850684924157e-56,
+            "hermiticity_A_linf": 4.373355914440808e-54,
+            "lambda_min_G": 0.038188933724843235,
+            "kappa_minus": 0,
+            "eigenvalues_H": [
+              -14.38025204,
+              -9.44333367,
+              -4.13290515,
+              6.1835903,
+              8.45724577,
+              14.82922524
+            ],
+            "lowest_pos": 6.183590303918612,
+            "lowest_neg": -4.132905153271338
+          }
+        }
+      },
+      "2d_krein_symmetry_and_odd_wavepacket": {
+        "passed": true,
+        "details": {
+          "T": 7.5,
+          "delta0": 0.2,
+          "I_T_delta0": "0.0141553393949336966400819688002",
+          "I_quad_vs_series_diff": 0.0,
+          "hhat_zp_plus_pair_match_err": 0.0,
+          "pair_norm_minus_2_I2": "-0.000400747266771523745799334508217",
+          "pair_norm_strictly_negative": true,
+          "krein_matrix_symmetry_A_linf_zeta": 3.783276219670047e-54,
+          "krein_matrix_symmetry_A_linf_chi_5_1": 4.373355914440808e-54,
+          "prime_only_wavepackets": {
+            "zeta": {
+              "gamma0": 17.5,
+              "h_true_T7p5": 4.9933262280738494e-08,
+              "h_pert_T7p5_d0_0p20": -0.000400697333509243,
+              "h_pert_strictly_negative": true
+            },
+            "chi_m4": {
+              "gamma0": 2.5,
+              "h_true_T7p5": 1.1511624415192578e-08,
+              "h_pert_T7p5_d0_0p20": -0.00040073575514710857,
+              "h_pert_strictly_negative": true
+            },
+            "chi_5_1": {
+              "gamma0": 1.0,
+              "h_true_T7p5": 1.123311340033298e-09,
+              "h_pert_T7p5_d0_0p20": -0.00040074614346018373,
+              "h_pert_strictly_negative": true
+            }
+          }
+        }
+      },
+      "2e_iwasawa_sl2_so2_witten_susy": {
+        "passed": true,
+        "details": {
+          "max_sl2_RTR_symplectic_det_err": 1.0195788231247695e-56,
+          "max_V_chi_trace_sym_err": 2.5489470578119236e-57,
+          "max_dirac_vs_canonical_ode_equiv_err": 3.783448063247734e-55,
+          "witten_susy_H2_factorization_err": 0.0
+        }
+      },
+      "2f_qzeta5_dedekind_factorization": {
+        "passed": true,
+        "details": {
+          "s": "12 + 3i",
+          "euler_prime_cutoff": 50000,
+          "zeta_Qzeta5_euler": [
+            "1.000000000474545139934050236456273000200491793484828",
+            "0.00000000406749885701177568612838759646590137516484279010274"
+          ],
+          "artin_L_product": [
+            "1.000000000474545139934050236456273000200491793484828",
+            "0.000000004067498857011775686128387596465901375164842788489182"
+          ],
+          "rel_err": 2.1142773936347885e-54
+        }
+      }
+    },
+    "pillar_3_certificates_and_module_jsons": {
+      "passed": true,
+      "certificates_C1_to_C7_checks": {
+        "suite_all_passed": true,
+        "iv_dps_ge_65": true,
+        "guaranteed_digits_ge_50": true,
+        "all_C1_C7_present": true,
+        "each_C1_C7_passed": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "C6": true,
+          "C7": true
+        },
+        "C1_spd_and_digits": true,
+        "C2_hb_and_digits": true,
+        "C3_simplicity_windows_exceed_gamma1": true,
+        "C4_kt_and_kb_contain_exact_zeros": true,
+        "C5_theta_and_landau": true,
+        "C6_krein_ghost_elimination": true,
+        "C7_gauge_susy_wkb": true
+      },
+      "module_critical_metric_checks": {
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true,
+        "11": true,
+        "15": true,
+        "16": true
+      },
+      "unexpected_nan_inf": {},
+      "expected_schema_hygiene_sentinels": {},
+      "json_hygiene_by_file": {
+        "01_alpoge_grh_architecture/landau_dichotomy_results.json": {
+          "bytes": 277597,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "02_positivity_transfer_functor/positivity_transfer.json": {
+          "bytes": 302232,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "03_weil_gns_dilation_operator/weil_matrix_results.json": {
+          "bytes": 46207,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "04_multiplicity_obstruction_and_fock_lift/multiplicity_results.json": {
+          "bytes": 1008829,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "05_hermite_biehler_de_branges/hb_phase_results.json": {
+          "bytes": 783287,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "06_canonical_dirac_hamiltonians/canonical_hamiltonians.json": {
+          "bytes": 42617,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "07_suzuki_compressions_simplicity/suzuki_simplicity.json": {
+          "bytes": 157041,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "08_connes_adelic_spectral_triple/adelic_dedekind_results.json": {
+          "bytes": 43058,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "09_prime_only_spectral_numerics/prime_eigenvalues.json": {
+          "bytes": 159029,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "10_berry_keating_semiclassical_gue/weyl_det_results.json": {
+          "bytes": 29095,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "11_automorphic_gln_extension/gln_test_cases.json": {
+          "bytes": 13208,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "12_computer_certificates/certificates_summary.json": {
+          "bytes": 423644,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "15_explanatory_krein_ghost_operator/krein_ghost_results.json": {
+          "bytes": 107616,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "16_concrete_l2_dirac_schrodinger/concrete_l2_results.json": {
+          "bytes": 103476,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "12_computer_certificates/cert_partA.json": {
+          "bytes": 299834,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "12_computer_certificates/cert_partB.json": {
+          "bytes": 110466,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        },
+        "13_figures/hp_figures_cache.json": {
+          "bytes": 500814,
+          "strict_rfc8259_json": true,
+          "nan_inf_count": 0,
+          "nan_inf_paths": []
+        }
+      }
+    },
+    "pillar_4_figures_and_latex_integrity": {
+      "passed": true,
+      "figures_ok": true,
+      "figures": {
+        "fig0_why_rh_holds_krein_ghost_bifurcation": {
+          "pdf_exists": true,
+          "pdf_bytes": 62168,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 958253,
+          "png_valid_header": true
+        },
+        "fig1_alpoge_to_hp_functor": {
+          "pdf_exists": true,
+          "pdf_bytes": 62280,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 1013760,
+          "png_valid_header": true
+        },
+        "fig2_prime_only_spectra_zeta_and_dirichlet": {
+          "pdf_exists": true,
+          "pdf_bytes": 44481,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 356262,
+          "png_valid_header": true
+        },
+        "fig3_hermite_biehler_and_de_branges_phase": {
+          "pdf_exists": true,
+          "pdf_bytes": 46440,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 982366,
+          "png_valid_header": true
+        },
+        "fig4_canonical_hamiltonian_and_screw_kernel": {
+          "pdf_exists": true,
+          "pdf_bytes": 49384,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 634382,
+          "png_valid_header": true
+        },
+        "fig5_fejer_weil_multiplicity_and_suzuki_simplicity": {
+          "pdf_exists": true,
+          "pdf_bytes": 67697,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 1172391,
+          "png_valid_header": true
+        },
+        "fig6_dedekind_abelian_spectral_splitting": {
+          "pdf_exists": true,
+          "pdf_bytes": 53284,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 640276,
+          "png_valid_header": true
+        },
+        "fig_flagship_concrete_l2_dirac_potentials": {
+          "pdf_exists": true,
+          "pdf_bytes": 72665,
+          "pdf_valid_header": true,
+          "png_exists": true,
+          "png_bytes": 1179437,
+          "png_valid_header": true
+        }
+      },
+      "latex_integrity": {
+        "passed": true,
+        "total_tex_files": 18,
+        "total_labels": 393,
+        "total_refs": 593,
+        "total_cites": 60,
+        "total_bibkeys": 27,
+        "duplicate_labels": {},
+        "missing_refs": [],
+        "missing_cites": [],
+        "unused_bibkeys": [],
+        "section_macro_hygiene_violations": {},
+        "pdflatex_2pass_check": {
+          "pdflatex_available": true,
+          "pass1_exit_code": 0,
+          "pass2_exit_code": 0,
+          "compiled_pdf_bytes": 2161092,
+          "undefined_or_error_lines": [],
+          "passed": true
+        }
+      },
+      "pending_manuscript_integration_notes": {
+        "includegraphics_count_in_tex": 8,
+        "figures_not_yet_embedded_in_tex": false,
+        "hardcoded_section_number_count": 0,
+        "hardcoded_section_number_samples": []
+      }
+    },
+    "pillar_5_conventions_and_reconciliation": {
+      "passed": true,
+      "generator_sign_audit": {
+        "00_shared_spec/conventions.py": {
+          "contains_flipped_minus_i_ddx": false
+        },
+        "03_weil_gns_dilation_operator/weil_gns_operator.py": {
+          "contains_flipped_minus_i_ddx": false
+        },
+        "04_multiplicity_obstruction_and_fock_lift/fejer_weil_multiplicity.py": {
+          "contains_flipped_minus_i_ddx": false
+        },
+        "07_suzuki_compressions_simplicity/suzuki_simplicity_test.py": {
+          "contains_flipped_minus_i_ddx": false
+        },
+        "09_prime_only_spectral_numerics/prime_only_hp_solver.py": {
+          "contains_flipped_minus_i_ddx": false
+        },
+        "15_explanatory_krein_ghost_operator/krein_ghost_hp_operator.py": {
+          "contains_flipped_minus_i_ddx": false
+        }
+      },
+      "complex_chi5_1_asymmetry_sign_verified": {
+        "module_03_pos_neg": [
+          6.183578195339783,
+          -4.132903705212859
+        ],
+        "module_09_pos_neg": [
+          6.183578184076374,
+          -4.1329037056360685
+        ],
+        "reference_pos_neg": [
+          6.1835781954508535,
+          -4.132903705212851
+        ],
+        "module_03_ok": true,
+        "module_09_ok": true
+      },
+      "cross_module_reconciliation": {
+        "B_chi_5_1_mod05_vs_mod10": {
+          "b_05": 0.09073075652311154,
+          "b_10": 0.09073075652311154,
+          "diff": 0.0,
+          "ok": true
+        },
+        "S3_zeta_mod07_vs_C3": {
+          "s3_07": 2.883478628019466e-07,
+          "s3_c3_interval": [
+            2.883478628019466e-07,
+            2.883478628019466e-07
+          ],
+          "ok": true
+        },
+        "C1_zeta_T4_min_pivot": {
+          "val": 2.7478895097876215e-12,
+          "ok": true
+        },
+        "Qzeta5_closest_pair_gap_mod08": {
+          "gap": 0.00018672543870934533,
+          "ok": true
+        },
+        "p2_horizon_mod16": {
+          "s2_16": 0.14657359027997263,
+          "s2_exact": 0.14657359027997263,
+          "ok": true
+        }
+      }
+    },
+    "pillar_6_lean4_kernel_verification": {
+      "passed": true,
+      "all_expected_modules_present": true,
+      "total_lean_files": 11,
+      "total_lean_lines": 7084,
+      "forbidden_hits_total": 0,
+      "stale_or_missing_oleans": [],
+      "file_checks": {
+        "HilbertPolyaAlpoge/AdelicGLdAndNumerics.lean": {
+          "lines": 1252,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 424248
+        },
+        "HilbertPolyaAlpoge/AlpogeThetaPositivity.lean": {
+          "lines": 934,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 478608
+        },
+        "HilbertPolyaAlpoge/AxiomAudit.lean": {
+          "lines": 97,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 1280
+        },
+        "HilbertPolyaAlpoge/CompletedXiAndMathlibBridge.lean": {
+          "lines": 361,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 97560
+        },
+        "HilbertPolyaAlpoge/ConcreteL2DiracSchrodinger.lean": {
+          "lines": 884,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 129512
+        },
+        "HilbertPolyaAlpoge/CoreDefs.lean": {
+          "lines": 323,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 79168
+        },
+        "HilbertPolyaAlpoge/HermiteBiehlerAndSuzuki.lean": {
+          "lines": 965,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 134424
+        },
+        "HilbertPolyaAlpoge/KreinGhostElimination.lean": {
+          "lines": 1114,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 110040
+        },
+        "HilbertPolyaAlpoge/MainTheorems.lean": {
+          "lines": 193,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 92960
+        },
+        "HilbertPolyaAlpoge/WeilGNSAndMultiplicity.lean": {
+          "lines": 950,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 431392
+        },
+        "HilbertPolyaAlpoge.lean": {
+          "lines": 11,
+          "forbidden_hits": {},
+          "olean_exists": true,
+          "olean_fresh": true,
+          "olean_bytes": 2248
+        }
+      },
+      "live_kernel_probe": {
+        "lake_available": true,
+        "passed": true,
+        "exit_code": 0,
+        "probed_count": 18,
+        "expected_count": 18,
+        "missing_declarations": [],
+        "disallowed_axioms": [],
+        "contains_sorryAx": false,
+        "error_lines": [],
+        "warning_lines": [],
+        "probed_declarations": [
+          {
+            "declaration": "HilbertPolyaAlpoge.causal_hilbert_polya_arrow_to_rh_and_dirichlet_grh",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.unconditional_hilbert_polya_structural_bundle",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.alpoge_grh_yields_four_tier_hilbert_polya_realizations",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.riemannHypothesis_iff_riemannZetaZerosOnLine",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.dirichletL_zerosOnLine_of_nonvanishing",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.causal_rallis_theta_ghost_elimination",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.positivityTransfer_weil_strict_pos",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.fejer_weil_multiplicity_limit",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.H_fock_exact_multiplicity",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.strict_hb_of_hadamard_real_zeros",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.suzuki_simplicity_window_certificate_of_defect",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.dirac_ode_iff_canonical_ode",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.witten_susy_square_factorization",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.kgl_causal_lightcone_agreement",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.confining_wkb_exact_action",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.bk_no_point_spectrum",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.artin_dedekind_direct_sum_multiplicity",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          },
+          {
+            "declaration": "HilbertPolyaAlpoge.AutomorphicSpectralPackage.gl_d_automorphic_hilbert_polya_tfae",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "disallowed": []
+          }
+        ]
+      },
+      "verification_report_check": {
+        "exists": true,
+        "strict_rfc8259_json": true,
+        "nan_inf_count": 0,
+        "report_all_passed": true,
+        "reported_totals": {
+          "files": 11,
+          "lines": 7084,
+          "theorems": 288,
+          "lemmas": 27,
+          "defs_abbrevs": 98,
+          "structures": 8,
+          "forbidden_hits": 0,
+          "stale_or_missing_oleans": 0
+        },
+        "reported_axiom_count": 64,
+        "passed": true
+      }
+    }
+  }
+}

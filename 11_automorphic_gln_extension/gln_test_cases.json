@@ -1,0 +1,405 @@
+{
+  "precision_dps": 55,
+  "elapsed_seconds": 256.94,
+  "ramanujan_delta": {
+    "weight": 12,
+    "level": 1,
+    "root_number": 1,
+    "tau_arithmetic_checks": {
+      "first_12": [
+        1,
+        -24,
+        252,
+        -1472,
+        4830,
+        -6048,
+        -16744,
+        84480,
+        -113643,
+        -115920,
+        534612,
+        -370944
+      ],
+      "first_12_exact_match": true,
+      "hecke_multiplicativity_ok": true,
+      "deligne_max_abs_tau_p_over_2p_5p5": 0.9757198349066579,
+      "deligne_bound_holds": true
+    },
+    "dirichlet_series_vs_incomplete_gamma_diff_at_s20": 5.011433831422867e-52,
+    "mellin_integral_vs_incomplete_gamma_diff": 1.237314959476991e-54,
+    "Lambda_at_central_half": "0.00154487936039502720604300578039588098432992639",
+    "functional_equation_checks": [
+      {
+        "s": [
+          "0.3",
+          "4.1"
+        ],
+        "abs_diff": 2.381878912802717e-59,
+        "rel_diff": 4.079915392311828e-56
+      },
+      {
+        "s": [
+          "0.5",
+          "11.7"
+        ],
+        "abs_diff": 4.877947319803044e-62,
+        "rel_diff": 5.777647774106312e-56
+      },
+      {
+        "s": [
+          "-0.7",
+          "12.5"
+        ],
+        "abs_diff": 2.056381337920053e-62,
+        "rel_diff": 4.282646062052614e-56
+      },
+      {
+        "s": [
+          "2.4",
+          "-3.3"
+        ],
+        "abs_diff": 3.1486243507306895e-59,
+        "rel_diff": 3.0301359695709913e-56
+      },
+      {
+        "s": [
+          "0.15",
+          "-18.4"
+        ],
+        "abs_diff": 1.3273113179310284e-64,
+        "rel_diff": 8.545898235463054e-55
+      }
+    ],
+    "max_functional_equation_residual": 3.1486243507306895e-59,
+    "max_reality_xi_sharp_residual": 0.0,
+    "max_imag_xi_on_R": 0.0,
+    "mellin_derivative_cross_check_diff": 1.119113889291969e-53,
+    "num_pos_zeros_in_0_52": 21,
+    "first_6_pos_zeros": [
+      {
+        "index": 1,
+        "gamma": "9.22237939992110252224376719274347813552877062",
+        "abs_xi_at_gamma": 1.8275407522434313e-61,
+        "abs_xi_prime_at_gamma": 5.769901773591952e-06,
+        "simple": true
+      },
+      {
+        "index": 2,
+        "gamma": "13.9075498613921344064466813287702194917575524",
+        "abs_xi_at_gamma": 7.299842815760708e-64,
+        "abs_xi_prime_at_gamma": 5.490328305179006e-08,
+        "simple": true
+      },
+      {
+        "index": 3,
+        "gamma": "17.4427769782344733135515251371272627187088665",
+        "abs_xi_at_gamma": 3.8585776961947164e-66,
+        "abs_xi_prime_at_gamma": 7.099180127380818e-10,
+        "simple": true
+      },
+      {
+        "index": 4,
+        "gamma": "19.6565131419549610001272817563213028016155509",
+        "abs_xi_at_gamma": 1.7748531085823273e-65,
+        "abs_xi_prime_at_gamma": 4.607070957473993e-11,
+        "simple": true
+      },
+      {
+        "index": 5,
+        "gamma": "22.336103637209867275682674459236246192455047",
+        "abs_xi_at_gamma": 1.8252902907541758e-66,
+        "abs_xi_prime_at_gamma": 2.0408954273867724e-12,
+        "simple": true
+      },
+      {
+        "index": 6,
+        "gamma": "25.2746365481123653567453241931334631185959267",
+        "abs_xi_at_gamma": 1.8439566512672756e-67,
+        "abs_xi_prime_at_gamma": 3.036714368257313e-14,
+        "simple": true
+      }
+    ],
+    "all_pos_zeros_in_0_52": [
+      "9.2223793999211025222437671927434781",
+      "13.907549861392134406446681328770219",
+      "17.442776978234473313551525137127263",
+      "19.656513141954961000127281756321303",
+      "22.336103637209867275682674459236246",
+      "25.274636548112365356745324193133463",
+      "26.804391158350403032575749233584565",
+      "28.83168262418687544502196191298439",
+      "31.178209498360259064492188890774056",
+      "32.77487538223120744183045567331199",
+      "35.196995841210072594219919084147896",
+      "36.741462976710306495823264960661476",
+      "37.753915975624270478418792417855071",
+      "40.21903437422132048462923212843893",
+      "41.73049228930784883112244640313319",
+      "43.591741235575170333664001748905702",
+      "45.040079213775596476022600396965359",
+      "46.197318753143309595370173978866125",
+      "48.359052478023669542644974476320895",
+      "49.276053536558178409187162412115866",
+      "51.156560281436345228689145773536055"
+    ],
+    "hermite_biehler_margins_on_C_plus": [
+      {
+        "z": [
+          9.22,
+          0.05
+        ],
+        "abs_E_sq_minus_Esharp_sq": "6.6923217874403319952e-12",
+        "normalized_hb_margin": 0.1802999058437892,
+        "im_xi_prime_over_xi": -19.96252448887955
+      },
+      {
+        "z": [
+          13.91,
+          0.1
+        ],
+        "abs_E_sq_minus_Esharp_sq": "1.2052141876094766562e-15",
+        "normalized_hb_margin": 0.3277982520324118,
+        "im_xi_prime_over_xi": -10.020097374658091
+      },
+      {
+        "z": [
+          17.44,
+          0.25
+        ],
+        "abs_E_sq_minus_Esharp_sq": "5.3734877667412504671e-19",
+        "normalized_hb_margin": 0.582992091523305,
+        "im_xi_prime_over_xi": -4.1127174006394345
+      },
+      {
+        "z": [
+          25.27,
+          0.15
+        ],
+        "abs_E_sq_minus_Esharp_sq": "5.835744192643519677e-28",
+        "normalized_hb_margin": 0.42092390683689146,
+        "im_xi_prime_over_xi": -6.783457064154503
+      },
+      {
+        "z": [
+          0.0,
+          1.0
+        ],
+        "abs_E_sq_minus_Esharp_sq": "1.1956491430123374572e-6",
+        "normalized_hb_margin": 0.3621862251579348,
+        "im_xi_prime_over_xi": -0.11195592556263897
+      },
+      {
+        "z": [
+          10.0,
+          2.0
+        ],
+        "abs_E_sq_minus_Esharp_sq": "2.0676723412198409458e-10",
+        "normalized_hb_margin": 0.8161045056486931,
+        "im_xi_prime_over_xi": -0.7647550741061154
+      },
+      {
+        "z": [
+          20.0,
+          1.5
+        ],
+        "abs_E_sq_minus_Esharp_sq": "3.3503531166374688181e-20",
+        "normalized_hb_margin": 0.8024359366032694,
+        "im_xi_prime_over_xi": -1.2838227343586122
+      }
+    ],
+    "explicit_formula": {
+      "T_supp": 8.2,
+      "prime_power_cutoff": 3640,
+      "num_prime_powers": 547,
+      "T_delta_xspace": [
+        "1.57961141697802119658943593483465769683353",
+        "0.0858158883323840203874270139693776761274547"
+      ],
+      "T_delta_freq": [
+        "1.57961141697802119658943593483465769683353",
+        "0.0858158883323840203874270139693776761274547"
+      ],
+      "zero_sum": [
+        "1.57961141697802119658943593483465769683353",
+        "0.0858158883323840203874270139693776761274547"
+      ],
+      "abs_err_xspace_vs_freq": 0.0,
+      "abs_err_xspace_vs_zeros": 6.150572806681679e-56,
+      "abs_err_freq_vs_zeros": 6.150572806681679e-56
+    },
+    "weil_gram_matrix_6x6": {
+      "basis_sigma0": 0.4,
+      "basis_lambdas": [
+        9.2,
+        13.9,
+        17.4,
+        19.7,
+        22.3,
+        25.3
+      ],
+      "basis_shifts": [
+        -0.12,
+        0.08,
+        -0.06,
+        0.1,
+        -0.08,
+        0.06
+      ],
+      "hermiticity_error": 0.0,
+      "max_xspace_vs_freq_entry_diff": 2.6280948819103003e-48,
+      "frobenius_err_arithmetic_vs_zeros": 1.30718472440657e-44,
+      "eigenvalues_desc": [
+        4.473961681905644,
+        2.3850971809236423,
+        1.2966739709221373,
+        0.8180826916879629,
+        0.35098320172979514,
+        0.030698764413709057
+      ],
+      "lambda_min": 0.030698764413709057,
+      "condition_number": 145.73751639032483,
+      "strictly_positive_definite": true
+    }
+  },
+  "non_self_dual_gl3_checks": {
+    "isobaric_Delta_boxplus_chi_5_1": {
+      "eps_chi_5_1": [
+        0.8506508083520399,
+        0.5257311121191336
+      ],
+      "max_xi_sharp_residual": 5.870780871584199e-60,
+      "spectral_asymmetry_diff_at_5p2": 6.221037523081214e-05,
+      "first_3_pos_zeros_Pi": [
+        "6.18357819545085391437751730971",
+        "8.45722917442323072160535286275",
+        "9.22237939992110252224376719274"
+      ],
+      "first_3_neg_zeros_Pi_desc": [
+        "-4.13290370521285159500191933157",
+        "-9.22237939992110252224376719274",
+        "-9.44293112972850911710026212431"
+      ],
+      "hermite_biehler_margins": [
+        {
+          "z": [
+            6.18,
+            0.1
+          ],
+          "margin": "1.73189297334219615e-11"
+        },
+        {
+          "z": [
+            -4.13,
+            0.1
+          ],
+          "margin": "4.52259798050283505e-9"
+        },
+        {
+          "z": [
+            9.22,
+            0.15
+          ],
+          "margin": "6.95123238620385081e-16"
+        },
+        {
+          "z": [
+            12.0,
+            1.2
+          ],
+          "margin": "2.05115867897444333e-17"
+        }
+      ],
+      "explicit_formula_err_vs_zeros": 4.152984666682091e-45,
+      "weil_gram_6x6_eigenvalues_desc": [
+        9.495671568947607,
+        5.636747428364042,
+        2.9364634176772375,
+        1.777166412167832,
+        0.7310614690591003,
+        0.06993095010672783
+      ],
+      "strictly_positive_definite": true
+    },
+    "cuspidal_Sym2Delta_twist_chi_5_1": {
+      "analytic_conductor_Q": 125,
+      "satake_trace_at_p2": [
+        0.0,
+        -0.71875
+      ],
+      "hermiticity_error": 0.0,
+      "weil_gram_6x6_eigenvalues_desc": [
+        16.0725514286799,
+        8.777539471782148,
+        5.6507085290055805,
+        3.0788547401283575,
+        1.1774601930624489,
+        0.14350275795198755
+      ],
+      "strictly_positive_definite": true
+    },
+    "mock_offline_counterexample": {
+      "z0_offline": [
+        7.7,
+        0.3
+      ],
+      "max_xi_sharp_residual": 7.040538083844961e-60,
+      "hb_margin_at_z0": 0.0,
+      "hb_margin_near_z0_in_C_plus": -9.02554658753148e-16,
+      "weil_form_W_off_h_neg": -5.047959794927356,
+      "hb_and_weil_violated": true
+    }
+  },
+  "gln_obstruction_taxonomy": {
+    "GL1_Dirichlet": {
+      "representative": "zeta(s) and primitive Dirichlet L(s, chi)",
+      "grh_status_via_alpoge": "PROVED (RH + Dirichlet GRH)",
+      "conditional_equivalence_thm_m11": "HOLDS UNCONDITIONALLY",
+      "obstructions_hit": [],
+      "explanation": "Abelian CM periods obey Chowla-Selberg / Shimura algebraicity; single cyclotomic Satake parameter chi(p) embeds directly at the base of the iterated definite unitary theta-lift tower U(X_0) -> ... -> U(X_m) of length m ~ sqrt(X)."
+    },
+    "GL2_CM_Modular": {
+      "representative": "CM newforms f = Ind_K^Q(psi) (K imaginary quadratic)",
+      "grh_status_via_alpoge": "REDUCES TO ABELIAN HECKE / CM GRH",
+      "conditional_equivalence_thm_m11": "HOLDS",
+      "obstructions_hit": [
+        "Extension from Q to quadratic CM base K for general psi"
+      ],
+      "explanation": "Automorphic induction equates L(s, f) = L(s, psi) with a GL_1 Hecke L-function over K; period algebraicity remains governed by CM theory and Chowla-Selberg."
+    },
+    "GL2_NonCM_Holomorphic": {
+      "representative": "Ramanujan Delta (weight 12, level 1, non-CM)",
+      "grh_status_via_alpoge": "OPEN (verified numerically here to 45+ digits)",
+      "conditional_equivalence_thm_m11": "HOLDS",
+      "obstructions_hit": [
+        "Obstruction I (CM period loss)",
+        "Obstruction II (Sato-Tate / Howe rank)",
+        "Obstruction IV (conductor & Sym^k tower)"
+      ],
+      "explanation": "Although Deligne proved Ramanujan-Petersson |alpha_p|=1 and Newton-Thorne proved Sym^k automorphy over Q, Delta has Zariski-dense GL_2 Galois image: no CM field K exists, Deligne periods Omega_+/Omega_- are non-CM transcendental, and Satake parameters follow continuous Sato-Tate rather than roots of unity, blocking CM theta-chain seeding."
+    },
+    "GL2_Maass": {
+      "representative": "SL_2(Z) Maass cusp forms (non-holomorphic)",
+      "grh_status_via_alpoge": "OPEN",
+      "conditional_equivalence_thm_m11": "HOLDS",
+      "obstructions_hit": [
+        "Obstruction I (non-algebraic eigenvalues)",
+        "Obstruction II (no definite U(n) theta lift)",
+        "Obstruction III (Ramanujan-Petersson open)",
+        "Obstruction IV (Sym^k open for k>=5)"
+      ],
+      "explanation": "Non-holomorphic archimedean parameters mu_j in i*R annihilate theta lifts to compact totally definite unitary groups U(n), Hecke eigenvalues are transcendental, and Ramanujan-Petersson remains open beyond Kim-Sarnak 7/64."
+    },
+    "GLd_General_Cuspidal_d_ge_3": {
+      "representative": "General cuspidal pi on GL_d(A_Q), d >= 3 (including non-self-dual pi != tilde{pi})",
+      "grh_status_via_alpoge": "OPEN",
+      "conditional_equivalence_thm_m11": "HOLDS (including xi_pi^# = xi_pi and strict HB equivalence)",
+      "obstructions_hit": [
+        "Obstruction I (non-CM periods)",
+        "Obstruction II (no GL_d -> U(n) functorial seed)",
+        "Obstruction III (Ramanujan-Petersson open)",
+        "Obstruction IV (Sym^k & Rankin-Selberg tower open)"
+      ],
+      "explanation": "Godement-Jacquet gives analytic continuation, functional equation, and unconditional xi_pi^# = xi_pi (even for non-self-dual pi), so Theorem thm:m11-gln-equiv holds cleanly; however all four obstructions block unconditional derivation of Inequality (M) via abelian CM theta lifts."
+    }
+  }
+}

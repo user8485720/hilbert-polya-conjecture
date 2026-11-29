@@ -1,0 +1,168 @@
+{
+  "suite": "standalone_hilbert_polya_lean4_verification",
+  "timestamp_utc": "2026-11-28T03:00:51Z",
+  "elapsed_seconds": 12.669,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "all_passed": true,
+  "source_and_build_audit": {
+    "passed": true,
+    "total_src_files": 796,
+    "total_src_lines": 113245,
+    "total_src_nonblank_code_lines": 76522,
+    "breakdown": {
+      "hp_bridge": {
+        "files": 3,
+        "total_lines": 132,
+        "nonblank_code_lines": 109,
+        "per_file": {
+          "HilbertPolya.lean": {
+            "total_lines": 67,
+            "nonblank_code_lines": 60,
+            "olean_bytes": 960472
+          },
+          "Main.lean": {
+            "total_lines": 20,
+            "nonblank_code_lines": 12,
+            "olean_bytes": 10464
+          },
+          "Statements.lean": {
+            "total_lines": 45,
+            "nonblank_code_lines": 37,
+            "olean_bytes": 67400
+          }
+        }
+      },
+      "hp_satisfying": {
+        "files": 1,
+        "total_lines": 315,
+        "nonblank_code_lines": 283,
+        "per_file": {
+          "SatisfyingHilbertPolya.lean": {
+            "total_lines": 315,
+            "nonblank_code_lines": 283,
+            "olean_bytes": 2828376
+          }
+        }
+      },
+      "grh_lib": {
+        "files": 573,
+        "total_lines": 77850,
+        "nonblank_code_lines": 51280
+      },
+      "grh_new": {
+        "files": 219,
+        "total_lines": 34948,
+        "nonblank_code_lines": 24850
+      },
+      "scripts": {
+        "files": 1,
+        "total_lines": 13,
+        "nonblank_code_lines": 12
+      }
+    },
+    "forbidden_hits": [],
+    "stale_or_missing_oleans": []
+  },
+  "kernel_axiom_audit": {
+    "passed": true,
+    "exit_code": 0,
+    "expected_count": 10,
+    "audited_count": 10,
+    "missing_declarations": [],
+    "disallowed_axioms": [],
+    "contains_sorryAx": false,
+    "error_lines": [],
+    "audited_declarations": [
+      {
+        "declaration": "hilbertPolya",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "generalizedHilbertPolya",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "hilbertPolya_iff_riemannHypothesis",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "generalizedHilbertPolya_iff_dirichletGRH",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "riemannHypothesis",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "riemannZeta_eq_zero_re",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "LFunction_eq_zero_re",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      },
+      {
+        "declaration": "SatisfyingHP.satisfying_hilbert_polya_master",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed": []
+      }
+    ]
+  }
+}

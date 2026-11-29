@@ -1,0 +1,770 @@
+{
+  "suite": "hilbert_polya_alpoge_lean4_verification",
+  "timestamp_utc": "2026-11-29T00:31:27Z",
+  "elapsed_seconds": 6.503,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "all_passed": true,
+  "source_and_build_audit": {
+    "passed": true,
+    "totals": {
+      "files": 11,
+      "lines": 7084,
+      "theorems": 288,
+      "lemmas": 27,
+      "defs_abbrevs": 98,
+      "structures": 8,
+      "forbidden_hits": 0,
+      "stale_or_missing_oleans": 0
+    },
+    "per_file": [
+      {
+        "file": "HilbertPolyaAlpoge.lean",
+        "lines": 11,
+        "theorems": 0,
+        "lemmas": 0,
+        "theorems_and_lemmas": 0,
+        "defs_abbrevs": 0,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 2248
+      },
+      {
+        "file": "HilbertPolyaAlpoge/AdelicGLdAndNumerics.lean",
+        "lines": 1252,
+        "theorems": 32,
+        "lemmas": 12,
+        "theorems_and_lemmas": 44,
+        "defs_abbrevs": 17,
+        "structures": 2,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/AdelicGLdAndNumerics.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 424248
+      },
+      {
+        "file": "HilbertPolyaAlpoge/AlpogeThetaPositivity.lean",
+        "lines": 934,
+        "theorems": 48,
+        "lemmas": 0,
+        "theorems_and_lemmas": 48,
+        "defs_abbrevs": 14,
+        "structures": 5,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/AlpogeThetaPositivity.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 478608
+      },
+      {
+        "file": "HilbertPolyaAlpoge/AxiomAudit.lean",
+        "lines": 97,
+        "theorems": 0,
+        "lemmas": 0,
+        "theorems_and_lemmas": 0,
+        "defs_abbrevs": 0,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/AxiomAudit.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 1280
+      },
+      {
+        "file": "HilbertPolyaAlpoge/CompletedXiAndMathlibBridge.lean",
+        "lines": 361,
+        "theorems": 13,
+        "lemmas": 6,
+        "theorems_and_lemmas": 19,
+        "defs_abbrevs": 6,
+        "structures": 1,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/CompletedXiAndMathlibBridge.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 97560
+      },
+      {
+        "file": "HilbertPolyaAlpoge/ConcreteL2DiracSchrodinger.lean",
+        "lines": 884,
+        "theorems": 45,
+        "lemmas": 0,
+        "theorems_and_lemmas": 45,
+        "defs_abbrevs": 11,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/ConcreteL2DiracSchrodinger.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 129512
+      },
+      {
+        "file": "HilbertPolyaAlpoge/CoreDefs.lean",
+        "lines": 323,
+        "theorems": 39,
+        "lemmas": 0,
+        "theorems_and_lemmas": 39,
+        "defs_abbrevs": 9,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/CoreDefs.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 79168
+      },
+      {
+        "file": "HilbertPolyaAlpoge/HermiteBiehlerAndSuzuki.lean",
+        "lines": 965,
+        "theorems": 42,
+        "lemmas": 0,
+        "theorems_and_lemmas": 42,
+        "defs_abbrevs": 8,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/HermiteBiehlerAndSuzuki.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 134424
+      },
+      {
+        "file": "HilbertPolyaAlpoge/KreinGhostElimination.lean",
+        "lines": 1114,
+        "theorems": 35,
+        "lemmas": 9,
+        "theorems_and_lemmas": 44,
+        "defs_abbrevs": 11,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/KreinGhostElimination.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 110040
+      },
+      {
+        "file": "HilbertPolyaAlpoge/MainTheorems.lean",
+        "lines": 193,
+        "theorems": 3,
+        "lemmas": 0,
+        "theorems_and_lemmas": 3,
+        "defs_abbrevs": 1,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/MainTheorems.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 92960
+      },
+      {
+        "file": "HilbertPolyaAlpoge/WeilGNSAndMultiplicity.lean",
+        "lines": 950,
+        "theorems": 31,
+        "lemmas": 0,
+        "theorems_and_lemmas": 31,
+        "defs_abbrevs": 21,
+        "structures": 0,
+        "forbidden_hits": {},
+        "olean_path": ".lake/build/lib/lean/HilbertPolyaAlpoge/WeilGNSAndMultiplicity.olean",
+        "olean_exists": true,
+        "olean_fresh": true,
+        "olean_bytes": 431392
+      }
+    ]
+  },
+  "kernel_axiom_audit": {
+    "passed": true,
+    "exit_code": 0,
+    "expected_count": 64,
+    "audited_count": 64,
+    "missing_expected_declarations": [],
+    "disallowed_axiom_entries": [],
+    "contains_sorryAx": false,
+    "error_lines": [],
+    "warning_lines": [],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audited_declarations": [
+      {
+        "declaration": "HilbertPolyaAlpoge.causal_hilbert_polya_arrow_to_rh_and_dirichlet_grh",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.unconditional_hilbert_polya_structural_bundle",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.alpoge_grh_yields_four_tier_hilbert_polya_realizations",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.xi_schwarz_reflection_universal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.xi_neg_reflection_dual",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.even_xi_linear_constant_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.dirichletL_zerosOnLine_of_nonvanishing",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.riemannZeta_zerosOnLine_of_dirichletNonvanishing",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.riemannHypothesis_iff_spectral_zeros_real",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.dirichlet_critStrip_spectral_zeros_real_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.convStar_translate",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.convStar_dilationGen_symm",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.krein_eigenvalue_ghost_dichotomy",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.U_pair_u_plus_normSq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.I_ghost_exp_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.ibp_threefold_phi_deriv3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.causal_rallis_theta_ghost_elimination",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.causal_critical_line_of_rallis_theta_cap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.lpDefectMode_l2_normSq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.mellin_tail_eval",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.coprime_two_three_euler_factor_ne_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.rallisGram_strict_pos_iff_injective",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.bostChainSlope_le_uniform",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.bost_arakelov_inj_form",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.eisenstein_sha_asymptotically_negligible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.phi4Bell_integral_eq_one",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.phi4Bell_second_moment",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.positivityTransfer_weil_strict_pos",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.weilGNSQuotientMap_injective",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.multiplicity_drop_scalar_le_one",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.multiplicity_drop_witness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.fejerKernelHat_fourier_integral",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.fejer_weil_multiplicity_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.laplace_residue_non_cancellation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.H_fock_symmetric",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.H_fock_hilbert_schmidt_resolvent",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.H_fock_exact_multiplicity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.H_fock_exact_trace_formula",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.strict_hb_of_hadamard_real_zeros",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.real_zeros_of_strict_hb",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.deBrangesKernel_diag_pos",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.phase_deriv_at_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.symplectic_lagrange_deriv",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.symplectic_pairing_invariant",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.blaschkeFactor_norm_lt_one",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.blaschkeFactor_norm_eq_one_real",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.jensen_bessel_even_power_trace",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.suzuki_simplicity_window_certificate_of_defect",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.diracPotentialV_eq_gauge_conjugate",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.dirac_ode_iff_canonical_ode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.symplectic_wronskian_constant",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.witten_susy_square_factorization",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.kgl_causal_lightcone_agreement",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.soliton_susy_wall_blowup",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.global_kgl_coercivity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.confining_wkb_exact_action",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.bkMellinMap_isometry",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.bk_no_point_spectrum",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.krylov_bogoliubov_spectral_distance",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.finite_hermitian_rayleigh_ritz_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.character_orthogonality",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.artin_dedekind_direct_sum_multiplicity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.weyl_asymmetric_branch_cancellation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      },
+      {
+        "declaration": "HilbertPolyaAlpoge.AutomorphicSpectralPackage.gl_d_automorphic_hilbert_polya_tfae",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": []
+      }
+    ]
+  }
+}
