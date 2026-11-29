@@ -164,6 +164,8 @@ $$
 $$
 In particular a subpower upper bound for **one** sign along **any** sequence $X\to\infty$ would prove all the moment inequalities. For each $X$ this is a finite calculation. Between consecutive primes $\theta(x)$ is constant and the integrand has an elementary antiderivative on each side of $x=\theta(x)$. Büthe proved $x-\theta(x)>0.05\sqrt x$ for $1\le x\le10^{19}$, so the positive integral is exactly zero on every window contained in that range. Proving a subpower bound along an unbounded sequence remains open here. [Büthe, Theorem 2](https://arxiv.org/abs/1511.02032)
 
+Möbius inversion separates a part of this integral that can be estimated at square-root accuracy. On each dyadic block $[Y,2Y]$, a weighted average of at most four cutoffs near $Y^{2/3}$ accounts for the main term with root-mean-square error $O(\sqrt Y/\log^2 Y)$. For a smooth prime test, the remaining arithmetic can also be expressed as products of Möbius values at arguments at most $\exp(O(\sqrt{\log X\log\log X}))$. [Divisor bounds and the remaining sums](mobius_prime_bounds.md)
+
 **A positive kernel that separates individual zeros.** Use the [Gaussian theta kernel](liouville_correlations.md#where-the-ordinary-summatory-function-reaches-its-square-root-bias) $K$ and put $k(v)=e^{-v/2}K(v)$. It is positive and even, with bilateral Laplace transform $\widehat k(s)=\xi(1/2+s)$. The first Gaussian term and the theta reflection give $k(v)\sim4\pi^2\exp(9|v|/2-\pi e^{2|v|})$ as $|v|\to\infty$.
 
 Fix a zero $\rho$ of multiplicity $m$, write $\tau=\rho-1/2$ and take $\delta=\Re\tau\ge0$. Set $k_0=k$ and, for $1\le j\le m$, put
