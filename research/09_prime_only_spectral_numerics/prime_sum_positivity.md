@@ -154,6 +154,45 @@ $$
 $$
 This integral is the continuous contribution to the total-variation estimate, since $d\psi$ is atomic and $dx$ is continuous. The signed remainder in (4) is what allows the proof to retain cancellation.
 
+## A one-sided integral over a finite interval of ordinary primes
+
+Let $\theta(x)=\sum_{p\le x}\log p$ over primes, $I_X=[X,2X\log X]$, and $[a]_\pm=\max(\pm a,0)$. Either choice of sign gives the same ordinary limit:
+$$
+ \lim_{X\to\infty}\frac{\log\!\left(1+
+ \displaystyle\int_{I_X}\left[\frac{\theta(x)-x}{\sqrt x}\right]_\pm\frac{dx}{x}\right)}{\log X}
+ =\Delta,\qquad \Delta=\sup_{\rho}|\Re\rho-1/2|. \tag{*}
+$$
+In particular a subpower upper bound for **one** sign along **any** sequence $X\to\infty$ would prove all the moment inequalities. For each $X$ this is a finite calculation. Between consecutive primes $\theta(x)$ is constant and the integrand has an elementary antiderivative on each side of $x=\theta(x)$. Büthe proved $x-\theta(x)>0.05\sqrt x$ for $1\le x\le10^{19}$, so the positive integral is exactly zero on every window contained in that range. Proving a subpower bound along an unbounded sequence remains open here. [Büthe, Theorem 2](https://arxiv.org/abs/1511.02032)
+
+**A positive kernel that separates individual zeros.** Use the [Gaussian theta kernel](liouville_correlations.md#where-the-ordinary-summatory-function-reaches-its-square-root-bias) $K$ and put $k(v)=e^{-v/2}K(v)$. It is positive and even, with bilateral Laplace transform $\widehat k(s)=\xi(1/2+s)$. The first Gaussian term and the theta reflection give $k(v)\sim4\pi^2\exp(9|v|/2-\pi e^{2|v|})$ as $|v|\to\infty$.
+
+Fix a zero $\rho$ of multiplicity $m$, write $\tau=\rho-1/2$ and take $\delta=\Re\tau\ge0$. Set $k_0=k$ and, for $1\le j\le m$, put
+$$
+ k_j(v)=e^{\tau v}\int_{-\infty}^v e^{-\tau y}k_{j-1}(y)\,dy .
+$$
+Inductively $\widehat k_j(s)=\widehat k(s)/(s-\tau)^j$ and $|k_j(v)|\le C_\rho k(v)$. Indeed $\widehat k_{j-1}(\tau)=0$, so at the right endpoint one can integrate from $v$ to $+\infty$ with a minus sign. At the left endpoint use the displayed formula. The stated tails of $k$ bound either tail integral, after the exponential prefactor, by $O_\rho(k(v)e^{-2|v|})$. This follows also by substituting $r=e^{2|y|}$. Positivity handles the compact part. Transforming $k_j'-\tau k_j=k_{j-1}$ verifies the induction including the removable value at $s=\tau$.
+
+Write $V(u)=\sum_{\rho'}e^{(\rho'-1/2)u}/[\rho'(1-\rho')]$ on the whole real line. Reflection makes $V$ even, and the integrated explicit formula above gives $V(u)=E(e^u)$ for $u\ge0$. Convolution is termwise since $\sum_{\rho'}|\rho'(1-\rho')|^{-1}<\infty$ and the kernels have double-exponential tails. Consequently
+$$
+ k*V=0,\qquad (k_m*V)(u)=a_\rho e^{\tau u},\qquad
+ a_\rho=\frac{m\,\xi^{(m)}(\rho)}{m!\,\rho(1-\rho)}\ne0 .
+$$
+The first identity removes every zero. The second retains exactly the chosen zero with its full multiplicity.
+
+**Passage to the ordinary prime error.** Put $P=V'-V/2$, initially as a distribution on the log scale. It is represented by a locally integrable function. Indeed $x^2 R_0'(x)=\psi(x)-x$ almost everywhere for $x>1$, where $\psi(x)=\sum_{n\le x}\Lambda(n)$. The elementary correction in $E$ then gives
+$$
+ P(u)=\frac{\psi(e^u)-e^u}{e^{u/2}}+O(e^{-u/2})\qquad(u\ge1).
+$$
+The series for the correction in $E$ is continuous at $x=1$, and its derivative has at worst an integrable logarithmic singularity there. Even reflection preserves local absolute continuity. Chebyshev's bound and reflection give $P(u)=O(e^{|u|/2})$ for $|u|\ge1$. Differentiating the two convolution identities gives $k*P=0$ and $k_m*P=(\tau-1/2)a_\rho e^{\tau u}$. Since $|k_m|\le C_\rho k$ and $\tau\ne1/2$, it follows that
+$$
+ (k*[P]_+)(u)=(k*[P]_-)(u)=\tfrac12(k*|P|)(u)\gg_\rho e^{\delta u}.
+$$
+The same argument with $V$ itself proves this lower bound for the two signs of the integrated error $E$.
+
+Take $B=\tfrac12\log u$. In the convolution at $u$, the part with $|v|>B$ and $|u-v|\ge1$ costs $O(\exp[(1/2-\pi/2)u])$ by the kernel tail. On $|u-v|<1$ the local $L^1$ norm of $P$ is finite and $k(v)$ is double-exponentially small. As $k$ is bounded, the unweighted integrals of both signs of $P$ over $[u-B,u+B]$ are therefore $\gg_\rho e^{\delta u}$. Choose $u-B=\log X$. The upper endpoint after exponentiation is $Xu<2X\log X$ for large $X$. The $O(e^{-u/2})$ correction contributes $o(1)$ to either sign on $I_X$. This proves the lower bound for $\psi$ separately for each zero.
+
+For the matching upper bound take $T=\sqrt x/4$ in the truncated Riemann–von Mangoldt formula. The error is $O(\sqrt x\log x)$ and the zero count gives $\sum_{|\Im\rho|\le T}1/|\rho|\ll\log^2 T$. Thus $|\psi(x)-x|/\sqrt x\ll x^\Delta\log^2 x$. This gives upper exponent $\Delta$ on $I_X$. For the lower exponent take the supremum over fixed zeros after taking the lower limit in $X$. Finally $0\le\psi(x)-\theta(x)\ll\sqrt x$ by Chebyshev's bound applied to powers of primes. Dividing by $\sqrt x$ and integrating changes either one-sided integral by $O(\log(2\log X))$. This preserves each positive exponent. When $\Delta=0$, the upper bound and the $1$ inside the logarithm already give (*). [Truncated explicit formula, Theorem 1.1](https://arxiv.org/html/2402.04272v2) · [Pintz on oscillations in the prime number formula](https://personal.math.ubc.ca/~gerg/teaching/592-Fall2018/papers/1983.Pintz_r.pdf)
+
 ## A balanced bilinear sum for every slope
 
 There is a fixed smooth real window $W$, supported in $[1/2,2]$, for which one centered bilinear sum suffices. Write $\psi(v)=\sum_{n\le v}\Lambda(n)$, let $\mu$ denote the Möbius function, and take $U=\sqrt{x}/(\log x)^2$ for large real $x$. Define
@@ -214,6 +253,12 @@ $$
 For the proof, extend $d$ to all positive integers. Möbius inversion makes the integral exactly $x^z\widehat W(z)$. To subtract $d\le U$, put $S(y)=\sum_{\ell\ge1}W(\ell/y)$. For each such $d$ the integral over $0<v<\infty$ of $v^{z-1}S(x/(dv))$ equals $(x/d)^z\zeta(z)\widehat W(z)$, first for $\Re z>1$ by summation and then by analytic continuation. The integral is entire by (7) as $v\downarrow0$ and vanishing for $v>2x/d$. For $v\le U$, $x/(dv)\ge(\log x)^4$, so the sum of all lower-end errors is $O_{A,z,W}(x^{-A})$.
 
 At any zero $\rho$ in the strip the multiplier in (9) is exactly 1. This holds at the certified critical-line zeros as well. Consequently, iterating the balanced identity on a hypothetical off-line oscillation would preserve its leading coefficient. A proof by this route still needs cancellation specific to the signed Möbius and prime factors in (6).
+
+### Both signs of the balanced sum on each interval
+
+The limit (*) also holds with $B_W(x)/\sqrt x$ as the integrand inside the sign brackets. In this case even a single critical-line zero forces the logarithmic integral of **each** sign to exceed a fixed positive constant on every sufficiently large $I_X$.
+
+Indeed the explicit formula below represents $B_W(e^u)e^{-u/2}$, up to $O_W(e^{-3u/2})$ at large $u$, by $V_W(u)=-\sum_\rho\widehat W(\rho)e^{(\rho-1/2)u}$. This series converges absolutely on the whole real axis and has modulus $O_W(e^{\Delta|u|})$. Apply $k$ and $k_m$ from the proof of (*) to $V_W$. The first convolution vanishes. For a zero $\rho$ of order $m$, the second equals $-\widehat W(\rho)\xi^{(m)}(\rho)e^{(\rho-1/2)u}/(m-1)!$. Its coefficient is nonzero by the choice of $W$. The positivity and localization estimates in (*) apply without differentiation. The arithmetic remainder has integral $o(1)$ on $I_X$, which proves both conclusions.
 
 ### Square-root normalization on separated frequency intervals
 

@@ -107,7 +107,7 @@ Indeed, all nontrivial zero heights satisfy $|\Im\rho|>1$, already implied by th
 $$
 M\sum_{r<\eta N}\binom Nr\le M\exp\{N[-\eta\log\eta-(1-\eta)\log(1-\eta)]\}.
 $$
-The binomial bound follows by summing the binomial probabilities with success probability $\eta$. Sending $\eta$ to zero gives the subexponential bound and hence RH. Conversely RH gives positivity on every cone by §2. The [finite-height argument](prime_positivity_region.md#what-a-verified-finite-height-gives-at-all-degrees) proves this condition for all $C\le (3\cdot10^{12})^2/(16w_0)$. The [weighted prime-sum argument](prime_sum_positivity.md) covers arbitrary fixed slopes. The finite-height bound quantifies what follows from the published verification alone.
+The binomial bound follows by summing the binomial probabilities with success probability $\eta$. Sending $\eta$ to zero gives the subexponential bound and hence RH. Conversely RH gives positivity on every cone by §2. The [finite-height argument](prime_positivity_region.md#what-a-verified-finite-height-gives-at-all-degrees) proves this condition for all $C\le (3\cdot10^{12}-8)^2/w_0$. The [weighted prime-sum argument](prime_sum_positivity.md) covers arbitrary fixed slopes. The finite-height bound quantifies what follows from the published verification alone.
 
 ## 3. Cyclic Jacobi matrices and recovery of multiplicities
 

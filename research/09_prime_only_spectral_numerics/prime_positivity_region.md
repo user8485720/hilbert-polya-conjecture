@@ -245,25 +245,74 @@ Map the interiors of the retained intervals by $S\mapsto S^2/w$ and take their u
 
 ## What a verified finite height gives at all degrees
 
-At $w=961/4$, set $U=3\cdot10^{12}$ and $B=U^2/w$. The following two regions also have $d_{p-1,j}>0$:
-
+**Theorem.** Fix $w=961/4$. Suppose every nontrivial zeta zero with $0<\Im\rho\le U$ lies on the critical line, where $U\ge3\cdot10^{12}$. Then $d_{p-1,j}>0$ throughout both regions
 $$
-1\le p\le U,\quad 0\le j\le BU,
-\qquad\text{or}\qquad
-p\ge1,\quad 0\le j\le Bp/16.
+1\le p\le U,\qquad 0\le j\le U^3/w,
+\qquad\qquad
+p\ge1,\qquad 0\le j\le p(U-8)^2/w.
 $$
+In particular the published verification at $U=3\cdot10^{12}$ gives an unconditional all-degree slope $(U-8)^2/w>3.74\cdot10^{22}$. The loss of eight is measured in zero ordinate. [Platt and Trudgian, *The Riemann hypothesis is true up to* $3\cdot10^{12}$](https://arxiv.org/abs/2004.09765)
 
-The second region extends to arbitrarily high degree with an explicit slope $B/16>2.3\cdot10^{21}$. Both use the published verification that every zeta zero up to height $U$ lies on the line. The large-$j$ theorem above uses the explicit formula directly. [Platt and Trudgian, *The Riemann hypothesis is true up to* $3\cdot10^{12}$](https://arxiv.org/abs/2004.09765)
-
-**Proof.** Write $z=t-i\delta$, where $t=\Im\rho>0$ and $\delta=\Re\rho-1/2$. In the zero sum for $w d_{p-1,j}$ each term is $y^p(1-y)^j$, with $y=w/(w+z^2)$. Below the verified height these terms are positive. Above it, the arguments of $y$ and $1-y$ have opposite signs and
+**The rectangle and the lower slopes.** Write $z=t-i\delta$, where $t=\Im\rho>0$ and $\delta=\Re\rho-1/2$. Each summand in $w d_{p-1,j}$ is $h(z)=y^p(1-y)^j$, with $y=w/(w+z^2)$. The verified zeros contribute positive real numbers. For $t>U$, the arguments of $y$ and $1-y$ have opposite signs when $\delta\ne0$, and their absolute tangents give
 $$
 |\arg y|\le\frac{2t|\delta|}{w+t^2-\delta^2}\le\frac1t,\qquad
 |\arg(1-y)|\le\frac{2wt|\delta|}{(t^2+\delta^2)^2+w(t^2-\delta^2)}\le\frac{w}{t^3}.
 $$
-These bounds follow by taking the absolute tangents, with positive real parts. Thus $|p\arg y+j\arg(1-y)|\le\max(p/t,jw/t^3)<1$ throughout the first region for $t>U$. The sum is real by reflection across the critical line, and each summand has positive real part.
+Throughout the rectangle, $|p\arg y+j\arg(1-y)|\le\max(p/t,jw/t^3)<1$. Every summand therefore has positive real part. Reflection across the critical line makes the full sum real.
 
-For the second region, take one verified zero with $U/2<t\le3U/5$. Such a zero exists by the explicit zero count. At both endpoints the difference between $N(t)$ and $(t/(2\pi))\log(t/(2\pi e))$ has modulus less than $13$, whereas the main term increases by more than $10^{12}$ between them. The atom $y_*$ from this zero satisfies $2.7/B<y_*<4/B$. For $j\le Bp/16$, Bernoulli's inequality gives $(1-y_*)^{B/16}\ge1-(B/16)y_*>3/4$. The contribution from this single zero therefore exceeds $(2/B)^p$. [Bellotti and Wong, explicit bound for the zero-counting function](https://arxiv.org/abs/2412.15470)
+For the cone put $B=U^2/w$ and $S=\sqrt{wj/p}$. The rectangle covers $p\le U$ whenever $S\le U$. Suppose henceforth that $p>U$. We use the explicit bound
+$$
+\left|N(v)-\frac{v}{2\pi}\log\frac{v}{2\pi e}\right|
+\le E(v)=0.10076\log v+0.24460\log\log v+8.08344\qquad(v\ge e).
+$$
+In particular $(U/2,3U/5]$ contains a verified zero. The main term increases there by at least $(U/(20\pi))\log(U/(4\pi))>2E(U)$ for every $U\ge3\cdot10^{12}$. Its atom $y_*$ lies strictly between $2.7/B$ and $4/B$. If $S\le U/4$, then $j/p\le B/16$, so Bernoulli's inequality gives $(1-y_*)^{j/p}\ge 1-(B/16)y_*>3/4$. The contribution of that zero exceeds $(2/B)^p$. [Bellotti and Wong, explicit bound for the zero-counting function](https://doi.org/10.1090/mcom/4133)
 
-For $t>U$ we have $|y|<1/B$, $|1-y|<1$ and $|y|\le2\Re y$. The last inequality follows from the argument bound, and it holds for the verified atoms as well. With all sums taken over positive ordinates and counted with multiplicity, $\sum |y|\le 2\sum\Re y=2wb_0<9$ by the first enclosed Euler moment. Thus the total modulus of the unverified contribution is at most $9/B^{p-1}$. For $p\ge80$, $2^p>9B$, so the chosen verified zero alone exceeds this bound. For $1\le p<80$ the first region applies. [Euler moment enclosures](euler_moment_certificate.json)
+Above $U$, $|y|<1/B$ and $|1-y|<1$. Also $|y|\le2\Re y$ by the argument bound, and this holds for the verified atoms too. Summing over positive ordinates with multiplicity gives $\sum |y|\le 2wb_0<9$ by the first Euler moment enclosure. Consequently the entire unverified contribution has modulus at most $9/B^{p-1}$. Since $2^p>2^U>9B$ for $p>U\ge3\cdot10^{12}$, the one verified zero proves strict positivity for $S\le U/4$. [Euler moment enclosures](euler_moment_certificate.json)
 
-For growing $p$, the large-$j$ estimate starts at order $p^2/\log\log p$, and the finite-height estimate reaches a fixed multiple of $p$. The companion argument proves the signs at all intervening indices using weighted prime sums and auxiliary quadratic characters. The proof using only the untwisted sum would need cancellation beyond the bounds above. [All-degree positivity](prime_sum_positivity.md) · [Fixed-slope criterion](prime_moment_operator.md#positivity-on-cones-suffices)
+**Zeros near the maximum.** It remains to treat $U/4<S\le U-8$ and $p>U$. Set
+$$
+H=S/\sqrt p,\qquad R=\max(4,H),\qquad q=R^2/H^2\ge1,\qquad M=h(S).
+$$
+Here $H$ is the width scale of the real kernel about its maximum, and $R/S<0.001$. If $H\le8$, count the zeros in $(S-R,S+R]$. If $H>8$, use $(S-R,S]$. Each interval lies below or at $U$ and contains at least $0.03 R\log S$ zeros. Indeed on $[0.999S,1.02S]$ the explicit bound above gives $E(v)<0.44\log S$, and the derivative of the counting main term lies between $0.147\log S$ and $0.17\log S$ since $S>7.5\cdot10^{11}$. The lower counts follow by using interval length $2R$ for $R\ge4$ or length $R$ for $R>8$, respectively. The same estimates give at most $R\log S$ zeros in any interval of length $R$ in this range.
+
+Write $G(z)=\log y(z)+(S^2/w)\log(1-y(z))$, choosing the logarithms real on the positive real axis and continuing them locally. Then
+$$
+G'(z)=\frac{2(S^2-z^2)}{z(w+z^2)},\qquad G'(S)=0.
+$$
+For $|t-S|\le R$ on the real axis this gives $|G'(t)|\le4.2|t-S|/S^2$. Hence the verified zeros just counted contribute at least
+$$
+0.03 M R\log S\,e^{-2.1q}. \tag{7}
+$$
+
+**Sign and size of the upper tail.** Any unverified ordinate satisfies $t>U\ge S+8$. If $H\le4$, all ordinates through $S+2R$ are therefore verified. For $H>4$, $R=H$ and the terms with $S\le t\le S+2R$ still have positive real part. To see this, integrate $G'$ vertically from $t$ to $z$. On this segment, $|z|\ge t$, $|w+z^2|\ge t^2$, $|z+S|\le2.1t$ and $|z-S|\le t-S+1/2$. Thus
+$$
+|p\Im G(z)|\le\frac{2.1(t-S+1/2)}{H^2}
+\le 2.1\left(\frac24+\frac{1}{32}\right)<\frac{\pi}{2}.
+$$
+
+For all $t\ge S$ put $u=\sqrt{t^2+\delta^2}$. The modulus identity (5) gives
+$$
+\log\frac{|h(z)|}{M}
+=p[G(u)-G(S)]-\frac{p+j}{2}
+  \log\left(1-\frac{4w\delta^2}{(w+u^2)^2}\right).
+$$
+The logarithmic correction is at most $2/H^2$. Indeed $0\le a=4w\delta^2/(w+u^2)^2\le w/(w+S^2)^2<1/2$, so $-\log(1-a)\le2a$ and $(p+j)a\le p/(w+S^2)$. Also $G(u)\le G(t)$ by monotonicity. On $[S,1.01S]$ the formula for $G'$ gives $-G'(t)\ge3.6(t-S)/S^2$. Therefore
+$$
+\frac{|h(z)|}{M}\le
+\exp\!\left(\frac{2-1.8(t-S)^2}{H^2}\right)\qquad(S\le t\le1.01S).
+$$
+Partition $(S+2R,1.01S]$ into intervals $(S+kR,S+(k+1)R]$, truncating the last interval. Each contains at most $R\log S$ zeros by the count above. Since $2/H^2\le q/8$, their total modulus divided by $MR\log S$ is at most
+$$
+e^{q/8}\sum_{k\ge2}e^{-1.8k^2q}
+\le \frac{e^{-(7.2-1/8)q}}{1-e^{-9q}}<0.01e^{-2.1q}
+\qquad(q\ge1). \tag{8}
+$$
+
+Finally, for $t\ge1.01S$ use $G(u)\le G(1.01S)$ and the same correction to obtain $(|h(z)|/M)^{1/p}\le e^{-0.00017}$. Retain one factor for summation. Since $|1-y|<1$, $\sum |y|<9$ and $M^{1/p}\ge w/[e(w+S^2)]$, the total modulus in this range divided by $M$ is at most
+$$
+\frac{9e(w+S^2)}{w}\, e^{-0.00017(p-1)}
+<0.01 R\log S\,e^{-2.1q}. \tag{9}
+$$
+For the last inequality, $p>U\ge S>7.5\cdot10^{11}$ gives $2\log S+5<0.0001p$ and $2.1q+5<0.00001p$ using $q=\max(1,16p/S^2)$. The bound on $M^{1/p}$ follows from $(1+w/S^2)^{S^2/w}\le e$. Equations (8) and (9) cost less than the verified contribution (7). All remaining summands have nonnegative real part, proving the all-degree cone.
+
+For a fixed verified height the cone reaches a fixed slope, whereas the unconditional large-$j$ estimate above starts at order $p^2/\log\log p$. The companion argument treats the intervening indices using weighted prime sums and auxiliary quadratic characters. [All-degree positivity](prime_sum_positivity.md) · [Fixed-slope criterion](prime_moment_operator.md#positivity-on-cones-suffices)

@@ -32,7 +32,7 @@ $$
  \text{For each }t=1,\tfrac32,2,\ldots,\quad
  J_n(t)\succeq-e^{-n/8}I_m\quad\text{for infinitely many integers }n . \tag{2}
 $$
-The successful scales may depend on $t$. Each off-line zero at positive height has a grid point within $1/4$, since the first zeros lie above height one. There the rate in (1) is at least $\delta^2-1/16>-1/8$, and (2) fails at every sufficiently large scale. Conversely, if all zeros are on the line, the left side of (1) is $-1/4$. For one given cone, the finite set of grid points through $T_*+1$ suffices by the [finite height needed for that cone](gaussian_prime_pairs.md#proof-of-the-growth-formula). The existing Euler certificate gives the matrix bound in (2) throughout $1\le t\le116$ because every possible off-line ordinate is above $117.5$ in absolute value. At general grid points the required lower bound remains unproved. [Finite Euler certificate](untwisted_cone.md#bounding-all-the-unobserved-off-line-contributions) · [Moment positivity and the operator](prime_moment_operator.md#2-the-exact-positivity-condition)
+The successful scales may depend on $t$. Each off-line zero at positive height has a grid point within $1/4$, since the first zeros lie above height one. There the rate in (1) is at least $\delta^2-1/16>-1/8$, and (2) fails at every sufficiently large scale. Conversely, if all zeros are on the line, the left side of (1) is $-1/4$. For a cone of slope $C$, put $U=\max(3\cdot10^{12},\sqrt{wC}+8)$ with $w=961/4$. Condition (2) through grid height $U+1$ excludes every off-line zero through $U$ by the nearest-grid-point argument, so the [finite-height theorem](prime_positivity_region.md#what-a-verified-finite-height-gives-at-all-degrees) proves strict positivity at every degree of that cone. The existing Euler certificate gives the matrix bound in (2) throughout $1\le t\le116$ because every possible off-line ordinate is above $117.5$ in absolute value. At general grid points the required lower bound remains unproved. [Finite Euler certificate](untwisted_cone.md#bounding-all-the-unobserved-off-line-contributions) · [Moment positivity and the operator](prime_moment_operator.md#2-the-exact-positivity-condition)
 
 ## Proof of the eigenvalue formula
 
@@ -78,7 +78,7 @@ For a proof, translate $u=\log d$ by $v$. By the prime number theorem the measur
 
 ## Cancellation in each quadratic form
 
-For every fixed grid height $t$ and every real unit vector $v$ of the stated dimension, the positive and negative parts of its prime sum **each have exponential rate $1/4$**, uniformly even if $v$ is chosen anew at each $n$. In fact their ratio tends to one with error $O_t(e^{-c_t\sqrt n})$. Thus ordinary primes already cancel in every direction of the matrix. The error left by this argument still has exponential rate up to $1/4$, whereas (2) tests the least eigenvalue at rate $-1/8$.
+Fix a grid height $t\ge1$. For a real unit vector $v$, let $S_+$ and $S_-$ be the sums of the positive and negative parts of its prime-power summands, both taken as nonnegative magnitudes. **Each has exponential rate $1/4$, and $S_+/S_-=1+O_t(e^{-\kappa_t n})$ for some $\kappa_t>0$.** These bounds are uniform even when $v$ is chosen anew at each $n$.
 
 To prove this, write $W_s(u)=e^{-u^2/(4s)}/\sqrt{\pi s}$ and let $g(u)$ be the linear combination of the differences $W_{n+(i+j)h}(u)-W_{n+(i+j+1)h}(u)$ with coefficients $v_i v_j$. The prime sum in question has summands $\Lambda(d)d^{-1/2}g(\log d)\cos(t\log d)$ for $d\le R_n$. Its continuous counterpart uses $e^{u/2}du$ for $u>0$. The bilateral transform is exactly
 $$
@@ -87,4 +87,23 @@ $$
 $$
 At $z=1/2+it$ this bounds the signed continuous sum by $O_t(1)$, since the integral over $u<0$ is bounded. Its absolute integral on $u>0$ is at least $c_t n^{1-m}e^{n/4}$. For this lower bound multiply $g(u)\cos(tu)$ by $e^{u/2+i(t+b)u}$ and choose $b$ in $[0,n^{-1/2}]$. The transform at frequency $2t+b$ is exponentially smaller than $e^{n/4}$. At frequency $b$, the factor $1-e^{h(1/2+ib)^2}$ is bounded away from zero. At $m$ equally spaced $b$ in this interval the nodes $e^{h(1/2+ib)^2}$ are separated by $\gg_t n^{-1/2}$. Lagrange interpolation and $\|v\|_2=1$ imply that at least one node has $|P|\gg_t n^{-(m-1)/2}$. This gives the lower bound, again deducting the bounded contribution from $u<0$. The triangle inequality bounds the absolute integral above by $O_t(e^{n/4})$.
 
-For both the signed and absolute sums, partial summation replaces the prime-power measure by its continuous counterpart at cost $O_t(e^{n/4-c_t\sqrt n})$. Indeed the classical prime number theorem saves $e^{-c\sqrt n}$ on $n/2\le u\le3n/2$. The kernel and its first derivative are bounded there by a fixed sum of Gaussians times a polynomial in $n$. Off this interval the identity $u/2-u^2/(4s)=s/4-(u-s)^2/(4s)$ saves $e^{-c'n}$ relative to $e^{n/4}$, uniformly for $n\le s\le n+1$. The absolute value is locally Lipschitz and obeys the same derivative bound almost everywhere. The cutoff at $R_n$ costs less by the preceding tail estimate. Taking half the sum and half the difference of the absolute and signed totals gives the asserted rates and ratio. This comparison retains cancellation to subexponential relative error. A sign or an exponentially accurate lower bound for the remaining signed difference would require a further arithmetic estimate. [Johnston and Yang, prime number theorem with error term](https://arxiv.org/abs/2204.01980)
+For the absolute sum, partial summation replaces the prime-power measure by its continuous counterpart at cost $O_t(e^{n/4-c_t\sqrt n})$. Indeed the classical prime number theorem saves $e^{-c\sqrt n}$ on $n/2\le u\le3n/2$. The kernel and its first derivative are bounded there by a fixed sum of Gaussians times a polynomial in $n$. Off this interval the identity $u/2-u^2/(4s)=s/4-(u-s)^2/(4s)$ saves $e^{-c'n}$ relative to $e^{n/4}$, uniformly for $n\le s\le n+1$. The absolute value is locally Lipschitz and obeys the same derivative bound almost everywhere. The cutoff at $R_n$ costs less by the preceding tail estimate. Thus $n^{1-m}e^{n/4}\ll_t S_++S_-\ll_t e^{n/4}$ for large $n$. [Johnston and Yang, prime number theorem with error term](https://arxiv.org/abs/2204.01980)
+
+For the signed sum, a local contour shift saves an exponential factor at each fixed $t$. The needed zero-free neighborhood follows from the Euler product itself. For $\sigma>1$ and real $u\ne0$, taking real logarithms in the Euler product and using $3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2\ge0$ yields
+$$
+ \zeta(\sigma)^3|\zeta(\sigma+iu)|^4|\zeta(\sigma+2iu)|\ge1.
+$$
+If $\zeta(1+iu)=0$, the left side tends to zero as $\sigma\downarrow1$. The pole at $1$ has order one, and $\zeta$ is holomorphic at $1+2iu$. This proves nonvanishing on $\Re z=1$ away from the pole. The segment with imaginary part in $[t-3/4,t+3/4]$ avoids zero height. Compactness, together with absolute Euler convergence to the right, gives $0<\eta_t<1/4$ such that $-\zeta'/\zeta$ is holomorphic on a neighborhood of the closed rectangle
+$$
+ 1-\eta_t\le\Re z\le 1/2+5/8,\qquad |\Im z-t|\le3/4 .
+$$
+
+Put $a_t=1/2-\eta_t$ and $b=5/8$. Gaussian inversion and absolute convergence on the starting line give
+$$
+ D_s(t)=\sum_{d\ge2}\Lambda(d)d^{-1/2-it}W_s(\log d)
+     =\frac{1}{\pi i}\int_{b-i\infty}^{b+i\infty}
+       -\frac{\zeta'}{\zeta}(1/2+it+z)e^{s z^2}\,dz .
+$$
+Move the segment $|\Im z|\le3/4$ to $\Re z=a_t$. On the shifted segment the logarithmic derivative is bounded in terms of $t$, and integration of $e^{-s(\Im z)^2}$ gives $O_t(s^{-1/2}e^{s a_t^2})$. Each horizontal connector costs $O_t(e^{-11s/64})$ since $b^2-(3/4)^2=-11/64$. On the two unshifted rays the absolutely convergent Euler series bounds the logarithmic derivative uniformly, and the Gaussian tails also cost $O(e^{-11s/64})$ for $s\ge1$.
+
+Taking real parts and forming the differences defining $g$ gives $|S_+-S_-|\ll_t n^{-1/2}e^{n a_t^2}$. Here $\sum_{i,j}|v_iv_j|\le m$, all the scales lie in $[n,n+1]$, and the common cutoff error is $O_t(\sqrt n\,e^{-3n/4})$. Dividing by the absolute sum bounds the relative imbalance by $O_t(n^{m-3/2}e^{-(1/4-a_t^2)n})$. In particular one can take $\kappa_t=(1/4-a_t^2)/2$ in the stated ratio. At fixed $t$, the pole and archimedean terms in each evaluation are $O_t(n^{-1/2})$ by their defining formulas. This yields $\lambda_{\min}J_n(t)\ge -C_t n^{-1/2}e^{a_t^2n}$. The absolute error bound still grows with exponent $a_t^2>0$, while (2) requires a lower bound of $-e^{-n/8}$ along an unbounded sequence.
