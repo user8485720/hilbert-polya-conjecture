@@ -18,4 +18,4 @@ The [shared conventions](00_shared_spec/CONVENTIONS.md) fix the Fourier sign and
 
 For reproducibility, the [figure guide](13_figures/README.md) traces each plot to its data. The [numerical checks](12_computer_certificates/README.md) describe the finite predicates, error bounds and run records. The [referee report](14_referee_audit/referee_audit_report.md) explains which claims those checks support. The [structural Lean library](17_lean4_formalization/HilbertPolyaAlpoge/MainTheorems.lean) gives the exact hypotheses of the conditional operator theorems.
 
-The numbered study directories retain the section numbers used in the manuscript. The [compiled paper](../paper/main.pdf) presents them in reading order.
+The numeric prefixes are stable study identifiers. The [compiled paper](../paper/main.pdf) orders the material by argument. In the original release these same directories were located at the repository root.
