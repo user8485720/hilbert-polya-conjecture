@@ -2,6 +2,8 @@
 
 A single integer-counting function produces two spectral constructions. On a quotient of $L^2(0,\infty)$ a compact operator has a regularized determinant equal, up to explicit normalization, to the **full** completed zeta function. On the finite-dimensional orbits of the same translations, a positive time average produces a self-adjoint generator for the **critical-line** divisor. The normalized translations grow exponentially on a finite orbit precisely when it contains a mode to the left of the line. Excluding this growth is the unresolved step between the two constructions.
 
+Using all exponential rates in the time average gives a pair of commuting self-adjoint generators for the full divisor. The second generator measures exactly the displacement that must vanish. [The full dilation spectrum](full_dilation_spectrum.md)
+
 ## The arithmetic space
 
 Let $S_t$ be right translation by $t\ge0$ on $L^2(0,\infty)$, with zero extension on the left. Start with the causal function

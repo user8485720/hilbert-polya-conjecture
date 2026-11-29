@@ -59,6 +59,32 @@ def solve_gram(gram, entries):
     return [row[size:] for row in rows]
 
 
+def rank_one_similarity(x, scale, kernel, values, total_trace, total_hs2):
+    """Scale the unit kernel at x by u and act as the identity on its complement."""
+    norm2 = kernel(x, x)
+    kb = kernel(B, x)
+    divided_difference = (values[x] - values[B]) / (x-B)
+    diagonal = (kb - norm2) / ((x-B) * norm2)
+    # For A=R_b^*, its two rank-one defects give the off-diagonal block norms.
+    row2 = (2*diagonal - divided_difference*divided_difference/norm2) / (2*B) - diagonal*diagonal
+    col2 = (2*diagonal - kb*kb/norm2) / (2*B) - diagonal*diagonal
+    change = (scale**2-1)*row2 + (scale**-2-1)*col2
+    baseline = total_hs2 - total_trace / (B+Q(1, 2))
+    improved = baseline + change
+    if min(norm2.lo, row2.lo, col2.lo, improved.lo) <= 0 or change.hi >= 0:
+        raise ArithmeticError("rank-one similarity improvement was not certified")
+    return {
+        "kernel_node": x,
+        "kernel_scale": str(scale),
+        "squared_row_off_diagonal_norm_interval": row2.strings(),
+        "squared_column_off_diagonal_norm_interval": col2.strings(),
+        "squared_hilbert_schmidt_norm_change_interval": change.strings(),
+        "scaled_squared_hilbert_schmidt_norm_interval": (total_hs2 + change).strings(),
+        "epsilon_identity_upper_bound": baseline.strings()[1],
+        "epsilon_scaled_upper_bound": improved.strings()[1],
+    }
+
+
 def main():
     primes = primes_through(PRIME_CUTOFF)
     pi = bounds(*(Q(x) for x in pi_interval()))
@@ -105,6 +131,7 @@ def main():
         "retained_squared_hilbert_schmidt_fraction_interval": (finite_hs2/total_hs2).strings(),
         "squared_hilbert_schmidt_remainder_interval": residual_hs2.strings(),
         "coarse_squared_hilbert_schmidt_remainder_upper_bound": coarse_bound.strings()[1],
+        "rank_one_similarity": rank_one_similarity(32, Q(2, 3), kernel, values, total, total_hs2),
     }, indent=2))
 
 
