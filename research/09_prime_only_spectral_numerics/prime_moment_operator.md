@@ -1,6 +1,6 @@
 # A prime-moment Jacobi operator for the completed zeta function
 
-At one real point in the half-plane of absolute Euler convergence, the derivatives of a logarithmic derivative determine a sequence of real numbers. Under a precise positivity condition, those numbers define a self-adjoint operator by orthogonalizing polynomials and taking traces. The traces recover repeated zeros as genuine eigenspace dimensions. The positivity condition itself is equivalent to RH. The construction supplies an operator once that condition has been established, and identifies the exact arithmetic inequality needed for an independent proof. Zhang previously applied the Hausdorff moment problem to genus-zero entire functions and obtained criteria for RH and Dirichlet GRH. Here we give the fixed Euler-point version for zeta and the operator construction, including its domains. [Zhang, *An Application of Hausdorff Moment Problem*](https://arxiv.org/abs/2303.09396)
+Logarithmic derivatives at one point of absolute Euler convergence determine a sequence of moments. Orthogonalization and traces turn them into a self-adjoint operator as soon as the moment form is positive. The traces recover repeated zeros as eigenspace dimensions. Section 2 shows that positivity is equivalent to RH. The companion proof obtains it from a one-sided estimate for weighted prime sums and an auxiliary twist theorem. Zhang previously applied the Hausdorff moment problem to genus-zero entire functions and obtained criteria for RH and Dirichlet GRH. [Arithmetic positivity proof](prime_sum_positivity.md) · [Zhang, *An Application of Hausdorff Moment Problem*](https://arxiv.org/abs/2303.09396)
 
 ## 1. Moments evaluated from prime powers
 
@@ -97,7 +97,7 @@ The error bound uses $\sum m_u|x_u|<\infty$ and boundedness of $Q$ on the set of
 
 If $R=1$, the squared formula forces $\Re\rho=1/2$ for every zero. The positive measure in §2 then gives $V_N=b_0$ by summing the Bernstein basis. Here $b_0=\sum_\gamma m_\gamma/(w_0+\gamma^2)>0$ since $\xi$ has zeros. Thus the growth rate is exactly one in this case as well.
 
-**Arithmetic consequence.** RH is equivalent to the upper bound $V_N\le C_\varepsilon e^{\varepsilon N}$ for every $\varepsilon>0$ at one fixed $w_0$. Even before positivity, $\sum_r{N\choose r}d_{r,N-r}=b_0$ by the binomial identity. Hence $V_N=b_0+2\sum_r{N\choose r}(-d_{r,N-r})_+$. An upper estimate of this subexponential size for the aggregate negative part alone would establish the positivity needed below. The identity specifies the necessary growth control. Obtaining it directly from the Euler formula in §1 remains an arithmetic problem.
+**Arithmetic consequence.** RH is equivalent to the upper bound $V_N\le C_\varepsilon e^{\varepsilon N}$ for every $\varepsilon>0$ at one fixed $w_0$. Even before positivity, $\sum_r{N\choose r}d_{r,N-r}=b_0$ by the binomial identity. Hence $V_N=b_0+2\sum_r{N\choose r}(-d_{r,N-r})_+$. An upper estimate of this subexponential size for the aggregate negative part alone would establish the positivity needed below. The [weighted prime-sum proof](prime_sum_positivity.md) obtains positivity in every degree and therefore gives $V_N=b_0$. Deriving this bound from the untwisted Euler formula in §1 alone remains a separate problem.
 
 ### Positivity on cones suffices
 
@@ -107,7 +107,7 @@ Indeed, all nontrivial zero heights satisfy $|\Im\rho|>1$, already implied by th
 $$
 M\sum_{r<\eta N}\binom Nr\le M\exp\{N[-\eta\log\eta-(1-\eta)\log(1-\eta)]\}.
 $$
-The binomial bound follows by summing the binomial probabilities with success probability $\eta$. Sending $\eta$ to zero gives the subexponential bound and hence RH. Conversely RH gives positivity on every cone by §2. The [finite-height argument](prime_positivity_region.md#what-a-verified-finite-height-gives-at-all-degrees) proves this condition for all $C\le (3\cdot10^{12})^2/(16w_0)$. Extending it to arbitrarily large fixed $C$ by prime estimates would suffice.
+The binomial bound follows by summing the binomial probabilities with success probability $\eta$. Sending $\eta$ to zero gives the subexponential bound and hence RH. Conversely RH gives positivity on every cone by §2. The [finite-height argument](prime_positivity_region.md#what-a-verified-finite-height-gives-at-all-degrees) proves this condition for all $C\le (3\cdot10^{12})^2/(16w_0)$. The [weighted prime-sum argument](prime_sum_positivity.md) covers arbitrary fixed slopes. The finite-height bound quantifies what follows from the published verification alone.
 
 ## 3. Cyclic Jacobi matrices and recovery of multiplicities
 

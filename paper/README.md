@@ -10,7 +10,7 @@ The [manuscript (PDF)](main.pdf) opens with the self-adjoint diagonal operator a
 | What the finite matrices recover | [Prime-derived Ritz values](../research/09_prime_only_spectral_numerics/section_prime_numerics.tex) · [Numerical methods](../research/12_computer_certificates/section_certificates.tex) |
 | The spectral identification for the Dirac candidate | [Conclusion](sections/sec13_conclusion.tex) |
 
-A companion note develops a different inverse spectral construction for zeta. It recovers a self-adjoint Jacobi model from Euler-product moments using the critical-line theorem for positivity. It also proves part of the required positivity directly and gives a certified first ordinate. [Jacobi construction](../research/09_prime_only_spectral_numerics/prime_moment_operator.md) · [Direct positivity estimates](../research/09_prime_only_spectral_numerics/prime_positivity_region.md)
+A companion note constructs a zeta operator from Euler-product moments. The one-sided estimate for weighted prime sums and the auxiliary twist theorem supply positivity in every degree. Trace subtraction recovers analytic multiplicities and the resulting operator has the completed zeta function as its paired determinant. [Construction](../research/09_prime_only_spectral_numerics/prime_moment_operator.md) · [Arithmetic positivity proof](../research/09_prime_only_spectral_numerics/prime_sum_positivity.md)
 
 To typeset the paper from the repository root with pdfLaTeX, run
 
