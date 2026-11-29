@@ -1,8 +1,14 @@
-"""Enclose critical-line signs by interpolation from real untwisted Euler products."""
+"""Enclose critical-line signs by interpolation from real untwisted Euler products.
+
+Pass --operator to print the signed finite-band diagonal and its error certificate.
+"""
+import argparse
+import hashlib
 import json
 from decimal import Context, Decimal, ROUND_CEILING, ROUND_FLOOR
 from fractions import Fraction as Q
 from math import ceil, factorial, floor, isqrt, prod
+from pathlib import Path
 
 from certify_euler_moments import D, W0, shifted_moments
 
@@ -11,6 +17,7 @@ DOWN = Context(prec=580, rounding=ROUND_FLOOR)
 UP = Context(prec=580, rounding=ROUND_CEILING)
 GRID = 10**550
 SIGN_GRID = 10**65
+OPERATOR_SIGN_GRID = 10**90
 CUTOFF = 32768
 REFERENCE_HEIGHT = 100
 HEIGHT = 117
@@ -99,7 +106,7 @@ def prime_log_grid():
     return sums, count
 
 
-def interpolation_weights():
+def interpolation_weights(sign_grid=SIGN_GRID):
     """Enclose the signed, scaled Lagrange weights at the reference height."""
     logs, count = prime_log_grid()
     log_pi_lo, log_pi_hi = log_bounds(*pi_interval())
@@ -120,7 +127,7 @@ def interpolation_weights():
                             UP.subtract(rounded(zhi, UP), DOWN.multiply(gamma_argument, log_pi_lo)))
         numerator = prod(other+100*REFERENCE_HEIGHT**2 for other in SCALED_NODES if other != v)
         denominator = prod(abs(other-v) for other in SCALED_NODES if other != v)
-        prefactor = s*(s-1)/2*rising*Q(numerator, denominator)*SIGN_GRID
+        prefactor = s*(s-1)/2*rising*Q(numerator, denominator)*sign_grid
         low = DOWN.multiply(DOWN.multiply(lo, gamma_lo), rounded(prefactor, DOWN))
         high = UP.multiply(UP.multiply(hi, gamma_hi), rounded(prefactor, UP))
         low = int(low.to_integral_value(rounding=ROUND_FLOOR))
@@ -129,15 +136,21 @@ def interpolation_weights():
     return values, count
 
 
-def interpolation_error():
+def interpolation_error(sign_grid=SIGN_GRID):
     radius = 516**2
-    # F is bounded on this circle by xi(520), using the elementary product
-    # at w0 and its nonnegative Taylor coefficients in the positive direction.
-    xi_bound = Q(520**2*factorial(259), 3**260)
+    if sign_grid == SIGN_GRID:
+        xi_bound = Q(520**2*factorial(259), 3**260)
+    else:
+        # On the circle, |F(v)| <= F(W0+|v-W0|) <= F(radius+2*W0) <= xi(518).
+        # At s=518, Gamma(s/2)=258! and zeta(s)<2 by the integral test.
+        pi_lower = Q(157, 50)
+        if (Q(518)-Q(1, 2))**2 < radius+2*W0 or pi_interval()[0] <= rounded(pi_lower, UP):
+            raise ArithmeticError("contour majorant failed")
+        xi_bound = 518**2*factorial(258) / pi_lower**259
     ratio = Q(prod(v+100*REFERENCE_HEIGHT**2 for v in SCALED_NODES),
               prod(100*radius-v for v in SCALED_NODES))
-    bound = SIGN_GRID*xi_bound*radius*ratio/(radius-HEIGHT**2)
-    if bound >= 1:
+    bound = sign_grid*xi_bound*radius*ratio/(radius-HEIGHT**2)
+    if sign_grid == SIGN_GRID and bound >= 1:
         raise ArithmeticError("interpolation error exceeds the stated bound")
     return ceil(bound)
 
@@ -220,11 +233,107 @@ def certify_cone(roots):
     return witnesses
 
 
+def liouville_sign(n):
+    """Return (-1)^Omega(n) by trial division, counting repeated prime factors."""
+    sign = 1
+    divisor = 2
+    while divisor * divisor <= n:
+        while n % divisor == 0:
+            n //= divisor
+            sign = -sign
+        divisor = 3 if divisor == 2 else divisor + 2
+    return -sign if n > 1 else sign
+
+
+def graded_additive_actions():
+    """Select the first unit shift in each ordered Liouville parity channel."""
+    start = 1_000_001
+    first = {}
+    n = start
+    sign = liouville_sign(n)
+    while len(first) < 4:
+        next_sign = liouville_sign(n + 1)
+        first.setdefault((sign, next_sign), n)
+        n += 1
+        sign = next_sign
+    return {
+        "shift": 1,
+        "minimum_n": start,
+        "channels": [
+            {"n": n, "lambda_n": a, "lambda_n_plus_1": b}
+            for (a, b), n in first.items()
+        ],
+        "diagonal_action": "At each signed diagonal entry t, apply sin(log(1+1/n)*t)/log(1+1/n).",
+        "exact_band_operator_norm_error_bound": str(Q(HEIGHT**3, 6 * (start - 1)**2)),
+        "error_derivation": "For ell=log(1+1/n), |sin(ell*t)/ell-t| <= |t|^3*ell^2/6. On the exact band |t|<=117, ell<1/1000000 for all four channels.",
+        "midpoint_action_error": "The scalar action is 1-Lipschitz. Replacing exact ordinates by their dyadic midpoints perturbs its diagonal by at most operator_norm_error_bound.",
+    }
+
+
+def finite_operator(roots, count, error):
+    """Encode disjoint isolating brackets after the moment and parity checks pass."""
+    previous = Q(0)
+    midpoints = []
+    radii = []
+    for lo, hi in roots:
+        if not previous < lo < hi <= HEIGHT:
+            raise ArithmeticError("operator requires ordered, disjoint positive brackets")
+        midpoints.append((lo + hi) / 2)
+        radii.append((hi - lo) / 2)
+        previous = hi
+    if not roots:
+        raise ArithmeticError("no positive ordinates in the certified band")
+
+    denominator = max(x.denominator for x in midpoints + radii)
+    if denominator & (denominator - 1) or any(denominator % x.denominator for x in midpoints + radii):
+        raise ArithmeticError("operator brackets must share a dyadic grid")
+    # Integer strings keep exact values when read by JSON clients using binary64.
+    def numerators(values):
+        return [str(x.numerator * (denominator // x.denominator)) for x in values]
+
+    here = Path(__file__).resolve()
+    return {
+        "operator": "finite signed diagonal for Riemann xi critical-line ordinates",
+        "height": HEIGHT,
+        "dimension": 2 * len(roots),
+        "positive_modes": len(roots),
+        "diagonal_order": "(-m_n, ..., -m_1, m_1, ..., m_n), with m_j the increasing positive midpoints",
+        "encoding": "Divide each numerator by 2^denominator_exponent. The j-th bracket is [m_j-r_j, m_j+r_j].",
+        "denominator_exponent": denominator.bit_length() - 1,
+        "positive_midpoint_numerators": numerators(midpoints),
+        "positive_radius_numerators": numerators(radii),
+        "operator_norm_error_bound": str(max(radii)),
+        "comparison": "The exact diagonal has the same ordering with the isolated ordinates in place of the midpoints. The induced Euclidean operator norm of their difference is at most the largest bracket radius.",
+        "graded_additive_actions": graded_additive_actions(),
+        "provenance": {
+            "construction": "Real untwisted Euler-product interpolation gives opposite-sign bisection brackets. The residual moment budget and sign parity certify simplicity and the count in the band.",
+            "euler_samples": len(SCALED_NODES),
+            "prime_power_cutoff": CUTOFF,
+            "prime_powers_per_sample": count,
+            "residual_power_sum_order": ORDER,
+            "sign_grid_denominator": str(OPERATOR_SIGN_GRID),
+            "scaled_interpolation_error_numerator_bound": str(error),
+            "source_sha256": {
+                path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in (here, here.with_name("certify_euler_moments.py"))
+            },
+        },
+    }
+
+
 def main():
-    weights, count = interpolation_weights()
-    error = interpolation_error()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--operator", action="store_true",
+                        help="emit the finite diagonal and uniform operator-norm bound as JSON")
+    args = parser.parse_args()
+    sign_grid = OPERATOR_SIGN_GRID if args.operator else SIGN_GRID
+    weights, count = interpolation_weights(sign_grid)
+    error = interpolation_error(sign_grid)
     roots = brackets(weights, error)
     witnesses = certify_cone(roots)
+    if args.operator:
+        print(json.dumps(finite_operator(roots, count, error), indent=2))
+        return
     print(json.dumps({
         "w": str(W0), "euler_samples": len(SCALED_NODES), "prime_power_cutoff": CUTOFF,
         "prime_powers_per_sample": count, "mesh_height": HEIGHT,

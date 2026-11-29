@@ -111,6 +111,8 @@ The binomial bound follows by summing the binomial probabilities with success pr
 
 ## 3. Cyclic Jacobi matrices and recovery of multiplicities
 
+A [real-axis construction](real_axis_operator.md) gives a self-adjoint operator for the critical-line zeros even before full positivity is known. A positive integral supplies each unit of multiplicity. A single resolvent trace measures whether its spectrum accounts for the full divisor.
+
 Assume condition 2. Drop $w_0$ from the notation for $p_k$, and set $p_k^{(1)}=p_k$ for $k\ge1$. At stage $r$ form the polynomial metric
 
 $$

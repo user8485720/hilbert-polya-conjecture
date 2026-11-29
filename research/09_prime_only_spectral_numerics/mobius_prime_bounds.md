@@ -98,6 +98,8 @@ $$
 $$
 The missing bound concerns only the one-sided integral of the long-divisor sum. [Quantitative prime number theorem](https://arxiv.org/abs/2204.01980)
 
+There is also an [exact recursion for this remainder](mobius_cutoff_test.md#the-mellin-integral-and-the-recursion). Its integral uses the prime error only at smaller arguments. Every zeta-zero mode passes through with coefficient one. By allowing weights at primes and twice primes just above a hard cutoff, the same analysis gives a one-sided test involving only logarithmically many quotients per evaluation. [Short-interval Möbius test](mobius_cutoff_test.md)
+
 ## Recovering a fixed prime-counting window from smaller arguments
 
 Choose the fixed nonnegative window $W(t)=b(\log t)$, where $b$ is the smooth density on $[-\log2,\log2]$ in the [compact prime test](prime_sum_positivity.md#choosing-a-window-that-detects-every-zero). Its Mellin transform is $B(s)=\int_0^\infty W(t)t^{s-1}dt$. We approximate the centered count
@@ -195,3 +197,33 @@ $$
 The bound follows from the series for $\cosh$ and $\sinh$. Both resulting prime series converge, so these factors cost $\exp(O_\sigma(J^2+J))=X^{o(1)}$. There are at most $2^J$ choices of omitted coordinates. The cofactor weights cost $X^{o(1)}$ too. The discrete sum uses $\sum_{r\le2V}d_J(r)\le(2V)^2\zeta(2)^J$, and $|P_J(y)|\ll C_2^J(1+V)^2$ for $0<y\le V$ by a residue circle of radius $1/4$ about $1$. The remaining bound is $X^{\sigma+a(1-\sigma)+b+o(1)}$. Let $\sigma$ decrease to $1/2$.
 
 If there is a zero with displacement $\delta>0$, choose $a/2+b<\delta$. By (E) and its per-zero lower bound, the complementary tuples still force both signs to have integrated normalized size at least $X^{\delta-o(1)}$ on every sufficiently large $I_X$. Bounding the signed contribution from these tuples is the remaining arithmetic step.
+
+### Bounds for arbitrary families of parity classes
+
+Let $A_K(x)$ be the signed contribution to $H_X(x)$ from tuples with large-prime parity product $K$, as defined above (G). For every family $\mathcal F$ of at most $X^\eta$ such products,
+$$
+ \sum_K\sup_{x\in I_X}|A_K(x)|^2\le X^{1+o(1)},\qquad
+ \sum_{K\in\mathcal F}\sup_{x\in I_X}|A_K(x)|
+ \le X^{1/2+\eta/2+o(1)}. \tag{H}
+$$
+The family may contain products of any size. To see this, let $N_K$ count all ordered squarefree $J$-tuples of factors at most $U$ having product of odd-exponent primes above $q$ equal to $K$. The uniform cofactor bound in (G) gives $\sup|A_K|\le X^{o(1)}N_K$. A pair counted by $\sum_K N_K^2$ has even total exponent at every $p>q$. More generally, for fixed $r\ge1$, the number of $2rJ$-tuples with this property is at most
+$$
+ U^{2rJ\sigma}\exp\!\left(O_{\sigma,r}(Jq^{1-\sigma}+J^2)\right)
+ \le X^{2r\sigma+o_r(1)}\qquad(1/2<\sigma<1).
+$$
+This is the Euler count in (G) with $2rJ$ slots and only even exponents above $q$. Letting $\sigma$ decrease to $1/2$ gives $X^{r+o_r(1)}$. Taking $r=1$ and applying Cauchy–Schwarz proves (H).
+
+Give each prime $q<p\le U$ an independent uniform sign $\varepsilon_p$, and put $H_\varepsilon(x)=\sum_K A_K(x)\prod_{p\mid K}\varepsilon_p$. For every fixed positive integer $r$,
+$$
+ \mathbb E_\varepsilon\sup_{x\in I_X}|H_\varepsilon(x)|^{2r}
+ \le X^{r+o_r(1)}. \tag{I}
+$$
+At fixed $x$, expansion of the moment retains exactly the terms with even total exponent at all large primes. Bounding each retained weight by $X^{o_r(1)}$ gives the preceding $2rJ$-tuple count. The GRH proof likewise expands a squared sum and isolates matching square classes in `sum_sq_gaussianTheta_jacobiSym_le`. Here independent signs give exact orthogonality for the ordinary Möbius coefficients. [Matching-square argument in the GRH source](../../lean/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L9)
+
+For the supremum, first include every $D$ in the $J$-tuple sum. The terms added at $x/D>V$ have total absolute weight $O_B(X^{-B})$ for each fixed $B$, uniformly in $x$ and the signs, by (F). The resulting sum $h(u)$ is smooth in $u=\log x$. Its derivative satisfies the same pointwise moment bound. For $y=x/D\le V$, the discrete cofactor derivative uses the bounded function $-tW'(t)$, and differentiating the residue inserts a bounded factor $s$ on the same circle. For $y>V$, the extra $s$ in the shifted Mellin integral raises the polynomial degree in (F) by one, giving the same inverse-power bound. On any interval of length between $1/2$ and $1$, the one-dimensional trace bound applied to $h^r$, followed by Young's inequality, gives
+$$
+ \sup |h|^{2r}\ll_r\int (|h|^{2r}+|h'|^{2r})\,du .
+$$
+Sum over $O(\log\log X)$ such intervals covering $\log I_X$ and take expectations to obtain (I). [Sobolev trace in the GRH source](../../lean/src/Lib/General/Analysis/ZpowSum.lean#L13) · [Its use in the real-place estimate](../../lean/src/New/RealPlace/SobolevCell.lean#L46)
+
+For fixed $\epsilon,B>0$, Markov's inequality with $2r\epsilon>B$ shows that the fraction of assignments exceeding $X^{1/2+\epsilon}$ anywhere on $I_X$ is $O_{\epsilon,B}(X^{-B})$. The ordinary $H_X$ uses the prescribed assignment $\varepsilon_p=+1$ at every prime. Its mass $2^{-\#\{q<p\le U\}}$ is smaller than every fixed inverse power of $X$, so the exceptional-fraction bound leaves its size open.

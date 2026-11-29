@@ -4,6 +4,8 @@
 
 **For zeta, the Euler product also determines an exact operator.** Derivatives at one real point determine its moments. Orthogonalizing polynomials gives a tridiagonal matrix, and subtracting traces recovers the extra eigenvectors at a multiple zero. A companion proof obtains positivity in every degree from the repository’s one-sided prime estimate and its auxiliary quadratic-twist theorem. It then identifies the operator determinant with the completed zeta function. The construction and the positivity transfer are written proofs. [Positivity from prime sums](research/09_prime_only_spectral_numerics/prime_sum_positivity.md) · [Operator and multiplicities](research/09_prime_only_spectral_numerics/prime_moment_operator.md)
 
+**What ordinary primes give independently.** Positive integrals of the function determined by the Euler moments construct a self-adjoint operator for the critical-line zeros, with the correct eigenspace dimensions. Its 74-dimensional restriction through height 117 accounts for every zero in that band. Prime dilations recover its unitary group, and additive shifts in each Liouville parity channel recover its resolvent trace. The gap between that trace on the positive half and the first Euler moment measures the unresolved contribution of off-line zeros. [Real-axis operator](research/09_prime_only_spectral_numerics/real_axis_operator.md) · [Twists and graded shifts](research/09_prime_only_spectral_numerics/graded_prime_shifts.md) · [Certified finite matrix](research/09_prime_only_spectral_numerics/critical_line_operator.json)
+
 ## The operator
 
 Write a zero as $\rho=\tfrac12+i\gamma$, and let $m_\gamma$ denote its order. For each distinct ordinate take a copy of $\mathbb C^{m_\gamma}$. On their Hilbert direct sum define
