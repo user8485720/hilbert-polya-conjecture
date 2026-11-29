@@ -8,7 +8,7 @@ The Mellin experiment compares finite-interval projections with a separate
 analytic evaluation. These computations give no bound on the full arithmetic
 distribution and establish no theta-to-Weil intertwiner.
 
-STRICT CONVENTIONS (00_shared_spec/CONVENTIONS.md):
+Fourier and generator conventions:
   - hat{h}(z) = int h(x) exp(+i*z*x) dx,  h^*(x) = conj(h(-x))
   - (U_t h)(x) = h(x - t),  D_chi = H_chi = +i d/dx => hat{H_chi h}(gamma) = +gamma hat{h}(gamma).
 """
@@ -31,7 +31,7 @@ SHARED_DIR = ROOT_DIR / "00_shared_spec"
 if str(SHARED_DIR) not in sys.path:
     sys.path.insert(0, str(SHARED_DIR))
 
-# ANTI-CIRCULARITY: No L-zero finders or L-function evaluators imported here!
+# The arithmetic and synthetic experiments use the shared character data.
 from conventions import (  # noqa: E402
     CHARACTERS,
     CharacterSpec,
@@ -850,8 +850,8 @@ def run_experiment_3() -> Dict[str, object]:
 
     # Purely arithmetic Mellin inner products at fixed test points (saved for post-hoc check)
     mellin_raw: List[Dict[str, object]] = []
-    # Fixed reference ordinates (verified post-hoc; wait: for anti-circularity, test at fixed generic points
-    # AND tag zero-ordinate check inside posthoc_validate_with_l_functions!)
+    # The grid below uses fixed ordinates 2 and 10. The reference-zero test
+    # is evaluated separately by posthoc_validate_with_l_functions.
     for cname in TARGET_CHARS:
         for t in [0.0, 0.5]:
             for g0 in [2.0, 10.0]:
@@ -956,7 +956,7 @@ def posthoc_validate_with_l_functions(
          near-zero orthogonality at true on-line zeros (delta0 = 0) vs non-zero
          values at off-line points (delta0 > 0).
       2. Compare Experiment 1's leading T=7.5 Legendre eigenvalues against
-         true critical-line zeros from find_l_zeros.
+         the sign-changing zeros sampled by find_l_zeros.
     """
     from conventions import dirichlet_L_mp, find_l_zeros  # local post-hoc import only
 

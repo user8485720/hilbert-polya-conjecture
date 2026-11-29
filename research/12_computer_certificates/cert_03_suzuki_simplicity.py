@@ -306,7 +306,7 @@ def iv_loggamma_jet(z_jet: Sequence[Any]) -> List[Any]:
     r_w = mp.iv.mpf("0.5")
     Z0_min = abs(Z[0]).a - r_w
     b_next = abs(iv_mpf_from_frac(_B_RAT[2 * (M_st + 1)]))
-    # sec(arg(Z)/2) <= sqrt(2) safely for Re(Z) >= 39
+    # sec(arg(Z)/2) <= sqrt(2) for Re(Z) >= 39
     sec_bound = mp.iv.mpf("1.05")
     st_err = (
         b_next / ((2 * M_st + 2) * (2 * M_st + 1) * (Z0_min ** (2 * M_st + 1)))
@@ -539,13 +539,10 @@ def iv_enclose_lowest_zero(cname: str, seed_float: float) -> Any:
 
 def _arch_screw_small_taylor(a_par: int, t_iv: Any, y0_iv: Any, D: int = 68) -> Any:
     """
-    Rigorous Taylor integration on [0, y0] of:
-      g(y) = (t/2) * (e^{-2y} - 1)/y + (1/(2y)) * (t - 2*(t - y)*e^{-(1/2+a)*y} * (y/(1-e^{-2y})))
-    Wait: simplify directly!
-      (t/2)*e^{-2y}/y - (t-y)*e^{-(1/2+a)y}/(1-e^{-2y})
-      = (t/2)*(e^{-2y}-1)/y + (t/2)*(1 - (2y/(1-e^{-2y}))*e^{-(1/2+a)y})/y
-        + (1/2) * (2y/(1-e^{-2y})) * e^{-(1/2+a)y}.
-    Valid for |y| <= y0 < pi!
+    Integrate the removable singularity in the archimedean screw kernel.
+    Write E(y) = exp(-(1/2+a)y) and B(y) = 2y/(1-exp(-2y)). Then
+    g(y) = (t/2)(exp(-2y)-1)/y + (t/2)(1-B(y)E(y))/y + B(y)E(y)/2.
+    Both quotients are regular at zero. The Taylor series converges for |y| < pi.
     """
     # Compute power series up to degree D in y:
     # A(y) = (e^{-2y} - 1)/y = sum_{k=0}^D (-2)^{k+1}/(k+1)! * y^k
@@ -582,13 +579,8 @@ def _arch_screw_small_taylor(a_par: int, t_iv: Any, y0_iv: Any, D: int = 68) -> 
         total += ck * y0_pow / (k + 1)
         y0_pow *= y0_iv
 
-    # Rigorous Cauchy remainder on disk |z| <= R_c = 2.2 (< pi = 3.14159):
-    # For |z| = R_c = 2.2:
-    # |g(z)| <= (t/2) * (e^{2*R_c} + 1)/R_c + (t + R_c)*e^{(0.5+a)*R_c}/|1 - e^{-2z}|
-    # Since |e^{-2z}| >= e^{-2*R_c} or on |z|=2.2: min |1 - e^{-2z}| occurs at z = +-i*2.2 -> |1 - e^{-4.4i}| = 2|sin(2.2)| ~ 1.617,
-    # or real z = +2.2 -> 1 - e^{-4.4} ~ 0.9877! More precisely, for w = 2z with |w| = 4.4:
-    # Wait: |1 - e^{-w}| = |e^{-w/2}| * 2 |sinh(w/2)| >= e^{-R_c} * 2 * |sinh(Re z) cos(Im z) ...|?
-    # Better: cover |z| = 2.2 with 24 interval arcs in mp.iv to bound |g(z)| rigorously!
+    # Cover the circle |z|=2.2 with 24 interval arcs to bound |g| there.
+    # This circle lies inside the first nonzero poles at +/-i*pi.
     R_c = mp.iv.mpf("2.2")
     n_arc = 24
     dth = 2 * mp.iv.pi / n_arc
@@ -773,7 +765,7 @@ def iv_precompute_tau25_geometry(
     """
     Precompute purely arithmetic tau = 2.5 geometry in mp.iv (WORK_DPS -> TARGET_DPS):
       - Archimedean quadrature nodes/weights on [0, 5.0] with rigorous Bernstein bounds
-        per frequency m in ms!
+        for each frequency in ms.
       - Prime power nodes n = p^r <= 148.
     """
     old = mp.iv.dps
@@ -785,13 +777,9 @@ def iv_precompute_tau25_geometry(
         omegas = [m * domega for m in ms]
         N = len(ms)
 
-        # Compute exact Taylor contribution on [0, y0] and Bernstein GL on [y0, 5.0]
-        # Specifically for each parity a in {0, 1} and each omega_m:
-        #   I_m(a) = int_0^L [ e^{-2y}/y - 2*cos(omega_m*y)*e^{-(1/2+a)*y}/(1-e^{-2y}) ] dy + Gamma(0, 2L)
-        #   I_m_diag(a) = int_0^L [ e^{-2y}/y - 2*(L - y)/tau * cos(omega_m*y)*e^{-(1/2+a)*y}/(1-e^{-2y}) ] dy + Gamma(0, 2L)
-        #   A_imag_m(a) = int_0^L [ +i * sin(omega_m*y) * e^{-(1/2+a)*y}/(1-e^{-2y}) ] dy
-        #   (Actually A_vec_arch(m, a) = -int_0^L e^{-i*omega_m*y} * e^{-(1/2+a)*y}/(1-e^{-2y}) dy;
-        #    for q=1 add +2*cosh(y/2) * e^{-i*omega_m*y}!)
+        # Integrate each parity and frequency by a Taylor series near zero and
+        # Gauss-Legendre panels with Bernstein bounds on [y0, L]. For q=1 the
+        # pole contribution has the additional kernel 2*cosh(y/2).
         tail_gam0 = iv_gammainc_0(2 * L)
         y0 = mp.iv.mpf("0.08")
         R_c = mp.iv.mpf("2.2")
@@ -947,7 +935,7 @@ def iv_precompute_tau25_geometry(
                         qa += mp.iv.sin(arg) * kern
                     # Rigorous Bernstein-ellipse upper bounds on E_{3.5}
                     # |cos(om*z)|, |sin(om*z)| <= exp(|om| * z_im_max)
-                    # |L - z| <= L + z_re_max + z_im_max (actually |(L - x) - i*y| <= max(|L-z_re_min|, |L-z_re_max|) + z_im_max)
+                    # |L-z| <= max(|L-z_re_min|, |L-z_re_max|) + z_im_max.
                     # |1 - e^{-2z}| >= 1 - e^{-2*z_re_min} = denom_min
                     exp_om_al = mp.iv.exp(abs_om * z_im_max + alpha * z_re_min)
                     l_bnd = max(abs(L - z_re_min), abs(L - z_re_max)) + z_im_max
@@ -1074,9 +1062,9 @@ def iv_certify_compressed_trace(
          U_0 M U_0^T ~ Lambda_0 (diagonal).
       2. Form G_tilde_iv = 0.5*(U_0 G_iv U_0^T + ...^T) and M_tilde_iv = 0.5*(U_0 M_iv U_0^T + ...^T)
          strictly in mp.iv (dps=65).
-      3. Run interval Cholesky G_tilde_iv = L_tilde_iv L_tilde_iv^T (which loses ZERO
-         digits since G_tilde_iv ~ I_N, and proves both U_0 invertible and G > 0!).
-      4. Form B_tilde_iv = L_tilde_iv^{-1} M_tilde_iv L_tilde_iv^{-T} (nearly diagonal!),
+      3. Positive interval Cholesky pivots for U_0 G U_0^T imply U_0 is
+         nonsingular and G is positive definite.
+      4. Form B_tilde_iv = L_tilde_iv^{-1} M_tilde_iv L_tilde_iv^{-T} (nearly diagonal),
          compute Gershgorin eigenvalue enclosures AND exact trace powers Tr(B_tilde^{2k}).
     """
     N = G_iv.rows
@@ -1111,7 +1099,7 @@ def iv_certify_compressed_trace(
     Linv_iv = iv_lower_tri_inv(L_iv)
     B_tilde = iv_symmetrize_real(iv_mat_mul(iv_mat_mul(Linv_iv, M_tilde), iv_mat_transpose(Linv_iv)))
 
-    # Interval Gershgorin disks on B_tilde (already nearly diagonal!)
+    # Interval Gershgorin disks on B_tilde in the preconditioned basis
     gersh_eigs = []
     for i in range(N):
         rad = sum(abs(B_tilde[i, j]).b for j in range(N) if j != i)
@@ -1161,7 +1149,7 @@ def run_certificate_c3() -> Dict[str, Any]:
     vm_148 = von_mangoldt_table(148)
 
     bench_chars = ["zeta", "chi_m4", "chi_5_1"]
-    # Reference first positive zeros (for interval Newton enclosing exact gamma_1!)
+    # Starting values for interval Newton enclosures of nearby critical-line zeros.
     zero_seeds = {"zeta": 14.13472514, "chi_m4": 6.02094890, "chi_5_1": 6.18357820}
 
     # 1. Suzuki screw function Hermiticity & screw-increment Gram matrix

@@ -17,7 +17,7 @@ For the auxiliary prime $d\equiv7\pmod8$, modulus $M$ coprime to $d$, and quadra
  \Lambda(n)\big(1-\chi_d(n)\big)\left(\frac1n-\frac1x\right)
  -\frac{\log x}{\varphi(M)}-c_{d,M},
 \]
-where $c_{d,M}=\operatorname{Re}(\texttt{logDerivMean}(d,M,1))$ uses the entire factors in the source. In \texttt{eventually\_primeError\_le\_rpow}, the budget and a choice of the auxiliary scale give, for the admissible parameters and $0<\epsilon<1/100$, the eventual upper bound $R_{d,M}(x)\leq x^{1/2+8\epsilon-1}$. The assertion is one-sided and asymptotic.
+where $c_{d,M}=\operatorname{Re}(\texttt{logDerivMean}(d,M,1))$ uses the entire factors in the source. In \texttt{eventually\_\allowbreak{}primeError\_\allowbreak{}le\_\allowbreak{}rpow}, the budget and a choice of the auxiliary scale give, for the admissible parameters and $0<\epsilon<1/100$, the eventual upper bound $R_{d,M}(x)\leq x^{1/2+8\epsilon-1}$. The assertion is one-sided and asymptotic.
 
 \begin{proposition}[Pole exclusion]\label{thm:m01-landau-dichotomy}
 The declaration \texttt{entireL\_ne\_zero\_of\_primeError\_le} in \texttt{Endgame/OneSidedCriterion.lean} turns the family of one-sided bounds in a prescribed prime residue class, at exponent $\beta-1$ with $\beta>1/2$, into nonvanishing of the relevant entire Dirichlet factors for $\operatorname{Re}\rho>\beta$.
@@ -70,7 +70,7 @@ Since $\overline{\mathcal{G}}$ is a saturated subbundle of $\overline{\mathcal{F
 If $1\le S(X)\le C X^\kappa$ for $X\ge2$ with $C>0$, then
 $\log S(X)/(\sqrt X\log X)\to0$. Indeed, the quotient lies between zero and $(\log C/\log X+\kappa)/\sqrt X$.
 \end{proposition}
-This is the conditional statement in the companion Lean declaration \texttt{eisenstein\_sha\_asymptotically\_negligible}. Applying it to an arithmetic group requires a separate proof of the polynomial hypothesis.
+This is the conditional statement in the companion Lean declaration \texttt{eisenstein\_\allowbreak{}sha\_\allowbreak{}asymptotically\_\allowbreak{}negligible}. Applying it to an arithmetic group requires a separate proof of the polynomial hypothesis.
 
 \subsection{Finite Riesz-sum diagnostic}
 \begin{definition}[Riesz-$k$ Smoothed Chebyshev Ramp Sum and Remainder]\label{def:m01-riesz-sum}

@@ -1,16 +1,9 @@
 """
 Module 04: Arithmetic Fejer-Weil Spectral Multiplicity Functional & Graded Fock-Weil Lift.
 
-STRICT ANTI-CIRCULARITY GUARANTEE:
-- All prime-only functions in Section A and Section B compute m_chi(lambda; T) = T_chi(k_{T, lambda})
-  and its C^4_c Hann-Fejer companion strictly from prime powers p^r <= exp(T) (or prime ideals
-  N(p)^r <= exp(T) for Dedekind zeta functions), character values chi(p^r), and archimedean
-  Gamma'/Gamma integrals.
-- ZERO calls to `find_l_zeros`, `zetazero`, `dirichlet_L_mp`, or `xi_chi_mp` occur anywhere in
-  this module.
-- `00_shared_spec/reference_zeros_for_validation_only.json` is opened and read ONLY inside the
-  clearly separated final validation routine `post_hoc_validation_against_reference_zeros`
-  after all prime-only scans, peak detections, and multiplicity evaluations are complete.
+The scans evaluate the Fejer and Hann kernels from character values, prime or
+prime-ideal powers within the support, and archimedean integrals. The final
+validation routine compares the detected peaks with the reference table.
 """
 
 from __future__ import annotations
@@ -738,16 +731,10 @@ def verify_graded_fock_trace_on_gaussian(
     qsqrt5_x_chi5_mode: bool = False,
 ) -> Dict[str, float]:
     """
-    Purely prime-side consistency check of the truncated Graded Arithmetic Fock-Weil operator:
-      H_{chi} = bigoplus_{r>=1} diag({gamma_hat_j : m_hat_j >= r})
-    Test on an independent compactly-supported smooth Gaussian-windowed function
-      h(x) = exp(-x^2 / (2*sigma^2)) * exp(-i*lam0*x)  (sigma = 0.70, lam0 = 2.5)
-    which decays rapidly in frequency so truncation to [-10, 26] only misses high zeros.
-    Wait: instead, localize in frequency around [-8, 22] using a wide Gaussian in x!
-    Take sigma = 1.6 (so hat{h}(w) = sqrt(2*pi)*1.6*exp(-1.28*(w-lam0)^2) decays as exp(-1.28*100) ~ 1e-55
-    beyond |w - lam0| >= 10, so ALL zeros contributing > 1e-12 sit inside [-10, 26]!).
-    With sigma = 1.6, exp(-T^2/(2*sigma^2)) at T=8 is exp(-32/2.56) = 3.7e-6 (so use sigma=1.1, T=8 -> exp(-64/2.42)=3e-12,
-    and center lam0 = 8.0 so |gamma - 8| > 16 gives exp(-0.5*1.21*256) < 1e-60!).
+    Compare the multiplicity-weighted peak sum with the arithmetic functional
+    for a modulated Gaussian of width 1.1 centered at frequency 8. The arithmetic
+    computation truncates at |x| = 8. The peak sum uses the full Gaussian
+    transform at the estimated ordinates in the scan.
     """
     mp.mp.dps = 30
     sigma = mp.mpf("1.1")

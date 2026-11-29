@@ -757,7 +757,7 @@ def make_fig_flagship(cache: Dict[str, Any]) -> None:
     axc_ins.set_facecolor("white")
     axc_ins.grid(True, alpha=0.28)
 
-    # --- Panel (d): Non-circular Borg-Marchenko / WKB Sturm-Liouville eigenvalue flow ---
+    # Panel (d): finite-interval Sturm–Liouville fit and reference zero offsets.
     axd = fig.add_subplot(gs[1, 1])
     flow = pd["prime_eigenvalue_flow_q1"]
     P_labels = [str(r["P_cutoff"]) for r in flow]
@@ -1347,7 +1347,6 @@ def make_fig4_canonical_hamiltonian(cache: Dict[str, Any]) -> None:
     d06 = load_json("06")
     psi_d = cache["m06_psi_dense"]
     M_d = cache["m06_M_dense"]
-    n_conv = cache["m06_kgl_n_conv"]
 
     fig, axes = plt.subplots(1, 3, figsize=(14.8, 4.7), constrained_layout=True)
 
@@ -1420,9 +1419,6 @@ def make_fig4_canonical_hamiltonian(cache: Dict[str, Any]) -> None:
         cps = sorted(d06["characters"][cname]["kgl_reconstruction"]["kgl_checkpoints"].values(), key=lambda r: r["r"])
         axc_ins.semilogy([c["r"] for c in cps], [c["fredholm_rel_residual"] for c in cps],
                          color=col, marker=".", ms=3.5, lw=1.1, ls="-")
-        Ns = [r["N"] for r in n_conv[cname]]
-        # Plot ODE vs KGL convergence on same scale? Wait: r is in [0.25, 4.6], N is 100..1600!
-        # Better: keep inset strictly Fredholm residual vs r (0.25..4.6), cleanly labeled!
     axc_ins.set_xlim(0.15, 4.7)
     axc_ins.set_ylim(8e-17, 6e-16)
     axc_ins.tick_params(labelsize=6.2)

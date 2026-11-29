@@ -240,8 +240,8 @@ def iv_sinh(x: IvReal) -> IvReal:
 
 def format_enclosure(x: IvReal, sig_digits: int = 54) -> Dict[str, Any]:
     """
-    Format a rigorous outward-rounded decimal enclosure [lo, hi] with `sig_digits`
-    significant figures, formally verified to enclose x in mp.iv.
+    Round the lower and upper endpoints outwards to `sig_digits` significant
+    figures and measure the resulting decimal interval width.
     """
     assert iv_is_finite(x), f"Cannot format non-finite interval {x}"
     lo_str, hi_str = iv_lo_str(x, sig_digits), iv_hi_str(x, sig_digits)
@@ -602,8 +602,8 @@ def _jet_inv(B: Jet2) -> Jet2:
 
 def _regularized_integral_term(s: IvComplex, A: IvReal, LA: IvReal) -> Jet2:
     """
-    Compute the order-2 jet in s of (A^{1-s} - 1) / (s - 1), which is ENTIRE in s
-    (smoothly handling s = 1 without any pole!).
+    Compute the order-two jet of (A^{1-s}-1)/(s-1), using its removable
+    limit -log(A) at s=1.
     """
     half = mp.iv.mpf(1) / mp.iv.mpf(2)
     one = mp.iv.mpf(1)
@@ -612,7 +612,6 @@ def _regularized_integral_term(s: IvComplex, A: IvReal, LA: IvReal) -> Jet2:
     delta_abs_ub = iv_abs(delta).b
     if delta_abs_ub == 0:
         # Exact s == 1: (A^{-eps} - 1) / eps = -LA + (LA^2/2) eps - (LA^3/6) eps^2
-        # Wait: (A^{1-(1+eps)} - 1) / ((1+eps)-1) = (A^{-eps} - 1)/eps
         six = mp.iv.mpf(6)
         return (
             iv_to_c(-LA),
@@ -799,7 +798,7 @@ def _iv_lambda_s_jets(
         lin_jet: Jet2 = (s_iv - one, iv_to_c(one), zero_c)
         z0, z1, z2 = iv_hurwitz_zeta_jets(s_iv, one, regularized=True, log_cache_key=(1, 1))
         zeta_reg_jet: Jet2 = (z0, z1, z2 / two)
-        # (s - 1) * zeta(s) = (s - 1) * zeta_reg(s, 1) + 1 (entire at s = 1!)
+        # (s - 1) * zeta(s) = (s - 1) * zeta_reg(s, 1) + 1 (regular at s=1)
         s_minus_1_zeta = _jet_add(_jet_mul(lin_jet, zeta_reg_jet), (iv_to_c(one), zero_c, zero_c))
         return _jet_mul(pi_jet, _jet_mul(gamma_jet, s_minus_1_zeta))
 

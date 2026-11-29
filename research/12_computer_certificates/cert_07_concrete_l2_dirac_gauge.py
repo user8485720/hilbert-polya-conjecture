@@ -299,7 +299,7 @@ def verify_witten_susy_and_chiral_breaking() -> Dict[str, Any]:
 
 def iv_exp_neg_minus_1_over_x(w: Any) -> Any:
     """
-    Evaluate (1 - exp(-w)) / w cleanly across both small w <= 0.1 (via Taylor series
+    Evaluate (1 - exp(-w)) / w for small w <= 0.1 (via Taylor series
     cancelling 0/0) and moderate/large w > 0.1 in mp.iv (dps = WORK_DPS).
     """
     if iv_hi_mpf(w) <= mp.mpf("0.1"):
@@ -376,7 +376,7 @@ def verify_wkb_action_integrals() -> Dict[str, Any]:
                 mp.iv.dps = old_dps
             phi_quad = +phi_quad
 
-            # Certify quadrature vs closed form agree cleanly (0 in difference)
+            # Compare quadrature and the closed form by enclosing their difference.
             diff_iv = phi_exact - phi_quad
             assert iv_contains_zero(diff_iv), f"WKB mismatch at q={q}, gamma={g_str}: {diff_iv}"
 

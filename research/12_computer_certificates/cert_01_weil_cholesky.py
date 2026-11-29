@@ -300,7 +300,7 @@ def _precompute_maclaurin_even_g(
 
     for j, k in even_pairs:
         norm_jk = c_norms[j] * c_norms[k]
-        # Note int_0^1 (...) du = (1/2) int_{-1}^1 (...) dv, factor 2 cancels 1/2!
+        # The Jacobian 1/2 cancels the symmetry factor 2.
         M_integrand_v = two * (T_iv + r_q) * norm_jk * c6_v * Q_v[j] * Q_v[k]
         E_quad_rq = (gl_pref * half * M_integrand_v).b
 
@@ -580,9 +580,8 @@ def assemble_gram_iv(spec: CharacterSpec, geom: Dict[str, Any]) -> List[List[cor
 
 def verify_archimedean_tail_interval(geom: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Independently verify iv_A_inf_xspace on phi_1(x) = sqrt(1/2) * cos^3(pi*x/T)
-    against frequency-space digamma integral (pure Gamma'/Gamma check,
-    zero L-function or zero calls!). Reuses precomputed (0,0) geometry at T=4.0.
+    Compare the x-space interval for phi_1(x) = sqrt(1/2) cos^3(pi*x/T)
+    with numerical quadrature of the frequency-space digamma integral at T=4.
     """
     T_str = geom["T_str"]
     z0 = mp.iv.mpf(0)

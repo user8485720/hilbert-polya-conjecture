@@ -31,8 +31,10 @@ and the $\mathrm{SO}(2)$ gauge angle $\theta_\chi(s)$ solving $\theta_\chi'(s) =
 \end{equation}
 satisfies the pointwise norm identity $\|(\mathcal{U}_\chi y)(s)\|_{\C^2}^2 \equiv y(t(s))^*\,\widetilde{\mathcal{M}}_\chi(s)\, y(t(s))$ and extends to a unitary isomorphism
 \[
-\mathcal{U}_\chi : L^2_{\mathcal{M}_\chi}\big((0, T_{\max}); \C^2\big) \xrightarrow{\;\sim\;} L^2\big((0, S_{\max}), \dif s; \C^2\big), \qquad
+\begin{gathered}
+\mathcal{U}_\chi : L^2_{\mathcal{M}_\chi}\big((0, T_{\max}); \C^2\big) \xrightarrow{\;\sim\;} L^2\big((0, S_{\max}), \dif s; \C^2\big), \\
 \int_0^{S_{\max}} |\Psi(s)|^2\,\dif s = \int_0^{T_{\max}} y(t)^* \mathcal{M}_\chi(t) y(t)\,\dif t,
+\end{gathered}
 \]
 preserving the initial boundary condition $\Psi_2(0) = 0 \iff y_2(0) = 0$.
 \item[\textup{(b)}] \textbf{Traceless Symmetric Dirac Operator.} A function $y$ solves $J y'(t) = -z \mathcal{M}_\chi(t) y(t)$ on $[0,T_{\max})$ with $y_2(0)=0$ if and only if $\Psi := \mathcal{U}_\chi y$ solves the unweighted 1D Dirac equation
@@ -46,8 +48,10 @@ V_\chi(s) := e^{\theta_\chi(s) J}\!\left(V_{0,\chi}(s) - \tfrac{1}{2}\tr V_{0,\c
 \end{equation}
 is real symmetric ($V_\chi^T = V_\chi$) and strictly traceless ($\tr V_\chi \equiv 0$), with explicit components
 \begin{equation}\label{eq:m16-v1-v2}
-v_{1,\chi}(s) = -\theta_\chi'(s)\cos\big(2\theta_\chi(s)\big) - \frac{a'(s)}{a(s)}\sin\big(2\theta_\chi(s)\big), \qquad
-v_{2,\chi}(s) = -\theta_\chi'(s)\sin\big(2\theta_\chi(s)\big) + \frac{a'(s)}{a(s)}\cos\big(2\theta_\chi(s)\big).
+\begin{aligned}
+v_{1,\chi}(s) &= -\theta_\chi'(s)\cos\big(2\theta_\chi(s)\big) - \frac{a'(s)}{a(s)}\sin\big(2\theta_\chi(s)\big), \\
+v_{2,\chi}(s) &= -\theta_\chi'(s)\sin\big(2\theta_\chi(s)\big) + \frac{a'(s)}{a(s)}\cos\big(2\theta_\chi(s)\big).
+\end{aligned}
 \end{equation}
 \item[\textup{(c)}] \textbf{Identification with the KGL Matrizant Clock.} Under the prime-only KGL reconstruction of Theorem~\ref{thm:m06-kgl-reconstruction} (with Kre\u{\i}n length $r \in [0, L]$ and $\gamma_\chi(r) = \alpha_\chi(r) + i\beta_\chi(r)$), one has the exact optical-depth identity $s(t(r)) = \frac{1}{2} r$, $\Psi(s) \equiv (A_\chi(2s, z), B_\chi(2s, z))^T$, and $V_\chi(s) \equiv 2\beta_\chi(2s)\,\sigma_z + 2\alpha_\chi(2s)\,\sigma_x$.
 \item[\textup{(d)}] For $S_{\max}=\infty$ and a locally integrable real symmetric $V_\chi$, the regular-left, limit-point-right self-adjoint domain consists of $\Psi\in L^2$ locally absolutely continuous up to the left endpoint, with $-J\Psi'+V_\chi\Psi\in L^2$ and $\Psi_2(0)=0$. On a finite regular interval a right self-adjoint boundary condition is also needed.
@@ -246,9 +250,11 @@ For any conductor $q \ge 1$ and $\gamma > \gamma_0(q) := 4\pi/q$, let $s_*(\gamm
 \begin{enumerate}
 \item[\textup{(a)}] \textbf{Exact Closed-Form WKB Phase-Space Action.} With $u_0 := \frac{4\pi}{q\gamma} \in (0, 1)$,
 \begin{equation}\label{eq:m16-wkb-exact}
-\Phi_{\mathrm{WKB}}(\gamma; q) := \frac{1}{\pi}\int_0^{s_*(\gamma)} \sqrt{\gamma^2 - 16\pi^2 q^{-2} e^{4s}}\,\dif s
-= \frac{\gamma}{2\pi}\left[\log\!\left(\frac{1 + \sqrt{1 - u_0^2}}{u_0}\right) - \sqrt{1 - u_0^2}\right]
-= \frac{\gamma}{2\pi}\log\frac{q\gamma}{2\pi e} + O\!\left(\frac{1}{q^2\gamma}\right).
+\begin{aligned}
+\Phi_{\mathrm{WKB}}(\gamma; q) &:= \frac{1}{\pi}\int_0^{s_*(\gamma)} \sqrt{\gamma^2 - 16\pi^2 q^{-2} e^{4s}}\,\dif s \\
+&= \frac{\gamma}{2\pi}\left[\log\!\left(\frac{1 + \sqrt{1 - u_0^2}}{u_0}\right) - \sqrt{1 - u_0^2}\right] \\
+&= \frac{\gamma}{2\pi}\log\frac{q\gamma}{2\pi e} + O\!\left(\frac{1}{q^2\gamma}\right).
+\end{aligned}
 \end{equation}
 \item[\textup{(b)}] With the Neumann condition at the regular endpoint and the limit-point condition at infinity, the exponential-wall operator is self-adjoint with compact resolvent. Its positive frequencies satisfy $K'_{i\gamma/2}(2\pi/q)=0$, where the prime differentiates the argument. The action in (a) provides the smooth semiclassical counting term.
 \item[\textup{(c)}] \textbf{Exact Abel Inversion for Prime Perturbations.} For any smooth target counting perturbation $\delta N(\gamma)$ supported on $\gamma \ge \gamma_0(q)$ with $\delta N(\gamma_0) = 0$, the exact potential perturbation solving $-\frac{1}{2\pi}\int_0^{s_*(\gamma)} \frac{\delta U(s)}{\sqrt{\gamma^2 - U_{\mathrm{sc}, q}(s)}}\,\dif s = \delta N(\gamma)$ is

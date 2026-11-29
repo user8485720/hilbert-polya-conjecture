@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="780" height="564" viewBox="0 0 780 564" role="img">
+  <title id="title">Ritz values on either side of zero</title>
+  <desc id="desc">First residual-filtered Ritz value and first reference sample on each sign branch at support width 8.5. Four real characters give mirrored pairs. For the complex characters modulo 5 and 7 the pairs are unequal in magnitude.</desc>
+  <rect width="780" height="564" fill="#ffffff" />
+  <text x="28" y="46" fill="#172e42" font-size="34" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">Ritz values on either side of zero</text>
+  <text x="29" y="77" fill="#172e42" font-size="19" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">First retained Ritz value on each sign branch at support width T = 8.5.</text>
+  <circle cx="35" cy="110" r="6" fill="#ffffff" stroke="#172e42" stroke-width="2" />
+  <text x="49" y="116" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">Reference ordinate</text>
+  <circle cx="219" cy="110" r="3.2" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="231" y="116" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">Ritz value</text>
+  <line x1="28" y1="136" x2="752" y2="136" stroke="#d5dfe3" stroke-width="1" />
+  <line x1="235.0" y1="174" x2="235.0" y2="462" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="235.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">−15</text>
+  <line x1="312.0" y1="174" x2="312.0" y2="462" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="312.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">−10</text>
+  <line x1="389.0" y1="174" x2="389.0" y2="462" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="389.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">−5</text>
+  <line x1="466.0" y1="174" x2="466.0" y2="462" stroke="#8798a2" stroke-width="1.3" stroke-dasharray="none" />
+  <text x="466.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">0</text>
+  <line x1="543.0" y1="174" x2="543.0" y2="462" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="543.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">+5</text>
+  <line x1="620.0" y1="174" x2="620.0" y2="462" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="620.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">+10</text>
+  <line x1="697.0" y1="174" x2="697.0" y2="462" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="697.0" y="485" fill="#435969" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">+15</text>
+  <line x1="235.0" y1="462" x2="697.0" y2="462" stroke="#d5dfe3" stroke-width="1" />
+  <text x="466" y="511" fill="#172e42" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="400">Signed ordinate</text>
+  <text x="28" y="163" fill="#006d71" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="700">Real characters</text>
+  <text x="28" y="363" fill="#a04426" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="700">Complex characters</text>
+  <text x="29" y="196" fill="#172e42" font-size="20" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">ζ</text>
+  <line x1="466.0" y1="190" x2="248.32523281728555" y2="190" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="248.3252328172857" cy="190" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="248.32523281728555" cy="190" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="236.32523281728555" y="195.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">−14.135</text>
+  <line x1="466.0" y1="190" x2="683.6747671827145" y2="190" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="683.6747671827143" cy="190" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="683.6747671827145" cy="190" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="695.6747671827145" y="195.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">+14.135</text>
+  <text x="29" y="238" fill="#172e42" font-size="20" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">χ₋₃</text>
+  <line x1="466.0" y1="232" x2="342.1880478020754" y2="232" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="342.1880478025054" cy="232" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="342.1880478020754" cy="232" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="330.1880478020754" y="237.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">−8.040</text>
+  <line x1="466.0" y1="232" x2="589.8119521979246" y2="232" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="589.8119521974946" cy="232" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="589.8119521979246" cy="232" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="601.8119521979246" y="237.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">+8.040</text>
+  <text x="29" y="280" fill="#172e42" font-size="20" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">χ₋₄</text>
+  <line x1="466.0" y1="274" x2="373.27738686648206" y2="274" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="373.277386867657" cy="274" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="373.27738686648206" cy="274" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="361.27738686648206" y="279.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">−6.021</text>
+  <line x1="466.0" y1="274" x2="558.7226131335179" y2="274" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="558.722613132343" cy="274" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="558.7226131335179" cy="274" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="570.7226131335179" y="279.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">+6.021</text>
+  <text x="29" y="322" fill="#172e42" font-size="20" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">χ₅ (quadratic)</text>
+  <line x1="466.0" y1="316" x2="363.61381848928187" y2="316" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="363.6138184911932" cy="316" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="363.61381848928187" cy="316" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="351.61381848928187" y="321.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">−6.648</text>
+  <line x1="466.0" y1="316" x2="568.3861815107182" y2="316" stroke="#006d71" stroke-width="1.6" />
+  <circle cx="568.3861815088068" cy="316" r="6.7" fill="#ffffff" stroke="#006d71" stroke-width="2" />
+  <circle cx="568.3861815107182" cy="316" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="580.3861815107182" y="321.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">+6.648</text>
+  <text x="29" y="401" fill="#172e42" font-size="20" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">χ(2) = i</text>
+  <text x="228" y="400" fill="#435969" font-size="15" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">q = 5</text>
+  <line x1="466.0" y1="395" x2="402.3532829332045" y2="395" stroke="#a04426" stroke-width="1.6" />
+  <circle cx="402.3532829397221" cy="395" r="6.7" fill="#ffffff" stroke="#a04426" stroke-width="2" />
+  <circle cx="402.3532829332045" cy="395" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="390.3532829332045" y="400.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">−4.133</text>
+  <line x1="466.0" y1="395" x2="561.2271040347762" y2="395" stroke="#a04426" stroke-width="1.6" />
+  <circle cx="561.2271042099431" cy="395" r="6.7" fill="#ffffff" stroke="#a04426" stroke-width="2" />
+  <circle cx="561.2271040347762" cy="395" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="573.2271040347762" y="400.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">+6.184</text>
+  <text x="29" y="443" fill="#172e42" font-size="20" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" font-weight="400">χ(3) = exp(2πi/3)</text>
+  <text x="228" y="442" fill="#435969" font-size="15" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">q = 7</text>
+  <line x1="466.0" y1="437" x2="370.50106750131454" y2="437" stroke="#a04426" stroke-width="1.6" />
+  <circle cx="370.50105734155943" cy="437" r="6.7" fill="#ffffff" stroke="#a04426" stroke-width="2" />
+  <circle cx="370.50106750131454" cy="437" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="358.50106750131454" y="442.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="end" font-weight="400">−6.201</text>
+  <line x1="466.0" y1="437" x2="533.0885851143456" y2="437" stroke="#a04426" stroke-width="1.6" />
+  <circle cx="533.0885850209388" cy="437" r="6.7" fill="#ffffff" stroke="#a04426" stroke-width="2" />
+  <circle cx="533.0885851143456" cy="437" r="2.8" fill="#172e42" stroke="none" stroke-width="0" />
+  <text x="545.0885851143456" y="442.5" fill="#172e42" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">+4.356</text>
+  <text x="28" y="546" fill="#435969" font-size="17" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="400">Rings and dots overlap at this scale. The largest separation is 6.6 × 10⁻⁷.</text>
+</svg>

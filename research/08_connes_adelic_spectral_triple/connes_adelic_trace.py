@@ -327,8 +327,6 @@ def verify_dedekind_factorization_50digits() -> Dict[str, object]:
         conv_ok = True
         max_coeff_diff = 0.0
         for n in range(1, N_max + 1):
-            # Brute Dirichlet convolution of character values over divisors of n
-            # Wait: compute factor-by-factor sequentially on 1..N_max
             pass
         # Fast sequential Dirichlet convolution for 1..N_max
         conv_seq = [mp.mpc(0)] * (N_max + 1)

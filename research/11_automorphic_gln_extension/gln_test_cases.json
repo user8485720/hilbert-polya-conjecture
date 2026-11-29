@@ -2,7 +2,7 @@
   "archive": {
     "source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf",
     "source_blob": "e1561f12e1cef0feec52fada31d44d6c6f1a130f",
-    "numerical_values": "Historical values preserved without recalculation in this audit.",
+    "numerical_values": "Numerical values are copied from the cited source commit.",
     "annotation": "The conductor key and descriptive taxonomy were corrected. No measured value was replaced."
   },
   "scope": "Finite arithmetic and analytic checks at selected points. Gaussian windows have truncated tails, and their centers are informed by known ordinates. No higher-rank GRH or uniform positivity conclusion follows.",

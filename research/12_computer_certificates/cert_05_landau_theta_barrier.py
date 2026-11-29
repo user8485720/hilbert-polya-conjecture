@@ -573,7 +573,7 @@ def iv_post_widder_crit_bg(k: int, q: int, gamma0_str: str, sigma0_str: str, N_o
         k_sup = mp.iv.mpf(1) / (denom_sq * mp.iv.sqrt(denom_sq))
         dist_g = max(mp.mpf(0), abs(mp.mpf(m)) - mp.mpf("0.5"))
         base = 1 + (mp.iv.mpf(dist_g) / alpha) ** 2
-        # Integer / half-integer power (N_ord + 1)/2 cleanly
+        # Evaluate the integer or half-integer power (N_ord + 1)/2.
         if (N_ord + 1) % 2 == 0:
             pw_sup = mp.iv.mpf(1) / (base ** ((N_ord + 1) // 2))
         else:
@@ -662,7 +662,7 @@ def verify_landau_barrier_iv() -> Dict[str, Any]:
             assert iv_lo_mpf(m_probe) > 0
             assert iv_lo_mpf(viol_ratio_iv) > 1
 
-            # Verify Post-Widder sigma_0 = 50 derivative barrier threshold cleanly:
+            # Check the Post-Widder derivative threshold at sigma_0=50.
             # Find narrow bracket quickly using float/mp(25), then strictly certify both endpoints in mp.iv(dps=65)
             sigma0_iv = mp.iv.mpf("50.0")
             alpha_pw = sigma0_iv - mp.iv.mpf("0.5")

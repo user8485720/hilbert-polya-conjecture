@@ -1,5 +1,5 @@
 """
-Unconditional Purely Arithmetic Weil-GNS Dilation Operator (Module 03).
+Finite Weil Gram matrices and Rayleigh–Ritz approximations of the translation generator.
 
 Constructs the Weil sesquilinear Gram matrix G_{chi, T} and the Hermitian
 dilation generator matrix A_{chi, T} for D_chi = +i d/dx on a compactly
@@ -9,7 +9,7 @@ supported C^2 basis {phi_j}_{j=1}^N supported on [-T/2, T/2], strictly from:
   - the archimedean digamma functional A_inf(h; a_chi) including the exact
     Gamma(0, 2T) tail beyond [-T, T].
 
-STRICT CONVENTIONS (00_shared_spec/CONVENTIONS.md):
+Fourier convention and matrix entries:
   - Fourier transform: hat{h}(z) = int_{-infty}^{infty} h(x) exp(+i*z*x) dx
   - Involution: h^*(x) = conj(h(-x))
   - Shift & generator: (U_t h)(x) = h(x - t), D_chi = +i d/dx
@@ -18,10 +18,8 @@ STRICT CONVENTIONS (00_shared_spec/CONVENTIONS.md):
       G_{jk} = T_chi(phi_j * phi_k^*)
       A_{jk} = T_chi((+i * phi'_j) * phi_k^*)
 
-ANTI-CIRCULARITY:
-  Zero calls to any L-function root finder or external reference zero table
-  appear anywhere in this file. Every matrix entry is assembled purely from
-  prime powers p^r <= exp(T) and Gamma'/Gamma.
+The assembly uses the conductor, parity, pole and prime terms. Reference zero
+ordinates do not enter the matrix construction.
 """
 
 from __future__ import annotations

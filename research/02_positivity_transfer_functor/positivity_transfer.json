@@ -2,7 +2,7 @@
   "archive": {
     "source_commit": "796ef78a710d66e3d4901aaa5cce2903c110f5bf",
     "source_blob": "83c7de9e2f4451cd86ec573169b162d883d2b7b6",
-    "numerical_values": "Historical values preserved without recalculation in this audit."
+    "numerical_values": "Numerical values are copied from the cited source commit."
   },
   "scope": "Finite theta-chain Gram examples, selected arithmetic Weil matrices and post-hoc zero comparisons. These do not supply an intertwiner or an all-tests positivity proof.",
   "module": "02_positivity_transfer_functor",

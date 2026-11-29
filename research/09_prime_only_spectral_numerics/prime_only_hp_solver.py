@@ -1,7 +1,5 @@
 """
-Non-circular prime-only Galerkin-Rayleigh-Ritz spectral solver for the
-Hilbert-Polya operator H_{chi, T} across the 6 benchmark primitive Dirichlet
-characters (zeta, chi_m3, chi_m4, chi_5_real, chi_5_1, chi_7_1).
+Rayleigh–Ritz solver for finite Weil matrices of the six benchmark characters.
 
 MATHEMATICAL CONVENTIONS (00_shared_spec/CONVENTIONS.md):
 - Fourier transform: hat{h}(z) = int_{-infty}^{infty} h(x) exp(+i*z*x) dx.
@@ -18,7 +16,7 @@ Hermitian diagonalization (mp.eighe), and Krylov-Bogoliubov residual
 estimates depend on prime powers p^r <= exp(T), character
 values chi(p^r), and the archimedean digamma kernel (Gamma'/Gamma).
 Reference zeros from `00_shared_spec/reference_zeros_for_validation_only.json`
-are loaded ONLY in the post-diagonalization function `compare_with_reference_zeros`.
+are loaded in the post-diagonalization function `compare_with_reference_zeros`.
 """
 
 from __future__ import annotations

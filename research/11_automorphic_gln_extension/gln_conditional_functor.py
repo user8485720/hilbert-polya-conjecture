@@ -199,8 +199,8 @@ def find_delta_pos_zeros(
     refine_dps: int = 60,
 ) -> List[mp.mpf]:
     """
-    FOR VALIDATION ONLY: locate all positive real critical zeros of xi_Delta(z) in (0, t_max]
-    using a fast rotated scan followed by two-stage 55+-digit secant refinement.
+    Sample sign-changing real zeros of xi_Delta in (0, t_max] for comparison.
+    The scan brackets candidates before two stages of secant refinement.
     """
     # Stage 1: coarse bracket scan at 22 dps
     with mp.workdps(22):

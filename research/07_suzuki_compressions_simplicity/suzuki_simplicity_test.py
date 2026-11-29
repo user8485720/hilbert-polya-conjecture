@@ -3,16 +3,10 @@ Suzuki Compressed Inverse-Differentiation Operators and Finite Arithmetic
 Trace-Power Simplicity Tests for Primitive Dirichlet L-Functions
 =========================================================================
 
-Strictly obeys 00_shared_spec/CONVENTIONS.md and anti-circularity rules:
-  - All operator Gram matrices G_{tau}, compressed inverse matrices M_{tau},
-    eigenvalues, trace powers Tr(B_{chi,tau}^{2k}), Taylor moments S_k(chi; z0),
-    simplicity defects D_{tau,k}(chi), and estimated simplicity thresholds W
-    are constructed PURELY from finite prime powers p^r <= exp(2*tau),
-    character values chi(p^r), Gamma'/Gamma, and (for S_k and the complex
-    rank-1 boundary entry M_{00}) the Taylor jet of log xi_chi at z_0.
-  - ZERO calls to find_l_zeros, mp.zetazero, or reference_zeros_for_validation_only.json
-    occur prior to final matrix diagonalization and threshold estimation.
-    Reference zeros are loaded ONLY in the final post-hoc validation step.
+The matrices use finite prime-power sums, character values and the archimedean
+kernel. The moments S_k and the complex boundary entry M_00 also use the Taylor
+jet of log xi_chi. Reference ordinates are read after the matrices and
+numerical thresholds have been computed.
 
 Mathematical summary:
   Let H_chi = closure(D_chi) on the Weil GNS Hilbert space H_chi with

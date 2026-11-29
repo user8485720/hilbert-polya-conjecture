@@ -1,9 +1,9 @@
 """
-Shared mathematical conventions, primitive Dirichlet characters, exact completed
+Shared mathematical conventions, primitive Dirichlet characters, completed
 L-functions xi_chi(z), and purely arithmetic Guinand-Weil explicit-formula
 distributions T_chi(h) for the Hilbert-Polya adaptation of Alpoge's GRH proof.
 
-SIGN AND FOURIER CONVENTIONS (MANDATORY ACROSS ALL MODULES):
+Fourier and character conventions:
 1. Spectral variable: s = 1/2 + i*z, so L(1/2 + i*gamma, chi) = 0 <=> xi_chi(gamma) = 0.
 2. Spectral xi-function:
    - q = 1: Lambda(s, chi_0) = 0.5 * s * (s - 1) * pi^(-s/2) * Gamma(s/2) * zeta(s), eps = 1.
@@ -12,14 +12,14 @@ SIGN AND FOURIER CONVENTIONS (MANDATORY ACROSS ALL MODULES):
      Lambda(s, chi) = eps(chi) * Lambda(1 - s, conj(chi)), eps(chi) = tau(chi) / (i^a * sqrt(q)),
      xi_chi(z) = eps(chi)^(-1/2) * Lambda(1/2 + i*z, chi),
      with sign of eps(chi)^(-1/2) fixed so Re(xi_chi(0)) > 0 when xi_chi(0) != 0.
-   - Exact Reality Identity for ALL primitive chi (real or complex):
-     conj(xi_chi(conj(z))) = xi_chi(z). Hence xi_chi(x) is strictly REAL for x in R.
+   - Reality identity for every primitive character:
+     conj(xi_chi(conj(z))) = xi_chi(z). Thus xi_chi(x) is real for real x.
 3. Fourier transform and involution:
    - hat{h}(z) = int_{-infty}^{infty} h(x) * exp(+i*z*x) dx.
    - h^*(x) = conj(h(-x))  =>  hat{h_1 * h_2^*}(z) = hat{h_1}(z) * conj(hat{h_2}(conj(z))).
    - Unitary shift (U_t h)(x) = h(x - t)  =>  hat{U_t h}(z) = exp(+i*z*t) * hat{h}(z).
    - Self-adjoint generator: D_chi = +i * d/dx  =>  hat{D_chi h}(gamma) = +gamma * hat{h}(gamma).
-4. Purely arithmetic Guinand-Weil functional T_chi(h) (NO zeros used):
+4. Guinand-Weil functional in arithmetic form:
    T_chi(h) = h(0) * log(q/pi) + A_inf(h; a_chi) + delta_{q,1} * int h(x) * 2*cosh(x/2) dx
               - sum_{n>=2} (Lambda(n)/sqrt(n)) * (chi(n)*h(+log n) + conj(chi(n))*h(-log n)).
 """
@@ -252,7 +252,7 @@ def A_inf_xspace(spec: CharacterSpec, h: Callable[[mp.mpf], mp.mpc], T_max: floa
     Physical x-space archimedean term for h supported (or negligible) outside [-T_max, T_max]:
       int_0^{T_max} ( h(0)*exp(-2y)/y - (h(y)+h(-y))*exp(-(1/2+a)*y)/(1-exp(-2y)) ) dy
       + h(0) * Gamma(0, 2*T_max)
-    The Gamma(0, 2*T_max) tail = int_{T_max}^{infty} h(0)*exp(-2y)/y dy is critical when T_max is O(1)-O(15)!
+    The Gamma(0, 2*T_max) tail = int_{T_max}^{infty} h(0)*exp(-2y)/y dy contributes at finite support widths, including the windows used in the numerical examples.
     """
     a = spec.a
     if not mp.isfinite(T_max) or T_max <= 0:
@@ -282,7 +282,7 @@ def T_chi_arithmetic(
     """
     Evaluate the purely arithmetic Guinand-Weil distribution T_chi(h)
     for h supported in [-T_supp, T_supp] (or negligibly small outside).
-    Uses ONLY primes p^r <= exp(T_supp) and Gamma'/Gamma!
+    Uses the conductor, parity, pole contribution, archimedean term, and prime powers p^r <= exp(T_supp).
     """
     val = h(mp.mpf(0)) * mp.log(mp.mpf(spec.q) / mp.pi)
     if use_xspace_arch:
@@ -320,7 +320,7 @@ def find_l_zeros(
     dps: int = 50,
 ) -> List[mp.mpf]:
     """
-    FOR VALIDATION ONLY: sample sign-changing zeros in [t_min, t_max]
+    For post-hoc comparison, sample sign-changing zeros in [t_min, t_max]
     using sign changes of xi_chi on R. Even zeros or close pairs may be missed.
     """
     if not all(map(mp.isfinite, (t_min, t_max, step))) or step <= 0 or t_max < t_min:
@@ -386,7 +386,7 @@ def verify_all_conventions() -> Dict[str, object]:
         neg_zeros = [z for z in zeros if z < 0]
 
         # 3. Check explicit formula T_chi(h) == sum_gamma h_hat(gamma)
-        # Note: for T_supp = 6.0, exp(-(6.0)^2/(2*0.45^2)) ~ 1e-39!
+        # Note: for T_supp = 6.0, exp(-(6.0)^2/(2*0.45^2)) ~ 1e-39.
         T_arith_x = T_chi_arithmetic(spec, h_test, T_supp=6.0, use_xspace_arch=True)
         T_arith_f = T_chi_arithmetic(spec, h_test, T_supp=6.0, use_xspace_arch=False, h_hat=h_hat_test)
         zero_sum = sum(h_hat_test(z) for z in zeros)

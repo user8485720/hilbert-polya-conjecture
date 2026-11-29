@@ -23,8 +23,10 @@ Let $Y(t, z)$ satisfy~\eqref{eq:m06-canonical-ode} with $Y(0, z) = I_2$ and $\ma
 \item $\displaystyle \frac{Y(t, w)^* J Y(t, z) - J}{\overline{w} - z} = \int_0^t Y(s, w)^* \mathcal{M}(s) Y(s, z)\,\dif s$;
 \item Defining $(A(t, z), B(t, z))^T := Y(t, z) (1, 0)^T$ and $E(t, z) := A(t, z) - i B(t, z)$, we have $A^\# = A$, $B^\# = B$, $E^\#(t, z) = A(t, z) + i B(t, z)$, and the reproducing kernel identity
 \begin{equation}\label{eq:m06-debranges-kernel}
-K_{E(t)}(w, z) := \frac{E(t, z)\overline{E(t, w)} - E^\#(t, z)\overline{E^\#(t, w)}}{2\pi i (\overline{w} - z)}
-= \frac{1}{\pi} \int_0^t \begin{pmatrix} \overline{A(s, w)} & \overline{B(s, w)} \end{pmatrix} \mathcal{M}(s) \begin{pmatrix} A(s, z) \\ B(s, z) \end{pmatrix} \dif s.
+\begin{aligned}
+K_{E(t)}(w, z) &:= \frac{E(t, z)\overline{E(t, w)} - E^\#(t, z)\overline{E^\#(t, w)}}{2\pi i (\overline{w} - z)} \\
+&= \frac{1}{\pi} \int_0^t \begin{pmatrix} \overline{A(s, w)} & \overline{B(s, w)} \end{pmatrix} \mathcal{M}(s) \begin{pmatrix} A(s, z) \\ B(s, z) \end{pmatrix} \dif s.
+\end{aligned}
 \end{equation}
 In particular, $|E^\#(t, z)| \le |E(t, z)|$ on $\C_+$, with strict inequality whenever $\int_0^t \mathcal{M}(s)\,\dif s$ is positive definite.
 \end{enumerate}
@@ -33,9 +35,11 @@ In particular, $|E^\#(t, z)| \le |E(t, z)|$ on $\C_+$, with strict inequality wh
 \begin{proof}
 Since $\tr(J\mathcal{M}(t)) = m_{12}(t) - m_{12}(t) = 0$, Liouville's formula yields $\det Y(t, z) = \det Y(0, z) = 1$. Differentiating $Y(t, w)^* J Y(t, z)$ with respect to $t$, using $\mathcal{M}(t)^* = \mathcal{M}(t)$, $J^T = -J$, $J^T J = I_2$, and $J^2 = -I_2$, gives
 \[
-\frac{\dif}{\dif t}\big(Y(t, w)^* J Y(t, z)\big)
-= \overline{w} Y(t, w)^* \mathcal{M}(t) J^T J Y(t, z) + z Y(t, w)^* J^2 \mathcal{M}(t) Y(t, z)
-= (\overline{w} - z) Y(t, w)^* \mathcal{M}(t) Y(t, z).
+\begin{aligned}
+&\frac{\dif}{\dif t}\big(Y(t, w)^* J Y(t, z)\big) \\
+&= \overline{w} Y(t, w)^* \mathcal{M}(t) J^T J Y(t, z) + z Y(t, w)^* J^2 \mathcal{M}(t) Y(t, z) \\
+&= (\overline{w} - z) Y(t, w)^* \mathcal{M}(t) Y(t, z).
+\end{aligned}
 \]
 Integrating from $0$ to $t$ establishes~(2), and setting $w = \overline{z}$ gives~(1). For~(3), since $\mathcal{M}(t)$ is real and $Y(0, z) = I_2$ is real at $z \in \R$, the components $A(t, z), B(t, z)$ are real on $\R$, so $E(t, z) = A(t, z) - i B(t, z)$ has $E^\#(t, z) = A(t, z) + i B(t, z)$. Evaluating $(1, 0) \big[\cdot\big] (1, 0)^T$ in~(2) yields
 \[
@@ -53,7 +57,7 @@ The inverse theorem specifies a system through its Weyl function. It does not id
 
 \subsection{Suzuki's inner function under Dirichlet GRH}
 
-Under Alp\"{o}ge's GRH, all nontrivial zeros of $L(\frac{1}{2} + iz, \chi)$ lie on $\R$, so $\xi_\chi$ belongs to the Laguerre--P\'{o}lya class $\mathcal{LP}$. We now prove unconditionally (given Alp\"{o}ge's GRH) that shifting $\xi_\chi$ into the lower half-plane produces a meromorphic inner function on $\C_+$ for every $\omega > 0$.
+Under Alp\"{o}ge's GRH, all nontrivial zeros of $L(\frac{1}{2} + iz, \chi)$ lie on $\R$, so $\xi_\chi$ belongs to the Laguerre--P\'{o}lya class $\mathcal{LP}$. For each $\omega>0$, the real-zero product then makes the quotient of the two shifted completions a meromorphic inner function on $\C_+$.
 
 \begin{theorem}[Suzuki's inner function under Dirichlet GRH]\label{thm:m06-suzuki-inner}
 Let $\chi \bmod q$ be any primitive Dirichlet character, and assume Alp\"{o}ge's GRH so that $\xi_\chi(z)$ has exclusively real zeros $\{\gamma_n\} \subset \R$ (with multiplicities $m_\chi(\gamma_n) \ge 1$). For every $\omega > 0$, define the shifted Hermite--Biehler structure function and its associated ratio:
@@ -99,9 +103,11 @@ since $y > 0$ and $\omega > 0$. Taking the convergent infinite product (where in
 
 Finally, for $x \in \R$, since $E_{\chi,\omega}^\#(x) = \overline{E_{\chi,\omega}(x)} = \xi_\chi(x - i\omega)$ and $\xi_\chi(x + i\omega) \ne 0$ (no zeros lie off $\R$), we have $|\Theta_{\chi,\omega}(x)| = |\overline{E_{\chi,\omega}(x)}|/|E_{\chi,\omega}(x)| = 1$. Differentiating the logarithm of~\eqref{eq:m06-hadamard-theta} termwise on $\R$ gives
 \[
--i \frac{\Theta_{\chi,\omega}'(x)}{\Theta_{\chi,\omega}(x)}
-= -i\left(\frac{m_0}{x - i\omega} - \frac{m_0}{x + i\omega} + \sum_{\gamma \ne 0} \left(\frac{1}{x - \gamma - i\omega} - \frac{1}{x - \gamma + i\omega}\right)\right)
-= \sum_{\gamma} m_\chi(\gamma) \frac{2\omega}{(x - \gamma)^2 + \omega^2} > 0,
+\begin{aligned}
+&-i \frac{\Theta_{\chi,\omega}'(x)}{\Theta_{\chi,\omega}(x)} \\
+&= -i\left(\frac{m_0}{x - i\omega} - \frac{m_0}{x + i\omega} + \sum_{\gamma \ne 0} \left(\frac{1}{x - \gamma - i\omega} - \frac{1}{x - \gamma + i\omega}\right)\right) \\
+&= \sum_{\gamma} m_\chi(\gamma) \frac{2\omega}{(x - \gamma)^2 + \omega^2} > 0,
+\end{aligned}
 \]
 completing the proof of~(3).
 \end{proof}
@@ -131,7 +137,7 @@ G_\chi(u, v) := \Psi_\chi(u) + \overline{\Psi_\chi(v)} - \Psi_\chi(u - v)
 \end{equation}
 is Hermitian positive semidefinite on $\R \times \R$. In distributional sense, $\Psi_\chi''(x) = \Tchi(x)$ on $\R$.
 
-To obtain a bounded, $C^2$-smooth, unconditionally positive-definite Toeplitz accelerant on $[-2T_{\max}, 2T_{\max}]$ while strictly respecting the prime-power horizon $p^r \le e^{2T_{\max}}$, fix a smoothing width $\delta \in (0, 2T_{\max})$ and let $h := \delta/2$. Define the unit-integral Fej\'{e}r tent $\Lambda_h(y) := h^{-1}(1 - |y|/h)_+$ and the cubic $B$-spline convolution $B_\delta := \Lambda_h * \Lambda_h$ ($\supp B_\delta = [-\delta, \delta]$, $\widehat{B_\delta}(\gamma) = \operatorname{sinc}^4(\gamma \delta / 4) \ge 0$). For $|x| \le L := 2T_{\max} - \delta$, define the \emph{arithmetic KGL accelerant}
+To obtain a bounded, $C^2$-smooth Toeplitz accelerant on $[-2T_{\max}, 2T_{\max}]$ while strictly respecting the prime-power horizon $p^r \le e^{2T_{\max}}$, fix a smoothing width $\delta \in (0, 2T_{\max})$ and let $h := \delta/2$. Define the unit-integral Fej\'{e}r tent $\Lambda_h(y) := h^{-1}(1 - |y|/h)_+$ and the cubic $B$-spline convolution $B_\delta := \Lambda_h * \Lambda_h$ ($\supp B_\delta = [-\delta, \delta]$, $\widehat{B_\delta}(\gamma) = \operatorname{sinc}^4(\gamma \delta / 4) \ge 0$). For $|x| \le L := 2T_{\max} - \delta$, define the \emph{arithmetic KGL accelerant}
 \begin{equation}\label{eq:m06-accelerant-def}
 \begin{aligned}
 k_{\chi,\delta}(x) &:= \Tchi\big(B_\delta(\cdot - x)\big) \\
@@ -145,11 +151,13 @@ Write $f^\vee(u)=f(-u)$. With the positive-exponent transform and the implemente
 \begin{theorem}[Arithmetic Kre\u{\i}n--Gelfand--Levitan Reconstruction]\label{thm:m06-kgl-reconstruction}
 Assume Alp\"{o}ge's GRH, let $T_{\max} > 0$, $\delta \in (0, 2T_{\max})$, and $L := 2T_{\max} - \delta$. For each $r \in (0, L]$, let $\mathcal{K}_{\chi,r}$ act on $L^2([0, r])$ via $(\mathcal{K}_{\chi,r} f)(u) := \int_0^r k_{\chi,\delta}(u - v) f(v)\,\dif v$. Then:
 \begin{enumerate}
-\item \textbf{Unconditional Coercivity and Fredholm Invertibility.} $k_{\chi,\delta}(-x) = \overline{k_{\chi,\delta}(x)}$ and
+\item \textbf{Coercivity and Fredholm invertibility.} $k_{\chi,\delta}(-x) = \overline{k_{\chi,\delta}(x)}$ and
 \[
-\langle (I + \mathcal{K}_{\chi,r}) f, f \rangle_{L^2([0,r])}
-= \|f\|_{L^2([0,r])}^2 + \sum_{\gamma} m_\chi(\gamma) \operatorname{sinc}^4\!\left(\frac{\gamma \delta}{4}\right) |\widehat{f}(-\gamma)|^2
-\ge \|f\|_{L^2([0,r])}^2 \qquad \forall f \in L^2([0, r]),
+\begin{aligned}
+&\langle (I + \mathcal{K}_{\chi,r}) f, f \rangle_{L^2([0,r])} \\
+&= \|f\|_{L^2([0,r])}^2 + \sum_{\gamma} m_\chi(\gamma) \operatorname{sinc}^4\!\left(\frac{\gamma \delta}{4}\right) |\widehat{f}(-\gamma)|^2 \\
+&\ge \|f\|_{L^2([0,r])}^2 \qquad \forall f \in L^2([0, r]),
+\end{aligned}
 \]
 so $I + \mathcal{K}_{\chi,r} \ge I \succ 0$ is strictly positive definite and the KGL integral equation
 \begin{equation}\label{eq:m06-kgl-eq}

@@ -138,11 +138,8 @@ def verify_derivatives_and_schwarz(
     test_real = [mp.mpf("-8.3"), mp.mpf("0.0"), mp.mpf("5.7")]
     test_cplus = [mp.mpc("-6.5", "0.25"), mp.mpc("3.2", "1.0"), mp.mpc("14.1", "0.05")]
 
-    # Complex-step check for xi'_chi(x) on R using h = 10^-22 (at dps=50, error ~ O(h^2) ~ 1e-44,
-    # well above roundoff ~ 1e-28 if h=1e-22 -> wait: with h=1e-20, h^2 = 1e-40 and roundoff ~ 1e-30;
-    # better: use h = 10^-18 at dps=50 so h^2 ~ 1e-36 and roundoff ~ 1e-32, OR 4th-order central diff).
-    # Even cleaner: complex-step with h = 10^-18 gives xi'(x) = Im(xi(x + i*h))/h to ~1e-36,
-    # and 4-point central difference with h = 10^-8 gives O(h^4) ~ 1e-32, while mp.diff at dps=50 gives ~1e-48.
+    # Compare the analytic jets with a complex step and finite differences at
+    # the real test points. The two step sizes are set separately below.
     max_cs_err = mp.mpf(0)
     max_fd_err1 = mp.mpf(0)
     max_fd_err2 = mp.mpf(0)

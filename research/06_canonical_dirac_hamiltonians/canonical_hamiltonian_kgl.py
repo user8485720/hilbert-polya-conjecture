@@ -3,16 +3,10 @@
 Module 06: Canonical Dirac Differential Systems and Arithmetic
 Krein-Gelfand-Levitan (KGL) Reconstruction.
 
-Strictly obeys 00_shared_spec/CONVENTIONS.md:
-  - Spectral variable: s = 1/2 + i*z, xi_chi(z) = eps(chi)^(-1/2) * Lambda(1/2 + i*z, chi).
-  - Exact reality on R for all primitive chi: conj(xi_chi(conj(z))) = xi_chi(z).
-  - Fourier transform: hat{h}(z) = int_{-infty}^{infty} h(x) * exp(+i*z*x) dx.
-  - Anti-circularity: ALL prime-only reconstructions (Suzuki's screw function
-    Psi_chi(t), KGL accelerant k_{chi,delta}, discrete KGL solves
-    (I + K_{chi,r}) g_r = -k_{chi,r}, and canonical Hamiltonians M_chi(t)) use
-    STRICTLY prime powers p^r <= exp(2 * T_max), chi(p^r), and Gamma'/Gamma
-    (NO zeros, NO xi_chi evaluations, NO L-function evaluations).
-  - Post-hoc verification (Section B) checks:
+The spectral coordinate is s = 1/2 + i*z, with xi_chi real on the real axis.
+The screw function, smoothed accelerant and discrete KGL Hamiltonian use
+character values, finite prime-power sums and the archimedean term.
+Section B compares:
       1. KGL vs canonical-ODE transfer matrix consistency E_KGL(L, z) == E_ODE(T, z),
       2. Finite-band Parseval comparison with the Toeplitz quadratic form (the Weil term uses reflected f),
       3. Inverse-Fourier reconstruction of k_{chi,delta}(u) from 1/|E_ODE(T, x)|^2 - 1,
@@ -58,7 +52,7 @@ R_MAX = TWO_T_MAX - DELTA_BSPLINE  # 4.6, so R_MAX + DELTA_BSPLINE = 5.0 = 2*T_M
 
 
 # =============================================================================
-# PART A: STRICTLY PRIME-ONLY ARITHMETIC RECONSTRUCTION (NO ZEROS, NO L-CALLS)
+# Part A: Arithmetic construction of the finite canonical system
 # =============================================================================
 
 def eval_bspline_cubic(u: np.ndarray, delta: float) -> np.ndarray:
@@ -649,7 +643,7 @@ def run_full_verification() -> Dict[str, object]:
             m11_t = float(np.interp(t_val, tau_grid, M_nodes[:, 0, 0]))
             m12_t = float(np.interp(t_val, tau_grid, M_nodes[:, 0, 1]))
             m22_t = float(np.interp(t_val, tau_grid, M_nodes[:, 1, 1]))
-            # Renormalize trace after linear interpolation? Wait: linear interp of trace-1 matrices preserves trace==1!
+            # Linear interpolation preserves the unit trace of the endpoint matrices.
             tr_t = m11_t + m22_t
             det_t = m11_t * m22_t - m12_t ** 2
             r_t = float(np.interp(t_val, tau_grid, r_grid))

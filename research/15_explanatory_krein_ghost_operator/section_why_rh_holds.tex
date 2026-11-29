@@ -1,9 +1,11 @@
 \section{Indefinite Weil pairings and conditional exclusion of nonreal zeros}\label{sec:why-rh-holds}
 The arithmetic pairing admits a model on pairs of conjugate zeros. A nonreal pair contributes an indefinite plane. A separate growth bound for all translated matrix coefficients would exclude such pairs via analytic continuation,
 \begin{equation}\label{eq:m15-causal-arrow}
- \text{polynomial bounds for translated forms}\ \Longrightarrow\
- \text{holomorphy of their Laplace transforms in }\C_+\
+ \begin{gathered}
+ \text{polynomial bounds for translated forms}\\
+ \Longrightarrow\ \text{holomorphy of their Laplace transforms in }\C_+\\
  \Longrightarrow\ Z_+=\varnothing.
+ \end{gathered}
 \end{equation}
 The Hilbert majorant in this section uses the zero set. The finite experiments compare arithmetic samples and synthetic deformations. They do not establish the global growth hypothesis or an independent proof of GRH.
 
@@ -186,7 +188,7 @@ If the two-sided estimate in Theorem~\ref{thm:m15-theta-ghost-elimination} holds
 \subsection{Quantitative Verification: Kre\u{\i}n Positivity, Hamiltonian-Hopf Bifurcation, and Model Envelope Crossings}\label{subsec:m15-numerics}
 % -----------------------------------------------------------------------------
 
-We sample the finite Weil forms, synthetic perturbations and Mellin projections in \texttt{krein\_ghost\_hp\_operator.py} (\texttt{krein\_ghost\_results.json}) across \texttt{zeta} ($q=1$), \texttt{chi\_m4} ($q=4$), and complex \texttt{chi\_5\_1} ($q=5$).
+We sample the finite Weil forms, synthetic perturbations and Mellin projections in \texttt{krein\_\allowbreak{}ghost\_\allowbreak{}hp\_\allowbreak{}operator.\allowbreak{}py} (\texttt{krein\_\allowbreak{}ghost\_\allowbreak{}results.\allowbreak{}json}) across \texttt{zeta} ($q=1$), \texttt{chi\_\allowbreak{}m4} ($q=4$), and complex \texttt{chi\_\allowbreak{}5\_\allowbreak{}1} ($q=5$).
 
 \paragraph{Experiment 1 (True Prime-Only Kre\u{\i}n Gramian \& Real Spectrum, $\delta_0 = 0$).}
 On $[-T/2, T/2]$ for $T \in \{4.0, 6.0, 7.5\}$ ($24$, $98$, and $308$ prime powers $p^r \le e^T$), we assemble $G_{\chi, T}[j,k] = \Tchi(\phi_j * \phi_k^*)$ and $A_{\chi, T}[j,k] = \Tchi((+i\phi_j') * \phi_k^*)$ purely from prime powers and $\Gamma'/\Gamma$ on both the canonical $C_c^2$ cosine-tapered Legendre basis ($N = 8$, \texttt{mpmath} \texttt{dps=50}) and a zero-free $C_c^2$ carrier-tapered basis $\phi_{w,p}(x) = T^{-1}(x/T)^p(1-4(x/T)^2)^3 e^{-iwx}\mathbf{1}_{|x|\le T/2}$ ($N = 7$). Table~\ref{tab:m15-exp1-true} confirms exact Hermiticity ($\|G-G^*\|_\infty \le 3.80\times 10^{-50}$, $\|A-A^*\|_\infty \le 3.38\times 10^{-32}$ in \texttt{dps=50}), $\kappa_-(G_{\chi,T}) = 0$ ($\lambda_{\min}(G) > 0$), and $100\%$ real generalized eigenvalues ($\max |\im \lambda_k| \le 4.99\times 10^{-72}$ for Legendre and $\le 9.46\times 10^{-11}$ for float64 carrier \texttt{eig}), recovering the leading critical-line zeros post-hoc (e.g.\ $14.13527$, $6.02097$, and asymmetric $-4.13290$, $+6.18354$).

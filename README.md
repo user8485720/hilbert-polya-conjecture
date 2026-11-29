@@ -15,6 +15,10 @@ $$
 
 The domain matters because the ordinates are unbounded. Both equations $(T\pm iI)u=g$ can be solved one coordinate at a time by division by $\gamma\pm i$. The solution lies in $D(T)$ for every $g\in\mathcal H$. Together with density and symmetry this proves self-adjointness. If a zero has order three, its block has three independent eigenvectors. Putting mass three on a single scalar coordinate would give only one. [Realization predicate](lean/src/Statements.lean) · [Multiplicity proof](lean/src/HilbertPolya.lean)
 
+![A polynomial with a double zero at ordinate one and a simple zero at ordinate three gives a diagonal operator with entries one, one and three](research/13_figures/zero-multiplicity.svg)
+
+In this finite example, two coordinate directions have eigenvalue $1$. This is how the diagonal construction retains the order of a zero.
+
 The principal declarations in the [Lean project](lean/README.md) are
 
 ```lean
@@ -43,9 +47,9 @@ The Galerkin experiment uses compactly supported test functions. At support widt
 
 At $T=8.5$, the positive Ritz value for this character is $6.183578184$. It differs from the reference ordinate by about $1.14\times10^{-8}$, while its numerical residual estimate is about $1.48\times10^{-3}$. The [worked example](WRITEUP.md#a-worked-prime-side-calculation) gives all four window sizes.
 
-![Finite Ritz spectra at four prime cutoffs for zeta and three Dirichlet characters](research/13_figures/fig2_prime_only_spectra_zeta_and_dirichlet.png)
+![Nearest negative and positive Ritz ordinates for six characters, showing symmetric real-character pairs and asymmetric complex-character pairs](research/13_figures/spectral-branches.svg)
 
-The horizontal lines are reference ordinates. The points and error bars come from the finite prime-side calculation. The [figure guide](research/13_figures/README.md) identifies the inputs to each panel.
+The open circles are reference ordinates. The filled points are Ritz values computed from primes. At this scale they overlap. The [residual comparison](WRITEUP.md#a-worked-prime-side-calculation) shows the difference at a scale where it can be measured.
 
 ## Reproduce the checks
 

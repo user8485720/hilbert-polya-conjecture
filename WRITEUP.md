@@ -39,6 +39,10 @@ Take the complex character modulo five with $\chi(2)=i$. For a test window of wi
 
 The table gives Ritz values to nine decimal places. At $T=8.5$, the reported positive value is about $1.14\times10^{-8}$ from the reference ordinate, while its residual estimate is about $1.48\times10^{-3}$. The much smaller observed error measures agreement with an independent numerical comparison. The residual alone neither certifies eight decimals nor identifies an individual eigenvalue. The observed error is smallest at $T=7$ among these four cases. [Full trajectories and reference provenance](research/09_prime_only_spectral_numerics/prime_eigenvalues.json)
 
+![Positive-branch Ritz residual estimates and observed errors against the reference zero at four support widths for the complex character modulo five](research/13_figures/ritz-residuals.svg)
+
+The vertical axis is logarithmic. Each point is one finite calculation. The residual estimates come from the moment matrices, while the observed errors use the reference ordinate after diagonalization. [Data and plotting source](research/13_figures/plot_ritz_comparison.py)
+
 ## How to read the numerical results
 
 | Calculation | What the data can establish |

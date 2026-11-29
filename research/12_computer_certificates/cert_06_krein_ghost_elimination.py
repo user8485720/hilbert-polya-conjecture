@@ -96,7 +96,7 @@ def iv_exp_mpc(z: Any) -> Any:
 
 
 def iv_pow_c_realbase(n_iv: Any, s_iv: Any) -> Any:
-    """Evaluate real_base^{s_iv} = exp(s_iv * log(n_iv)) cleanly in mp.iv."""
+    """Evaluate real_base^{s_iv} = exp(s_iv * log(n_iv)) in mp.iv."""
     ln = mp.iv.log(n_iv)
     return iv_exp_mpc(s_iv * ln)
 
@@ -112,12 +112,11 @@ def iv_chi_table(cname: str) -> List[Any]:
 
 
 def iv_gammainc_0(A: Any) -> Any:
-    """
-    Rigorous mp.iv enclosure of Gamma(0, A) = int_A^infty e^{-t}/t dt
-    via asymptotic / Euler-Maclaurin? No: for A=15 (2*T=15), use asymptotic /
-    Laguerre? Wait: Gamma(0, A) = -gamma - log(A) - sum_{k=1}^M (-A)^k/(k*k!)!
-    At A = 15, sum_{k=1}^{95} (-15)^k/(k*k!) loses ~6.5 digits of cancellation,
-    so evaluate inside WORK_DPS = 85 -> >78 accurate digits!
+    """Evaluate Gamma(0,A) at the positive arguments used by the carrier kernel.
+
+    Use -gamma-log(A)-sum_{k>=1} (-A)^k/(k*k!), with 104 terms and
+    padding of twice the first omitted term. Extra working precision
+    limits cancellation in the alternating sum.
     """
     old_dps = mp.iv.dps
     mp.iv.dps = WORK_DPS
@@ -184,7 +183,7 @@ def _poly_shift(A: Sequence[Any], shift: Any) -> List[Any]:
 
 
 def _poly_all_derivs_at(A: Sequence[Any], u: Any) -> List[Any]:
-    """Evaluate [A(u), A'(u), A''(u), ..., A^(d)(u)] cleanly via Taylor shift A(u + h)."""
+    """Evaluate [A(u), A'(u), A''(u), ..., A^(d)(u)] via the Taylor shift A(u + h)."""
     shifted = _poly_shift(A, u)
     fact = mp.iv.mpf(1)
     out = [shifted[0]]
@@ -258,8 +257,8 @@ def iv_carrier_conv_exact(
     ibp_cache: Dict[str, Any],
 ) -> Tuple[List[List[Any]], List[List[Any]]]:
     """
-    Fast, exact analytic matrix C_{jk}(x) and D_{jk}(x) via Leibniz-rule derivative
-    evaluation (degree <= 7) and real-split IBP. Zero inner quadrature truncation error!
+    Evaluate C_{jk}(x) and D_{jk}(x) by Leibniz derivatives of the degree-seven
+    factors and integration by parts on real and imaginary components.
     """
     N = ibp_cache["N"]
     dps_run = ibp_cache["dps"]
@@ -286,7 +285,7 @@ def iv_carrier_conv_exact(
             return zero_mat, zero_mat
 
         bs = b - s  # = 1/2 - s
-        # Degree <= 7 derivative evaluations at a and bs = b - s (8x faster than degree-14 shift!)
+        # Evaluate the derivatives of the degree-seven factors at a and at b-s.
         Pa_p = [_poly_all_derivs_at(p_shapes[p], a) for p in (0, 1)]
         Pbs_q = [_poly_all_derivs_at(p_shapes[q], bs) for q in (0, 1)]
         DPa_p = [_poly_all_derivs_at(dp_shapes[p], a) for p in (0, 1)]
@@ -445,7 +444,7 @@ def iv_carrier_geom_t75(T_str: str = "7.5") -> Dict[str, Any]:
     def fdiag_0_to_cut(a_par: int) -> Any:
         # e^{-2y} / y - 2 * e^{-(1/2+a)y} / (1 - e^{-2y})
         # = (e^{-2y} - e^{(3/2 - a) y} * (2y / (e^{2y} - 1))) / y
-        # Notice (2y)/(e^{2y}-1) = sum_{m=0}^M (B_m / m!) (2y)^m
+        # The Taylor coefficients of (2y)/(e^{2y}-1) come from sum_{m>=0} (B_m / m!) (2y)^m
         old_dps = mp.iv.dps
         mp.iv.dps = WORK_DPS
         try:
@@ -788,7 +787,7 @@ def iv_odd_wavepacket_I(alpha: Any) -> Any:
     """
     Exact 65-digit interval series for I(alpha) = int_{-1/2}^{1/2} u(1-4u^2)^4 sinh(alpha*u) du:
       I(alpha) = sum_{m=0}^infty 6*(alpha/2)^{2m+1} / ((2m+1)! * prod_{j=0}^4 (m + 3/2 + j)).
-    Positive term-by-term for alpha > 0, zero quadrature error!
+    All series terms are positive for alpha > 0.
     """
     a_h = alpha / 2
     a2_h = a_h * a_h
@@ -821,7 +820,7 @@ def iv_eval_odd_wavepacket_true_norm(
     """
     Exact 65-digit interval enclosure of [h_T, h_T]_true = T_chi(h_T * h_T^*)
     for odd wavepacket h_T(x) = (1/T) u(1-4u^2)^4 exp(-i gamma0 x) at T = 7.5.
-    Uses 12-point Gauss-Legendre for C_odd(u) (exact since integrand is degree-18 polynomial!).
+    Uses 12-point Gauss-Legendre for C_odd(u) (exact for the degree-18 polynomial integrand).
     """
     spec = CHARACTERS[cname]
     q = spec.q
@@ -900,8 +899,8 @@ def iv_em_remainder(s: Any, u: Any, step: Any, order: int) -> Any:
 
 def iv_hurwitz_zeta_point(s_iv: Any, a_iv: Any) -> Any:
     """
-    Rigorous 65-digit mp.iv Hurwitz zeta(s, a) via Euler-Maclaurin (N=90, M=32)
-    valid cleanly across Re(s) > 0, Re(a) > 0.
+    Evaluate Hurwitz zeta(s,a) for real a>0 and Re(s)>0 away from s=1,
+    using 90 direct terms and 30 Euler-Maclaurin corrections.
     """
     old_dps = mp.iv.dps
     mp.iv.dps = WORK_DPS
@@ -971,7 +970,8 @@ def iv_lax_phillips_mellin_exact(
     computed directly from the piecewise jump function psi_chi(x) = e^{-x/2} S(e^x)
     split at N_cut = M_start * q_eff + periodic-block Euler-Maclaurin tail on [N_cut+1, inf):
       e^{-(d0+i*g0)*t} * (1/rho_0) * [sum_{n=1}^{N_cut} c_n n^{-rho_0} + periodic-block EM on [M_start, inf)].
-    Because sum_{r=1}^{q_eff} c_r = 0, the periodic block vanishes identically in I_0!
+    The coefficients of one period sum to zero. The integral correction is
+    evaluated separately for each residue class.
     """
     rho0 = mp.iv.mpc(mp.iv.mpf("0.5") + d0_iv, g0_iv)
     M_start = 150
@@ -1212,8 +1212,7 @@ def run_certificate_c6() -> Dict[str, Any]:
                 "diff_interval_width": diff_w,
             })
 
-    # Verify exact defect annihilation at critical zero rho_1 = 1/2 + i*gamma_1:
-    # 0 in <S_t psi_chi, eta_{rho_1}>!
+    # Check whether the inner-product enclosure contains zero at each bracketed root.
     for cname, z1_seed in (("zeta", 14.13472514), ("chi_m4", 6.02094890), ("chi_5_1", 6.18357820)):
         z1_iv = iv_enclose_zero(cname, z1_seed)
         d0_zero = mp.iv.mpf(0)

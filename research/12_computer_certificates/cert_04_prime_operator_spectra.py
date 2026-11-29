@@ -352,7 +352,7 @@ def iv_precompute_hann_t55(T_val: str = "5.5", N: int = 10, om_max_val: str = "1
     """
     Precompute purely arithmetic Hann-window geometry at T = 5.5, N = 10 in mp.iv.
     Uses exact closed-form mode decomposition into 3*N = 30 plane-wave modes
-    nu_{k,m} = omega_k - m*alpha (m in {-1, 0, 1}), eliminating N^2 archimedean loops!
+    nu_{k,m} = omega_k - m*alpha (m in {-1, 0, 1}), so archimedean moments are reusable across matrix entries.
     """
     xs_gl, ws_gl = iv_leggauss(72)
     old = mp.iv.dps
@@ -539,10 +539,8 @@ def iv_precompute_hann_t55(T_val: str = "5.5", N: int = 10, om_max_val: str = "1
                                 val_arch = T * C0v[ra] + Y0v[ra]
                             else:
                                 delta = nub - nua
-                                # Note: for h_{b, a} = phi_k * phi_j^*: nu_phi_k = nub, nu_phi_j = nua,
-                                # h_{k, j}(y) + h_{k, j}(-y) = [2*cos(Delta*T/2)*(sin(nub*y)-sin(nua*y)) + 2*sin(Delta*T/2)*(cos(nub*y)+cos(nua*y))]/Delta
-                                # where Delta = nua - nub? Wait: in (phi_k * phi_j^*)(y), nu_k = nub, nu_j = nua,
-                                # so integral over u has exp(i*(nua - nub)*u). Symmetry: swapping nua<->nub doesn't change sin(Delta*T/2)/Delta or cos(Delta*T/2)*(sin(nua*y)-sin(nub*y))/Delta!
+                                # Set Delta=nua-nub. Interchanging the frequencies preserves
+                                # sin(Delta*T/2)/Delta and reverses both Delta and S0a-S0b.
                                 dt2 = (nua - nub) * T / 2
                                 s_dt = mp.iv.sin(dt2) / (nua - nub)
                                 c_dt = mp.iv.cos(dt2) / (nua - nub)

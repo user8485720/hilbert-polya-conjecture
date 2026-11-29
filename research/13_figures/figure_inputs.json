@@ -20,18 +20,18 @@
   "cache_mode": "released",
   "cache_sha256": "2b3b41a52c1ce33fa0f05bf7cf464bb92f732eab957ad860647d9aee51fc69c9",
   "input_sha256": {
-    "01_alpoge_grh_architecture/landau_dichotomy_results.json": "1e592f0227fd130a83bcbc2cefad00e8dab9bfa06b812bdb6712ca0bfcaad6e8",
-    "02_positivity_transfer_functor/positivity_transfer.json": "8694c7135b7b5520becc91b64d0b114146db6ca474203f127f7c8b2bcc55fe4d",
+    "01_alpoge_grh_architecture/landau_dichotomy_results.json": "078e06c6502991c416210da2b6fc57981a2ae5d02ed66afdddaee6e8a40d75dc",
+    "02_positivity_transfer_functor/positivity_transfer.json": "b86bb48967907e2deb7c8318822105ae19c9fbf29adda92cfd51a261635277a2",
     "04_multiplicity_obstruction_and_fock_lift/multiplicity_results.json": "3fd63722331f2f323d2ad114f7362818a695d9d47b4420a0384477eab4905ac8",
     "05_hermite_biehler_de_branges/hb_phase_results.json": "61d8bcccec72a78be5701d4f7fd947cc0e661004caa488fe24388173d595fd57",
     "06_canonical_dirac_hamiltonians/canonical_hamiltonians.json": "8e22f0ac5c68531a7971b42b930fd4db6c0fbb03da5f8b1452abf9d15cce52ac",
     "07_suzuki_compressions_simplicity/suzuki_simplicity.json": "f54fa49bb10eefa1636aad758b324c64f8c82039b21bbc879e7c53652c8c36ae",
-    "08_connes_adelic_spectral_triple/adelic_dedekind_results.json": "75708ce207f94e54610675978a7d141c0fd3a1e41e3b02377bf813fe57282f4b",
-    "09_prime_only_spectral_numerics/prime_eigenvalues.json": "fe9e08e3897829f6843d8e77c84971f2df37d3ff12ef60924249b1406b01fb3d",
-    "10_berry_keating_semiclassical_gue/weyl_det_results.json": "db022654217d7e3be01fe58a166e367e9c6ba00451e68b097188a105091a3f46",
+    "08_connes_adelic_spectral_triple/adelic_dedekind_results.json": "e96f952ae8f83f7d53ae501a7cc2f116c0258e7110841bfd3f2b99f0a71af139",
+    "09_prime_only_spectral_numerics/prime_eigenvalues.json": "0b7ce0ead2b666961f541bb30206b3e35fc1d938a0b6a5ad5fdb6b82c9b7b5ee",
+    "10_berry_keating_semiclassical_gue/weyl_det_results.json": "d2214d6ed196767ed8cdbae54b13f1a5a29c6a2e77962508ee28be41da8d4f00",
     "15_explanatory_krein_ghost_operator/krein_ghost_results.json": "b13f9dc67f4e7b59ff68f81299ff25f1e13bdc83a85b9a695fb70d2aae40e28e",
     "16_concrete_l2_dirac_schrodinger/concrete_l2_results.json": "210e67fbc5c744b70e3412e870f130de5acb942d7c2c538e9e04ad9a6b117f9a",
-    "13_figures/make_hp_figures.py": "cdab355c04b3181f4312305aa4101c94930d6b11d717826e3b3c95c58e83a0af"
+    "13_figures/make_hp_figures.py": "eda4d6d3d6ecbad918a5a6279352436f3b5d40b189767f5ac8ba398fb1f96fe2"
   },
   "python": "3.11.18 (main, Nov  5 2026, 08:12:05) [GCC 12.2.0]",
   "packages": {

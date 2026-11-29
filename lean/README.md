@@ -21,7 +21,7 @@ Finitely supported vectors give density, and the real diagonal gives symmetry. F
 | Construct the realization | At each selected zero, analyticity and nonvanishing at $2$ give a finite positive order. The construction uses one coordinate per unit of that order. | [hasHP_of_criticalLine](src/HilbertPolya.lean#L9-L20) · [Zeta and Dirichlet specializations](src/HilbertPolya.lean#L50-L53) |
 | Recover RH from a realization | Every selected zero $s=\tfrac12+iz$ must supply a nonzero eigenvector with eigenvalue $z$. Symmetry forces $z$ to be real. This gives the reverse implication in both equivalence theorems. | [Converse](src/HilbertPolya.lean#L6-L8) · [Equivalences](src/HilbertPolya.lean#L50-L53) |
 
-The package also collects identities for the completed zeta function, a Dirac potential and a multiplicity-weighted trace. Its separate cap criterion assumes upper and lower bounds on a common pairing. The unconditional RH conjunct uses the embedded arithmetic proof. [Supplementary theorem](src/SatisfyingHilbertPolya.lean#L134) · [Cap hypothesis](src/SatisfyingHilbertPolya.lean#L24-L46)
+The package also collects identities for the completed zeta function, a Dirac potential and a multiplicity-weighted trace. The cap criterion requires upper and lower bounds on the same pairing. The proof of RH in the supplementary theorem comes from the embedded arithmetic result. [Supplementary theorem](src/SatisfyingHilbertPolya.lean#L134) · [Cap hypothesis](src/SatisfyingHilbertPolya.lean#L24-L46)
 
 ## Reproduce the checks
 
@@ -38,14 +38,7 @@ The verifier checks the selected Lean version, builds the default package target
 lake env lean scripts/PrintAxioms.lean
 ```
 
-The archived run on 29 November 2026 reported that all ten audited declarations depended only on axioms in `{propext, Classical.choice, Quot.sound}`. It found no forbidden source constructs in its scan and recorded current artifacts for all 796 source modules. These results apply to the snapshot before the source notices and verifier changes. [Archived verification report](standalone_verification_report.json)
-
-<details>
-<summary>Source-size provenance</summary>
-
-The archived snapshot contained 792 GRH modules and four files for the Hilbert–Pólya statements, construction, final theorems and supplementary results. Its 49,514 source lines included 49,498 nonblank code lines, compared with 113,245 source lines in the earlier standalone edition. Adding 794 one-line license notices brought the physical source count to 50,308. [Snapshot breakdown](standalone_verification_report.json) · [Edition changes](NOTICE)
-
-</details>
+The archived run on 29 November 2026 reported that all ten audited declarations depended only on axioms in `{propext, Classical.choice, Quot.sound}`. It found no forbidden source constructs in its scan and recorded current artifacts for all 796 source modules. That snapshot contained 49,514 source lines across 792 GRH modules and four Hilbert–Pólya modules. The source and verifier have since changed. [Archived verification report](standalone_verification_report.json) · [Edition changes](NOTICE)
 
 ## Attribution
 

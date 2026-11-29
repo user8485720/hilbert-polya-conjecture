@@ -4,9 +4,9 @@
   "all_passed": false,
   "run_status": "completed",
   "diagnostics_passed": true,
-  "run_id": "e241d632-2632-4f26-b7d0-c936df4367d6",
-  "started_at_utc": "2026-11-29T05:33:42.799076+00:00",
-  "finished_at_utc": "2026-11-29T05:36:06.864100+00:00",
+  "run_id": "f127b34e-9a33-422e-9e51-446ed1872266",
+  "started_at_utc": "2026-11-29T05:47:36.551981+00:00",
+  "finished_at_utc": "2026-11-29T05:49:52.208818+00:00",
   "expected_certificates": [
     "C1",
     "C2"
@@ -56,7 +56,7 @@
             "freq_digamma_diff": 4.506368322262933e-15
           }
         },
-        "runtime_seconds": 51.116,
+        "runtime_seconds": 44.89,
         "summary": {
           "total_cases": 10,
           "all_certified_spd": true,
@@ -1415,7 +1415,7 @@
             1.5
           ]
         },
-        "runtime_seconds": 5.796,
+        "runtime_seconds": 5.422,
         "summary": {
           "all_reality_enclose_zero": true,
           "all_schwarz_enclose_zero": true,
@@ -6804,16 +6804,16 @@
     }
   },
   "source_sha256": {
-    "../00_shared_spec/conventions.py": "33c09619365664a5026af5357724fd45458cc16e9d52260b56317b6f41c0c4e4",
-    "cert_01_weil_cholesky.py": "0b85531a725841944c10893fc9229b5bca4377fdf91674ae72361fc3aba37337",
+    "../00_shared_spec/conventions.py": "c2cba569f0f3592d1303e9fe409915dd963f4171c44da62f9b5fb462631166f8",
+    "cert_01_weil_cholesky.py": "c4bc2faecaa2bab402e56905489cea90f7fe009a51457f74d34836d8ba408546",
     "cert_02_hermite_biehler.py": "11defa7063bfff43531c02d910e8f0534146caa626deac79126cafe832dbfb8b",
-    "cert_03_suzuki_simplicity.py": "70b170279f8af92697728bf538764d88243f8a57ced71af641b33baf761b64a2",
-    "cert_04_prime_operator_spectra.py": "51488d6056f139479e111f2cc04597a62a14cd3b4735eb1720b81eed98338c6b",
-    "cert_05_landau_theta_barrier.py": "7e7c36dee9a44df1806a1fbd9aa1f3e4b7bc04cd4233c69d5e216f5693b8c12e",
-    "cert_06_krein_ghost_elimination.py": "4dcb7e28dc13f828281fd11f8faba719a93c1070645392906bdab7a24009534b",
-    "cert_07_concrete_l2_dirac_gauge.py": "309a2a36bac0bab3ca3a1b1dd68aa064fe2da1b52d4117c75e165c43a497e247",
+    "cert_03_suzuki_simplicity.py": "74344d0f029619a9ba08beca9c15de41cb96a69c42966bf13d7a43038d65f866",
+    "cert_04_prime_operator_spectra.py": "3a24595106cc2909b9290b2017d92cb4a17a9dcfcf853bcfaa628edcd22563e4",
+    "cert_05_landau_theta_barrier.py": "3f16798ce8c6ff056cd9b8f14317cd7ea8d64496665182b84ffb148c49ea26a0",
+    "cert_06_krein_ghost_elimination.py": "166a716eb733b472150df1b0e6f7945f003ca9a1bbec39b957f843d2059578e6",
+    "cert_07_concrete_l2_dirac_gauge.py": "c2ffd6d07a3e173dd27123e33648d33251549e8fe7594a50026ec8d028aeb0ea",
     "interval_reporting.py": "31a45462a62d3199f59947114d74e56ff9507486cfefc6f1376428e281a035cf",
-    "iv_hp_core.py": "abc5269e03e7d7081b84ab35d2d7b31a9ed339a3e2a2c0e71fe34f20725343d5",
+    "iv_hp_core.py": "44afbfa1af149faec9b69ed6c33b62d44f7201da73ed438d862672a1e8111a0b",
     "run_all_certificates.py": "6352246410463947e3f91c0f07c4b5a964d5112f9f6fd9aa799161ebf1224ec3"
   },
   "runtime_versions": {
