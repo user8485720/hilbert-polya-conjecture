@@ -186,8 +186,13 @@ def certify_cone(roots):
     if not (0 < budget < (1-Q(k*k, 1800))*initial_radius**k
             and W0*(1/initial_radius-1)-Q(1, 4) > 95**2
             and budget < 2*(1-Q(k*k, 2*95**2))*radius**k
-            and W0*(1/radius-1)-Q(1, 4) > 100**2):
+            and W0*(1/radius-1)-Q(1, 4) > (HEIGHT+Q(1, 2))**2):
         raise ArithmeticError("residual moment budget failed")
+
+    # The mesh signs force an even number of remaining real zeros per interval.
+    # Two such modes below HEIGHT would alone exceed the residual budget.
+    if W0/(W0+HEIGHT**2) <= radius or any(lo < 1 for lo, _ in roots):
+        raise ArithmeticError("critical-line count on the frequency band failed")
 
     # Each witness exceeds radius*factor^c at both endpoints c=0,40.
     witnesses = [(lo, hi) for lo, hi in atoms
@@ -212,6 +217,7 @@ def main():
         "w": str(W0), "euler_samples": len(SCALED_NODES), "prime_power_cutoff": CUTOFF,
         "prime_powers_per_sample": count, "mesh_height": HEIGHT,
         "disjoint_critical_line_sign_changes": len(roots),
+        "simple_positive_zeros_through_mesh_height": len(roots),
         "residual_power_sum_order": 14, "nonreal_radius_upper_bound": "0.0232",
         "dominating_real_mode_intervals_in_millionths": witnesses,
         "conclusion": "d_(p-1,j)>0 for every integer p>=1 and 0<=j<=40p",

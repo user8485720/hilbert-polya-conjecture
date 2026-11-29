@@ -120,7 +120,7 @@ $$
  |y|<R\quad(y\notin\mathbb R),\qquad
  \sum_{y\notin\mathbb R}|y|^{14}<2R^{14}.
 $$
-In particular every possible nonreal mode has ordinate above 100. Additional real modes contribute positively for all $p,j$.
+In particular every possible nonreal mode has ordinate above 100. The budget and the parity of the mesh sign changes also show that the 29 real zeros through height 100 are simple and exhaustive. This gives an [exact mean square of ordinary prime powers](gaussian_prime_pairs.md#an-exact-prime-mean-square-on-the-band-from-1-to-100). Additional real modes contribute positively for all $p,j$.
 
 Set $G=0.976802$ and $c=j/p$. Two of the real modes have brackets contained in $(0.024006,0.024007)$ and $(0.025473,0.025474)$. For each of them the endpoints $L,U$ satisfy $L>R$ and $L(1-U)^{40}>RG^{40}$. Affine interpolation in the logarithm gives $a_i(1-a_i)^c>RG^c$ for every $0\le c\le40$. We show that these two modes suffice whenever the individual off-line terms might have negative real part.
 
@@ -204,3 +204,31 @@ For sufficiently large fixed degree $m$, all Bernstein coefficients of $P$ are p
 For an off-line zero $\rho$, set $c_\rho=|1-y|/|y|=|\rho-1/2|^2/w$. The maximum of $x(1-x)^c$ on $[0,1]$ is $c^c/(1+c)^{1+c}$. At $c=c_\rho$, the ratio of $H_c(y)$ to this real maximum is $(|y|+|1-y|)^{1+c}>1$. Therefore every maximizing mode is nonreal throughout some neighborhood of $c_\rho$. Any rational $c=a/b$ in that neighborhood gives negative differences on a ray with fixed integer offsets by taking $k$ divisible by $b$ in the simultaneous return argument. In particular, eventual positivity in $j\le Cp$ excludes an off-line zero with $|\rho-1/2|^2\le wC$, including the boundary by choosing $a/b<C$.
 
 For every fixed $C$, a strict real maximum over the nonreal modes at each slope in $[0,C]$ would, by compactness, give one degree threshold for the whole cone. The remaining finitely many signs could then be tested from the Euler moments. The interpolation calculation supplies this domination through forty. The strict maximum at arbitrarily large slopes remains unproved. At those slopes the maximizing real location for $x(1-x)^c$ moves toward zero, which corresponds to increasing zero ordinates.
+
+## Bounded gaps in each row of every fixed cone
+
+Fix any finite $C>0$, put $D_c=\max_y |y|\,|1-y|^c$, and let $p=n+1$. There are constants $L=L(C)\in\mathbb N$, $\eta>0$ and $p_0$ such that for **every** $p\ge p_0$ and $0\le j\le Cp$,
+$$
+ \max_{0\le \ell\le L} w\,d_{p-1,j+\ell}\ \ge\ \eta D_{j/p}^{\,p}.
+$$
+Thus every block of $L+1$ consecutive entries contained in a sufficiently high row of the cone has a positive entry. The width is independent of the degree. For $C>40$ this conclusion allows negative entries between positive ones.
+
+To prove this, write $u_y=1-y$. The [Euler enclosures](#the-angular-bound-and-the-first-two-modes) and the critical strip give $0<|y|<0.546$, $|u_y|<1$ and $\sum_y|y|<\infty$. Indeed $2\Re y>|y|^2$ follows from the argument bound. One known real mode $a$ gives $D_c\ge d_*=a(1-a)^C>0$. Retain the finite set $S$ of distinct modes with $|y|\ge d_*/2$. Uniformly in $c=j/p\in[0,C]$ and every integer $\ell\ge0$,
+$$
+ \frac{w d_{p-1,j+\ell}}{D_c^p}
+ =\sum_{y\in S} v_y u_y^\ell+O(2^{1-p}),\qquad
+ v_y=\frac{m_y y^p u_y^j}{D_c^p}.
+$$
+The tail bound follows by factoring out $(d_*/2)^{p-1}\sum_{y\notin S}|y|$, with multiplicities in the sum. The coefficients lie in a compact set defined by $|v_y|\le m_y$, conjugate symmetry, $v_y\ge0$ for real modes, and $\max|v_y|\ge1$. The last inequality holds because $S$ contains every maximizer.
+
+There is a polynomial $P(X)=\sum_{\ell=0}^L b_\ell X^\ell$ with **all** $b_\ell>0$ and $L\ge |S|-1$ vanishing at each nonreal $u_y$ in $S$. For each distinct conjugate pair choose $k$ with $\Re(u_y^k)\le0$. The factor $X^{2k}-2\Re(u_y^k)X^k+|u_y|^{2k}$ has nonnegative coefficients and vanishes at both points. The product $Q$ of these factors has positive constant and leading coefficients. Multiplication by $1+X+\cdots+X^{\deg Q+|S|}$ fills every coefficient.
+
+For any admissible coefficient vector let $s_\ell=\sum_{y\in S}v_yu_y^\ell$, which is real. Then $\sum b_\ell s_\ell=\sum_{y\in S\cap\mathbb R}v_yP(u_y)\ge0$. If all $s_\ell\le0$, the strict positivity of the $b_\ell$ forces them all to vanish. The first $|S|$ equations form an invertible Vandermonde system, contradicting $\max|v_y|\ge1$. Compactness gives a uniform positive lower bound for $\max s_\ell$. Absorbing the tail proves the assertion. The argument gives existence of $L(C)$, without a numerical upper bound based solely on the displayed value of $C$.
+
+There is a converse sign count. If $\rho$ is off the critical line, choose a closed slope interval of positive length around $c_\rho$ on which the real maximum on $[0,1]$ stays strictly below $D_c$, as in the preceding criterion. After normalization the real coefficients on this interval are uniformly $O(q^p)$ for a $q<1$. Discard them and apply the same finite-dimensional argument to the **negatives** of the remaining coefficients. Each sufficiently long block of consecutive $j$ in that interval contains a negative difference in every sufficiently high row. Disjoint blocks give at least $\kappa p$ negative differences per row for some $\kappa>0$.
+
+Consequently it would suffice to prove directly from the primes that for every finite $C$,
+$$
+ \liminf_{p\to\infty}\frac1p\#\{0\le j\le Cp : d_{p-1,j}<0\}=0.
+$$
+Indeed an off-line zero would contradict this for a cone containing its interval. Conversely RH makes the count zero. The [Gaussian mean square of ordinary prime powers](gaussian_prime_pairs.md) gives a separate arithmetic test for this same obstruction. Vanishing density and pointwise positivity at arbitrary slopes remain open in the untwisted argument.
