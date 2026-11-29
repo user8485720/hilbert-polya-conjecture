@@ -2,9 +2,9 @@
 
 At the Euler point $s_0=16$, set $w=(s_0-1/2)^2=961/4$. For the [zeta moments](prime_moment_operator.md#1-moments-evaluated-from-prime-powers) $b_n=w^n p_{n+1}(w)$, let $d_{n,j}=\sum_{\ell=0}^j(-1)^\ell\binom j\ell b_{n+\ell}$. Then
 $$
-d_{n,j}>0\qquad(n\ge0,\quad 0\le j\le 40(n+1)).
+d_{n,j}>0\qquad(n\ge0,\quad 0\le j\le 55(n+1)).
 $$
-At slope two, 32 enclosed moments suffice to isolate two simple real modes. To reach slope forty, the [Euler interpolation argument](#extending-the-cone-to-slope-forty) locates 29 critical-line sign changes using only ordinary Euler products at real arguments. One further power-sum comparison bounds every possible off-line contribution. Both proofs use the gamma factor, functional equation, genus-zero product and classical critical strip. Neither uses Dirichlet characters, a table of zero heights or a square-root estimate for the prime remainder.
+At slope two, 32 enclosed moments suffice to isolate two simple real modes. To reach slope fifty-five, the [Euler interpolation argument](#extending-the-cone-to-slope-fifty-five) locates 37 critical-line sign changes using only ordinary Euler products at real arguments. One further power-sum comparison bounds every possible off-line contribution. Both proofs use the gamma factor, functional equation, genus-zero product and classical critical strip. Neither uses Dirichlet characters, a table of zero heights or a square-root estimate for the prime remainder.
 
 ## The angular bound and the first two modes
 
@@ -71,7 +71,9 @@ python3 -I research/09_prime_only_spectral_numerics/certify_euler_moments.py --u
 
 The program uses outward-rounded Euler and gamma enclosures and exact rational comparisons for the two isolations and the sixth-power bound. Its default invocation reproduces the separate twelve-moment quadrature certificate. [Certificate source](certify_euler_moments.py)
 
-## Extending the cone to slope forty
+<a id="extending-the-cone-to-slope-forty"></a>
+
+## Extending the cone to slope fifty-five
 
 Write $F(v)=\xi(1/2+\sqrt v)$. We first find sign changes of the real function $F(-t^2)$, then use one Euler moment to bound the combined contribution of every possible off-line zero. Both calculations start with ordinary prime powers.
 
@@ -86,14 +88,14 @@ This bound majorizes the omitted terms by the sum of $n^{-s_i}$ over all integer
 
 The interpolation error can be bounded throughout the desired interval before searching for a sign. The genus-zero product gives $F(w+z)/F(w)=\prod_y(1+yz/w)$. Every real factor and every conjugate pair has nonnegative coefficients, since $\Re y>0$. Hence $|F(v)|\le F(w+|v-w|)$. On $|v|=B=516^2$ this is at most $\xi(520)<520^2\,259!/3^{260}$, by monotonicity on $[w,\infty)$ and the Euler and gamma factors at $520$.
 
-Let $T=100$, $\omega(v)=\prod_i(v-v_i)$ and $P$ be the Lagrange interpolant at the exact samples. For $0\le t\le T$, multiply the interpolation identity by the positive factor $|\omega(-T^2)/\omega(-t^2)|$. The scaled interpolant and its error bound are
+Let $T=100$, $\omega(v)=\prod_i(v-v_i)$ and $P$ be the Lagrange interpolant at the exact samples. Use $T$ as the reference height. For $0\le t\le H=117$, multiply the interpolation identity by the positive factor $|\omega(-T^2)/\omega(-t^2)|$. The scaled interpolant and its error bound are
 $$
 \begin{aligned}
 \frac{|\omega(-T^2)|}{|\omega(-t^2)|}P(-t^2)
  &=\sum_i (-1)^i A_i\frac{v_i+T^2}{v_i+t^2},&
  A_i&= F(v_i)\prod_{k\ne i}\frac{v_k+T^2}{|v_k-v_i|},\\
 \frac{|\omega(-T^2)|}{|\omega(-t^2)|}|F(-t^2)-P(-t^2)|
- &\le \frac{520^2\,259!}{3^{260}}\frac{B}{B-T^2}
+ &\le \frac{520^2\,259!}{3^{260}}\frac{B}{B-H^2}
           \prod_i\frac{T^2+v_i}{B-v_i}<10^{-65}.
 \end{aligned}
 $$
@@ -106,32 +108,32 @@ $$
 $$
 After term 6500 the ratios are below $1/2$. The integral from $L$ to infinity is at most $(L+1)e^{-L}$. The gamma recurrence gives all other sample values. For each retained prime power $q=p^m$, the verifier starts at $q^{-96}/m$ and advances by $q^{-1/5}$ on a grid of spacing $10^{-550}$. Rounding the ratio and the products down costs less than 16 grid units per term at any node, since $q^{-1/5}<7/8$ and each step adds at most two units to $7/8$ of the preceding error. [Incomplete gamma series](https://dlmf.nist.gov/8.7#E1)
 
-The integer mesh from 0 to 100 gives 29 disjoint intervals with opposite endpoint signs. Bisection narrows each interval using the same bounds. Each bracket supplies one critical-line zero. The argument below needs neither an assumption about its multiplicity nor an assumption that the brackets exhaust the zeros.
+The integer mesh from 0 to 100 gives 29 disjoint intervals with opposite endpoint signs. Continuing in steps of $1/4$ to 117 gives eight more. Every endpoint has a certified nonzero sign. Bisection narrows each interval using the same bounds. Each bracket supplies one critical-line zero. The argument below needs neither an assumption about its multiplicity nor an assumption that the brackets exhaust the zeros.
 
 ### Bounding all the unobserved off-line contributions
 
-From each bracket select one real mode $a_i=w/(w+t_i^2)$ and remove one copy. Put $k=14$ and $B_k=S_k-\sum_i a_i^k$. The original moment procedure at $s=16$, with cutoff 4096, encloses $S_k$. Use the lower endpoint of each $a_i$ to bound $B_k$ above. With $R=0.0232$, the two comparisons are
+From each bracket select one real mode $a_i=w/(w+t_i^2)$ and remove one copy. Put $k=16$ and $B_k=S_k-\sum_i a_i^k$. The original moment procedure at $s=16$, with cutoff 4096, encloses $S_k$. Use the lower endpoint of each $a_i$ to bound $B_k$ above. With $R=0.01695$, the two comparisons are
 $$
- B_k<(1-k^2/1800)(1/40)^k,\qquad
- B_k<2(1-k^2/(2\cdot95^2)) R^k .
+ B_k<(1-k^2/1800)(0.019)^k,\qquad
+ B_k<2(1-k^2/(2\cdot100^2)) R^k .
 $$
-The first implies that every residual modulus is below $1/40$, because each term has real part at least $(1-k^2/1800)|y|^k$. For $r=|y|$, the triangle inequality in the defining denominator gives $t^2\ge w(1/r-1)-1/4$. Thus all residual ordinates exceed 95. Now $|\arg y|\le1/t$ by the critical strip. Each nonreal residual mode comes with its conjugate, so the second comparison gives both
+The first implies that every residual modulus is below $0.019$, because each term has real part at least $(1-k^2/1800)|y|^k$. For $r=|y|$, the triangle inequality in the defining denominator gives $t^2\ge w(1/r-1)-1/4$. Thus all residual ordinates exceed 100. Now $|\arg y|\le1/t$ by the critical strip. Each nonreal residual mode comes with its conjugate, so the second comparison gives both
 $$
  |y|<R\quad(y\notin\mathbb R),\qquad
- \sum_{y\notin\mathbb R}|y|^{14}<2R^{14}.
+ \sum_{y\notin\mathbb R}|y|^{16}<2R^{16}.
 $$
-In particular every possible nonreal mode has ordinate above 100. The budget and the parity of the mesh sign changes also show that the 29 real zeros through height 100 are simple and exhaustive. This gives an [exact mean square of ordinary prime powers](gaussian_prime_pairs.md#an-exact-prime-mean-square-on-the-band-from-1-to-100). Additional real modes contribute positively for all $p,j$.
+In particular every possible nonreal mode has ordinate above $117.5$, since $w(1/R-1)-1/4>(117.5)^2$. The budget and the parity of the mesh sign changes also show that the 37 real zeros through height 117 are simple and exhaustive. This gives an [exact mean square of ordinary prime powers](gaussian_prime_pairs.md#an-exact-prime-mean-square-on-the-band-from-1-to-117). Additional real modes contribute positively for all $p,j$.
 
-Set $G=0.976802$ and $c=j/p$. Two of the real modes have brackets contained in $(0.024006,0.024007)$ and $(0.025473,0.025474)$. For each of them the endpoints $L,U$ satisfy $L>R$ and $L(1-U)^{40}>RG^{40}$. Affine interpolation in the logarithm gives $a_i(1-a_i)^c>RG^c$ for every $0\le c\le40$. We show that these two modes suffice whenever the individual off-line terms might have negative real part.
+Set $G=0.983051$ and $c=j/p$. Two of the real modes have brackets contained in $[0.018051192,0.018051212]$ and $[0.017467248,0.017485718]$. For each of them the endpoints $L,U$ satisfy $L>R$ and $L(1-U)^{55}>RG^{55}$. Affine interpolation in the logarithm gives $a_i(1-a_i)^c>RG^c$ for every $0\le c\le55$. We show that these two modes suffice whenever the individual off-line terms might have negative real part.
 
-**Small degrees.** Write $\theta=\arg y$, $\psi=\arg(1-y)$ for a nonreal mode. The arguments have opposite signs, $|\theta|<1/100$, and $|\psi|\le r|\theta|/(1-r)$. Since $40R/(1-R)<1$, the combined angle has magnitude at most $p|\theta|$. This suffices for $p\le150$. For $38\le c\le40$ there is additional cancellation. Here $|1-y|<1$ gives $|\psi|\ge r\sin|\theta|\ge0.99r|\theta|$. The ordinate bound gives $|\theta|\le\sqrt r/\sqrt{w-(w+1/4)R}<\sqrt r/15$. Consequently
+**Small degrees.** Write $\theta=\arg y$, $\psi=\arg(1-y)$ for a nonreal mode. The arguments have opposite signs, $|\theta|<1/117$, and $|\psi|\le r|\theta|/(1-r)$. Since $55R/(1-R)<1$, the combined angle has magnitude at most $p|\theta|$. This suffices for $p\le170$. For $52\le c\le55$ there is additional cancellation. Here $|1-y|<1$ gives $|\psi|\ge r\sin|\theta|\ge0.99r|\theta|$. The ordinate bound gives $|\theta|\le\sqrt r/\sqrt{w-(w+1/4)R}<\sqrt r/15$. Consequently
 $$
- |p\theta+j\psi|\le \frac p{15}\sqrt r(1-37r)
- \le \frac{2p}{45\sqrt{111}} < \frac\pi2 \qquad(p\le300).
+ |p\theta+j\psi|\le \frac p{15}\sqrt r(1-51r)
+ \le \frac{2p}{45\sqrt{153}} < \frac\pi2 \qquad(p\le330).
 $$
 All off-line terms in these ranges have positive real part.
 
-**Large degrees.** Put $\kappa=1-1/20000$ and $g(r)=\sqrt{1-2\kappa r+r^2}$. Then $|1-y|\le g(r)$ and $g(R)<G$. As in the slope-two proof, $-g'(r)/g(r)\le1/(1-r)$. Therefore $r^{p-k}g(r)^j$ is nondecreasing up to $R$ whenever $p[1-(1+c)R]\ge k(1-R)$. This holds for $c\le38$ and $p\ge150$, and for $c\le40$ and $p\ge300$. The total modulus from nonreal modes is then strictly below $2R^pG^j$. The two real modes each exceed $R^pG^j$. Together the small- and large-degree estimates cover every $p\ge1$ and $0\le j\le40p$.
+**Large degrees.** Put $\kappa=1-1/(2\cdot117^2)$ and $g(r)=\sqrt{1-2\kappa r+r^2}$. Then $|1-y|\le g(r)$ and $g(R)<G$. As in the slope-two proof, $-g'(r)/g(r)\le1/(1-r)$. Therefore $r^{p-k}g(r)^j$ is nondecreasing up to $R$ whenever $p[1-(1+c)R]\ge k(1-R)$. This holds for $c\le52$ and $p\ge170$, and for $c\le55$ and $p\ge330$. The total modulus from nonreal modes is then strictly below $2R^pG^j$. The two real modes each exceed $R^pG^j$. Together the small- and large-degree estimates cover every $p\ge1$ and $0\le j\le55p$.
 
 Run the [Euler interpolation certificate](certify_interpolated_cone.py) from the repository root with
 
@@ -170,7 +172,7 @@ uniformly on a smaller neighborhood of zero. The logarithm of the base has linea
 
 For the normalized order-$k$ power sum the exact truncation error is $S_k^{[N]}-S_k=\sum_{q>N}W_k(q)$. At $k=p,\ldots,p+j$ the normalized cutoff has the same limit $x$, so the omitted probability tends to $1-\Phi(x)$ in each case, including the infinite endpoints by tightness. Now $A_k(0)\sim Y^k$ and the exact power sums are $o(Y^k)$ since $\max|y|<0.546$ and $\sum|y|<\infty$. Taking the fixed binomial difference gives the stated limit. The factor $Y$ is the mode arising from the uncancelled zero $s(s-1)=v-1/4$ in the truncated completion.
 
-The slope-forty proof includes the infinite tails in finitely many enclosures and transfers those enclosures to all degrees using the exact product for $F$. For $j$ proportional to $p$, the absolute binomial weights on the scale $Y^{p+\ell}$ sum to $Y^p(1+Y)^j$. This exceeds the magnitude of their signed sum by $((1+Y)/(Y-1))^j=1921^j$. The fixed-$j$ Gaussian limit gives no error estimate at that finer scale.
+The slope-fifty-five proof includes the infinite tails in finitely many enclosures and transfers those enclosures to all degrees using the exact product for $F$. For $j$ proportional to $p$, the absolute binomial weights on the scale $Y^{p+\ell}$ sum to $Y^p(1+Y)^j$. This exceeds the magnitude of their signed sum by $((1+Y)/(Y-1))^j=1921^j$. The fixed-$j$ Gaussian limit gives no error estimate at that finer scale.
 
 ## A weaker conclusion at every slope
 
@@ -203,7 +205,7 @@ For sufficiently large fixed degree $m$, all Bernstein coefficients of $P$ are p
 
 For an off-line zero $\rho$, set $c_\rho=|1-y|/|y|=|\rho-1/2|^2/w$. The maximum of $x(1-x)^c$ on $[0,1]$ is $c^c/(1+c)^{1+c}$. At $c=c_\rho$, the ratio of $H_c(y)$ to this real maximum is $(|y|+|1-y|)^{1+c}>1$. Therefore every maximizing mode is nonreal throughout some neighborhood of $c_\rho$. Any rational $c=a/b$ in that neighborhood gives negative differences on a ray with fixed integer offsets by taking $k$ divisible by $b$ in the simultaneous return argument. In particular, eventual positivity in $j\le Cp$ excludes an off-line zero with $|\rho-1/2|^2\le wC$, including the boundary by choosing $a/b<C$.
 
-For every fixed $C$, a strict real maximum over the nonreal modes at each slope in $[0,C]$ would, by compactness, give one degree threshold for the whole cone. The remaining finitely many signs could then be tested from the Euler moments. The interpolation calculation supplies this domination through forty. The strict maximum at arbitrarily large slopes remains unproved. At those slopes the maximizing real location for $x(1-x)^c$ moves toward zero, which corresponds to increasing zero ordinates.
+For every fixed $C$, a strict real maximum over the nonreal modes at each slope in $[0,C]$ would, by compactness, give one degree threshold for the whole cone. The remaining finitely many signs could then be tested from the Euler moments. The interpolation calculation supplies this domination through fifty-five. The strict maximum at arbitrarily large slopes remains unproved. At those slopes the maximizing real location for $x(1-x)^c$ moves toward zero, which corresponds to increasing zero ordinates.
 
 ## Bounded gaps in each row of every fixed cone
 
