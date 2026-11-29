@@ -1,6 +1,7 @@
-"""Certify the first 12 shifted squared-variable moments for the Riemann xi function.
+"""Certify a twelve-moment quadrature or an all-degree cone for the Riemann xi function.
 
 Usage: python3 -I certify_euler_moments.py > euler_moment_certificate.json
+       python3 -I certify_euler_moments.py --untwisted-cone
 Only integer arithmetic, rational arithmetic and the Python standard library are used.
 
 Let xi(s)=s(s-1) pi^(-s/2) Gamma(s/2) zeta(s)/2, a=s0-1/2,
@@ -156,13 +157,13 @@ def hurwitz_or_finite_part(r, bernoulli):
     return integral + partial + bounds(-abs(last), abs(last))
 
 
-def prime_log_coefficients():
+def prime_log_coefficients(order):
     sieve = bytearray([1]) * (N+1)
     sieve[:2] = bytes(2)
     for p in range(2, isqrt(N)+1):
         if sieve[p]:
             sieve[p*p::p] = bytes((N-p*p)//p + 1)
-    coeff = [box(0)] * (ORDER+1)
+    coeff = [box(0)] * (order+1)
     power_count = 0
     for p in range(2, N+1):
         if not sieve[p]:
@@ -173,22 +174,22 @@ def prime_log_coefficients():
             power_count += 1
             log_n = lp * j
             log_power = box(1)
-            for r in range(1, ORDER+1):
+            for r in range(1, order+1):
                 log_power = log_power * log_n
                 coeff[r] += log_power * Q(1, j * n**S0 * factorial(r))
             n, j = n*p, j+1
     # Every omitted n=p^j occurs once. Since (log n)^r/r! <= n, its
     # unsigned tail is <= sum_{n>N} n^(1-S0) <= integral_N^infinity x^(1-S0) dx.
     tail = Q(1, (S0-2) * N**(S0-2))
-    for r in range(1, ORDER+1):
+    for r in range(1, order+1):
         coeff[r] = (coeff[r] + bounds(0, tail)) * (-1)**r
     return coeff, tail, sum(sieve), power_count
 
 
-def shifted_moments():
-    coeff, tail, prime_count, power_count = prime_log_coefficients()
+def shifted_moments(order=ORDER):
+    coeff, tail, prime_count, power_count = prime_log_coefficients(order)
     bernoulli = bernoulli_numbers(2*J)
-    for r in range(1, ORDER+1):
+    for r in range(1, order+1):
         # [t^r] log(s0+t) + log(s0-1+t).
         coeff[r] += (-1)**(r-1) * (Q(1, r*S0**r) + Q(1, r*(S0-1)**r))
         h = hurwitz_or_finite_part(r, bernoulli)
@@ -197,19 +198,19 @@ def shifted_moments():
         else:
             coeff[r] += h * Q((-1)**r, r*2**r)
     # Formally substitute t=a*(sqrt(1+u)-1). Its zero constant term makes
-    # composition through ORDER exact using only coefficients through ORDER.
+    # composition through order exact using only coefficients through order.
     t = [Q(0)]
     choose = Q(1)
-    for k in range(1, ORDER+1):
+    for k in range(1, order+1):
         choose *= (Q(1, 2) - (k-1)) / k
         t.append(A * choose)
-    power = [Q(1)] + [Q(0)] * ORDER
-    total = [box(0)] * (ORDER+1)
-    for r in range(1, ORDER+1):
-        power = [sum(power[i]*t[k-i] for i in range(k)) for k in range(ORDER+1)]
-        for k in range(r, ORDER+1):
+    power = [Q(1)] + [Q(0)] * order
+    total = [box(0)] * (order+1)
+    for r in range(1, order+1):
+        power = [sum(power[i]*t[k-i] for i in range(k)) for k in range(order+1)]
+        for k in range(r, order+1):
             total[k] += coeff[r] * power[k]
-    moments = [total[k] * (((-1)**(k-1)*k) / W0) for k in range(1, ORDER+1)]
+    moments = [total[k] * (((-1)**(k-1)*k) / W0) for k in range(1, order+1)]
     return moments, tail, prime_count, power_count
 
 
@@ -357,5 +358,64 @@ def certify():
     }
 
 
+def certify_untwisted_cone():
+    """Certify the scalar bounds in the untwisted proof for j <= 2(n+1)."""
+    moments, _, prime_count, power_count = shifted_moments(order=32)
+    # The sum over positive ordinates of y^k is w0*b_(k-1).
+    sums = [None] + [(Q(moment.lo, D)*W0, Q(moment.hi, D)*W0)
+                     for moment in moments]
+    atoms = []
+    for lower, upper, k, m, q in (
+        (Q("0.5459722"), Q("0.5459726"), 32, 32, 3),
+        (Q("0.3477"), Q("0.353"), 15, 16, 4),
+    ):
+        # All arguments have modulus < 1/30. The consecutive-sum ratio
+        # bounds the maximum radius below. A conjugate pair, or a multiple
+        # real atom, would exceed the upper bound for the q-th power sum.
+        if not (sums[k-1][0] > 0 and sums[k][0] > lower*sums[k-1][1]
+                and sums[q][1] < 2*(1-Q(q*q, 1800))*lower**q
+                and sums[m][1] < upper**m):
+            raise ArithmeticError("real atom isolation failed")
+        atoms.append([str(lower), str(upper)])
+        for i in range(1, len(sums)):
+            lo, hi = sums[i]
+            sums[i] = (lo-upper**i, hi-lower**i)
+
+    radius, factor = Q("0.302"), Q("0.699")
+    cos_bound = 1-Q(1, 1800)
+    lower, upper = map(Q, atoms[-1])
+    checks = (
+        sums[6][1] < (1-Q(36, 1800))*radius**6,
+        1-2*cos_bound*radius+radius**2 < factor**2,
+        45*(1-3*radius) >= 6*(1-radius),
+        radius < Q(1, 3) < lower,
+        radius*factor**2 < upper*(1-upper)**2,
+    )
+    if not all(checks):
+        raise ArithmeticError("cone domination failed")
+    ordinate_intervals = [["14.134723", "14.134735"], ["20.984", "21.231"]]
+    for atom, ordinate in zip(atoms, ordinate_intervals):
+        lo, hi = map(Q, atom)
+        left, right = map(Q, ordinate)
+        if not (left**2 < W0*(1/hi-1) and W0*(1/lo-1) < right**2):
+            raise ArithmeticError("ordinate enclosure failed")
+    if W0*(1/radius-1)-Q(1, 4) <= 23**2:
+        raise ArithmeticError("ordinate ordering failed")
+    return {
+        "w0": str(W0), "moments": 32, "prime_power_cutoff": N,
+        "primes_included": prime_count, "prime_powers_included": power_count,
+        "simple_real_atom_intervals": atoms,
+        "first_two_positive_ordinate_intervals": ordinate_intervals,
+        "tail_sixth_absolute_power_sum_less_than": str(radius**6),
+        "conclusion": "d_(p-1,j)>0 for all integers p>=1 and 0<=j<=2p",
+    }
+
+
 if __name__ == "__main__":
-    print(json.dumps(certify(), indent=2))
+    import argparse
+    parser = argparse.ArgumentParser(description="Verify interval bounds from the untwisted Euler product.")
+    parser.add_argument("--untwisted-cone", action="store_true",
+                        help="verify positivity on the cone j <= 2(n+1)")
+    args = parser.parse_args()
+    result = certify_untwisted_cone() if args.untwisted_cone else certify()
+    print(json.dumps(result, indent=2))

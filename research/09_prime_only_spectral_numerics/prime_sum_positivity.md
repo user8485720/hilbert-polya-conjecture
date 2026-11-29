@@ -129,6 +129,25 @@ R_0(x)=\sum_{m\le x}\Lambda(m)(1/m-1/x)-\log x+1+\gamma_{\rm E}
 $$
 The constant follows from the Laurent expansion of $-\zeta'/\zeta$ at $1$. Section 2 works for $R_0$ because the alternating eta series excludes real zeta zeros in $(1/2,1)$. Equations (2)–(5) then apply with a single zeta member, no twisted family and $\phi=1$. The weighted estimate in §1 does not itself assert this bound for $R_0$. An independent proof of the latter from the untwisted sum remains a separate question.
 
+**How strong is the untwisted bound?** It is equivalent to RH. In fact there is an exact envelope with a specified constant. Set
+$$
+E(x)=\sqrt{x}\,R_0(x)-\frac1{\sqrt{x}}\left(\log(2\pi)-
+                \sum_{k\ge1}\frac{x^{-2k}}{2k(2k+1)}\right).
+$$
+Then RH is equivalent to $E(x)\le E(1)=2+\gamma_{\rm E}-\log(4\pi)$ for every real $x\ge1$.
+
+To see the forward implication, the ordinary integrated explicit formula gives
+$$
+E(x)=\sum_{\rho}\frac{x^{\rho-1/2}}{\rho(1-\rho)}
+$$
+with multiplicity. Indeed the Mellin integrand for $\sum_{n\le x}\Lambda(n)(x/n-1)$ is $-(\zeta'/\zeta)(s)x^s/[s(s-1)]$ on a line to the right of $1$. Its double pole at $1$ gives $x\log x-(1+\gamma_{\rm E})x$, its pole at $0$ gives $\log(2\pi)$, and the trivial zeros give the displayed series. The standard Mellin contour shift is valid for $x>1$ with the extra integration factor. The zero sum converges absolutely by the zero count, and continuity gives $x=1$, since $\sum_{k\ge1}1/[2k(2k+1)]=1-\log2$. On RH the terms are phases with positive coefficients $1/(1/4+(\Im\rho)^2)$. Taking real parts proves the sharp upper bound. Conversely, the envelope gives $R_0(x)\ll x^{-1/2}$ on the upper side. The untwisted Landau argument above continues $\int_1^\infty R_0(x)x^{-s}dx$ holomorphically to $\Re s>1/2$. A zeta zero there would have nonzero residue in that transform. Reflection gives RH. Thus assuming even the earlier one-sided $x^{-1/2+\epsilon}$ estimate for every $\epsilon$ would already assume an equivalent statement. [Classical explicit formula and Mellin contour, Chapter 7](https://people.maths.ox.ac.uk/greenbj/papers/primenumbers.pdf)
+
+An elementary divisor identity illustrates why the smoothing by itself does not give this envelope. Put $P(x)=xR_0(x)$ for $x\ge1$, $H_X=\sum_{n\le X}1/n$, $L_X=\sum_{n\le X}(\log n)/n$ and $X=\lfloor x\rfloor$. Since $\sum_{d\mid n}\Lambda(d)=\log n$, direct summation gives
+$$
+\sum_{m\le x}P(x/m)=2xL_X-\log(X!)+x(1+\gamma_{\rm E}-\log x)H_X .
+$$
+This average is computable from integers. In Mellin space the summation multiplies the transform of $P$ by $\zeta(s)$, which cancels the very pole a hypothetical off-line zero would create. Möbius inversion recovers $P$ exactly, but taking absolute values in that inversion gives no square-root error estimate. The [untwisted moment calculation](untwisted_cone.md) proves a range of signs by retaining the signed Euler data.
+
 Even on the fixed slope $j=p=k$, replacing the centered prime measure $d\psi-dx$ by its total variation loses an exponential factor. Write $Q(t)=wt^2/(w+t^2)^2$, $H=Q^k$, and $f(u)=\int H(t)e^{-itu}dt$. On the real line $\max Q=1/4$. For $0<\delta<\min(1/2,\sqrt w)$ set $t_*=\sqrt{w-\delta^2}-i\delta$. Then $|Q(t_*)|=[4(1-\delta^2/w)]^{-1}$. Fourier inversion, evenness and $|\Im t_*|<1/2$ give
 $$
 \int_0^\infty e^{u/2}|f(u)|\,du\ \ge\ \pi\,4^{-k}(1-\delta^2/w)^{-k}.

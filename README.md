@@ -41,9 +41,9 @@ generalizedHilbertPolya_iff_dirichletGRH :
 | Derive RH from a spectral realization | Given a nontrivial zero $s=1/2+iz$, the spectral correspondence gives an eigenvector with eigenvalue $z$. Symmetry forces $z$ to be real. This direction starts from a realization accounting for **every** zero. [Converse and equivalence](lean/src/HilbertPolya.lean) |
 | Prove positivity for the zeta moment operator | Subtract the continuous main term from a weighted prime sum. Two integrations by parts put the remainder under an integrable bound. An auxiliary twist then lets the explicit formula exclude a negative contribution to each moment test. [Prime-sum proof](research/09_prime_only_spectral_numerics/prime_sum_positivity.md) · [Scope of the untwisted argument](research/09_prime_only_spectral_numerics/prime_sum_positivity.md#the-untwisted-prime-sum) |
 
-## What twelve prime moments recover
+## What the untwisted Euler product recovers
 
-At $s=16$, a sum over 604 prime powers through 4096 and a bound on its tail certify twelve moments. They determine a six-point quadrature and, using critical-line verification through height 1000, place the first positive zeta ordinate in **$(14.134722,14.134802)$** and prove it is simple. The calculation uses no tabulated ordinates. A separate theta-kernel count checks the identification. [Moment calculation](research/09_prime_only_spectral_numerics/prime_moment_operator.md#a-six-point-quadrature-and-the-first-zeta-ordinate) · [Independent zero count](research/09_prime_only_spectral_numerics/first_zero_rouche.md)
+At $s=16$, 604 prime powers through 4096 and an explicit tail bound certify a six-point quadrature from twelve moments. With 32 moments, the untwisted calculation isolates the first two simple zeta zeros and proves strict positivity at every degree for $j\le2(n+1)$. Its arithmetic inputs are ordinary prime powers and the gamma factor. The first ordinate lies in $(14.134723,14.134735)$. A separate calculation counts this zero using the theta kernel. [Untwisted proof](research/09_prime_only_spectral_numerics/untwisted_cone.md) · [Twelve-moment quadrature](research/09_prime_only_spectral_numerics/prime_moment_operator.md#a-six-point-quadrature-and-the-first-zeta-ordinate) · [Independent zero count](research/09_prime_only_spectral_numerics/first_zero_rouche.md)
 
 ## What the primes recover numerically
 
@@ -63,6 +63,7 @@ Both Lean projects pin Lean 4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801a
 (cd lean && python3 verify_standalone.py)
 (cd research/17_lean4_formalization && python3 verify_lean_proofs.py)
 python3 -I research/09_prime_only_spectral_numerics/certify_euler_moments.py
+python3 -I research/09_prime_only_spectral_numerics/certify_euler_moments.py --untwisted-cone
 python3 -I research/09_prime_only_spectral_numerics/first_zero_rouche.py
 python3 research/12_computer_certificates/run_all_certificates.py --diagnostics-only
 python3 research/14_referee_audit/independent_hp_audit.py
