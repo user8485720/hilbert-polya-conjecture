@@ -43,7 +43,7 @@ generalizedHilbertPolya_iff_dirichletGRH :
 
 ## What the untwisted Euler product recovers
 
-At $s=16$, 604 prime powers through 4096 and an explicit tail bound certify a six-point quadrature from twelve moments. With 32 moments, the untwisted calculation isolates the first two simple zeta zeros and proves strict positivity at every degree for $j\le2(n+1)$. Its arithmetic inputs are ordinary prime powers and the gamma factor. The first ordinate lies in $(14.134723,14.134735)$. A separate calculation counts this zero using the theta kernel. [Untwisted proof](research/09_prime_only_spectral_numerics/untwisted_cone.md) · [Twelve-moment quadrature](research/09_prime_only_spectral_numerics/prime_moment_operator.md#a-six-point-quadrature-and-the-first-zeta-ordinate) · [Independent zero count](research/09_prime_only_spectral_numerics/first_zero_rouche.md)
+At $s=16$, 604 prime powers through 4096 and an explicit tail bound certify a six-point quadrature from twelve moments. With 32 moments, the untwisted calculation isolates the first two simple zeta zeros. Interpolating 521 real Euler products locates 29 critical-line sign changes below height 100. A fourteenth-power sum then proves strict positivity at every degree for $j\le40(n+1)$. The first ordinate lies in $(14.134723,14.134735)$. A separate calculation counts this zero using the theta kernel. [Untwisted proof](research/09_prime_only_spectral_numerics/untwisted_cone.md) · [Twelve-moment quadrature](research/09_prime_only_spectral_numerics/prime_moment_operator.md#a-six-point-quadrature-and-the-first-zeta-ordinate) · [Independent zero count](research/09_prime_only_spectral_numerics/first_zero_rouche.md)
 
 ## What the primes recover numerically
 
@@ -64,6 +64,7 @@ Both Lean projects pin Lean 4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801a
 (cd research/17_lean4_formalization && python3 verify_lean_proofs.py)
 python3 -I research/09_prime_only_spectral_numerics/certify_euler_moments.py
 python3 -I research/09_prime_only_spectral_numerics/certify_euler_moments.py --untwisted-cone
+python3 research/09_prime_only_spectral_numerics/certify_interpolated_cone.py
 python3 -I research/09_prime_only_spectral_numerics/first_zero_rouche.py
 python3 research/12_computer_certificates/run_all_certificates.py --diagnostics-only
 python3 research/14_referee_audit/independent_hp_audit.py

@@ -1,6 +1,6 @@
 # A prime-side positivity region for the zeta moment differences
 
-At $w=961/4$, the [untwisted Euler-moment proof](untwisted_cone.md) gives $d_{n,j}>0$ for $j\le2(n+1)$ at every degree. The estimates below give complementary results for large $j$, and quantify what a verified zero height adds.
+At $w=961/4$, the [untwisted Euler-moment proof](untwisted_cone.md) gives $d_{n,j}>0$ for $j\le40(n+1)$ at every degree. The estimates below give complementary results for large $j$, and quantify what a verified zero height adds.
 
 Fix the Euler point $w>1/2$. Use $b_n=w^n p_{n+1}(w)$ and the differences
 $d_{n,j}=\sum_{\ell=0}^j(-1)^\ell\binom j\ell b_{n+\ell}$ from the [prime-moment construction](prime_moment_operator.md). All logarithms are natural.
