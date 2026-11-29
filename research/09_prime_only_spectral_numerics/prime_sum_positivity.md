@@ -262,6 +262,51 @@ The limit (*) also holds with $B_W(x)/\sqrt x$ as the integrand inside the sign 
 
 Indeed the explicit formula below represents $B_W(e^u)e^{-u/2}$, up to $O_W(e^{-3u/2})$ at large $u$, by $V_W(u)=-\sum_\rho\widehat W(\rho)e^{(\rho-1/2)u}$. This series converges absolutely on the whole real axis and has modulus $O_W(e^{\Delta|u|})$. Apply $k$ and $k_m$ from the proof of (*) to $V_W$. The first convolution vanishes. For a zero $\rho$ of order $m$, the second equals $-\widehat W(\rho)\xi^{(m)}(\rho)e^{(\rho-1/2)u}/(m-1)!$. Its coefficient is nonzero by the choice of $W$. The positivity and localization estimates in (*) apply without differentiation. The arithmetic remainder has integral $o(1)$ on $I_X$, which proves both conclusions.
 
+### An ordinary prime sum from rank-zero elliptic curves
+
+There is an untwisted geometric realization of the sum in (6) at square-root accuracy. Use the real window $W$ above. Let $\mathcal E_0(X)$ consist of the canonical short Weierstrass models $E:y^2=x^3+Ax+B$ of naive height $\max(4|A|^3,27B^2)\le X^9$ having both algebraic and analytic rank zero. At a good prime put $a_p(E)=p+1-\#E(\mathbf F_p)$. Then
+$$
+ \frac1{|\mathcal E_0(X)|}\sum_{E\in\mathcal E_0(X)}
+ \ \sum_{p\ {\rm good}}\frac{a_p(E)^2}{p}\log p\,W(p/X)
+ =\sum_{m\ge1}\Lambda(m)W(m/X)+O_W(\sqrt{X\log X}).
+$$
+The same estimate holds for the root mean square of the individual differences from the prime sum. In particular a one-sided $O_{\epsilon,W}(X^{1/2+\epsilon})$ bound on the curve average, for each $\epsilon>0$ and all sufficiently large $X$, would suffice for positivity at every fixed slope. The height cutoff is polynomial in the prime scale. [Bhargava and Shankar, Theorems 4 and 6 and Corollary 7](https://annals.math.princeton.edu/2015/181-2/p04)
+
+For the proof first sample *all* integer pairs in the height box uniformly. At $p>3$ define $\tau_p=-\sum_{v\bmod p}(\frac{v^3+Av+B}{p})$ even for singular models, and put $Y_p=\tau_p^2/p$. For uniform $A,B\bmod p$,
+$$
+ 0\le Y_p\le4,\qquad \mathbb E_p Y_p=1-1/p.
+$$
+The bound follows from Hasse's inequality at good reduction. A singular cubic is $(v-r)^2(v+2r)$, giving $|\tau_p|\le1$. To compute the mean, expand the character sum squared. For distinct $v,w$ the two cubic values are independent and uniform because their affine map in $(A,B)$ is invertible. Each of the $p$ diagonal terms has expectation $1-1/p$. This is the elementary second moment underlying the vertical distribution of elliptic traces. [Birch, *How the number of points of an elliptic curve over a fixed prime field varies*](https://doi.org/10.1112/jlms/s1-43.1.57)
+
+Write $w_p=(\log p)W(p/X)$, $P=\sum_p w_p$, and $S=\sum_p w_pY_p$. The shorter side of the height box has length $\asymp X^3$. Its distribution modulo $m$, in the two coordinates together, differs from uniform in total variation by $O(m/X^3)$ for $m\le4X^2$, by counting representatives in each coordinate. For $p\ne q$ the product $(Y_p-\mathbb E_pY_p)(Y_q-\mathbb E_qY_q)$ has mean zero modulo $pq$. In the box its mean is $O(pq/X^3)$. The diagonal contribution is bounded. Thus
+$$
+ \mathbb E_{\rm box}|S-P|^2
+ \ll_W \sum_{p\asymp X}|w_p|^2
+ +X^{-3}\left(\sum_{p\asymp X}p|w_p|\right)^2
+ +\left(\sum_{p\asymp X}|w_p|/p\right)^2
+ \ll_W X\log X
+$$
+by Chebyshev's estimate for primes. Here the centering bias $\sum w_p/p$ is $O_W(1)$. Prime powers of order at least two change $P$ by $O_W(\sqrt X)$. Omitting singular reductions from $S$ costs $O_W(1)$ even using all primes in the window, since there $Y_p\le1/p$.
+
+Canonical nonsingular models have positive density in the box (the local minimality exclusions have densities $p^{-10}$). Bhargava and Shankar give a positive lower proportion of curves of both ranks zero among those canonical models. Restricting the nonnegative mean square to $\mathcal E_0(X)$ therefore costs a bounded factor. Cauchy–Schwarz proves the assertion about the mean.
+
+The same proof transfers the prime sum after multiplying $w_p$ by any prescribed complex numbers of modulus at most one, independent of $E$. In particular it preserves a character phase $\chi(p)$ or the indicator of either Liouville sign $\lambda(p+d)$ at a fixed additive shift. The bound holds for each choice with the same constant. The rank theorem supplies the density for this restriction. A geometric upper bound for the signed curve average itself is still needed. Quadratic twisting preserves $a_p(E)^2$ at common good primes, so averaging twists of just one curve would leave these coefficients unchanged.
+
+**A test on a positive fraction of rank-zero curves.** Write $Y=2X\log X$, use the *same* family $\mathcal E_0(Y)$ throughout $[X,Y]$, and define
+$$
+ S_E(t)=\sum_{\substack{3<p\le t\\p\ {\rm good}}}
+             \frac{a_p(E)^2}{p}\log p,\qquad
+ J_E(X)=\int_X^Y\left[\frac{S_E(t)-t}{\sqrt t}\right]_+\frac{dt}{t}.
+$$
+If $J_\theta(X)$ denotes the integral in (*) with the positive sign, then
+$$
+ \mathbb E_{\mathcal E_0(Y)}|J_E(X)-J_\theta(X)|
+       \ll\sqrt{\log X}\log\log X .
+$$
+Indeed use $w_p=\log p$ for $3<p\le t$ in the preceding second moment. The three terms are $O(t\log t)$, $O(t^4/Y^3)$ and $O(\log^2 t)$. The omitted singular reductions cost $O(\log t)$ and primes 2 and 3 cost $O(1)$. The conditional mean absolute difference between $S_E(t)$ and $\theta(t)$ is therefore $O(\sqrt{t\log t})$ uniformly for $X\le t\le Y$. The positive-part map is 1-Lipschitz. Integrating this error gives the estimate.
+
+Consequently it suffices to prove $J_E(X)\le X^{o(1)}$ on a fixed positive fraction of $\mathcal E_0(Y)$ along any unbounded sequence of $X$. On any subset of relative size at least $\delta>0$, the conditional mean of $|J_E-J_\theta|$ is at most $1/\delta$ times the displayed bound. This gives $J_\theta(X)=X^{o(1)}$ in the sense of a subpower upper bound, and (*) then yields $\Delta=0$. Rank zero gives a family in which to seek this inequality. Proving it for a positive fraction of that family is the open arithmetic step.
+
 ### Square-root normalization on separated frequency intervals
 
 The [spacing estimate for ordinary zeta](prime_positivity_region.md#positivity-on-intervals-at-arbitrarily-large-slopes) gives a partial evaluation of the signed bilinear sum at arbitrarily high frequencies. Use one of its closed intervals $I_0$ with center $t_0$, half-length $bh/4$ and single simple critical-line zero. Set $\lambda=2/(bh)$ and fix $u_*>0$ large enough that (6) holds for $x\ge e^{u_*}$. For $Y\to\infty$, uniformly in $\tau\in I_0$,
