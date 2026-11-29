@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GaloisCohomology.DiscreteUnits
 namespace DiscreteModule
 open MulAction Equiv QuotientGroup Finset Finite Submonoid Function commutatorElement Subgroup Module.End Fintype Fint

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Analysis.ZpowSum
 open BoundedContinuousFunction Complex ComplexConjugate ENNReal MeasureTheory ProbabilityTheory
 variable {Z W X} [MeasurableSpace Z] [MeasurableSpace W] {μ : Measure Z} {ν : Measure W} [NormedAddCommGroup X] {F : Z → X}

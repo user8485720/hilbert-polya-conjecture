@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Main.SphericalAllRanks
 noncomputable section
 open NumberField Filter Submodule Set Gf Algebra Classical Fintype Module NormedField

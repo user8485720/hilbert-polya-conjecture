@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.QuotientMeasure.PeriodicMean
 import Lib.Adelic.QuotientMeasure.Unimodular
 open ContinuousMap Set Complex IsDualFamily MeasureTheory NumberField QuotientAddGroup Submodule ZSpan nonZeroDivisors MeasureTheory.ContinuousMap MeasureTheory.Measure mixedEmbedding

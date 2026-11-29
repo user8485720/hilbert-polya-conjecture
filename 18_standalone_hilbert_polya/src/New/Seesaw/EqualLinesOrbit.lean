@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Seesaw.LatticeAndTorsionDefs
 import Lib.Weil.Periods.DegreeOfT
 open Fintype Matrix Valued Space WithZero MatMul

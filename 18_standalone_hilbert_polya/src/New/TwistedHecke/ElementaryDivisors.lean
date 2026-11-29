@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Core.ModuleIndex
 import New.TwistedHecke.Counting
 namespace TwistingData

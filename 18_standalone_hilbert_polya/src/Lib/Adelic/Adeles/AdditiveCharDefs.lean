@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Groups.ValuationPair
 import Lib.Adelic.Adeles.AdeleTopology
 noncomputable section

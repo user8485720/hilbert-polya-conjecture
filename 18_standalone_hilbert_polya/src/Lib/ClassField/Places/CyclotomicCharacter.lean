@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.ProfiniteGalois
 open Function HasEnoughRootsOfUnity IntermediateField IsCyclotomicExtension MonoidHom NeZero PadicInt Subgroup Units ZMod rootsOfUnity
 attribute [local simp↓] mul_smul mem_decompGroup_iff

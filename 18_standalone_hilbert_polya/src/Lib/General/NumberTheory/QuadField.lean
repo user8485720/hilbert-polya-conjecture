@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Analysis.ZpowSum
 import Lib.General.NumberTheory.Embeddings
 noncomputable section

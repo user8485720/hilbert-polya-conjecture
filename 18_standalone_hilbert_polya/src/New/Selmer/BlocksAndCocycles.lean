@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.SelmerDefs
 noncomputable section
 open Matrix LinearMap Module Submodule Finsupp Ideal

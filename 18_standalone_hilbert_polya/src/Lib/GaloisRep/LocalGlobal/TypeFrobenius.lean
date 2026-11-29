@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.LocalGlobal.EigencharCompatibility
 import Lib.Adelic.CuspForms.BaseLevel
 open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.Nat Finset.Pi

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.ColumnLattices
 open MeasureTheory Measure Set Pointwise ENNReal Function AddSubgroup
 variable {n R A B Z G} [Fintype n] [Group Z] [MeasurableSpace Z] [MeasurableMul Z] [Group G] [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] [LocallyCompactSpace A] [AddGroup B] [TopologicalSpace B] [IsTopologicalAddGroup B] [DistribMulAction G A] [ContinuousConstSMul G A] [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [LocallyCompactSpace R] [PolishSpace A]

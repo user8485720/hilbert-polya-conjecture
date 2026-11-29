@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Heights.Heights
 open Module InnerProductSpace Finset EuclideanSpace Complex Matrix WithLp Fintype AddChar Submodule OrthonormalBasis LinearMap
 variable {G H k n m} [Group G] [Fintype G] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Field k] [Fintype n] [Fintype m] (b : OrthonormalBasis m ℂ H) {u v : G → H}

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Iwahori.HeckeCounts
 seal Finset.univ Finset.sum Finset.prod
 open DoubleCoset Finset Fint Function IsLocalRing Matrix Polynomial Valued WithZero

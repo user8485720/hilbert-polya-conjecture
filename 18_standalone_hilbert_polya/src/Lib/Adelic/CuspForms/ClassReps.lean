@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.SchurModule.WeightRepBasic
 import Lib.Adelic.Landherr.WeakApprox
 open NormedField Space IsUltrametricDist Matrix Function PolyRep

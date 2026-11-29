@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.CuspStep
 open Classical ENNReal Ideal MeasureTheory Set
 attribute [local simp] NumberField.rootDiscr Space.firstMinimum_pos abs_of_nonneg cuspConst le_of_lt

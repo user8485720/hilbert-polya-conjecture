@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.BaseLevel
 open Gf LinearMap Module Submodule
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [CMType E] {n} [Fintype n] {V κ c} {D : BaseLevel (n := n) V κ c} {J} [Finite J] {L : J → FinPlace E} (t : D.Eigensystem L → PadicAlgCl ℓ)

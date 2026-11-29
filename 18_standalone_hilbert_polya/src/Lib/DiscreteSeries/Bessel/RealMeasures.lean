@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Bessel.UnipotentCoords
 import Lib.DiscreteSeries.Haar.RegularRepL2
 open Subgroup ENNReal FI Finset Fintype Function Matrix MeasureTheory MeasureTheory.Measure Norms.L2Operator

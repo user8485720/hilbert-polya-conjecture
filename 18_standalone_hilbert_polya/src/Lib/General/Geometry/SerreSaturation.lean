@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.ThetaNormality.NormalGeneration
 import Lib.Shimura.ThetaGroup.ThetaStructure
 open MvPolynomial AlgebraicGeometry Scheme CategoryTheory MorphismProperty Filter Set Submodule LineBundle Spec Limits.pullback

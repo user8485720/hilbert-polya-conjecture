@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.AppellHumbert
 import Lib.Shimura.ThetaNormality.RiemannRelation
 import Lib.Shimura.Extension.ArcExtension

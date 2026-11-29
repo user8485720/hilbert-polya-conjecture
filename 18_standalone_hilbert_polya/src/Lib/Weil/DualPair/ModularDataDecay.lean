@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.DualPair.KernelDecay
 open Matrix Norms.L2Operator Function IsLocalRing Space
 variable {n m : Type _} [Fintype n] [Fintype m] {ε : n → _} {ε' : m → _}

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.CuspidalInnerProduct
 open Polynomial Hall IsAlgClosed Classical FiniteField LinearMap Finset minpoly Multiset Module UniqueFactorizationMonoid ComplexConjugate AdjoinRoot
 variable {k K : Type _} [Field k] [Finite k] [Field K] [Algebra k K] {T : MulChar K ℂ} {P : k[X]} (hP : Irreducible P) (h0 : P.coeff 0 ≠ 0) {x : K} (hx : P.aeval x = 0)

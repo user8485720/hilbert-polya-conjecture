@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.AbelianScheme.Specialisation
 import Lib.Cohomology.Etale.EllAdicCohomology
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback

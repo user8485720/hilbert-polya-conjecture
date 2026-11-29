@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Columns.SizeEstimates
 import New.Columns.MarkedPrimeType
 open Polynomial Finset Gf Kernel Module Parameters Real Submodule

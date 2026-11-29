@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.BoxPartition
 seal Finset.univ Finset.sum Finset.prod
 open Fin Module Equiv Fintype MatMul Matrix Pointwise Submodule Sum

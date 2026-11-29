@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Haar.CompactDualMeasure
 open Haar Matrix MeasureTheory Complex Fintype Module LinearMap Norms.L2Operator MatMul
 variable {n} [Fintype n] (k₀ : n)

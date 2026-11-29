@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Hilbert90.TameDescent
 open Polynomial AdjoinRoot Ideal Matrix U
 attribute [-simp] smul_X

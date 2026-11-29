@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.PartialDerivComm
 open AddSubgroup MeasureTheory Set
 attribute [simp] lintegral_count withDensity_smul_measure ENNReal.tsum_prod' ENNReal.tsum_mul_left ENNReal.tsum_mul_right

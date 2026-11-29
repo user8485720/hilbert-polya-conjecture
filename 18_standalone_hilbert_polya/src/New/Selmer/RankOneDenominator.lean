@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.LevelPlacesChosen
 variable {P} {D : Data P} {n} [Fintype n] (Y : LValueData D.E n) (z)
 noncomputable def LValueData.centralRep : Representation ℂ (Gf D.E Unit) Y.auxPair.FormV :=

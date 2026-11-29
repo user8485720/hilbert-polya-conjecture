@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Algebra.AdicRingHomExt
 import Lib.ClassField.Places.LocalExtension
 open ComplexConjugate IntermediateField IsDenseInducing Module NNReal NormedField NumberField Valuation Valued

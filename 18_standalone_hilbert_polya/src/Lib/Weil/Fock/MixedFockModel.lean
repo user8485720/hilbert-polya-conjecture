@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Fock.FockTensor
 open Calc ENNReal Filter Matrix MeasureTheory Real Heisenberg.IsVacuum
 variable {ι} [Fintype ι] {ε : ι → ℤˣ} (N : ℕ) (v : fockSpace ε) (c : ℂ) (v' : fockSpace ε)

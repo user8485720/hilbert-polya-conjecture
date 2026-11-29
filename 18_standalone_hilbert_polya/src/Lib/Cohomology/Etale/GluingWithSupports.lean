@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.RelativeChains
 import Lib.General.Geometry.OpenSubfunctors
 open CategoryTheory Subfunctor CartesianMonoidalCategory Fin Comparison LongExactSeq

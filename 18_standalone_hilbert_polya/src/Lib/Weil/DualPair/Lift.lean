@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.Petersson
 noncomputable section
 attribute [-instance] Prod.isMulCommutative CommMonoid.toCommSemigroup

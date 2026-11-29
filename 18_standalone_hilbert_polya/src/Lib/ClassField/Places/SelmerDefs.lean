@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.LocalComponents
 import Lib.General.NumberTheory.StableLattice
 import Lib.ClassField.HeckeCharacter.CharacterLevels

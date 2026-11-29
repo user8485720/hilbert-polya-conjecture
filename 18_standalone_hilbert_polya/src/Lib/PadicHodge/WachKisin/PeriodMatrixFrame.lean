@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachKisin.PeriodMatrixBasis
 namespace Lift.Chart
 open BPlus Algebra Matrix MulSemiringAction Function Witt RingHom Ideal Quotient PreTilt

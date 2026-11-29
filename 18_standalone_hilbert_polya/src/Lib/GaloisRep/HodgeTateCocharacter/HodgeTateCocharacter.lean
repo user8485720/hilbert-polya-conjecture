@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Crystalline.HodgeTateFrame
 attribute [-simp] LaurentPolynomial.single_eq_C_mul_T
 open Finset Matrix LaurentPolynomial

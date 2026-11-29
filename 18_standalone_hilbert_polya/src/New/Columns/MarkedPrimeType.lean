@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Columns.TwistedHeckeType
 namespace Data
 open Finset ZMod Nat Columns Parameters RingHom Module Real IsLocalization AtPrime

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.LinePointPowers
 section
 open Matrix.Module Module Nat Ideal Matrix MonoidHom Set Subgroup commutatorElement

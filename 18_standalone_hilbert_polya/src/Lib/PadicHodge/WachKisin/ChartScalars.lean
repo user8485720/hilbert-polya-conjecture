@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachKisin.HodgeFrame
 open Algebra _root_.RingHom Amax BPlus Ideal NeZero OC RingEquiv Set Witt WittVector nonZeroDivisors
 attribute [-simp] map_smul

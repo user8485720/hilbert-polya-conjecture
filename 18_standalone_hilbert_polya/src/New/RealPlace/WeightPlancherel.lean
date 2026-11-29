@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.RealPlace.FloorKernels
 open ENNReal FI Fintype Level Matrix MeasureTheory Place ProbabilityTheory Set Size U
 attribute [-simp] conjTranspose_fromRows_eq_fromCols_conjTranspose

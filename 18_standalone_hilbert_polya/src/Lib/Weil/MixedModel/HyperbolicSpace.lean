@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Construction.ThetaFunctional
 open stdLattice MatMul Matrix
 variable {E : Type _} [Field E] [CMType E] [WeilData E] {n : Type _} [Fintype n] {p : Type _} [Fintype p] {m q : Type _} [Fintype m]

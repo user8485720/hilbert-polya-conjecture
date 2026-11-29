@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Main.AvatarCompatibility
 import Lib.GaloisRep.EvenRank.ThetaLift
 open NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric Classical Units

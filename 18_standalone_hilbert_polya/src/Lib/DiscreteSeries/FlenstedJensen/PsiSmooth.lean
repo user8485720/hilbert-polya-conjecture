@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance
 open Set Matrix.Norms.L2Operator
 attribute [-simp] finsum_eq_sum_of_fintype

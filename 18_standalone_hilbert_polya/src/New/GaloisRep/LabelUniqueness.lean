@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.LocalGlobal.LabelCompatibility
 import New.Selmer.LevelPlacesChosen
 open Matrix Polynomial Finset minpoly

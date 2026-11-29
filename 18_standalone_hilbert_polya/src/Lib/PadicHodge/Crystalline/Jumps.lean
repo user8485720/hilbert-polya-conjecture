@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Limit.LimitDefs
 noncomputable section
 attribute [-simp] smul_assoc

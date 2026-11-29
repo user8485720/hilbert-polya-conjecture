@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Chebotarev.FrobeniusFilter
 open Function Nat Set QZChar Fact Fint NumberField Pi QZ QuotientGroup Subgroup DiscreteUnits
 variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] (n : ℕ) [NeZero n] (S : Set (FinPlace K)) {L M} [Field L] [NumberField L] [Algebra K L] [Field M] [NumberField M] (n' : ℕ)

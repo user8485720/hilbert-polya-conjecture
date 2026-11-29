@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.PeriodRings.CpIntegers
 noncomputable section
 attribute [-simp] IsUnit.dvd pow_left_inj₀ map_smul

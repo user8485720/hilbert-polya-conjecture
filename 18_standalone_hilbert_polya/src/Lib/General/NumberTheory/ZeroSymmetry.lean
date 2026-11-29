@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Algebra.SumOverUnits
 open Complex DirichletCharacter CharZero Nat.Prime
 variable {N} [NeZero N] (χ : DirichletCharacter ℂ N)

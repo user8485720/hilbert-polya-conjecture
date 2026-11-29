@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.SchurModule.MinorBasis
 seal Finset.univ Finset.sum Finset.prod
 open MvPolynomial Finset Matrix PolyRep Submodule Equiv Classical Fintype Function Sigma

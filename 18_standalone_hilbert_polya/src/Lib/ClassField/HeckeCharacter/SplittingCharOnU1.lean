@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeCharacter.CharacterConjugates
 import Lib.Weil.Construction.PairDefs
 open NumberField Finset Valued Complex OneMemClass

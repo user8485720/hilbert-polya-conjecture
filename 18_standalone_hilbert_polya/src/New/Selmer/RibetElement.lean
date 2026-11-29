@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.LabelledColumns
 import New.Selmer.OnePlaceDefect
 import New.Selmer.RowBalanced

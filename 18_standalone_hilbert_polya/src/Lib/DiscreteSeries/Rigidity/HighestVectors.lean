@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.CommonEigenvectors
 import Lib.DiscreteSeries.Rigidity.CasimirBound
 open Finset Pi Submodule Module GlModule LinearMap End

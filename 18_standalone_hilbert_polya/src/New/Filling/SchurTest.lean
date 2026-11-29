@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.AmplitudeSums
 import New.RealPlace.VolumeKernel
 open Subgroup ComplexOrder ENNReal Finset MeasureTheory Real

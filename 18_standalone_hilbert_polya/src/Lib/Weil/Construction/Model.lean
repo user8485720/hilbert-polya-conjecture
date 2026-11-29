@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Construction.SubmoduleNormedSpace
 import Lib.General.LinearAlgebra.HaarUnique
 noncomputable section

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Lift.CupProductBound
 import New.Lift.HodgeExpansion
 open Finset Int Ideal Submodule Lift.KummerChart.JumpLattice

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.Defs
 import Lib.General.Algebra.AdicRingHomExt
 open PrimeSpectrum AlgebraicGeometry CategoryTheory

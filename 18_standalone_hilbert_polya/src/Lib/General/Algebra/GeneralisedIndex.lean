@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Measure.HaarModulus
 variable {A} [CommRing A] {R : Subring A} {n} [Fintype n] {M : Matrix n n A}
 lemma IsIntMatrix.det_mem (h : IsIntMatrix R M) : M.det ∈ R := R.subtype.map_det (⟨_, h · ·⟩) ▸ by simp

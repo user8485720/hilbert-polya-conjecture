@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.Base
 open Ideal Set ENNReal Fintype Function MeasureTheory Module NumberField MeasureTheory.Measure
 open scoped _root_.Algebra Polynomial

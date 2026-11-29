@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Lift.Edge
 import Lib.ClassField.HeckeCharacter.LevelModulus
 open Ideal Int Finset Function MeasureTheory Modulus NumberField FockDualPair Space

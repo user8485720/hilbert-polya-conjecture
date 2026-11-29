@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.GoodReduction.GaussUnfolding
 namespace IsHermitianAction
 open MeasureTheory Complex NNReal Function Finset LinearMap Ideal Filter FiniteDimensional

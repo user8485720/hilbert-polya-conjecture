@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Lift.CokernelKillers
 open Algebra Finset IsDiscreteValuationRing LinearMap Module Polynomial Submodule Lift.Pairing Lift.KummerChart.JumpLattice
 noncomputable abbrev Lift.KummerChart.tateLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k :

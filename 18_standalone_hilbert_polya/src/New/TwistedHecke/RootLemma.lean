@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.TwistedHecke.ClassMeans
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero instCharZeroOfIsSemireal
 variable {σ R A N k W} [CommRing R] [CommRing A] [Algebra R A] (F : ℝ → AddSubgroup R) (c : σ → ℝ) (w : R) (t : ℝ) (χ : MvPolynomial σ R →ₐ[R] A) [NeZero N] [CommRing W] [IsLocalRing W] (T : TwistingData N W R)

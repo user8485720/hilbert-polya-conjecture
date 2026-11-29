@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GreenbergWiles.ExtendCharacter
 import Lib.ClassField.GaloisCohomology.SylowReduction
 open Algebra IsLocalRing Quotient DiscreteModule Fint Group Ideal IsGalois LinearMap Module MulSemiringAction Polynomial QuotientGroup Submodule DiscreteUnits Valuation groupCohomology Ideal.Quotient Mathlib.Tactic.LinearCombination

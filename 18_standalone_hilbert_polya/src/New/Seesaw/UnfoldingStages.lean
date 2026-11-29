@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Columns.TwistedHeckeType
 import New.Seesaw.StandardLatticeLevel
 import New.Trace.LabelRigidity

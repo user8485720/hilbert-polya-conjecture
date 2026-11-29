@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Curve.JetDivisibility
 import New.Columns.ChainValuation
 seal Finset.univ Finset.sum Finset.prod

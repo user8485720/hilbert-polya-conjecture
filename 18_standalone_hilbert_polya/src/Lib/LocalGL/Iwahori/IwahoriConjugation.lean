@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Groups.CyclicSubrep
 open Matrix WithZero Valued GeneralLinearGroup DoubleCoset Filter
 attribute [local simp] zero_lt_iff mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori

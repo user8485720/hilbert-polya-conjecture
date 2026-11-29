@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.DiscreteSeries.RestrictionLemma
 import New.Trace.GoodIdempotent
 local grind_pattern Data.w_add_gap_le => D.w a τ, D.w b τ

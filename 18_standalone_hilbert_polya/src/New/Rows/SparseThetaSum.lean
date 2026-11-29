@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Weil.FockCoeffDecay
 import Lib.DiscreteSeries.Holomorphic.NearMaximum
 open MeasureTheory Matrix Norms.L2Operator Finset Fintype AddCircle NumberField

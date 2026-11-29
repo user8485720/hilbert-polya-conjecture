@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Iwahori.IwahoriInjective
 open Fin Module Nat Pi DoubleCoset Finset Matrix Valued WithZero Function.HasFiniteSupport Ideal.Quotient
 attribute [-simp] coe_units_inv

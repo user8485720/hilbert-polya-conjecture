@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.AdelicAbs
 import Lib.Adelic.Adeles.RationalPoints
 import Lib.General.Algebra.GeneralisedIndex

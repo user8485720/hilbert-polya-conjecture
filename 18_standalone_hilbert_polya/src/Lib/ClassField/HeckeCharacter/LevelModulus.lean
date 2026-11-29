@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.LevelForms
 import Lib.Weil.CompactLift.BranchingPeriod
 import Lib.Weil.DualPair.ModularDataDecay

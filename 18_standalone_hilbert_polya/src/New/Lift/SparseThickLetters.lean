@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Lift.LongGap
 namespace Lift
 open KummerChart JumpLattice WittVector Submodule FrobGroup Module Finset Polynomial LinearMap PairingSide algebraMap

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Rows.MemberOrthogonality
 import New.Rows.Separation
 open AutChar DoubleCoset Finset Fintype IsUltrametricDist LValueData Matrix LevelPlaces QuotientGroup Real Submodule Data.Pair

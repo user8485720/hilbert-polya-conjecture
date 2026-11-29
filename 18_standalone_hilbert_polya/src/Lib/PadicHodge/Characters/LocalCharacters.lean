@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Global.Avatars
 import Lib.ClassField.HeckeL.AutCharLFunction
 import Lib.PadicHodge.Characters.UnramifiedPeriods

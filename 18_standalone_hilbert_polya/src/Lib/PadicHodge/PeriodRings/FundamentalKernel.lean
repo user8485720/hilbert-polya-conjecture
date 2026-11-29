@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.TateSen.DeRhamFiltration
 open Algebra IsScalarTower IsLocalization.Away algebraMap Function
 variable {p} [ThePrime p]

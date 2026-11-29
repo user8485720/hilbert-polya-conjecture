@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.ModuliPoint
 import Lib.Adelic.Adeles.MatrixApprox
 import Lib.Adelic.Unitary.SpaceBasic

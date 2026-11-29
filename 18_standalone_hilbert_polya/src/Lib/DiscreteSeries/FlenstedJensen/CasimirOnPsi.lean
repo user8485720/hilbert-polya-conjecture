@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.FlenstedJensen.PsiSmooth
 import Lib.General.LinearAlgebra.SmoothMatrices
 open Matrix Filter Norms.L2Operator ContinuousMap GlModule U HCParam

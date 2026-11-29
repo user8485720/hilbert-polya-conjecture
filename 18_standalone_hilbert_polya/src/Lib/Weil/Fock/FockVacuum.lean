@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Haar.UnitaryNorm
 open Matrix Fintype Norms.L2Operator Sgn MeasureTheory Complex ComplexOrder Finset MvPolynomial
 section

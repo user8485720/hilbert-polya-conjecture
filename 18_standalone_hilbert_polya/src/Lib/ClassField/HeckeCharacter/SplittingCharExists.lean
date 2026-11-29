@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Global.CMNorms
 open NumberField Units Finset Complex ComplexOrder Embeddings Circle Function Submonoid
 lemma nonempty_splittingChar {E : Type} [Field E] [CMType E] [StablyUnram E] (hE : ∀ y, IsOfFinOrder

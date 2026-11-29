@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Eigenspace.EigenQuotient
 import Lib.PadicComparison.HodgeTate.HodgeTateVectors
 import Lib.General.Geometry.Lefschetz

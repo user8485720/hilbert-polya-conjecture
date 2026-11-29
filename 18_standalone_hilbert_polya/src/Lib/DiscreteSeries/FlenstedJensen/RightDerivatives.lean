@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs
 noncomputable section
 open Complex Matrix NormedSpace Topology U Norms.L2Operator VectorField ContDiff Ring Module

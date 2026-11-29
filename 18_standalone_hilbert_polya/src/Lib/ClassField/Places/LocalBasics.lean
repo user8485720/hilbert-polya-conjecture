@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cyclotomic.Voronoi.StickelbergerInteger
 import Lib.Cyclotomic.Kolyvagin.Components
 variable {q m : ℕ} [NeZero m] {B : ClosurePlace} [Fact q.Prime]

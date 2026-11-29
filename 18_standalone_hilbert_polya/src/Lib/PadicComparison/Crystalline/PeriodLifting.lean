@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Crystalline.TestGenericFibre
 section
 open Module Submodule Nat Polynomial Function Set Algebra LinearMap TensorProduct algebraMap

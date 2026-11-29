@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Curve.KatzDivisibility
 import New.Columns.SizeEstimates
 import New.Rows.MemberKernels

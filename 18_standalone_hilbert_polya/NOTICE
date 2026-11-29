@@ -19,3 +19,13 @@ src/Lib/General/LinearAlgebra/Base.lean restates about twenty lemma statements o
 Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
 (copyright the Mathlib authors, Apache License, Version 2.0).
 See ATTRIBUTION.md.
+
+Modifications in the Hilbert–Pólya edition
+
+This edition shortens the compact GRH sources in src/Lib/ and src/New/.
+It extends src/Statements.lean with Hilbert–Pólya realization predicates and
+conjecture statements. It extends src/Main.lean with the Hilbert–Pólya
+import and two theorems about these realizations. The Lake configuration
+adds HilbertPolya and SatisfyingHilbertPolya to the Main library roots.
+The statement above about unchanged material describes the compact GRH
+edition from which these files were adapted.

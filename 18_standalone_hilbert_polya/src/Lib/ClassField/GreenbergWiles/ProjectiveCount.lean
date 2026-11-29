@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
 open NumberField Classical Nat NeZero Fintype AddSubgroup Finset Submodule AddMonoidHom Fint
 attribute [local simp] funext_iff

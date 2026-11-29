@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeL.HeckeContinuation
 import Lib.ClassField.HeckeCharacter.SplittingCharOnU1
 noncomputable section

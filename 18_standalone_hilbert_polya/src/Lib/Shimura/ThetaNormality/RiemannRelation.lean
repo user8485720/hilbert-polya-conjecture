@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.ThetaModuli.FlatClosure
 import Lib.Shimura.ThetaModuli.ThetaTorus
 open Complex Finite LatticeForm Finset Fint Function Module MvPolynomial NNReal NumberField PeriodMap Submodule thetaSpace

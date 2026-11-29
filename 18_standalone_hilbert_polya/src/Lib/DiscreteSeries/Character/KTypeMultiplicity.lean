@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Character.LaurentAlternants
 import Lib.GLn.SchurModule.SchurOrthogonality
 open Finset Complex Equiv HCParam Matrix

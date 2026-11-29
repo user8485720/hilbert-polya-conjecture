@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.CrystallineRank
 import New.Selmer.RibetFirstOrder
 import New.Selmer.TiltingLemma

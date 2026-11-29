@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.SiegelWeil.AuxPairVanishing
 open Matrix MeasureTheory WeilData Space Splitting Finset Fintype Real G MatMul
 variable {E r n m p} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] [Fintype m] [Fintype p] {s t} {W : Space E r s} {W' : Space E m t} {V : Space E n 1} {a S Y} (h0 : DescentsVanish W V a S Y) (D : W'.Splitting W p)

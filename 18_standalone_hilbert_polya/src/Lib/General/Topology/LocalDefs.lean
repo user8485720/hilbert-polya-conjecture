@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.GaussSum.LocalHomUnit
 import Lib.Adelic.Witt.FrameAction
 variable {X} [TopologicalSpace X] {s : Set X} {φ Γ Y Z} {F : Type} [TopologicalSpace Γ] [TopologicalSpace Y]

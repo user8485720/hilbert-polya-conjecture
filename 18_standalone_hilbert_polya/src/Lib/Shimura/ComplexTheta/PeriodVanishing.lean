@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.SiegelWeil.SingularForms.SingularForms
 import Lib.Weil.DualPair.FourierCoefficient
 open ContinuousMap Subgroup AddChar G Gf MatMul Matrix MeasureTheory Space WeilData Splitting

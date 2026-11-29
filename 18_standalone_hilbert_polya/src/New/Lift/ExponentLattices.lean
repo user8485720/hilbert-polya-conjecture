@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachGamma.GaloisOnFrames
 noncomputable section
 open Finset Algebra MulAction MulSemiringAction NeZero Pointwise Polynomial Set Submodule Lift.FrobGroup

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.EtaleCharts
 open CategoryTheory CommAlgCat Fin Ideal MvPolynomial Set MonoidalCategory RingHom
 attribute [local simp] mem_span_singleton span_le Units.smul_def _root_.funext_iff

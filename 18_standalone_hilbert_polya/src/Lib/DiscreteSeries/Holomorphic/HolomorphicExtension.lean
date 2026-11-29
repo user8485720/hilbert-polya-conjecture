@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Rigidity.CasimirBound
 import Lib.DiscreteSeries.Holomorphic.MinorEquivariance
 seal Finset.univ Finset.sum Finset.prod

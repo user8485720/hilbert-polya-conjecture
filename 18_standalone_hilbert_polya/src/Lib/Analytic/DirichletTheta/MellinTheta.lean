@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Analytic.PolyaVinogradov.PolyaVinogradov
 open Complex Filter HurwitzZeta MeasureTheory Real Set ZMod
 noncomputable def gaussianMonomial (j : Fin 2) x := x ^ j.1 * rexp (-π * x ^ 2)

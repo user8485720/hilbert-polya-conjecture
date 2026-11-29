@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.GluingWithSupports
 noncomputable section
 open CategoryTheory MonoidalCategory CartesianMonoidalCategory Algebra TensorProduct EtaleChart CommAlgCat MvPolynomial Ideal IsLocalization.Away KaehlerDifferential Set Functor Fin Quotient AlgHom FormallyUnramified

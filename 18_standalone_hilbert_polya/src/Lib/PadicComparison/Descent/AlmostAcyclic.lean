@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Descent.VDescent
 import Lib.PadicComparison.Crystalline.PeriodLifting
 open CategoryTheory ObjectProperty TensorProduct Function Comparison freeAb Category PadicTest IsCohomEquiv Eqv

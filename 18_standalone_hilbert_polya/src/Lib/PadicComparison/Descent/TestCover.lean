@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.OpenSubfunctors
 import Lib.Cohomology.ProperBaseChange.ValuativeDensity
 open Function Pi CategoryTheory CommAlgCat Envelope Filter Ideal IsLocalization Quot Ten PadicTest ValuationRing Limits ShortComplex Subfunctor Ideal.Quotient

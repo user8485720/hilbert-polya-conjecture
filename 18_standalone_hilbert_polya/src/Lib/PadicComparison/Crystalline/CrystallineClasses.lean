@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.ToricTower.CrystallineLines
 open Algebra.TensorProduct ULift TimesBNat CategoryTheory Comparison CommRingCat Envelope Fin IsDiscreteValuationRing LinearEquiv MvPolynomial RingHom Submodule TensorProduct CategoryTheory.Functor ObjectProperty Ideal.Quotient Module.Flat
 variable {p : ℕ} [ThePrime p] {C C'} [Category C] [Category C'] {F F'} {c : @Comparison C C' _ _ F F'} {ψ : C ⥤ CommAlg OC} {ψ'} {η : ψ' ⟶ c.φ ⋙ ψ} {S : Type}

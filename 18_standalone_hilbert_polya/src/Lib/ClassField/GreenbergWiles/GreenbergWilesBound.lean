@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GreenbergWiles.ProjectiveCount
 open NumberField Function Set Classical Nat DiscreteModule trivialisedCocycles Quotient Subgroup commutatorElement Fint
 attribute [local simp] commutatorElement_def funext_iff add_smul

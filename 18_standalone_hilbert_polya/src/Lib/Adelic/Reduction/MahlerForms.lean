@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Reduction.MinkowskiSecond
 open Matrix Set Units
 variable {E : Type*} [Field E] [CMType E] {n} [Fintype n]

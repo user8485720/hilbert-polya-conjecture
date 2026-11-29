@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.SchurModule.Nabla
 import Lib.DiscreteSeries.CuspKernel.CircleMean
 import Lib.DiscreteSeries.Theta.OscillatorDefs

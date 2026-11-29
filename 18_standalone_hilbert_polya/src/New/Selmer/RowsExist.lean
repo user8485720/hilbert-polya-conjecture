@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.RowDimension
 import New.Selmer.LabelledColumns
 open Matrix Polynomial Fintype Filter Data AutChar Classical LinearMap Space Subtype Finset

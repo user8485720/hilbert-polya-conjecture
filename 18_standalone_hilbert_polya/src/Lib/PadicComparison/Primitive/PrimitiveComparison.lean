@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.SmoothBaseChange.SmoothBaseChange
 seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
 open CategoryTheory TensorProduct Functor AlgebraTensorModule AlgebraicGeometry TotalH Function PadicTest Abelian.Ext ConcreteCategory Comparison DirectSum ULift CommRingCat Over

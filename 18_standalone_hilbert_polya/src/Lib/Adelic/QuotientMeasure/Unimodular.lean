@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.QuotientMeasure.Packing
 import Lib.DiscreteSeries.CuspKernel.CircleMean
 open Module Classical ENNReal Matrix MeasureTheory NeZero ProbabilityTheory Set Submodule LinearMap.BilinForm MeasureTheory.Measure

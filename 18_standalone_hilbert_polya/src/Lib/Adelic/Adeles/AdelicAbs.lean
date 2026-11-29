@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeL.EulerProduct
 open MonoidHom NumberField FinitePlace
 variable {E} [Field E] [NumberField E] {x : (𝔸 E)ˣ}

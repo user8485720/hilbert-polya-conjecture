@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Deformation.DrinfeldLifting
 import Lib.General.Geometry.SmoothnessCriterion
 import Lib.Shimura.TraceFormula.MarkedEqDefinite

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Limit.HodgeTateProjectors
 attribute [-simp] map_eq_zero isUnit_map_iff
 open Matrix Polynomial MonoidAlgebra Finset Module Metric IsUltrametricDist Submodule Set

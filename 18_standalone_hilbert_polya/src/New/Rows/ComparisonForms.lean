@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Rows.RowVolume
 import New.Filling.FillingTheorem
 import New.Rows.CartanIntegrality

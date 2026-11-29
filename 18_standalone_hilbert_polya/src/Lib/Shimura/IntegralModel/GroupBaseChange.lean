@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.Frames
 import Lib.Shimura.ThetaModuli.CutOutIdeals
 import Lib.Shimura.AbelianScheme.KernelRing

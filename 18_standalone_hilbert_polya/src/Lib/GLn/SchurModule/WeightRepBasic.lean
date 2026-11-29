@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.DeltaForms
 import Lib.ClassField.Places.UnramifiedCharacters
 import Lib.Adelic.Adeles.RationalPoints

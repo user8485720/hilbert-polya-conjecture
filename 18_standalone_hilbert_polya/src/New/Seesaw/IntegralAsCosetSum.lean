@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Periods.UnfoldingStep
 open MeasureTheory Measure Subgroup QuotientGroup MulAction Set Pointwise ProbabilityTheory
 variable {H} [Group H] {S A J : Subgroup H} (T : Finset (H ⧸ J)) {E ι X} [Field E] [CMType E] [Fintype ι] [Fintype X] {s ε N} {V : Space E ι ε} {Y : Grading V N X s}

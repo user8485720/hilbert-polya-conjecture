@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.GreenTau
 open WittVector Algebra IsIntegral Function RingHom
 instance faithfulChar_injective {k} [Field k] [Finite k] : IsFaithfulMulChar _ (faithfulChar k) :=

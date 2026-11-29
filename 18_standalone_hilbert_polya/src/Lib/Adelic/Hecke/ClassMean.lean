@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Measure.SubgroupIntegral
 noncomputable section
 open Pointwise Nat DoubleCoset Finset SetLike Function Classical MulAut Subgroup IsTopologicalGroup

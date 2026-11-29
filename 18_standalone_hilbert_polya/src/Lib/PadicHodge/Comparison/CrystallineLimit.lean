@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix
 namespace Lift.Chart
 open BPlus Matrix Algebra PowerSeries WittVector Ideal Function NeZero RingHom Finset Nat

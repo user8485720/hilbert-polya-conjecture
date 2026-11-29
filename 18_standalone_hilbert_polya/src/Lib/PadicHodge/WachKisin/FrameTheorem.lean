@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachGamma.Letters
 open Algebra Algebra.TensorProduct Module _root_.TensorProduct FaithfulSMul Finset LinearMap Matrix MulSemiringAction Pointwise Submodule algebraMap Lift.Chart
 namespace Lift.KummerChart.JumpLattice

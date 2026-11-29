@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachKisin.KummerChart
 open TensorProduct Filter Classical Submodule Finsupp Module LinearMap Function Polynomial Lift Free Bcris Multiplicative IsPrincipal Fint Multiset
 attribute [-simp] Set.forall_neg_mem _root_.map_eq_zero map_smul_of_tower smul_assoc

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Unramified.HeckeGL
 import Lib.Adelic.Witt.SpaceOperations
 import Lib.Weil.Construction.FiniteVacuum

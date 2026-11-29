@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.CongruenceRelation.CongruenceStep
 import Lib.Shimura.ThetaModuli.UniversalFamily
 open Algebra _root_.RingHom CategoryTheory Classical ReducedClosure UniversalFamily Filter Finset Function IsLocalRing NumberField QuotientGroup AlgebraicGeometry.Spec Category

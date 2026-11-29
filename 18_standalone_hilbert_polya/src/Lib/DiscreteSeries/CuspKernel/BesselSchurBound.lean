@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Bessel.UnipotentCoords
 open Matrix MeasureTheory ContinuousLinearMap ENNReal InnerProductSpace
 noncomputable def convolve {G E} [Group G] [MeasureSpace G] [NormedAddCommGroup E] [NormedSpace ℂ E] (F : G → E) (x : G → ℂ) y := ∫ a, x a⁻¹ • F (y * a)

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.PartnerAlgebra
 import New.Filling.NearTerms
 seal Finset.univ Finset.sum Finset.prod

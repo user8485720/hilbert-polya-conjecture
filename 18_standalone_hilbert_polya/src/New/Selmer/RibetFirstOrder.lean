@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.RibetCramer
 import New.Selmer.BlocksAndCocycles
 import Lib.General.Algebra.BlockFittingBound

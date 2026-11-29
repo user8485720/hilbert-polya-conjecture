@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to add the spectral realization and conjecture statements.
 import Mathlib
 
 def RiemannZetaZerosOnLine : Prop :=

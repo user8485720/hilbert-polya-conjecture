@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.PadicDecomposition
 import Lib.PadicHodge.Crystalline.Defs
 import Lib.Weil.Unramified.SphericalHecke

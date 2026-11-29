@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.BesselSystem
 open CStarRing Finset InnerProductSpace MatMul Matrix Subgroup WithLp Norms.L2Operator
 variable {𝔰 : Shape} (a) {y s : 𝔰.G₁} (x y' : 𝔰.G₁) {M} (a' b)

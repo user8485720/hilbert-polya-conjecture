@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Seesaw.MovedVacuumComb
 import New.Forms.AuxiliaryPair
 import New.Exchange.CrudeModularData

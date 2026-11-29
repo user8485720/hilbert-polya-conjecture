@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.EquivariantCoefficients
 attribute [-simp] map_zero map_neg
 open Matrix MatMul MeasureTheory Measure Space Pointwise Pi Fintype MulAction ComplexConjugate ComplexOrder MatrixOrder Heisenberg.IsVacuum Finset CStarAlgebra Kronecker

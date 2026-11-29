@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.SeparatingPoints
 open CategoryTheory AlgebraicGeometry Spec Set IsLocalRing CommRingCat TrivSqZeroExt Algebra Module TensorProduct MvPolynomial KaehlerDifferential IsLocalization.Away Localization LinearMap RingHom Cardinal PointFn HasRingHomProperty IsStandardSmoothOfRelativeDimension
 attribute [local simp] map_inj ConcreteCategory.hom_ext_iff

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Analysis.OstrowskiTaussky
 open CStarAlgebra Complex ComplexOrder Finset Matrix MatrixOrder MeasureTheory PiLp
 variable {ι} [Fintype ι] (x : ι → ℂ) {A P Q : Matrix ι ι ℂ} {Y α} {n : ι → _} [Fintype Y] [∀ i, Fintype (n i)] [MeasureSpace α] [SigmaFinite (@volume α _)]

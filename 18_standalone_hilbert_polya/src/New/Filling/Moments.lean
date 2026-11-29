@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Heights.OneDeterminant
 import New.Trace.BadShare
 import New.Filling.CrudeEnergy

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.TraceFormula.DefiniteTrace
 import Lib.Adelic.CuspForms.WeightParameter
 variable {a} {ι : Type} [Fintype ι]

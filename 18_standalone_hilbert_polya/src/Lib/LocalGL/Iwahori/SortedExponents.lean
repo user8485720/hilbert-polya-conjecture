@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Iwahori.IwahoriInjective
 open Module ComplexOrder Equiv Matrix Pi Submodule Units Valued WithZero Filter.Germ Submonoid.LocalizationMap
 attribute [-simp] Fin.val_rev map_pow

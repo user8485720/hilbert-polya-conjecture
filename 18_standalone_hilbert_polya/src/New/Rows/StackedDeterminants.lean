@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Rows.SemiInvariantNorm
 import New.Rows.PartnerCut
 import Lib.ClassField.HeckeCharacter.LevelModulus

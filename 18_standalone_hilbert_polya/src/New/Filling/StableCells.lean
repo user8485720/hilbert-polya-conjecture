@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.CrudeBoundDefs
 open Matrix Fin Fintype Sum Function
 attribute [local simp] fromBlocks_mulVec neg_mulVec comp_def

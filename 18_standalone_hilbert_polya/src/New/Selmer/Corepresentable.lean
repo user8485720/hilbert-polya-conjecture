@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GaloisCohomology.TameCocycles
 open Fintype IsDiscreteValuationRing Module Multiplicative NonarchimedeanGroup QZ QuotientGroup Set Subgroup Submodule Matrix.Module
 variable (E) [Field E] [UnramCMField E] {E'} [Field E'] [UnramCMField E'] (S I' : Finset (FinPlace E')) {q ℓ : ℕ}

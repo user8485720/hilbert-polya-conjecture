@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Rows.HeckeValueHeight
 import New.Rows.ComparisonForms
 open Module ComplexConjugate Finset Function PolyRep IsAlgClosed LinearMap Matrix NumberField AuxPair Real Space LevelPlaces.LevelForm

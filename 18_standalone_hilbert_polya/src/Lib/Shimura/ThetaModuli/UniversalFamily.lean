@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.IntegralModel.UniversalPoints
 import Lib.Shimura.GoodReduction.ArcReduction
 import Lib.Shimura.Deformation.TangentBound

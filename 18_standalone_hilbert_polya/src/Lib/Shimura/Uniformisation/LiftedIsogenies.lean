@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Deformation.DrinfeldLifting
 import Lib.Shimura.Uniformisation.ModelAlongArc
 seal Finset.univ Finset.sum Finset.prod

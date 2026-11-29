@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Analytic.Landau.PolarLandau
 import Lib.GaloisRep.Main.LocalEmbedding
 lemma isAlgebraic_of_padic {x c} (h : ∀ ι, ‖complexToCp (p := 2) ι x‖ ≤ c) : IsAlgebraic ℚ x := by obtain ⟨_, _, ⟨k⟩⟩ := (Polynomial.basisMonomials ℚ).1.injective.countable, ((Algebraic.countable ℚ (PadicAlgCl 2)).dense_compl ℚ_[2]).exists_mem_open (continuous_norm.1 _ isOpen_Ioi) (NormedField.exists_lt_norm _ c); simp [isAlgebraic_iff_not_injective] at *; intro t; grind [by simpa using (exists_ringEquiv_extend mk_complex_eq_mk_padicAlgCl _ _ t k).choose_spec .X]

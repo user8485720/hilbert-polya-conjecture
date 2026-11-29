@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.AdditiveCharBasic
 open NumberField Matrix Circle
 variable {E m n : Type _} [Field E] [NumberField E]

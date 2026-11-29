@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.Dual.ClassSum
 import Lib.Adelic.CuspForms.ClassReps
 import Lib.Adelic.CuspForms.SmoothFormPairing

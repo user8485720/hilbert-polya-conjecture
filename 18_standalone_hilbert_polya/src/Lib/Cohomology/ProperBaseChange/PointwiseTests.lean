@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.ProjectiveLine.LineChernClass
 import Lib.Cohomology.ProperBaseChange.FieldExtension
 open AddEquiv CategoryTheory CommRingCat Function Ideal projLine MonoidalCategory

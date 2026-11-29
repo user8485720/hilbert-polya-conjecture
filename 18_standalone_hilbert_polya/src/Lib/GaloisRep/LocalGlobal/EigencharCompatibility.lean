@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Main.SphericalAllRanks
 open Algebra QZChar ComplexOrder Fintype Ideal MonoidHom Polynomial QuotientGroup Set Subgroup Valued WithZero
 attribute [local simp] Pi.mulSingle_apply Subring.mem_centralizer_iff Units.ext_iff funext_iff heckeGL norm_locField_eq_q_zpow coe_normAbsChar_locField

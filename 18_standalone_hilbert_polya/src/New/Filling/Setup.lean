@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.BesselSystem
 import Lib.Adelic.Transference.MassBasic
 noncomputable section

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.NameWeilAction
 variable {E I : Type} [Field E] [CMType E] [WeilData E] (w : I → E) [Fintype I]
 noncomputable def finiteImage := (‹WeilData E›.α⁻¹.1 • Algebra.linearMap E (𝔸f E)).compLeft I

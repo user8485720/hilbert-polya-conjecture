@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.IdeleHilbert90
 import Lib.Adelic.Adeles.AdeleSelfDual
 open Set QuotientAddGroup Rat MeasureTheory IsDualFamily

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Construction.FiniteHeisenberg
 namespace stdLattice
 open NumberField MeasureTheory Measure Matrix AddChar Heisenberg

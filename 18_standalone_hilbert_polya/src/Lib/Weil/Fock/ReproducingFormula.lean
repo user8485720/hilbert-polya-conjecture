@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.TestRings
 import Lib.GaloisRep.EvenRank.ThetaLift
 open MeasureTheory Set Matrix MvPolynomial Finset Submodule NumberField Sum Sgn Heisenberg.IsVacuum Fintype ComplexConjugate Space Function Complex

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Witt.FrameAction
 noncomputable section
 open Matrix FI Sum Subgroup Ring Fintype

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.FlenstedJensen.PsiBasic
 open Matrix MeasureTheory ComplexConjugate Norms.L2Operator ComplexOrder
 attribute [local simp] diagTorus Pi.star_def ne_of_gt weightMinors_unitary_inv

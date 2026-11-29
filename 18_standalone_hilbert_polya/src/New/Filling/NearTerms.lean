@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.IntegralModel.NeatLevel
 import New.RealPlace.FrameNorm
 import New.Filling.GramLiouville

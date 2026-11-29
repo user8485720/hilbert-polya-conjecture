@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.PeriodRings.AmaxStructure
 noncomputable section
 attribute [-simp] map_eq_zero isUnit_map_iff algebraMap.coe_inj IsUnit.dvd

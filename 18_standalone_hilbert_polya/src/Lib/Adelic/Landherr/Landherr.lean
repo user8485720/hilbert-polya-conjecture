@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Landherr.SumOfTwoSquares
 open NumberField Matrix Complex Set Function MatMul
 variable {E n s} [Field.{0} E] [CMType E] [Fintype n] [StablyUnram E] (V W : Space E n s)

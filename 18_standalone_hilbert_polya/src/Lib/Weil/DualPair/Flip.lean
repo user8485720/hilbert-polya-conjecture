@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.DualPair.PairSumNegation
 open Matrix Fintype G Int stdLattice MvPolynomial NumberField Sgn Std WeilData
 attribute [-simp] matToVec_smul

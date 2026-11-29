@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Algebra.MultivariateHensel
 import Lib.PadicComparison.Crystalline.CrystallineTests
 import Lib.PadicHodge.PeriodRings.ThetaKernel

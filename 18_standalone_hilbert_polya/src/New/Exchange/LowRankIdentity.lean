@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.SiegelWeil.Tower.LargeSideConstantTerm
 import New.Exchange.StandardCoefficients
 import New.Exchange.NonnegativeVanishing

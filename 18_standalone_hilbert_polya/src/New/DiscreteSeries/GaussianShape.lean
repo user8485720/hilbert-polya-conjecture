@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.DiscreteSeries.MinorExpansion
 import Lib.DiscreteSeries.FlenstedJensen.TailBounds
 open Matrix MeasureTheory Finset Fintype Ring Complex ComplexOrder Norms.L2Operator Norms.Frobenius

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.DualPair.Lift
 import Lib.Weil.DualPair.PairReal
 def DescentsVanish {E n m} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] {s t} (W : Space E n s) (V : Space E m t) a S Y := ∀ f, Space.projOn _ S f = f → Space.lift (pairThetaKer W V a 1).swap f Y = 0

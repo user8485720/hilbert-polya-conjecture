@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.Base
 open IsLocalization Polynomial Ideal Padic
 @[simps! -fullyApplied] def frobPow {p B} [Fact (Nat.Prime p)] [CommRing B] (h : (p : B) = 0)

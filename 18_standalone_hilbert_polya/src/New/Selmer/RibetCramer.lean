@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.PartialDerivComm
 seal Finset.univ Finset.sum Finset.prod
 open Matrix Algebra Submodule Polynomial MonoidAlgebra Finset

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Holomorphic.HolomorphicMinor
 open Finset Fintype GlModule HCParam.IsKHighest Int Finite
 lemma dsCoeff_eq_holMinors {n} [Fintype n] {ε o} (ho :

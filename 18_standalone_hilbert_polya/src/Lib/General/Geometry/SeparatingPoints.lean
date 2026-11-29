@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.HolomorphicFamily
 open CategoryTheory AlgebraicGeometry IsLocalRing PointFn Algebra Spec Limits Set Over LineBundle equalizer
 variable {P} [FinComplexSpace P] {U : Set P} {X R} (s : X ⟶ Spec R) [Countable R] [LocallyOfFiniteType s]

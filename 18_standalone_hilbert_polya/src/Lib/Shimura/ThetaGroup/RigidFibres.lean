@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.LiftedIsogenies
 open CategoryTheory AlgebraicGeometry Submodule LineBundle Set Nat IsLocalRing Spec
 attribute [local simp] H0_smul ValuativeArc.genericPt_eq

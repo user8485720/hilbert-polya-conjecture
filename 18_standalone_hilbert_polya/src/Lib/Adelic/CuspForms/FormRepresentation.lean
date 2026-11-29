@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.SmoothFormPairing
 import Lib.GLn.SchurModule.SchurOrthogonality
 open Submodule Subgroup ComplexOrder

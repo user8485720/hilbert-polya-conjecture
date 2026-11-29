@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.ValueFamilies
 import New.Lift.ExponentTheorems
 import New.Selmer.CrystallineRank

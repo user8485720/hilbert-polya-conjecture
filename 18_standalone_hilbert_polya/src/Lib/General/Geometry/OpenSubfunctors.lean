@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Hodge.CupProduct
 import Lib.Cohomology.Etale.ClosedClasses
 open CategoryTheory Function Set MonoidalCategory CommAlgCat RingHom Ideal Quotient

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.UpsilonValues
 import Lib.Adelic.Adeles.AdeleSelfDual
 import Lib.General.LinearAlgebra.ElementOfMatrix

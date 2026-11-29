@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Groups.CentralConvolution
 open Polynomial Finset Nat Fint Fintype Real minpoly ComplexOrder AlgebraicClosure
 variable {k} [Field k] [Finite k] {c : k[X]} (a : kˣ) {r}

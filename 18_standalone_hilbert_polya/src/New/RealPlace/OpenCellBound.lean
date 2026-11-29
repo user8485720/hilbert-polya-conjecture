@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.StableCells
 import New.RealPlace.SobolevCell
 open Finset Fintype Subgroup Matrix MeasureTheory Norms.L2Operator ProbabilityTheory ENNReal Metric IdemSemiring Measure ComplexConjugate Fin

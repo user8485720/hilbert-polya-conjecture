@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.ZeroSymmetry
 open Complex Finset DirichletCharacter Real ZMod ArithmeticFunction Moebius NeZero Nat
 attribute [simp] Real.log_mul log_div log_rpow log_sqrt norm_le_one ne pos norm_cpow_eq_rpow_re_of_pos

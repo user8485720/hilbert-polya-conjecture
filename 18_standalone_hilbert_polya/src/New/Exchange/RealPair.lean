@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.RapidSections
 import New.Exchange.LowRankIdentity
 open Matrix NumberField MeasureTheory Complex Space Filter ContDiff Norms.Elementwise Finset Function Splitting Measure MixedModel GeneralLinearGroup ENNReal IsHermInvolution U MatMul

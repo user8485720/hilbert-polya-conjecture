@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.ExtendColumns
 open Matrix Kronecker
 scoped[Kronecker] attribute [simp] conjTranspose_kronecker det_kronecker' transpose_map conjTranspose_transpose_eq_transpose_conjTranspose

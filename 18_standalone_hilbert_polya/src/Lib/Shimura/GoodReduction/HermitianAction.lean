@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.GoodReduction.ThetaOrthogonality
 import Lib.Shimura.AbelianScheme.ThetaFamily
 noncomputable section

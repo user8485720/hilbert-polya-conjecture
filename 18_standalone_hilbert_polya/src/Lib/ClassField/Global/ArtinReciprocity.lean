@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Global.AlbertBrauerHasseNoether
 open Nat Set QZChar IsCyclotomicExtension MulSemiringAction NumberField Polynomial QZ Valuation ZMod
 variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]

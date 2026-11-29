@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.ProperBaseChange.ValuativeDensity
 namespace IsProperOver
 open CategoryTheory CartesianMonoidalCategory CommRingCat Functor ResiduePlace Pi Limits

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Crystalline.Jumps
 variable {p} [ThePrime p] {Γ R T C : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [Module R T] [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup C] [Module R C] [OverGp Γ p] {ρ : Representation R Γ T}
 open Algebra Submodule Classical Matrix IsScalarTower Finset Function NonarchimedeanGroup algebraMap

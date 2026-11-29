@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.Dual.MixedCartan
 import Lib.General.LinearAlgebra.BlockMatrices
 open HasFiniteType Fintype PolyRep Kronecker Matrix Sum

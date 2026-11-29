@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.BlockMatrices
 import Lib.LocalGL.Shintani.ShintaniLifting
 open NumberField Matrix Polynomial Fintype Function Fint Fin Set MulChar Finset

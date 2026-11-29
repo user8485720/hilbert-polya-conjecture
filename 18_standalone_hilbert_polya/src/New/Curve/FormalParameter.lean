@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Algebra.DepthBounds
 import Lib.CM.FormalGroup.FormalHeight
 section

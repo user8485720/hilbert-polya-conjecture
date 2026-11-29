@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Groups.ResidualIrreducibility
 import Lib.PadicHodge.Crystalline.Jumps
 import Lib.PadicHodge.WachKisin.KummerChartExists

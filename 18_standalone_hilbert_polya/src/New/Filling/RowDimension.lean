@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Trace.GoodFormTransfer
 import New.Rows.Separation
 variable {P} (D : Data P)

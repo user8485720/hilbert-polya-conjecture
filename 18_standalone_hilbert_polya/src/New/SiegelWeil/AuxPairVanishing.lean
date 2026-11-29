@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.AlgebraicPartDefs
 open Classical Finset Fint Gf IsLocalRing Kf MatMul Matrix Space Valued
 variable {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n}

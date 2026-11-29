@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Unitary.CongruenceLevel
 variable {G V} [Group G] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
 abbrev cyclicSpan y := Submodule.span ℂ (.range (ρ · y))

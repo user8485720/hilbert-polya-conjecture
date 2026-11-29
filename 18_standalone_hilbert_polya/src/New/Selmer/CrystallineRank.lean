@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.ThickSpacing
 import Lib.ClassField.LocalDuality.CrystallineDuality
 export Lift (InClass)

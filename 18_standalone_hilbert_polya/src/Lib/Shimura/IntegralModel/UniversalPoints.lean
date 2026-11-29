@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.Lefschetz
 import Lib.Shimura.ThetaGroup.RigidFibres
 import Lib.Shimura.Uniformisation.BallModel

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.ZeroTerm
 open MeasureTheory Equiv
 namespace Space.Splitting

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.ProjectiveLine.LineChernClass
 open CategoryTheory Fin TotalH
 seal TorsionCoeff.mulClass

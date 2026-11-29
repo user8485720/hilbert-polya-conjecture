@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.HeckeTower.GroupRingOperators
 open Function LinearMap Finset
 attribute [local simp] cosetFn asAlgebraHom_eq_sum_support sum_mul Finsupp.single_apply

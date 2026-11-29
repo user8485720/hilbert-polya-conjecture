@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.HeckePolyEval
 import Lib.Adelic.CuspForms.WeightParameter
 seal Finset.univ Finset.sum Finset.prod

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.CyclotomicCharacter
 import Lib.ClassField.GaloisCohomology.CupProduct
 open Module Nat Submodule AddSubgroup Fint Function LinearMap Matrix MonoidAlgebra Representation

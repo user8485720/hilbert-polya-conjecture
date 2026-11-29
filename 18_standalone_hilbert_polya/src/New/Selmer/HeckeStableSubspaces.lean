@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.CuspForms.BaseLevel
 import New.Selmer.AptTuples
 open Finset Fint Fintype Matrix NumberField Polynomial Submodule LevelPlaces.LevelForm

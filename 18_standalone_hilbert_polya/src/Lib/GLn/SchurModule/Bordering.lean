@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.SchurModule.Nabla
 noncomputable section
 open MvPolynomial Finset MonomialOrder Finsupp Matrix Fin

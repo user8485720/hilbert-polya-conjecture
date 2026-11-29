@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Unramified.SphericalHecke
 import Lib.Weil.Construction.PairDefs
 open MatMul Matrix Set

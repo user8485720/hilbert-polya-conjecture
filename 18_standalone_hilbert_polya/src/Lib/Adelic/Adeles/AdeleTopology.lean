@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.CoprimeValuation
 import Lib.General.Analysis.OstrowskiTaussky
 open Nat Set Fact IsIntegralClosure IsLocalRing NumberField RestrictedProduct Valued WithZero WithZeroTopology IsDedekindDomain.HeightOneSpectrum integer

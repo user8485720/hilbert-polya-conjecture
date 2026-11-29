@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.SiegelWeil.SingularForms.SingularForms
 open Matrix WeilData Space Splitting G Gf MulAction MatMul Set
 attribute [local simp] smul_smul Prod.map

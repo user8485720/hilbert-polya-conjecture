@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs
 noncomputable section
 open Matrix Fintype MvPolynomial Sgn Finset GlModule

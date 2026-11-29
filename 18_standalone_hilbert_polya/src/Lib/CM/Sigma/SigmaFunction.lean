@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.ComplexTheta.ThetaDimension
 import Lib.General.LinearAlgebra.HuaIntegral
 open AddSubgroup Complex ComplexConjugate IsAppellHumbert Module PeriodPair Set thetaSpace

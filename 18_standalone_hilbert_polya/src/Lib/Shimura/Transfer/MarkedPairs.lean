@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Pseudocharacter.FibreSum
 import Lib.LocalGL.TraceFormula.ChangingSigns
 open Quotient ConjAct Finset Matrix MulAction NumberField Polynomial

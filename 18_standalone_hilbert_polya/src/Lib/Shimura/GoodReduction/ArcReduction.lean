@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.GoodReduction.PeakContraction
 import Lib.Shimura.ThetaModuli.FamilyFromPoints
 open NumberField IsLocalRing Valuation LinearMap Ideal IsPrime valuationSubring PeriodMap

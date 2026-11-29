@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.SchurModule.Bordering
 seal Finset.univ Finset.sum Finset.prod
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.TriangleArrows
 namespace Data
 open Finset Fintype Subgroup LevelPlaces

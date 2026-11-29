@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.Moments
 import New.Seesaw.UnfoldingStages
 import New.Filling.RowDimension

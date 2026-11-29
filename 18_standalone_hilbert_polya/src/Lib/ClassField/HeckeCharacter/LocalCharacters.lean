@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeCharacter.CharOfDet
 open Matrix Fintype WeilData Gf Finset
 variable {E} [Field E] [CMType E] {n} [Fintype n] {s} {P : Finset _} {μ} (𝔠 : SplitTameChar E μ) {k : Gf E n}

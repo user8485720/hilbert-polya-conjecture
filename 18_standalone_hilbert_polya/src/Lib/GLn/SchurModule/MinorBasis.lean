@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.SchurModule.Interlacing
 open MvPolynomial Finset MonomialOrder Submodule Finsupp Nat
 attribute [local simp] zero_lt_iff single_apply sub_mem sum_smul_mem

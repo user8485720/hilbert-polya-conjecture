@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Character.KTypeMultiplicity
 seal Finset.univ Finset.sum Finset.prod
 open Matrix MeasureTheory Complex ComplexOrder Norms.L2Operator LinearMap Finset U

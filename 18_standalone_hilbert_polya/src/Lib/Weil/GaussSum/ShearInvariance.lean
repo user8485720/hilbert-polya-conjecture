@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.PartnerAlgebra
 noncomputable section
 variable {F} [SemilocalField F] {χ : MulChar F ℂ} [h : TameLocalChar χ]

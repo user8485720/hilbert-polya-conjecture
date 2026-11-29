@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.AptTupleDefs
 open Data Finset Fint Gf LinearMap Matrix NeZero
 variable {P} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]

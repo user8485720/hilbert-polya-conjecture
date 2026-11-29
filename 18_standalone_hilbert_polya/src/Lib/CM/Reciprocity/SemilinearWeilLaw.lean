@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Lift.Staircase
 open Matrix ComplexConjugate WeilData stdLattice Submodule Unitary Complex Space
 unseal finitePart

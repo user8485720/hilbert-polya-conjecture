@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.RiemannFormAdelic
 noncomputable section
 open NumberField Matrix CategoryTheory Set Module WithZero Valued IsLocalRing Gf FiniteField IsDedekindDomain.HeightOneSpectrum QuotientAddGroup QZ Polynomial Ideal Fintype IsPrime

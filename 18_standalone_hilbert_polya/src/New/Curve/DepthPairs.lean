@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Data.Weights
 import New.Curve.LiveSum
 open Nat Finset Parameters Real

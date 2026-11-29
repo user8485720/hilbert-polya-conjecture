@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.TestRings
 open CategoryTheory Classical CommRingCat MvPolynomial Ideal.Quotient
 variable (B) {W V J : Type} [CommRing B] [CommRing W] [CommRing V] (g : W →+* V)

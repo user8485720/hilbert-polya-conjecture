@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.GaloisRep.LabelUniqueness
 import New.Exchange.ChainNorms
 set_option backward.isDefEq.respectTransparency false

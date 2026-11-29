@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.EquivariantCoefficients
 open Matrix WeilData MeasureTheory SemilocalField Space Splitting Fintype MatMul
 variable {E n n' r r' b s s' t t'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} [Fintype b] (A : W'.Splitting W Unit) (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Global.ArtinReciprocity
 open Subgroup QZChar QuotientGroup Set Module Function IsScalarTower Algebra
 variable (Γ : Type) {K L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] (χ : QZChar Γ) [Field L] [EmbeddedNumberField L] [Algebra K L]

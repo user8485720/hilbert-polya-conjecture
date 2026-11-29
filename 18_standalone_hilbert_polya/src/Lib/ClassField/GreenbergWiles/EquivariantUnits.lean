@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GreenbergWiles.SelmerBasic
 open Quot NumberField Pointwise MulAction InfinitePlace Units Matrix NeZero Function Module LinearMap Set Ideal
 variable (G) {K : Type} [Group G] [TopologicalSpace G] [Field K] [NumberField K] (N : ℕ) [NeZero N]

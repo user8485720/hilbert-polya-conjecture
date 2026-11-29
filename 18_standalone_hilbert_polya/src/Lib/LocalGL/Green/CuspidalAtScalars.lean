@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.CuspidalSupport
 open Module Algebra Finset Fint Hall Lagrange Matrix Polynomial Submodule minpoly
 variable {k K F V} [Field k] [Finite k] [Field K] [Algebra k K] [Field F] [Finite F] [Algebra k F] (z : PowerBasis k F) [AddCommGroup V] [Module k V] [Module F V] [IsScalarTower k F V] [Module.Finite k V] [Module.Finite F V]

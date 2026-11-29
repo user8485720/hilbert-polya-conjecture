@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Reduction.MinkowskiSecond
 open Matrix Topology
 variable {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E] {n m : Type _} [Fintype n] [Fintype m] {s : n → _} {t : m → _}

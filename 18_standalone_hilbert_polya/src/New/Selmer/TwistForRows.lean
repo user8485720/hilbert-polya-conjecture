@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.RowBalanced
 open Matrix Filter Real Module Finsupp Finset CoeffRing Subalgebra RingHom
 attribute [-simp] map_smul AlgHom.toRingHom_eq_coe

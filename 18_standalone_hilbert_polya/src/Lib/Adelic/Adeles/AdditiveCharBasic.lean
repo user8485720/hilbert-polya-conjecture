@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.Embeddings
 import Lib.Adelic.Adeles.RationalPoints
 open NumberField RingOfIntegers AddChar FractionalIdeal Finset Algebra Int InfinitePlace

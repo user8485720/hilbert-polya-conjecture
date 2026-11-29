@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.DualPair.Flip
 import Lib.Weil.Periods.BesselIntegral
 seal Finset.univ Finset.sum Finset.prod

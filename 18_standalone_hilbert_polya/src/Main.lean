@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to import the operator construction and prove its two realization theorems.
 import New.Main
 import HilbertPolya
 -- The GRH proof is Levent Alpöge's, with Claude.

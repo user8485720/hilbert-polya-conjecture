@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Unitary.SpaceBasic
 seal Finset.univ Finset.sum Finset.prod
 open EuclideanSpace Matrix Finset ComplexOrder Norms.L2Operator Classical Prod

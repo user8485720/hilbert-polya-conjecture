@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.IntegralModel.NeatLevel
 open Polynomial Finset Set
 variable {E n M : Type} [Field E] [CMType E] [Fintype n]

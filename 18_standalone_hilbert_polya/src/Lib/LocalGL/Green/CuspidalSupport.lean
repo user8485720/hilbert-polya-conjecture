@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.ValuedMatrix
 import Lib.LocalGL.Green.FrobeniusOrbits
 open Hall LinearMap Module Polynomial StableSubspace Submodule

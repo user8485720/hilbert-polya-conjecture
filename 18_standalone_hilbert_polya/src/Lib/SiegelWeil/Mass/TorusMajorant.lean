@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.OneSidedPoisson
 import Lib.General.Algebra.LatticeComplement
 import Lib.Weil.Construction.FiniteVacuum

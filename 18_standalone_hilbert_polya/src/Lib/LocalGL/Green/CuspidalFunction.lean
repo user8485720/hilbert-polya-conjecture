@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.InductionMean
 attribute [local simp] Finset.mul_sum Hall.IsCuspidal Hall.blockAverage_of_dim_eq_zero Hall.rankInner Hall.skew
 variable {k} [Field k] [Finite k] {F H c f : Hall k} {d n} {o : SimClass k} (hc : c.IsCuspidal) (hd : d ≠ 0)

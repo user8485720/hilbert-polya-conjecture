@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.FrobeniusOnRoots
 open Valued Valuation MulSemiringAction Classical Fact
 class EmbeddedNumberField K [Field K] extends NumberField K, Algebra K Ω

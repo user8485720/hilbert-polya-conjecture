@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Periods.DegreeOfT
 import Lib.Weil.CompactLift.BranchingPeriod
 open MatMul Space Matrix MeasureTheory Measure Subgroup Fintype

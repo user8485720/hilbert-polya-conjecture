@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.HeckeStableSubspaces
 open Matrix Polynomial Fintype ComplexOrder IsUltrametricDist NormedField
 variable {ℓ} [ThePrime ℓ] {P} {D : Data P} {r n} [Fintype n]

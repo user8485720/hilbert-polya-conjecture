@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Reduction.Defs
 import Lib.Adelic.Transference.MassBasic
 open Function Space EuclideanSpace Matrix.Norms.L2Operator

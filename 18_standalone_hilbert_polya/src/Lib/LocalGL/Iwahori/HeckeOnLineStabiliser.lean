@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.ParahoricColumns
 seal Finset.univ Finset.sum Finset.prod
 open Valued WithZero Matrix Subgroup Pi

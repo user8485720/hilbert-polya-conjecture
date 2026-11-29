@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GreenbergWiles.GreenbergWilesBound
 namespace selmerZ1
 open NumberField Function Finset Classical QuotientGroup InfinitePlace DiscreteModule Fintype Submodule Filter Set Pi NeZero

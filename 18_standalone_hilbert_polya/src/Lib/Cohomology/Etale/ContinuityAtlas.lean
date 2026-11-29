@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.AcyclicTests
 import Lib.Cohomology.Etale.Partitions
 open CategoryTheory Limits IsLimit colimit Functor essImage Over Comma Subfunctor Subalgebra Algebra CostructuredArrow.CreatesConnected Types FilteredColimit Preorder

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Main.HeckeOperatorOfFunction
 import Lib.PadicHodge.Characters.LocalCharacters
 section

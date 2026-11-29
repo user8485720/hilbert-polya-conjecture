@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GaloisCohomology.CupProduct
 import Lib.ClassField.Places.UnramifiedCharacters
 open DFunLike DiscreteModule DistribSMul Fintype Function MulAction NeZero QZ QuotientGroup Set Subgroup DiscreteUnits

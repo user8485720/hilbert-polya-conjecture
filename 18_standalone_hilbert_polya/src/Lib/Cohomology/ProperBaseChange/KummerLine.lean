@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Descent.ReductionModP
 attribute [-simp] map_eq_zero IsIdempotentElem.iff_eq_zero_or_one
 open PrimeSpectrum Polynomial CommRingCat Ideal.Quotient IsLocalization IsLocalRing IsAIC Submodule Algebra AlgebraMonoidAlgebra Pointwise IsScalarTower Subring Set Filter algebraMap

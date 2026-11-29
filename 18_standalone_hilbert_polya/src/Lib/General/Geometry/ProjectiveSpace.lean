@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.PointFunctions
 open Int Localization Quotient AlgebraicGeometry CategoryTheory CommRingCat Finset PointFn HomogeneousLocalization LandsIn IsLocalization LineBundle MvPolynomial Ring Proj CategoryTheory.Limits MorphismProperty Limits.prod
 section

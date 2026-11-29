@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.AdelicRingDefs
 import Lib.Adelic.Hecke.HeckeBasic
 open Matrix Submodule Fintype GeneralLinearGroup

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.ReducedClosure
 import Lib.Shimura.GoodReduction.ThetaOrthogonality
 open Ideal IsLocalRing AlgebraicGeometry CategoryTheory CommRingCat IsIntegrallyClosed Module MvPolynomial NNReal Set Valuation ValuativeRel Scheme AlgebraicGeometry.Spec IsLocalization.AtPrime

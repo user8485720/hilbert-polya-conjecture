@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Iwahori.SortedExponents
 import Lib.LocalGL.Shintani.ShintaniLifting
 open Matrix Valued IsLocalRing MulChar Fintype Fint Submodule Pi Function Polynomial

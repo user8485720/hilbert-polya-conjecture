@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.HaarUnique
 open Fin Finset Set ENNReal Equiv Fintype LinearMap Matrix MeasureTheory Tuple
 variable {k m : ℕ} {T : Type} [Add T] [One T] (v : T → Bool) (P : ℝ) (k' : ℕ)

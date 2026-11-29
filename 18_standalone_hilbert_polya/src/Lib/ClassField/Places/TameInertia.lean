@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GaloisCohomology.SylowReduction
 open Polynomial IsSepClosed MulAction Subgroup Set QuotientGroup Finset
 variable {Γ k Ω} [Group Γ] [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} {π : kˣ} (hπ : IsUniformiser A π.1) {s} (hs : s ∈ inertiaGroup Γ A) {n : ℕ} (hn : A.valuation n = 1) {y} (hy : y ^ n = algebraMap k Ω π)

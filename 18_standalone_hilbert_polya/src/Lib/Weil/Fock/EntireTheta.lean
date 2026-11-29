@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Fock.RealData
 import Lib.Weil.Construction.DataProduct
 open Complex ComplexConjugate Matrix Prod

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.AdeleNorm
 import Lib.Adelic.Adeles.AdelicModulus
 open NumberField WithZeroMulInt FinitePlace Algebra Valued HeightOneSpectrum

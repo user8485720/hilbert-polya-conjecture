@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.LocalTerms
 import Lib.PadicHodge.PeriodRings.Ainf
 open CategoryTheory ObjectProperty Ideal Nat Finset

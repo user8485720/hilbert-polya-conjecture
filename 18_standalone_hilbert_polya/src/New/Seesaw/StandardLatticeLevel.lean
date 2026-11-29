@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Seesaw.EqualLinesOrbit
 import New.Filling.LatticeChart
 open Filling Matrix Space

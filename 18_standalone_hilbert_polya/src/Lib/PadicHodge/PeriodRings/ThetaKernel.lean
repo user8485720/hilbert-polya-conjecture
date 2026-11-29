@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Algebra.SuccessiveApprox
 import Lib.PadicHodge.PeriodRings.Ainf
 attribute [local instance high] RingHomClass.toMonoidHomClass SubringClass.toSubsemiringClass

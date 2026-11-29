@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.LocalBasics
 open AddChar Int MulChar NeZero NumberField QZ QuotientAddGroup ValuationSubring ZMod ComplexEmbedding Embeddings
 attribute [local simp ←] map_nsmul_eq_pow Finset.mul_sum cast_sum self_sub_fract pow_apply_coe QZ.fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul mul_assoc

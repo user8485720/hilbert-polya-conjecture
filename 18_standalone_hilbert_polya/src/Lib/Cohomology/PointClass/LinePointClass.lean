@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback
 import Lib.PadicComparison.HodgeTate.GaloisTwist
 import Lib.Cohomology.Hodge.PointClass

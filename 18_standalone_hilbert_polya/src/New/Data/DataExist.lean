@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Endgame.OneSidedCriterion
 import New.Seesaw.IndexTypes
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField

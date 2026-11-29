@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.TateSen.NearOne
 variable {p} [ThePrime p] (Γ) [Group Γ] [𝒥 : OverGp Γ p] {m n x} {y : BdRPlus}
 lemma forall_smul_eq_iff_mem_localFieldOf {x : ℂ_[p]} : (∀ g, 𝒥.toGp g • x = x) ↔ ∃ a ∈ localFieldOf Γ, x = a := by have := @exists_algebraic_of_fixed_near_one _ _ x ∘ (nhds_one_le_map_nearOne Γ ·); aesop

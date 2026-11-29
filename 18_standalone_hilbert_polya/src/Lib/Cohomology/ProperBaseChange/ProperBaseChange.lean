@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.ProperBaseChange.SubringSplitting
 import Lib.Cohomology.Etale.ProperFunctors
 open CategoryTheory CommRingCat Subfunctor IsLocalRing Ideal Quotient ResiduePlace aicSubrings Filter Comparison ULift Functor Subring RingHom

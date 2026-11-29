@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Hodge.DiagonalClass
 open CategoryTheory CommAlgCat Field H HodgeTest Ideal RingHom CartesianMonoidalCategory MonoidalCategory
 variable {k} [Field k] [CharZero k] {d} {W X : CommAlg k ⥤ Type 1} [HasAtlas d X]

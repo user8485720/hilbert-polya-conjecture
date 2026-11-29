@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.RowLadder
 seal Finset.univ Finset.sum Finset.prod
 open Finset Equiv Fintype Function Ideal MatMul Matrix MulAction LevelPlaces Pointwise Space Ideal.Quotient

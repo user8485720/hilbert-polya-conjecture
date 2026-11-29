@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Measure.SubgroupIntegral
 open Classical Filter MeasureTheory Metric Module ProbabilityTheory Real MeasureTheory.Measure
 to_additive_name_hint Quot AddQuot

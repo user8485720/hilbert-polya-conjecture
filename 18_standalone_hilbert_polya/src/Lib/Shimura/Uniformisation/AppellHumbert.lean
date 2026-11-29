@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.AbelianScheme.ThetaFamily
 import Lib.General.Geometry.SerreSaturation
 seal Finset.univ Finset.sum Finset.prod

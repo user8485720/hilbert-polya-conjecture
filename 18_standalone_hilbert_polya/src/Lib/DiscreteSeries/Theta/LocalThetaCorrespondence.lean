@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Theta.HoweArgument
 import Lib.Weil.Fock.OscillatorPair
 import Lib.DiscreteSeries.Rigidity.KernelFixes

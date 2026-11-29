@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.Valuation
 seal Finset.univ Finset.sum Finset.prod
 open Polynomial Filter Finset Real IsUltrametricDist NeZero Function Fint CoeffRing

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Completion.RootSystems
 noncomputable section
 open CategoryTheory CommAlgCat Ideal Quotient Nat Function Algebra TensorProduct Perfection WittVector IsScalarTower nonZeroDivisors AlgHom DFunLike

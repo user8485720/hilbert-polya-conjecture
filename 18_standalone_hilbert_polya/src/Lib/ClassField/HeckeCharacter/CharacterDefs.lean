@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeL.EulerProduct
 noncomputable section
 variable (E : Type*) [Field E] [CMType E] (G) [Monoid G] [TopologicalSpace G]

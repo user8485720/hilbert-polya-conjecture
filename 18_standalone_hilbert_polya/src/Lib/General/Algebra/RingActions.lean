@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.CommonEigenvectors
 noncomputable section
 open Ideal MulSemiringAction AdicCompletion IsLocalization Algebra algebraMap

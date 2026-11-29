@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.OrbitClassSum
 import Lib.Adelic.Witt.SpaceOperations
 lemma eq_zero_of_norm_Φ {E} [Field E] [NumberField E] [PlaceEmbedding E] {x : E} (h : IsIntegral ℤ x) : (∀ v, ‖Φ v x‖ < 1) → x = 0 := Not.imp_symm (NumberField.one_le_house_of_isIntegral h) ∘ (by simp_all [NumberField.house, pi_norm_lt_iff, ← NumberField.InfinitePlace.apply])

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Division.MultiplicityFreeSum
 import Lib.Shimura.Transfer.PELDataExistence
 import Lib.Cohomology.PointClass.GaloisRep

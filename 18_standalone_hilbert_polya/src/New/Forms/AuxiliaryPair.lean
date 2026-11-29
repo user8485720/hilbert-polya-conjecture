@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Lift.Staircase
 import New.Rows.StackedDeterminants
 open Finset Kf MatMul Matrix MulChar Fintype PolyRep

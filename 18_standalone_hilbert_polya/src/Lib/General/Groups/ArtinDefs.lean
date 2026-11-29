@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Groups.RatModInt
 import Lib.ClassField.HeckeL.EulerProduct
 open Nat Subgroup Fact QuotientGroup MonoidHom QZ DFunLike

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.FrobeniusOnRoots
 import Lib.ClassField.Places.TameInertia
 variable {p} [ThePrime p] (a : ℕ)

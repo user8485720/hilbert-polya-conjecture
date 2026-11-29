@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Unitary.SpaceDefs
 import Lib.General.Analysis.FundamentalDomain
 open NumberField InfinitePlace Algebra Classical Finset MeasureTheory Metric IsCMField IsTotallyComplex IsTotallyReal

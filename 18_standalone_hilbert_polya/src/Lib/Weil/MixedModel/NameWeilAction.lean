@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.Names
 import Lib.Weil.Construction.FinitePart
 open Heisenberg stdLattice Matrix IsVacuum NumberField Finset Submodule Space

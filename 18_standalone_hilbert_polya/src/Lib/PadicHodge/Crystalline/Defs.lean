@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.PeriodRings.BdR
 noncomputable section
 open TensorProduct Module DistribSMul RingHomClass

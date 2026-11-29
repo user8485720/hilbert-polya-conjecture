@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.OrbitClassSum
 import Lib.ClassField.Places.AdeleNorm
 open NumberField InfinitePlace Module Fintype Polynomial AdjoinRoot Algebra ComplexConjugate

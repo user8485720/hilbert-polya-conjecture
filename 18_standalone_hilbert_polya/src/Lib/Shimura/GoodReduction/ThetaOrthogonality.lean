@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.CM.Sigma.SigmaFunction
 open Complex Filter Module NNReal QuotientAddGroup Set Submodule thetaSpace ZSpan
 variable {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {v : Valuation ℂ ℝ≥0} {B B' : LatticeForm L} (B : LatticeForm L)

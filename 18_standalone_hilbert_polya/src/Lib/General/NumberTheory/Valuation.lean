@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.QuadField
 import Lib.ClassField.Places.SelmerDefs
 open ENNReal IsDiscreteValuationRing NeZero Real ZMod

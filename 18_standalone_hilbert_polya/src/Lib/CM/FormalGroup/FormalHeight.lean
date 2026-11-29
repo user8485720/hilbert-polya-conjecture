@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.CM.Genus.QuadraticZeta
 import Lib.CM.MainTheorem.ConjugateCurve
 import Lib.CM.KroneckerLimit.LogTheta

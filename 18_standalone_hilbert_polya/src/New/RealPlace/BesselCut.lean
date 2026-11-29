@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.DiscreteSeries.BesselExistence
 import New.RealPlace.OpenCellBound
 seal Finset.univ Finset.sum Finset.prod

@@ -1,3 +1,4 @@
+# Modified in the Hilbert–Pólya edition to add HilbertPolya and SatisfyingHilbertPolya to the Main library.
 name = "GRH"
 srcDir = "src"
 defaultTargets = ["Lib", "New", "Main"]

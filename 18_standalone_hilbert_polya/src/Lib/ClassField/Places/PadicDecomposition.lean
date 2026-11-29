@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.PeriodRings.CpIntegers
 import Lib.ClassField.Places.UnramifiedCharacters
 open Nat Polynomial Finset InfiniteGalois IntermediateField IsAlgClosed IsPrimitiveRoot IsUltrametricDist Multiset Padic PadicComplex Real UniformSpace.Completion

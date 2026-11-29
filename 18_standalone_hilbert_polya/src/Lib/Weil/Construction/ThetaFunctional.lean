@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Construction.FiniteMultiplier
 import Lib.Adelic.Unitary.SpaceBasic
 import Lib.Weil.MixedModel.AdelicSum

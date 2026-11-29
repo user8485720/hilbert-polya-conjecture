@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Analytic.Landau.PolarLandau
 import Lib.SiegelWeil.Formula.SiegelWeilFormula
 seal Finset.univ Finset.sum Finset.prod

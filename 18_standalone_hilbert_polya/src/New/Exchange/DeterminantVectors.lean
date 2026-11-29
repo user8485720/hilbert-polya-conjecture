@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.EquivariantCoefficients
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section

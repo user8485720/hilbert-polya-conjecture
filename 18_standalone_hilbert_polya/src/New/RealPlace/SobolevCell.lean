@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.RealPlace.BesselOrthonormal
 attribute [-instance] MeasurableSingletonClass.toDiscreteMeasurableSpace
 open MeasureTheory Measure Shape ENNReal Matrix.Norms.L2Operator Subgroup

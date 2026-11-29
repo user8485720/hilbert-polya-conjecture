@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.ColumnLattices
 noncomputable section
 open Classical MvPolynomial Module Finset Matrix Nat Sigma Finsupp Fintype Function Submodule Ideal

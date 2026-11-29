@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.HeckeTower.WildType
 import Lib.GaloisRep.Main.AttachedDefs
 open NumberField Filter Ideal IsCyclotomicExtension.Rat Set Finset

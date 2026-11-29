@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.AdditiveCharDefs
 import Lib.Shimura.Uniformisation.LieExponential
 import Lib.General.Analysis.FundamentalDomain

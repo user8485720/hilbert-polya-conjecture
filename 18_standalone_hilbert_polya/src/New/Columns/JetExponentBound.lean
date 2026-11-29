@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.CrudeModularData
 open Nat Finset Parameters Real
 variable {P} {D : Data P} {p : ℕ} (D' : Data P) {e : ℕ}

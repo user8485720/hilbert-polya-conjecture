@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Seesaw.BesselGeneric
 attribute [-simp] Fintype.card_pi
 open Space Fintype Matrix Grading ProbabilityTheory

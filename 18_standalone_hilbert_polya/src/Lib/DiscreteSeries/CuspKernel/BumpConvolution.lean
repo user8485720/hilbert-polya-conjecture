@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Haar.RegularRepL2
 noncomputable section
 open MeasureTheory ContinuousLinearMap Set Matrix Norms.L2Operator

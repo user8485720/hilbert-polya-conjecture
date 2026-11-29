@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Witt.SpaceOperations
 import Lib.General.LinearAlgebra.ExpSurjective
 @[simps! apply_coe_val] noncomputable def U.inl {n m} [Fintype n] [Fintype m] (ε : n → _) (η : m → _) := (sum (signMatrix_sum ε η)).comp (.inl ..)

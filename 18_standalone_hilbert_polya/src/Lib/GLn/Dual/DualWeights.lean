@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.CompactLift.RallisFormula
 import Lib.Cohomology.Etale.TestRings
 open NumberField Matrix Finset Fintype

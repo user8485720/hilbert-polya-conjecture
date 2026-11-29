@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Seesaw.FramesForY
 import New.Exchange.GridParameters
 import New.Columns.ColumnDefs

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.RealPlace.Size
 import Lib.DiscreteSeries.Bruhat.BigCell
 noncomputable section

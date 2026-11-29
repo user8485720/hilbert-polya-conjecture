@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GaloisCohomology.CyclicClass
 import Lib.PadicHodge.Crystalline.NonUnitalUnits
 import Lib.Adelic.Adeles.AdeleIdempotent

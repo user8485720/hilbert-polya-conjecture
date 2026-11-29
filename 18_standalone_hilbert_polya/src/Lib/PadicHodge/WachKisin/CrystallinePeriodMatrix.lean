@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Crystalline.RegularityFrobenius
 import Lib.PadicHodge.WachKisin.PeriodMatrixFrame
 import Lib.PadicHodge.PeriodRings.FundamentalKernel

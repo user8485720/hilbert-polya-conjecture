@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeCharacter.LevelModulus
 import New.Exchange.EqualRankValue
 open RingHom Fintype Modulus IsLinearMap

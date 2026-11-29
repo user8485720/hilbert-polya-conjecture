@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.HodgeTate.HodgeTatePairs
 open AddCommGrpCat CategoryTheory HodgeTatePair Finset TotalH TensorProduct
 attribute [local simp] Functor.curryObj contractionPow H.smul_eq_push H.map H.push comp_assoc cup_comp_homClass_left

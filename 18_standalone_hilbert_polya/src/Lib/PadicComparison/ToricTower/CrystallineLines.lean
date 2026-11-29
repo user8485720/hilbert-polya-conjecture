@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Crystalline.CrystallineEtale
 open Finset _root_.Nat AddConstMapClass AddMonoidAlgebra CategoryTheory CommAlgCat Envelope Equiv Filter Fin Function IsScalarTower Multiplicative NNRat PreTilt Submonoid MonoidalCategory ShortComplex
 open scoped ModuleCat

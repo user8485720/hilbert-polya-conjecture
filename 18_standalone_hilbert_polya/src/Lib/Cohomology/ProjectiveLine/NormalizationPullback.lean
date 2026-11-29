@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Primitive.TiltedTheory
 import Lib.Cohomology.ProjectiveLine.PerfectLine
 import Lib.PadicComparison.Duality.IntegrationOverLine

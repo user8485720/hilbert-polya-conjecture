@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.LocalGlobal.ParahoricTypeLabel
 import Lib.GaloisRep.BaseChange.BaseChangeEigenchar
 open NumberField Representation Function Fint ComplexConjugate FiniteField Module SemidirectProduct algebraMap

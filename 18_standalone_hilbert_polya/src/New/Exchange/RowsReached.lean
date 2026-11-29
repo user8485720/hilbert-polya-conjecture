@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.SteepParameters
 import New.Exchange.TriangleArrows
 open ComplexConjugate Finset Matrix MeasureTheory Space Submodule U

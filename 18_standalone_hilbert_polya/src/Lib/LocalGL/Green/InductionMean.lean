@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.MackeyFormula
 open Finset Fint LinearMap Module MulAction Pointwise Submodule GeneralLinearGroup
 attribute [local simp] LinearMap.ext_iff

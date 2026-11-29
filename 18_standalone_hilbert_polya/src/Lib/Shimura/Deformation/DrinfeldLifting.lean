@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.CongruenceRelation.KernelReduction
 open Algebra Polynomial AlgebraicGeometry CategoryTheory Fintype IsAlgClosed LinearMap minpoly specOver Module Submodule RingHom TrivSqZeroExt Ideal Quotient FiniteField IsLocalRing CartesianMonoidalCategory CommRingCat LineBundle Spec
 variable {E} [Field E] [CMBase E] {D : PEL E} {k} [Field k] [IsAlgClosed k] {Z σ} {Y : ThetaFamily D Z σ} {x : ThetaObject Y (Spec ⟨k⟩)}

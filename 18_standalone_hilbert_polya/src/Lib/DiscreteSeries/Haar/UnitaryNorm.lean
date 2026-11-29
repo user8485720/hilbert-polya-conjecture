@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.HuaIntegral
 class IsHermInvolution {n} [Fintype n] (J :
   Matrix n n ℂ) where (isHermitian : J.IsHermitian) (mul_self : J * J = 1)

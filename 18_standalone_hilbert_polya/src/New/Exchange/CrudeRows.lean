@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.RowsReached
 import New.Exchange.GridFirstColumns
 open Fintype Function Matrix MeasureTheory Real Space Submodule

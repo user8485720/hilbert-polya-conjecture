@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.UnramifiedCharacters
 import Lib.CM.LocalHeight.IsogenyIntegrality
 open Complex Set ComplexConjugate Equiv Function IsLocalRing QuadField ModularForm NumberField PadicInt PowerSeries Real intervalIntegral Periodic WithPiTopology

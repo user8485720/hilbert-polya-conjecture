@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cyclotomic.Stickelberger.GaussSums
 import Lib.ClassField.GreenbergWiles.SelmerRelations
 open Matrix.Module

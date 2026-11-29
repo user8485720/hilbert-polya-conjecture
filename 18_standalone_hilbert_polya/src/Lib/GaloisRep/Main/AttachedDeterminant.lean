@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Characters.LocalCharacters
 import Lib.ClassField.Grunwald.Grunwald
 import Lib.GaloisRep.BaseChange.BaseChangeEigenchar

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Selmer.FitTwists
 import New.Rows.LineCoordinates
 variable {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} {w} (hw : _ ≠ w) (hS : w ∉ O.places.conjClosure) {P} (D : Data P) (j : D.LiftIndex) {c : ℕ} [NeZero c] (ϑ : D.MFoldTwist)

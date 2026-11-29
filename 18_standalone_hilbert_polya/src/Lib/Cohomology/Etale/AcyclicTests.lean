@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.TestEnvelope
 import Lib.Cohomology.Etale.FilteredColimits
 import Lib.Cohomology.Etale.BijectiveComparisons

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Fock.FockHarmonicCoeff
 import Lib.Weil.DualPair.Kronecker
 import Lib.DiscreteSeries.Rigidity.AnalyticVectors

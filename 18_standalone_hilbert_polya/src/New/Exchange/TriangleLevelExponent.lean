@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.ExchangeTheorem
 import New.Exchange.CharacterLiftNorm
 import New.Rows.LineArithmetic

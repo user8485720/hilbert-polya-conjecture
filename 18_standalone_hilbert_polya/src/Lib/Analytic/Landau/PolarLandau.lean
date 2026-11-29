@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.QuadFieldSplitting
 open ArithmeticFunction DirichletCharacter Complex Set Filter MeasureTheory Metric ProbabilityTheory Nat Topology ComplexOrder AnalyticOnNhd Real Calc
 variable {N} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.Prime]

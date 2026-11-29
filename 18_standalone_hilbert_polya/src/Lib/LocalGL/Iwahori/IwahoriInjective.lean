@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Iwahori.IwahoriConjugation
 import Lib.GaloisRep.Main.HeckeOperatorOfFunction
 open Finset Equiv Fint Function IsLocalRing Matrix OrderDual Units Valued WithZero

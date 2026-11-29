@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Uniformisation.PeriodLattice
 open NumberField MeasureTheory Matrix Finset ZSpan MeasurableEquiv mixedEmbedding
 variable {E n} [Field E] [CMType E] [Fintype n]

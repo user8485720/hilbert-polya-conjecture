@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.PointClass.LinePointClass
 import Lib.Cohomology.PointClass.PointClassProduct
 open CategoryTheory Finset CartesianMonoidalCategory CommAlgCat Fin Polynomial

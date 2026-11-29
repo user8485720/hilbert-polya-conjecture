@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Lift.Staircase
 open NumberField Matrix Real Finset UpperHalfPlane Function Prod ComplexConjugate Space G Norms.L2Operator
 attribute [local simp ←] dotProduct_mulVec stdForm_dotProduct_fst sqrt_inv Space.map_J exp_add exp_mul Real.exp_neg rpow_intCast sum_div exp_sub exp_sum mul_sum sum_mul coe_star_ringOfIntegers map_sum mat_snd mat_fst coe_algebraMap_Ô

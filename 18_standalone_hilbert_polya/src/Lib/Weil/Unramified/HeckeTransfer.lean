@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Unramified.UniformiserScalar
 import Lib.Weil.DualPair.PairSumNegation
 import Lib.Weil.Lift.Arrow

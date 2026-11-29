@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.RealPlace.BandLimits
 import New.RealPlace.BesselCut
 import New.Exchange.SteepParameters

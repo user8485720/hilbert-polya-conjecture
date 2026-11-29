@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Main.LocalEmbedding
 import Lib.ClassField.Chebotarev.FrobeniusFilter
 import Lib.GaloisRep.LocalGlobal.LocalTranslates

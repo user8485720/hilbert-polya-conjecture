@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.GaussSum.ShearInvariance
 noncomputable section
 open Matrix schwartzBruhat SemilocalField Classical Finsupp MatMul MulChar Function

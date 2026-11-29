@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Bruhat.BigCell
 attribute [local simp] Matrix.mul_apply splitGram
 attribute [local simp←] Matrix.ext_iff

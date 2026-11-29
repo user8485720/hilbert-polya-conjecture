@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.TraceFormula.ChangingSigns
 import Lib.Weil.Periods.FiniteBesselGroup
 import Lib.DiscreteSeries.Character.FormalDegree

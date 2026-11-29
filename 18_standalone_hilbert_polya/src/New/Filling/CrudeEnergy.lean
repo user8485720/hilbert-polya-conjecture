@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.BlockBound
 open Fin Classical ENNReal Matrix MeasureTheory MulAction Set
 variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰}

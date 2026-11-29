@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.CuspidalAtScalars
 open IntermediateField Complex ComplexConjugate Finset Hall IsGalois LinearEquiv Module MulChar Polynomial Units LinearMap.GeneralLinearGroup
 variable {k K : Type*} [Field k] [Finite k] [Field K] [Algebra k K] (T) [IsFaithfulMulChar K T] {Q m} {x y z : K} (hQ : 2 ≤ Q) (hx : x ^ (Q - 1) = 1) (η : K → ℂ)

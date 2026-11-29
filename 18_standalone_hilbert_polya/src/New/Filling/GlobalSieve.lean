@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.FinitePlaceDensity
 import New.Filling.NearTerms
 import Lib.Adelic.CuspForms.RealConvolution

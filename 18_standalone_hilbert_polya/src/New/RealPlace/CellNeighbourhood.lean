@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Bessel.BesselNormInvariance
 import New.RealPlace.GramSection
 open Fin Module Complex Finset HasGaussianIntegral Haar MatMul Matrix MeasureTheory Sum Norms.L2Operator

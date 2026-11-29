@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.Bessel.RealMeasures
 noncomputable section
 open MeasureTheory Measure Matrix Real Fintype Set Complex ComplexConjugate Sum GaussianFourier ComplexOrder Function

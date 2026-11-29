@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.Periods.FiniteBesselGroup
 noncomputable def ideleLogVal {E} [Field E] [NumberField E] (x : (𝔸f E)ˣ) w := (Valued.v (x.1 w)).log
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero instCharZeroOfIsSemireal

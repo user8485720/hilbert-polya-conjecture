@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Measure.HaarModulus
 import Lib.Weil.Construction.OrthogonalSum
 import Lib.Weil.Fock.FockVacuum

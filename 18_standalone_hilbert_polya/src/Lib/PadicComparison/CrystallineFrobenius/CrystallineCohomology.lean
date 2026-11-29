@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Primitive.PrimitiveComparison
 import Lib.PadicComparison.HodgeTate.GaloisWeight
 import Lib.PadicComparison.CrystallineFrobenius.DenseRelation

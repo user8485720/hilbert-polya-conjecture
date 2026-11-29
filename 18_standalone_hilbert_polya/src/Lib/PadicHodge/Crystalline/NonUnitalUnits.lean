@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.CoprimeValuation
 lemma sum_out_mul {G B} [Group G] [AddCommMonoid B] (H : Subgroup G) [Fintype (G ⧸ H)]
     (f : G → B) (hf : ∀ᵉ (x) (y ∈ H), f (x * y) = f x) a : ∑ q : G ⧸ H, f (a * q.out) = ∑ q : G ⧸ H,

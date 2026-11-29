@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.LocalGlobal.TameExponent
 import Lib.GaloisRep.Main.SeedRepresentation
 import Lib.GaloisRep.Main.AttachedDeterminant

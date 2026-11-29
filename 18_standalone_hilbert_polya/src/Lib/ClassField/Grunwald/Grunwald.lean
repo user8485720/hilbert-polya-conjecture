@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.WeightCongruence.WeightCongruence
 import Lib.ClassField.Places.Conjugation
 open Subgroup

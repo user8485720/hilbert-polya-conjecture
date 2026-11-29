@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.AbelianScheme.Specialisation
 import Lib.Shimura.ThetaGroup.SectionLifts
 open AddChar AlgebraicGeometry CategoryTheory Fint Set Submodule Over

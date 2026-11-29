@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.ProperBaseChange.KummerLine
 open CategoryTheory CommRingCat Subring Ideal.Quotient IsLocalization Away PrimeSpectrum Fact LocallyConstant IsLocalRing Ideal LocalSubring
 variable {ℓ K} [ThePrime ℓ] [Field.{0} K] [IsAlgClosed K] {S T U : Subring K} [h : Fact (S ≤ T)] {D : CommRingCat} (J : Ideal D) (γ : D →+* K)

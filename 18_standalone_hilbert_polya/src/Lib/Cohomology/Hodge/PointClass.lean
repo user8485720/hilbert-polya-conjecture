@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.WoodsHole.IsolatedCoincidences
 import Lib.Cohomology.Hodge.GrothendieckSymbol
 open CategoryTheory Classical Function Ideal TrivSqZeroExt relFreeAb

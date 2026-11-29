@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Algebra.AdicRingHomExt
 import Lib.General.Algebra.RingActions
 import Lib.ClassField.Places.ProfiniteGalois

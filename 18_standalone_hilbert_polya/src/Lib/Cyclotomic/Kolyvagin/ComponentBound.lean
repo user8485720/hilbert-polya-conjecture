@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Crystalline.RegularityFrobenius
 import Lib.ClassField.GaloisCohomology.TameCocycles
 open Classical Finset Function HasEnoughRootsOfUnity MonoidHom MulAut Multiplicative NeZero Pointwise QZ Representation Submodule DiscreteUnits ZMod Ideal.Quotient

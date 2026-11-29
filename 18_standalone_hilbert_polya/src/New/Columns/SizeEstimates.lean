@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Core.ClassCountBound
 import New.Columns.ColumnDefs
 open Nat ArithmeticFunction Finset NeZero NumberField Real Space Subgroup

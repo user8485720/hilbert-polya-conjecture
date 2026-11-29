@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.AdditiveCharDefs
 import Lib.General.Topology.LocalDefs
 attribute [-simp] Subtype.forall

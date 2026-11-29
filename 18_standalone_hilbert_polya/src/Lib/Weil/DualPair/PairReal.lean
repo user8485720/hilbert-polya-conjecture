@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.MixedModel.NameModulus
 import Lib.Adelic.CuspForms.Petersson
 import Lib.Weil.DualPair.PairSplitting

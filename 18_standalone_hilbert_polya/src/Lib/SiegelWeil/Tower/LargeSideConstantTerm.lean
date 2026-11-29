@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.SiegelWeil.Tower.LineGaussSum
 import Lib.SiegelWeil.Tower.ConstantTerm
 open Complex Fintype MatMul MeasureTheory ProbabilityTheory Real SemilocalField Set Space WeilData MeasureTheory.Measure

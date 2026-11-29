@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.WeilDataExtension
 import Lib.GaloisRep.BaseChange.ParahoricColumns
 import Lib.GaloisRep.BaseChange.BaseChangeLevel

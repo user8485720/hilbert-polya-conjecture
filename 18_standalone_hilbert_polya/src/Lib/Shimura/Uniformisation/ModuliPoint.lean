@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.ComplexTheta.CanonicalMultiplier
 import Lib.Shimura.Uniformisation.Frames
 open Matrix NumberField QuotientAddGroup

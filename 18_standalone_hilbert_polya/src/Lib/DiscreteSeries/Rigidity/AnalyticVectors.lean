@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.ExpSurjective
 import Lib.DiscreteSeries.Rigidity.CasimirGrowth
 open Matrix InnerProductSpace Fintype Norms.L2Operator Real Int

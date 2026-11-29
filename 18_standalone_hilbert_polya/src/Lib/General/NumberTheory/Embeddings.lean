@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.CoprimeValuation
 open NumberField Polynomial ComplexEmbedding InfinitePlace Finset IsTotallyComplex
 variable {E} [Field E] [IsTotallyComplex E]

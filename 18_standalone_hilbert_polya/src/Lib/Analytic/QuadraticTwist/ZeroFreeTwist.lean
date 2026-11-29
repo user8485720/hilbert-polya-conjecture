@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Analytic.Primes.AuxiliaryPrimes
 seal Finset.univ Finset.sum Finset.prod
 open ArithmeticFunction DirichletCharacter Complex Moebius Finset Real ZMod vonMangoldt LSeries Filter jacobiSym legendreSym MeasureTheory Nat NumberTheorySymbols

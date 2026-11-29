@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Adeles.AdeleIdempotent
 import Lib.Weil.Construction.GaussSumSign
 open Nat NumberField StablyUnram FiniteField Ideal Quotient Fint selfAdjoint

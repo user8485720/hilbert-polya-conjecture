@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachKisin.PeriodMatrixBasis
 import Lib.GaloisRep.Main.LocalEmbedding
 import Lib.General.NumberTheory.Valuation

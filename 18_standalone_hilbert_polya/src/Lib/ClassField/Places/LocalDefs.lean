@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.GaloisCohomology.CyclicClass
 import Lib.General.Analysis.OstrowskiTaussky
 noncomputable section

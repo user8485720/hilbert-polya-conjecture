@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Crystalline.GoodCriterion
 import New.Lift.SparseThickLetters
 import New.Lift.FewLowJumps

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Etale.Defs
 noncomputable section
 open CategoryTheory Limits Abelian.Ext Functor Function H ShortComplex ShortExact

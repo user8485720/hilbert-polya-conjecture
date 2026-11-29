@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.SiegelWeil.Formula.SiegelSets
 import Lib.Weil.MixedModel.EquivariantCoefficients
 open Set Matrix MeasureTheory Filter Fintype Core Space Splitting Lagrangian Metric Subsingleton MatMul

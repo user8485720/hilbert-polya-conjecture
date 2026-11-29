@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Curve.ThetaProducts
 import New.Curve.FrameSections
 namespace Parameters

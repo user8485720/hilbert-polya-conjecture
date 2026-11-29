@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.QuadFieldSplitting
 import Lib.Adelic.Adeles.OneSidedPoisson
 import Lib.Adelic.Adeles.NormAbsValue

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.BaseChangePlaces
 import Lib.ClassField.Global.CMNorms
 import Lib.Shimura.IntegralModel.NeatLevel

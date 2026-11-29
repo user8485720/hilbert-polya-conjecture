@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance
 import Lib.DiscreteSeries.Holomorphic.HolomorphicExtension
 open Matrix MeasureTheory ComplexConjugate ComplexOrder U

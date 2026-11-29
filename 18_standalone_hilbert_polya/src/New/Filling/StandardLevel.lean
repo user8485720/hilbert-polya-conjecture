@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Filling.EichlerFlag
 import New.RealPlace.WeightPlancherel
 import Lib.Adelic.Adeles.FinitePlaceDensity

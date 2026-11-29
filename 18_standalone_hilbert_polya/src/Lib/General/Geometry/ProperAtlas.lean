@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Cohomology.Hodge.HodgeSite
 import Lib.General.Geometry.ProperSchemes
 open CategoryTheory AlgebraicGeometry Limits PrimeSpectrum Spec pullback Over Category RingHom CommAlgCat HasRingHomProperty ULift

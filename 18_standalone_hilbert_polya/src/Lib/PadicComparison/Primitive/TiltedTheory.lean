@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicComparison.Descent.AlmostAcyclic
 import Lib.PadicComparison.HodgeTate.HodgeTatePairs
 noncomputable section

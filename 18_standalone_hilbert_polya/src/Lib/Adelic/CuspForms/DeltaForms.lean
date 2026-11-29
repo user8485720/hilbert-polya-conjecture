@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Hecke.ClassMean
 import Lib.GLn.Branching.BranchingVector
 open Complex HasFiniteType ComplexOrder Finset Function PolyRep Matrix MatrixOrder

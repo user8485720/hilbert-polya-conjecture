@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Shimura.Transfer.MarkedPairs
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] (𝔑) {W} [AddCommGroup.{0} W] [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
 noncomputable abbrev definiteForms :=

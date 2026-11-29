@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Data.Different
 import Lib.ClassField.HeckeCharacter.SplittingCharExists
 open Algebra Ideal CharP FiniteField QuadField NeZero NumberField Polynomial ZMod IsDedekindDomain.HeightOneSpectrum NumberField.RingOfIntegers

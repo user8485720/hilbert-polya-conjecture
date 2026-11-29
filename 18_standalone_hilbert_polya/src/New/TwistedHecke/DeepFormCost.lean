@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.TwistedHecke.TwistingData
 open Finset Finsupp Fintype Ideal MatMul Matrix MvPolynomial
 variable {N k W K} [NeZero N] [CommRing W] [IsLocalRing W] [Field K] (T : TwistingData N W K)

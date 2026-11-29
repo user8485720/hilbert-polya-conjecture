@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Unitary.CongruenceLevel
 import Lib.Adelic.Adeles.AdelicModulus
 seal Finset.univ Finset.sum Finset.prod

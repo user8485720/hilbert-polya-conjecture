@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GLn.Branching.BranchingVector
 import Lib.General.LinearAlgebra.ExpSurjective
 open Finset ComplexOrder Equiv PolyRep Matrix MvPolynomial RingHom SetLike

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.WachKisin.KummerChart
 open Algebra Finset Submodule IntermediateField.algebraAdjoinAdjoin Lift.FrobGroup
 variable {p} [ThePrime p] [Γ : GroupOverGp p]

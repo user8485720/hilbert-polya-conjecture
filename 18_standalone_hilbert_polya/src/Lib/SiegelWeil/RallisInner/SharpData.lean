@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Groups.IndexOfProduct
 import Lib.Weil.DualPair.Flip
 import Lib.Weil.Lift.Staircase

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Seesaw.EdgePair
 import New.Seesaw.IntegralAsCosetSum
 open Grading Matrix MeasureTheory Space Subtype Splitting

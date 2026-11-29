@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.CM.LocalHeight.EulerAdditionFormula
 import New.Curve.FormalParameter
 open Nat Finset IsLocalRing PowerSeries Real

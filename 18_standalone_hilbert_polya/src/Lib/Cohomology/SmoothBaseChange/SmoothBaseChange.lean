@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.DecompositionLocal
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback
 import Lib.General.Geometry.ChartedSchemes

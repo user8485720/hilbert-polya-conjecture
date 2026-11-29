@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Columns.LocalStatement
 import New.Rows.RowVolume
 import New.Seesaw.SeesawTheorem

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.PeriodRings.CpIntegers
 import Lib.General.Algebra.FittingDuality
 open IsLocalRing Module Nat Filter InfiniteGalois IntermediateField IsDiscreteValuationRing Matrix PadicInt Prod Set Subalgebra Units minpoly

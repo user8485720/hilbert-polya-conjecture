@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.Places.LocalDefs
 open Function MulSemiringAction InfiniteGalois Subgroup Units IntermediateField IsScalarTower Module Fact Subtype DFunLike MulAction Topology algebraMap
 instance {K : Type*} [Field K] [CharZero K] [Algebra K Ω] : IsAlgClosure K Ω := ⟨inferInstance, .tower_top (K := ℚ) K⟩

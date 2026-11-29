@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.ExpSurjective
 attribute [fun_prop] analyticAt_fst analyticAt_snd analyticAt_weightMinors ContinuousLinearMap.analyticAt
 variable {n} [Fintype n] {ε o w} (ho : o.Injective) (hw : IsKDominant ε o w) {x b : Matrix n n ℂ} (hx : x.det ≠ 0) (hb : b ∈ blockDiagAlg ε) {Φ : Type} [Fintype Φ] {u : Φ → _}

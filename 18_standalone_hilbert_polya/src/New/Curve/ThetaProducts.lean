@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Curve.FormalParameter
 import New.Curve.PeriodDefs
 open MvPowerSeries Finset ComplexConjugate LinearTopology NumberField IsLocalRing CharP

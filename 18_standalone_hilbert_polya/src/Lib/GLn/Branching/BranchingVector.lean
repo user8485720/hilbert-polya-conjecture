@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.LinearAlgebra.SubmersionZero
 import Lib.Adelic.Witt.FrameAction
 import Lib.GLn.SchurModule.Gram

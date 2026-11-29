@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Patching.OnePrime
 import New.Selmer.RibetFirstOrder
 import Lib.GaloisRep.LocalGlobal.TypeFrobenius

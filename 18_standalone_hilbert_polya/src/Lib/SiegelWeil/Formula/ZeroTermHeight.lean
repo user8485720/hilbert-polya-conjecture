@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Weil.DualPair.ThetaIntegralLaws
 open ContinuousLinearMap ENNReal Filling Fintype Matrix Real Space Subsingleton Splitting
 attribute [-simp] map_zero

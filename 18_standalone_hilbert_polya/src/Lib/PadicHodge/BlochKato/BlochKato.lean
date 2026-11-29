@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.PadicHodge.Crystalline.PairingDefs
 attribute [-simp] map_eq_zero map_smul
 open Function Module IsScalarTower Submodule Multiset Bcris crysCocycles Algebra IsFractionRing LinearMap QuotientAddGroup NeZero algebraMap PadicInt Classical Matrix

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.LabelIdempotents
 open Algebra Algebra.TensorProduct IntermediateField _root_.Subalgebra _root_.TensorProduct ComplexConjugate Fin FiniteField Finset Fint Function Hall IsGalois Module Polynomial Units minpoly
 variable {k n V ι} [Field k] [Finite k] [Fintype n] [AddCommGroup V] [Module ℂ V]

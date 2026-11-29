@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Green.CuspidalFunction
 noncomputable section
 open Polynomial Classical Fint Function Real UniqueFactorizationMonoid FiniteField Nat Multiset

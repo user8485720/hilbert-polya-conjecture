@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Endgame.PrimeError
 import Lib.Analytic.QuadraticTwist.ZeroFreeTwist
 open Complex Filter Nat Real Set MeasureTheory Topology

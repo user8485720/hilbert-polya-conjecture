@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Exchange.StableSpaces
 import Lib.Weil.DualPair.ThetaIntegralLaws
 open RingHom Matrix Pi WeilData SemilocalField Fintype SplitTameChar GeneralLinearGroup

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.UnitaryRoots
 seal Finset.univ Finset.sum Finset.prod
 attribute [-simp] Subtype.forall multiplicity_eq_one_of_not_finiteMultiplicity

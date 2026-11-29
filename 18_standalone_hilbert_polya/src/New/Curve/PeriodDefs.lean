@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Data.WeilDataOfE
 import Lib.ClassField.HeckeL.AutCharLFunction
 import Lib.CM.FormalGroup.FormalHeight

@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.Hilbert90.UnitaryHilbert90
 import Lib.DiscreteSeries.Bruhat.EichlerMaps
 import Lib.Adelic.Adeles.AdelicModulus

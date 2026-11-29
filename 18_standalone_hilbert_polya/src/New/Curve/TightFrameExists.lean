@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.Curve.PeriodDefs
 open ComplexConjugate Finset Ideal NeZero Polynomial ZMod
 variable {P : Parameters} {s} {p : ℕ} [Fact p.Prime] [ι : PadicPlace p]

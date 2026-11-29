@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Analysis.OstrowskiTaussky
 seal Finset.univ Finset.sum Finset.prod
 open NumberField Matrix Submodule Polynomial Finset Lagrange Multiset Set SetLike Fintype

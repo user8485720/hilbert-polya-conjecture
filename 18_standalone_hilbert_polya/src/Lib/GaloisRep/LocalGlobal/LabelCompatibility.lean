@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.GaloisRep.BaseChange.BaseChangeLabel
 import Lib.GaloisRep.LocalGlobal.EigencharCompatibility
 open NumberField Polynomial Ideal Finset Function Module Fin QZChar Fint

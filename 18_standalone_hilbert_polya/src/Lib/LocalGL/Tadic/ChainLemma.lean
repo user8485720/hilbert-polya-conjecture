@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.LocalGL.Iwahori.HeckeOnLineStabiliser
 open WithZero Valued Finset Equiv Pi Function Complex ComplexOrder Module Polynomial
 attribute [local simp] mulSingle_apply normAbsChar mulSingle_comp_equiv update_apply

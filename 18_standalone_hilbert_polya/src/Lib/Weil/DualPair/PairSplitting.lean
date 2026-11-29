@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.Adelic.Landherr.WeakApprox
 import Lib.Weil.Fock.OscillatorPair
 import Lib.Weil.MixedModel.AdaptedSplitting

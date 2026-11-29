@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.ClassField.HeckeCharacter.CharacterDefs
 import Lib.Adelic.Unitary.CongruenceLevel
 open Ideal NumberField Valued WithZero IsDedekindDomain.HeightOneSpectrum

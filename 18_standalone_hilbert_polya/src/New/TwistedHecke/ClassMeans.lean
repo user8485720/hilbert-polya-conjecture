@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import New.TwistedHecke.DeepFormCost
 open IsLocalRing Module Nat Finset Finsupp LinearMap Matrix MvPolynomial Submodule
 attribute [-simp] coe_units_inv mulVec_single

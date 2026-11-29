@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.CM.Genus.QuadraticZeta
 open Filter Finset IntermediateField Module Real AdjoinSimple
 abbrev PrimePadicIso := Σ l : Nat.Primes, ℂ ≃+* PadicAlgCl l

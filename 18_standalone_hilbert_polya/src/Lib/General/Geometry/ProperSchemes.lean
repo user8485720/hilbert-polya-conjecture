@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.Geometry.ConstantFunctions
 import Lib.Cohomology.ProperBaseChange.ProperBaseChange
 open CategoryTheory Limits AlgebraicGeometry CommRingCat Scheme Spec terminal Ideal TopologicalSpace PrimeSpectrum Set Cofan.IsColimit IsOpenImmersion Fintype prod

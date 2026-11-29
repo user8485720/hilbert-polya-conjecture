@@ -1,3 +1,4 @@
+-- Modified in the Hilbert–Pólya edition to shorten this compact GRH source file.
 import Lib.General.NumberTheory.ZeroSymmetry
 open Finset DirichletCharacter Matrix Nat Polynomial Complex NeZero ZMod Real
 lemma Nat.ModEq.coprime_of_modEq_one {a b} (h : a ≡ 1 [MOD b]) : a.Coprime b := by simpa using h.gcd_eq
