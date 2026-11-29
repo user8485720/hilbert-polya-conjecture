@@ -1,41 +1,11 @@
 import Lib.General.Geometry.ProperSchemes
-
-/-! Part of: Proper base change; invariance under extension of algebraically closed fields (known
-result; see Lib.Cohomology.ProperBaseChange.ProperBaseChange).
-
-This file: Cohomology invariant under algebraically closed field extension; classes detected at
-points. -/
-seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
-  CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
-  CategoryTheory.Abelian.Ext.mapExactFunctor
-
-
+seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
 open CategoryTheory RingHom CommRingCat Ideal HV Subfunctor IsLocalRing Algebra PrimeSpectrum Set
-variable {ℓ n W} [ThePrime ℓ] {R S T : CommRingCat} {s : W ⟶ reprBy R} (h : IsProperOver s) (u :
-  IsUnit (ℓ : R))
-
-lemma HV.map_eq_zero_of_factors {Λ X Z v v' x w} (e : w ≫ v = v') :
-    @map Λ W X v n x = 0 → @map _ Z _ v' n x = 0 := by simp_all [← e, map_comp]
-
+variable {ℓ n W} [ThePrime ℓ] {R S T : CommRingCat} {s : W ⟶ reprBy R} (h : IsProperOver s) (u : IsUnit (ℓ : R))
+lemma HV.map_eq_zero_of_factors {Λ X Z v v' x w} (e : w ≫ v = v') : @map Λ W X v n x = 0 → @map _ Z _ v' n x = 0 := by simp_all [← e, map_comp]
 include h u
-
-/-- Let W be proper over R, ℓ a prime invertible in R, A an absolutely integrally closed
-valuation ring over R with residue field k. The restriction H^n(W_A, ℤ/ℓ) → H^n(W_k, ℤ/ℓ) is
-injective. -/
-lemma IsProperOver.injective_map_residue {A} [CommRing A] [IsAICLocal A] [PreValuationRing A] {a} :
-  (⇑(map ⟨ZMod ℓ⟩ (baseChangeTransition s (ofHom (residue A)) (a := a) rfl) n)).Injective := .of_ker
-  _ fun _ ↦ (map_eq_zero_iff _ ((h.baseChange a).proper_base_change (by simpa using u.map a.1)
-  n).1).1 ∘ map_eq_zero_of_factors (w := ⟨fun _ ↦ ↾fun y ↦ ⟨(_, ⟨ofHom (Ideal.Quotient.lift
-  _ _ y.2)⟩), y.1.2⟩, by intros; ext; exact baseChangeOf.ext rfl (Quot.ind (by tauto))⟩) rfl
-
-/-- Invariance under extension of algebraically closed fields: for W proper (`IsProperOver`)
-over R, ℓ a prime invertible in R, and S → T algebraically closed fields over R, the map W_T
-→ W_S induces bijections on all cohomology groups with coefficients ℤ/ℓ.
-
-Known result: Proper base change; invariance under extension of algebraically closed fields. -/
-lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ φ = b) (hS :
-  IsField S) (hT : IsField T) (iS : IsAIC S) (iT : IsAIC T) :
-  Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e) := e.rec fun n ↦ by
+lemma IsProperOver.injective_map_residue {A} [CommRing A] [IsAICLocal A] [PreValuationRing A] {a} : (⇑(map ⟨ZMod ℓ⟩ (baseChangeTransition s (ofHom (residue A)) (a := a) rfl) n)).Injective := .of_ker _ fun _ ↦ (map_eq_zero_iff _ ((h.baseChange a).proper_base_change (by simpa using u.map a.1) n).1).1 ∘ map_eq_zero_of_factors (w := ⟨fun _ ↦ ↾fun y ↦ ⟨(_, ⟨ofHom (Ideal.Quotient.lift _ _ y.2)⟩), y.1.2⟩, by intros; ext; exact baseChangeOf.ext rfl (Quot.ind (by tauto))⟩) rfl
+lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ φ = b) (hS : IsField S) (hT : IsField T) (iS : IsAIC S) (iT : IsAIC T) : Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e) := e.rec fun n ↦ by
   algebraize [φ.1]; let := hS.toField; let := hT.toField
   rcases iS.isAlgClosed, iT.isAlgClosed; have β (t : Finset T) := (nullstellensatz_exists_le_ker
     (f := .adjoin_of_finite (R := S) t.finite_toSet) bot_ne_top).choose
@@ -53,10 +23,6 @@ lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ 
   repeat erw [← map_comp]
   congr 2 with; exact baseChangeOf.ext rfl fun _ ↦ congrArg _ (Ideal.Quotient.eq.2 (
     V.coe_mem_nonunits_iff.1 (W.2 ⟨_, (sub_mem_ker_iff _).2 ((β t).2 _), rfl⟩)))
-
-/-- Let W be proper over R, ℓ invertible in R, T a test R-algebra, x ∈ H^n(W_T, ℤ/ℓ). The primes
-P of T with x zero on the fibre over κ(P) form an open set; if it is all of Spec T, then x =
-0. -/
 lemma IsProperOver.isOpen_zero_set_and_eq_zero (T :
   TestRing) {a x} : let z := {P : PrimeSpectrum T.1 | map ⟨ZMod ℓ⟩ (baseChangeTransition s (ofHom
     (algebraMap T.1 P.1.ResidueField)) (a := a) rfl) n x = 0}; IsOpen z ∧ (z = univ → x = 0) := by

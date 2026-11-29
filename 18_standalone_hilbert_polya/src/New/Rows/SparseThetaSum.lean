@@ -1,32 +1,11 @@
 import New.Weil.FockCoeffDecay
 import Lib.DiscreteSeries.Holomorphic.NearMaximum
-
-/-! Part of: Products of theta forms detect all good forms (see New.Rows.Separation).
-
-This file: Crude formal degree bound; rotation argument isolating a value at a point where |F| is at
-least half its supremum. Sparse
-theta sums approximate a matrix coefficient; first minimum of Hom lattices. -/
-
 open MeasureTheory Matrix Norms.L2Operator Finset Fintype AddCircle NumberField
-variable {E n} [Field E] [NumberField E] [Fintype n] [Nonempty n] {s m} {B : ℝ} (hn :
-  numInfPlaces E * (2 * card n ^ 3) ≤ m) (hm : m ≤ B) (hB : 10 ^ 13 ≤ B) {o} {k w : InfinitePlace
-  E → _} (ho : @IsPosFirstOrder n s o) (hu : ∀ τ, IsKDominant s o (w τ)) (hd : ∀ τ,
-  IsKDominant s o (k τ)) (hw : ∀ τ,
-  HasHolGap s (w τ) (300 * m)) (hk : ∀ τ, HasHolGap s (k τ) (300 * m)) (hk' : ∀ τ i, |↑(k τ i)| ≤ B)
-
+variable {E n} [Field E] [NumberField E] [Fintype n] [Nonempty n] {s m} {B : ℝ} (hn : numInfPlaces E * (2 * card n ^ 3) ≤ m) (hm : m ≤ B) (hB : 10 ^ 13 ≤ B) {o} {k w : InfinitePlace E → _} (ho : @IsPosFirstOrder n s o) (hu : ∀ τ, IsKDominant s o (w τ)) (hd : ∀ τ, IsKDominant s o (k τ)) (hw : ∀ τ, HasHolGap s (w τ) (300 * m)) (hk : ∀ τ, HasHolGap s (k τ) (300 * m)) (hk' : ∀ τ i, |↑(k τ i)| ≤ B)
 attribute [fun_prop] IsHolOfWeight IsHolOfWeight.continuous
-
 attribute [local simp] maxOpNorm abs_of_pos Measure.real
-
-@[bound] lemma one_le_maxOpNorm (h : GInf E s) : 1 ≤ maxOpNorm h :=
-  (norm_le_pi_norm _ Classical.ofNonempty).trans' (U.one_le_norm _)
-
+@[bound] lemma one_le_maxOpNorm (h : GInf E s) : 1 ≤ maxOpNorm h := (norm_le_pi_norm _ Classical.ofNonempty).trans' (U.one_le_norm _)
 include hn hm hB ho hu hd hw hk hk'
-
-/-- Let w, k be dominant with gap 300m, |k| ≤ B, 2f|n|³ ≤ m ≤ B, B ≥ 10¹³ (f infinite places).
-Then ∫|mh_k|² > 0
-(`holMinorsPi`); if A is continuous, |A(h)| ≤ C‖h‖^N, N ≤ 6m, then A·mh_w is integrable and
-|∫A·mh_w| ≤ C·B^{7m}∫|mh_k|². -/
 lemma integral_mul_holMinorsPi_le : 0 < ∫ h, ‖holMinorsPi s k h‖ ^ 2 ∧ ∀ A, Continuous A → ∀ᵉ (C)
   (N ≤ 6 * m), (∀ h, ‖A h‖ ≤ C * maxOpNorm h ^ N) → Integrable (A * holMinorsPi s w) ∧
   ‖∫ h, A h * holMinorsPi s w h‖ ≤ C * B ^ (7 * m) * ∫ h, ‖holMinorsPi s k h‖ ^ 2 := by
@@ -54,48 +33,12 @@ lemma integral_mul_holMinorsPi_le : 0 < ∫ h, ‖holMinorsPi s k h‖ ^ 2 ∧ �
   grw [H, holMinorsPi, norm_prod, fun τ ↦ (e _ (hu τ) (hw τ) _ ▸ norm_dsCoeff_le_pow (by tauto)
     (c := c + ite (τ = a) N 0) (by rify at *; grind) _ :)]
   simp [pow_add, ← z, div_pow, field, -mul_ite, ← I]
-
-/-- Isolation, for k, w as in `integral_mul_holMinorsPi_le`. Let F be continuous, holomorphic of
-weight k,
-|F| ≤ 2|F(z)| ≠ 0, K₀ bounded. If each x with |F(x)| ≥ |F(z)| has ∫conj F(xh)·K·mh_w = 0 for
-some K holomorphic of weight k − w, |K − K₀| ≤ ε‖h‖^{6m}, then |K₀(1)| ≤ (4B^{7m} + 1)ε. -/
-lemma isolation [IsCMField E]
-    {F z C ε} {K₀ : _ → ℂ} (hF : Continuous F) (c : IsAdelicHol o k F) (ha : F z ≠ 0)
-    (h2 : ∀ x, ‖F x‖ ≤ 2 * ‖F z‖) (g : ∀ h, ‖K₀ h‖ ≤ C) (H : Integrable (holMinorsPi s w) → ∀ x, ‖F
-  z‖ ≤ ‖F x‖ → ∃ K, IsHolOfWeight s o (k - w) K ∧ (∀ h, ‖K h - K₀ h‖ ≤ maxOpNorm h ^ (6 * m) * ε) ∧
-  ∫ h, star (F (x * (h, 1))) * K h * holMinorsPi s w h = 0) : ‖K₀ 1‖ ≤ 4 * ε * B ^ (7 * m) + ε := by
-  have ⟨I, i⟩ := integral_mul_holMinorsPi_le hn hm hB ho hu hd hw hk hk'
-  choose K hK r _ using fun θ ↦ H (by simpa using i 1 continuous_one 1 0 : _ ∧ _).1
-    _ (by simpa using congr(‖$((c z).apply_mul_diagTorus 1 (@toCircle 1 θ ^ o ·))‖).ge)
-  refine let W θ h := _; have v h : ∫ θ, W θ h = _ :=
-        (c z).circle_mean_holMinorsPi ho hd h ▸ integral_conj; ?_
-  have hf := ((i (K 0) (by fun_prop) (C + ε) _ le_rfl fun h ↦ by
-    grw [norm_le_insert' _ (K₀ h), r, ← g]; ring; bound).1.comp_snd volume).mul_bdd (g :=
-    W.uncurry) (by fun_prop) (.of_forall (by simp [W]; tauto))
-  obtain ⟨j, this⟩ := hf.integral_prod_right, integral_prod_symm _ hf ▸ integral_prod _ hf ▸
-    norm_integral_le_of_norm_le_const (hf.prod_right_ae.mono fun θ X ↦ by
-      have ⟨d, q⟩ := i (W θ * (K 0 - K θ)) (by fun_prop) (4 * ε * ‖F z‖) _ le_rfl fun h ↦ by
-        simp [W]; grw [h2, ← sub_sub_sub_cancel_right _ _ (K₀ h), norm_sub_le, r, r]; linarith
-      rwa [← sub_eq_zero.1 ((integral_sub d X).symm.trans _)]
-      simp; ring_nf; simp_all [W, mul_right_comm _ _⁻¹, mul_assoc z, integral_neg])
-  simp_all [← mul_assoc, integrable_mul_const_iff, -Pi.mul_apply]
-  grw [norm_le_insert (K 0 1), r]
-  simpa [↓(sub_add_cancel k w ▸ (hK 0).mul ho.1
-    (isHolOfWeight_holMinorsPi ho hu)).integral_mul_conj_holMinorsPi ho hd j, I, field] using this
-
+lemma isolation [IsCMField E] {F z C ε} {K₀ : _ → ℂ} (hF : Continuous F) (c : IsAdelicHol o k F) (ha : F z ≠ 0) (h2 : ∀ x, ‖F x‖ ≤ 2 * ‖F z‖) (g : ∀ h, ‖K₀ h‖ ≤ C) (H : Integrable (holMinorsPi s w) → ∀ x, ‖F z‖ ≤ ‖F x‖ → ∃ K, IsHolOfWeight s o (k - w) K ∧ (∀ h, ‖K h - K₀ h‖ ≤ maxOpNorm h ^ (6 * m) * ε) ∧ ∫ h, star (F (x * (h, 1))) * K h * holMinorsPi s w h = 0) : ‖K₀ 1‖ ≤ 4 * ε * B ^ (7 * m) + ε := by have ⟨I, i⟩ := integral_mul_holMinorsPi_le hn hm hB ho hu hd hw hk hk'; choose K hK r _ using fun θ ↦ H (by simpa using i 1 continuous_one 1 0 : _ ∧ _).1 _ (by simpa using congr(‖$((c z).apply_mul_diagTorus 1 (@toCircle 1 θ ^ o ·))‖).ge); refine let W θ h := _; have v h : ∫ θ, W θ h = _ := (c z).circle_mean_holMinorsPi ho hd h ▸ integral_conj; ?_; have hf := ((i (K 0) (by fun_prop) (C + ε) _ le_rfl fun h ↦ (by grw [norm_le_insert' _ (K₀ h), r, ← g]; ring; bound)).1.comp_snd volume).mul_bdd (g := W.uncurry) (by fun_prop) (.of_forall (by simp [W]; tauto)); obtain ⟨j, this⟩ := hf.integral_prod_right, integral_prod_symm _ hf ▸ integral_prod _ hf ▸ norm_integral_le_of_norm_le_const (hf.prod_right_ae.mono fun θ X ↦ (by have ⟨d, q⟩ := i (W θ * (K 0 - K θ)) (by fun_prop) (4 * ε * ‖F z‖) _ le_rfl fun h ↦ (by simp [W]; grw [h2, ← sub_sub_sub_cancel_right _ _ (K₀ h), norm_sub_le, r, r]; linarith); rwa [← sub_eq_zero.1 ((integral_sub d X).symm.trans _)]; simp; ring_nf; simp_all [W, mul_right_comm _ _⁻¹, mul_assoc z, integral_neg])); simp_all [← mul_assoc, integrable_mul_const_iff, -Pi.mul_apply]; grw [norm_le_insert (K 0 1), r]; simpa [↓(sub_add_cancel k w ▸ (hK 0).mul ho.1 (isHolOfWeight_holMinorsPi ho hu)).integral_mul_conj_holMinorsPi ho hd j, I, field] using this
 omit hn hm hB ho hu hd hw hk hk'
-
 open BigOperators Circle ComplexConjugate Prod Space WeilData
-
-attribute [local simp] EuclideanSpace.norm_eq Modulus.liftFn_apply Set.indicator firstMinimum_pos
-  move_vecAtPoint vecToMat le_of_lt realCoord traceChar vacuumFn
-
+attribute [local simp] EuclideanSpace.norm_eq Modulus.liftFn_apply Set.indicator firstMinimum_pos move_vecAtPoint vecToMat le_of_lt realCoord traceChar vacuumFn
 variable {E n n' : Type} [Field E] [CMType E] [Fintype n] {s : _} [Fintype n'] {s'} [Nonempty n]
   [Nonempty n'] {S : Space E n s} (T : Space E n' s')
-
-/-- For a nonzero integer N in the different of E, the shortest vector length of the lattice of
-Hom(S,T) is at least λ_S·λ_T/(6N(fn)²n′n), with n, n′ the ranks and f the number of infinite
-places. -/
 lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (𝓞 E)) :
     S.firstMinimum * T.firstMinimum / (shortBasisConst E n N * Fintype.card n' * Fintype.card n) ≤
   (S.hom T).firstMinimum := by
@@ -110,11 +53,7 @@ lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (
   grw [firstMinimum_le (a _ (by simp_all [baseLattice]) (hY _)) (Function.ne_iff.1 fun H :
     (vecToMat z * Y.1)ᵀ = 0 ↦
     o (by simpa using! congr(matToVec ($Hᵀ * Y.2)))).choose_spec, b, hY']; simp [field]
-
 omit [Nonempty n] [Nonempty n'] in
-/-- For Ψ_t(y) = ψ(tr(yt)) modulo 𝔪 and an adelic vector z, ⟨v ⊗ Ψ_t ⊗ vac, ϱ(z)(w ⊗ Ψ_t ⊗ vac)⟩
-is Ψ_t read at α⁻¹z_f (`Modulus.liftFn`) times ⟨v, ρ(z_∞)w⟩ times the vacuum at the finite
-part z_f. -/
 lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S T 𝔪 (traceChar t) v)
   (ϱ _ z (modDatum S T 𝔪 (traceChar t) w)) = 𝔪.liftFn (traceChar t ∘ vecToMat) (finCoord z) *
   (realInner v (realHeisOp (realCoord z) w) * vacuumFn (0, z · |>.2)) := by
@@ -126,10 +65,6 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
     stdAddChar, dotProduct, fst_sum, snd_sum, ← Circle.coe_pow, ← AddChar.map_nsmul_eq_pow, two_mul,
     ← add_mul, ← map_add, mul_mem] <;> simp [stdLattice.psi₀_apply, Finset.mul_sum, sum_prod_type,
     mul_assoc, mul_left_comm, mul_comm (u ..).1]
-
-/-- Sparse theta sums. Let c ≠ 0, cα𝔪Ô ⊆ Ô, 0 < m, m|τc| ≤ √(2π Im τȷ)·λ_{Hom(S,T)}(g,h) for all
-τ, q > fnn′, Q homogeneous of degree d. Then for some Ψ mod 𝔪, θ[Ψ,Q](gu,hu′) is within
-(100(d+2q)/m²)^q(‖u‖‖u′‖)^{3q}‖v_Q‖² of ⟨v_Q, Ω(u,u′)v_Q⟩ for all real u, u′. -/
 lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeight γ ψ) (hb :
   b.HasWeight γ' ψ') {c : E} (c0 : c ≠ 0) (hc : ∀ z, 𝔪.reduction z = 0 → ↑c * (α.1 * ↑z) ∈ Ô E) h m
   q (m0 : 0 < m) (hm : ∀ w, m * ‖Φ w c‖ ≤ √(2 * .pi * (Φ w j).im) * ((S.move g).hom (T.move

@@ -1,37 +1,13 @@
 import Lib.LocalGL.Iwahori.HeckeCounts
-
-/-! Part of: Cyclic base change of prime degree for definite unitary groups (weak lift, local
-matching) (known result; see Lib.GaloisRep.BaseChange.BaseChangeEigenchar).
-
-Part of: Exponents, U-operators and spherical vectors at pro-p Iwahori level; conjugacy in I t I
-(known result; see Lib.LocalGL.Tadic.ChainLemma).
-
-This file: Local matching of pro-p Iwahori double cosets of t and its norm. Sums over columns of a
-parahoric, counting vectors by last non-zero coordinate. -/
 seal Finset.univ Finset.sum Finset.prod
-
 open DoubleCoset Finset Fint Function IsLocalRing Matrix Polynomial Valued WithZero
-
 attribute [-simp] RingHom.coe_pow
-
 variable {F N} [Field F] [Valued F ℤᵐ⁰] {σ : F →+* F} (hv : ∀ x, v (σ x) = v x)
-
 include hv
-
-lemma map_mem_proIwahori_iff_of_isometry {g : GL (Fin N) F} : g.map σ ∈ proIwahori ↔
-  g ∈ proIwahori := map_mem_proIwahori_iff_of_isEquiv (.of_eq (by bound))
-
+lemma map_mem_proIwahori_iff_of_isometry {g : GL (Fin N) F} : g.map σ ∈ proIwahori ↔ g ∈ proIwahori := map_mem_proIwahori_iff_of_isEquiv (.of_eq (by bound))
 lemma v_ringHom_pow_apply i x : v ((σ ^ i) x) = v x := i.rec rfl (by simp_all [pow_succ'])
-
-attribute [local simp] charpoly_diagonal map_smul' Matrix.sum_apply twistedNorm_mem
-  twistedNorm_succ' eval_prod diagGL_mem_proIwahori map_mem_proIwahori_iff_of_isometry mul_assoc
-  mul_mem_cancel_left pow_succ' v_ringHom_pow_apply
-
+attribute [local simp] charpoly_diagonal map_smul' Matrix.sum_apply twistedNorm_mem twistedNorm_succ' eval_prod diagGL_mem_proIwahori map_mem_proIwahori_iff_of_isometry mul_assoc mul_mem_cancel_left pow_succ' v_ringHom_pow_apply
 variable {N : ℕ} {m : Fin N} {p : ℕ} {F'} [Field F'] [Valued F' ℤᵐ⁰] [CompactSpace 𝒪[F']]
-
-/-- Hilbert 90 for the pro-unipotent Iwahori subgroup I of GL_n(F): if σ is an isometry with σ^p
-= 1 and some integer of F has σ-trace 1, every s in I of twisted norm 1 satisfies sσ(t) = t
-for some t in I. -/
 lemma exists_coboundary_proIwahori (hσ : σ ^ p = 1) {c} (vc : v c ≤ 1) (hc : ∑ i ∈ range p,
   (σ ^ i) c = 1) {s : GL (Fin N) F} (hs : s ∈ proIwahori) (e : twistedNorm (.map σ) p s = 1) :
   ∃ t ∈ proIwahori, s * t.map σ = t :=
@@ -40,10 +16,6 @@ lemma exists_coboundary_proIwahori (hσ : σ ^ p = 1) {c} (vc : v c ≤ 1) (hc :
     (by simp_all [v.map_sum_le, mul_le_one']) (by simp_all (maxDischargeDepth := 3) [← hc,
     ← sum_sub_distrib, ← mul_sub_one, v.map_sum_lt, mul_lt_of_le_one_of_lt])).imp fun _ ⟨k, h⟩ ↦
     ⟨k, Units.ext (h ▸ fixed_sum (.comp (.mulLeft s.1) σ.mapMatrix.toAddMonoidHom) _ (by aesop) :)⟩
-
-/-- If the norm Nm is onto on principal units, t strictly dominant, I, I' pro-unipotent Iwahori:
-either no point of I'Nm(t)I' and no norm from ItI has characteristic polynomial P, or some z
-with P ∣ Nm z − X matches the two double cosets by γ ↦ z(γ), uniquely modulo I. -/
 lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
     (hσ : σ ^ p = 1) (hp : 0 < p) (cont : Continuous σ) {ι :
   F' →+* F} (fix : ∀ x, σ x = x → x ∈ ι.range) (he : (v.comap ι).IsEquiv v) (hn : ∀ x,
@@ -93,35 +65,12 @@ lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
     eq_mul_inv_of_mul_eq h, u.2.2,
     mul_mem_cancel_right, fun e k ↦ (GeneralLinearGroup.ext (by simp [*, ρ, mul_left_comm]) :
     diagGL e * (ν d * k) = (diagGL s).map ι * (diagGL e * (twistedNorm (.map σ) p (diagGL d) * k)))]
-
 attribute [-simp] residue_eq_zero_iff ZeroMemClass.coe_eq_zero
-
 attribute [local simp] updateCol_apply PEquiv.mul_toMatrix_toPEquiv Subgroup.inclusion
-
 omit hv
-
-lemma exists_v_entry_eq_one_of_mem_intGL {k} (hk : k ∈ intGL (Fin N) 𝒪[F]) m : ∃ r,
-  v (k⁻¹ m r) = 1 ∧ v (k r m) = 1 := by grind [mem_intGL, mul_lt_of_lt_of_le_one, v.mem_integer_iff,
-  (v.map_sum_lt' one_pos).mt (by simp : ¬v ((k⁻¹ * k) m m) < 1)]
-
+lemma exists_v_entry_eq_one_of_mem_intGL {k} (hk : k ∈ intGL (Fin N) 𝒪[F]) m : ∃ r, v (k⁻¹ m r) = 1 ∧ v (k r m) = 1 := by grind [mem_intGL, mul_lt_of_lt_of_le_one, v.mem_integer_iff, (v.map_sum_lt' one_pos).mt (by simp : ¬v ((k⁻¹ * k) m m) < 1)]
 variable [CompactSpace 𝒪[F]]
-
-/-- Counting by the last nonzero coordinate, indices 0,…,N−1: the sum of a_{j(c)} over c ∈ 𝔽_q^N
-nonzero on I with last nonzero coordinate j(c) ≥ m equals ∑ q^{j+1}(1−1/q)^{|I∪{j}|} a_j
-over the j ≥ m that bound I from above. -/
-lemma sum_by_last_nonzero_coord (a : _ → ℂ) I : letI q : ℂ := Nat.card 𝓀[F]; ∑ c : _ → 𝓀[F] with
-    ∀ s ∈ I, c s ≠ 0, ∑ j ≥ m with c j ≠ 0 ∧ ∀ r > j, c r = 0, a j = ∑ j with m ≤ j ∧ I ⊆ Iic j,
-    q ^ N * ((1 - q⁻¹) ^ #(insert j I) / q ^ #(Ioi j)) * a j := by
-  rw [sum_comm' (s' := fun j ↦ Fintype.piFinset fun r ↦ ite (r ∈ insert j I) {0}ᶜ
-    (ite (j < r) {0} univ)), ← Fin.prod_const]
-  push_cast [sum_const, nsmul_eq_mul, ← prod_ite_mem_eq (insert ..), ← prod_const,
-    ← (Ioi _).prod_ite_mem_eq, ← prod_div_distrib, ← prod_mul_distrib, Fintype.card_piFinset]
-  congr!; split_ifs <;> simp [mul_sub, card_compl, Fin.pos']; repeat grind [mem_compl]
-
-/-- Let P ⊂ GL_N(𝒪) have columns before m in 𝔭 below the diagonal, x be fixed by the p ∈ P with
-column m in 𝔭 off the diagonal, φ Iwahori-invariant, a_j = (q−1)q^j φ((m j)x), indices from
-0. Some P-fixed y has φ(y) = ∑_{j≥m} a_j; some z, fixed by the p ∈ P with row m in 𝔭 off the
-diagonal, has φ((m i)z) = a_i + (1−1/q)∑_{j>i} a_j for i ≥ m. -/
+lemma sum_by_last_nonzero_coord (a : _ → ℂ) I : letI q : ℂ := Nat.card 𝓀[F]; ∑ c : _ → 𝓀[F] with ∀ s ∈ I, c s ≠ 0, ∑ j ≥ m with c j ≠ 0 ∧ ∀ r > j, c r = 0, a j = ∑ j with m ≤ j ∧ I ⊆ Iic j, q ^ N * ((1 - q⁻¹) ^ #(insert j I) / q ^ #(Ioi j)) * a j := (by rw [sum_comm' (s' := fun j ↦ Fintype.piFinset fun r ↦ ite (r ∈ insert j I) {0}ᶜ (ite (j < r) {0} univ)), ← Fin.prod_const]; push_cast [sum_const, nsmul_eq_mul, ← prod_ite_mem_eq (insert ..), ← prod_const, ← (Ioi _).prod_ite_mem_eq, ← prod_div_distrib, ← prod_mul_distrib, Fintype.card_piFinset]; congr!; split_ifs <;> simp [mul_sub, card_compl, Fin.pos']; repeat grind [mem_compl])
 lemma exists_line_orbit_sums {ρ : Rep ℂ (GL _ F)} [IsSmoothRep ρ.ρ] {x} {φ : ρ →ₗ[ℂ] ℂ}
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (hφ : ∀ k ∈ blockParahoric (min N), ∀ z, φ (ρ k z) = φ z) : let q : ℂ := Nat.card 𝓀[F]

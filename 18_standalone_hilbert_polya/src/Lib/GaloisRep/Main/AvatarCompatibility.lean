@@ -1,38 +1,9 @@
 import Lib.GaloisRep.LocalGlobal.TameExponent
 import Lib.GaloisRep.Main.SeedRepresentation
 import Lib.GaloisRep.Main.AttachedDeterminant
-
-/-! Known result: Galois representations attached to forms on definite unitary groups. For the
-standard definite form and a CM field with enough roots of unity, Hecke polynomials are l-adically
-close to characteristic polynomials at most Frobenius elements and kill Frobenius at spherical split
-places. The proof uses l-adic limits, one quadratic descent and theta lifts for even rank, with no
-eigenvariety or patching. Source: Chenevier, Harris, Construction of automorphic Galois
-representations II, Camb. J. Math. 1 (2013), Thm 3.2.3; with Labesse, Changement de base CM et
-séries discrètes (2011), Cor. 5.3, and Barnet-Lamb, Gee, Geraghty, Taylor, Potential automorphy and
-change of weight (2014), Thm 2.1.1.
-
-Known result: ℓ-adic avatar of an algebraic Hecke character and its local behaviour. Existence is
-given over totally complex fields. For the CM fields used here, the behaviour at places above ℓ is
-read from the rank-one case of the Galois representations built in this file
-(`sphericalCompat_of_odd`) rather than from Lubin–Tate theory. Source: J.-P. Serre, Abelian ℓ-adic
-representations and elliptic curves, 1968, II–III (locally algebraic = Hodge–Tate, Tate's theorem);
-B. Conrad, Lifting global representations with local properties, App. B (crystalline case).
-
-This file: Galois representations for all eigenforms of odd rank, by l-adic limits of seeds. Descent
-of the Galois representation along quadratic steps, replacing the patching lemma. Local-global
-compatibility of l-adic avatars of algebraic Hecke characters at all finite places. -/
-
 open Matrix Polynomial Filter Finset Metric Nat Gf NumberField Ideal Subgroup Module.End
-
 attribute [local simp] offPartComap
-
-/-- The statement `SphericalCompat` on Galois representations attached to eigenforms holds at u
-in odd rank a, for stably unramified CM fields E ⊃ ℚ(√−D), D ≡ 3 mod 4, if u and all places
-above ℓ lie over split primes of ℚ(√−D) (`IsSplitPrimeToDisc`). -/
-lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E]
-  [EmbeddedNumberField E] [StablyUnram E] (ha : Odd a) [HasQuadSubfield D E] {u} (sp : ∀ v,
-  ↑ℓ ∈ v.1 ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
-  SphericalCompat E (Fin a) a u := fun P κ f hf he ↦ by
+lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [StablyUnram E] (ha : Odd a) [HasQuadSubfield D E] {u} (sp : ∀ v, ↑ℓ ∈ v.1 ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) : SphericalCompat E (Fin a) a u := fun P κ f hf he ↦ by
   have ⟨z, l, _⟩ : ∃ z, ↑ℓ ∈ z.1 ∧ (↑ℓ ∈ u.1 → u = z) := by grind [FinPlace.exists_natCast_mem E ℓ]
   have A a := ((sp z (.inl l)).exists_place_above_ne a u).imp fun x h ↦ (exists_comap_intQpBar_eq
     (p := ℓ) (x.isPlaceOver_placeOver.valuation_natCast_lt_one_iff.2
@@ -100,15 +71,7 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
       (H.tendstoUniformly_eval ((b u k j)⁻¹ • .X 0 * .X 1) (![d u Q j, ⟨_, hT ·⟩])))) ⟨c.trace_eq e,
     (h u fun g b ↦ by simpa [V, mem_supportedOn.1 b.2 x, C, funext_iff] using k ⟨g,
     b⟩).elim (by clear * - B; aesop)⟩⟩
-
-/-- Odd rank, by descent along one quadratic step (no patching). The representation
-of step `0` is conjugate to that of each later step where both are defined; it is extended by `1`
-on the elements `K` that all later steps kill, and inertia groups lie in `K`.
-
-Known result: Galois representations attached to forms on definite unitary groups. -/
-lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E]
-  [CMType E]
-  [StablyUnram E] {a} (ha : Odd a) w : SphericalCompat E (Fin a) a w := fun P κ f hf he ↦ by
+lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E] [CMType E] [StablyUnram E] {a} (ha : Odd a) w : SphericalCompat E (Fin a) a w := fun P κ f hf he ↦ by
   choose S _ hS using exists_inf_trivialOn_le hf.1
   let n T := ℓ * (T + w.q + S.sup FinPlace.q).factorial
   choose χ _ _ hμ G H L using fun {T} ↦ exists_quadratic_step E (n T) NeZero.out
@@ -153,15 +116,7 @@ lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [
     (y ⟨s, inv_mem (D hw h.1)⟩).2 _
     (x _ P ((hs.2 w nofun _ (e ..)).2 ⟨by simp [(a.artinAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
     (D hw h).2], a.split_completely U⟩ _ _ d).2 _ ((a.split_completely U _ (e ..)).1 ▸ h)))⟩
-
-/-- For a stably unramified CM field E, the ℓ-adic avatar μ of an algebraic character θ of type
-n satisfies the local clauses `AvatarCompatAt` (finite type, jumps, killing polynomials in
-degrees 0 and 1) at every place A above every finite place w.
-
-Known result: ℓ-adic avatar of an algebraic Hecke character and its local behaviour. -/
-lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E]
-  [EmbeddedNumberField E] {w : FinPlace E}
-  [NumberField.IsCMField E] [StablyUnram E] θ : AvatarCompatAt w θ := fun A hA ↦ by
+lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E] {w : FinPlace E} [NumberField.IsCMField E] [StablyUnram E] θ : AvatarCompatAt w θ := fun A hA ↦ by
   wlog hw : w.IsSplit generalizing E
   · choose χ _ _ _ _ S H using exists_quadratic_step E _ w.one_lt_q.ne_bot
     let j : Gal(Ω/QZChar.stepField χ) →* _ := AlgEquiv.restrictScalarsHom E

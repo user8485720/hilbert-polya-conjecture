@@ -1,17 +1,7 @@
 import Lib.General.LinearAlgebra.SmoothMatrices
 import Lib.Weil.Fock.MixedFockModel
-
-/-! Part of: Schrödinger and mixed models of the Weil representation; action of parabolic subgroups
-(known result; see Lib.Weil.MixedModel.ZeroTermLaw).
-
-This file: for ξ rapid, τ smooth of compact support and u smooth with unitary values, the vectors
-τ(x)ω₀(u(x))ξ are the slices of one rapid vector. -/
-
 open Continuous Complex ContDiff ContinuousLinearMap ENNReal Finset Matrix MeasureTheory Real
   Heisenberg.IsVacuum Norms.Elementwise
-
-/-- For τ smooth of compact support, unitary u(x) depending smoothly on x, and ξ rapid, some
-rapid vector Φ has value τ(x)ω₀(u(x))ξ at every x in the mixed model. -/
 lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι → _} {ε' : ι' → _}
     {p : Type} [Fintype p] (h : MixedModel ε' ε p) {τ : _ → ℂ} (hτ : ContDiff ℝ ∞ τ)
     (hc : HasCompactSupport τ) {u : _ → _} (hu : ContDiff ℝ ∞ fun x ↦ (u x).1.1) {ξ}

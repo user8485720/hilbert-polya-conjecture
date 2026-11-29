@@ -1,89 +1,15 @@
 import New.Rows.MemberOrthogonality
 import New.Rows.Separation
-
-/-! Each ratio of Hecke values repays one direction. At the chosen twists, with valuations bounded
-by test forms and class group characters, the inverse of a ratio of twisted to untwisted Hecke
-L-values has height at most a small error minus the cost of one direction of a lift, so the product
-of about k such ratios has height at most a small error minus k·`Data.dirCost`. Norms of lifts of
-Hecke characters as
-L-values, their divisibility via congruences and divisibility at inert primes are known. Related
-work: Prasanna, Integrality of a ratio of Petersson norms, 2006; Coates–Liang–Sujatha,
-Tate–Shafarevich group for elliptic curves with CM II, 2010 (after Katz, 1977); Y.-S. Lee, Hida
-family of theta lift from U(1) to definite U(2), 2024.
-
-This file: Inverse ratio of twisted Hecke values has height repaying one direction; product
-version. -/
-
-open AutChar DoubleCoset Finset Fintype IsUltrametricDist LValueData Matrix LevelPlaces
-  QuotientGroup Real Submodule Data.Pair
-
-variable {P} {D : Data P} {l : ℕ} [Fact l.Prime] {E κ n : Type} [Fintype n] {X :
-  LValueData D.E n} {m}
-  {q : D.Pair} {ϑ} {F : Gf D.E (Fin m) → X.auxPair.FormV} (H : q.IsFlat (Fin m)) {p q₂ q₃ : D.Pair}
-
-open IsMulCommutative in
-/-- Let K ⊂ U(1)(𝔸_f) contain the principal level at places w_i ∈ S, with trivial stabilisers, and n
-the class number. Then for some z and some weight-zero χ tame on S, the class sum of
-(χs)(gz), divided by n, is ι-adically at least as large as s(1). -/
-lemma exists_twisted_classSum_ge [Field E] [CMType E] (w : κ → _) S (hS : ∀ i,
-  w i ∈ S) (ι : ℂ →+* ℂ_[l]) (s : Gf E Unit → ℂ) {Γ K} (hΓ : stdRatPoints ≤ Γ) (hK : levelOf w ⊥ ≤
-  K) [HasFiniteType Γ K] (a : ∀ g, classAut Γ K g = ⊥) : ∃ z, ∃ χ : tameChars S, ‖ι (s 1)‖ ≤ ‖ι
-  (classSum Γ K (fun g ↦ χ.1.1.1 (detFin 1 (g * z)) * s (g * z)) / classSum Γ K 1)‖ := by
-  have c u i j : (scalarFin (E := E) Unit u).1.1 i j = u := ite_eq_left rfl
-  have := @ofFinite _ ‹HasFiniteType ..›.1; unfold classSum DoubleCoset.Quotient at *
-  rw [show setoid Γ K = leftRel (Γ ⊔ K) by ext a; simp only [rel_iff, eq_comm, leftRel_apply,
-    Γ.mem_sup, mul_left_comm a, eq_inv_mul_iff_mul_eq, mul_assoc]] at *
-  choose χ k using fun ψ : AddChar (Additive _) ℂ ↦ (AutChar.exists_mem_tameChars
-    (ψ.toMonoidHom.comp (map _ (Γ ⊔ K) ((scalarFin _).comp (Unitary.map ⟨.snd .., by simp⟩).1)
-    (sup_le (fun _ ⟨_, h⟩ ↦ le_sup_of_le_left hΓ (mem_stdRatPoints_iff.2 fun _ _ ↦ ⟨_,
-    (c ..).substr congr($h.2)⟩)) fun _ h ↦ le_sup_of_le_right hK (mem_levelOf.2 ⟨mem_Kf.2 fun _ _ ↦
-    (c ..).substr h.1, by ext; simp; exact congr(reduceAt _ ⟨$(c ..), _⟩).trans (h.2 _
-    (hS _))⟩))))).imp fun _ h g ↦ (h (detFin 1 g)).trans (congrArg (ψ <|
-    .ofMul ⟦·⟧) (by ext; simp [G.det, U.det, Gf.atPlace, c]; rfl : _ = g))
-  refine ⟨(1 : _ ⧸ Γ ⊔ K).out⁻¹, (exists_norm_finsetSum_le ⊤ _).imp' χ fun _ ↦ (·.2.trans_eq' ?_)⟩
-  simp [a, ← map_sum, ← sum_div, sum_comm, ← sum_mul, AddChar.sum_apply_eq_ite, k]
-  erw [mul_div_cancel_left₀]; simp
-
+open AutChar DoubleCoset Finset Fintype IsUltrametricDist LValueData Matrix LevelPlaces QuotientGroup Real Submodule Data.Pair
+variable {P} {D : Data P} {l : ℕ} [Fact l.Prime] {E κ n : Type} [Fintype n] {X : LValueData D.E n} {m} {q : D.Pair} {ϑ} {F : Gf D.E (Fin m) → X.auxPair.FormV} (H : q.IsFlat (Fin m)) {p q₂ q₃ : D.Pair}
+open IsMulCommutative in lemma exists_twisted_classSum_ge [Field E] [CMType E] (w : κ → _) S (hS : ∀ i, w i ∈ S) (ι : ℂ →+* ℂ_[l]) (s : Gf E Unit → ℂ) {Γ K} (hΓ : stdRatPoints ≤ Γ) (hK : levelOf w ⊥ ≤ K) [HasFiniteType Γ K] (a : ∀ g, classAut Γ K g = ⊥) : ∃ z, ∃ χ : tameChars S, ‖ι (s 1)‖ ≤ ‖ι (classSum Γ K (fun g ↦ χ.1.1.1 (detFin 1 (g * z)) * s (g * z)) / classSum Γ K 1)‖ := by have c u i j : (scalarFin (E := E) Unit u).1.1 i j = u := ite_eq_left rfl; have := @ofFinite _ ‹HasFiniteType ..›.1; unfold classSum DoubleCoset.Quotient at *; rw [show setoid Γ K = leftRel (Γ ⊔ K) by ext a; simp only [rel_iff, eq_comm, leftRel_apply, Γ.mem_sup, mul_left_comm a, eq_inv_mul_iff_mul_eq, mul_assoc]] at *; choose χ k using fun ψ : AddChar (Additive _) ℂ ↦ (AutChar.exists_mem_tameChars (ψ.toMonoidHom.comp (map _ (Γ ⊔ K) ((scalarFin _).comp (Unitary.map ⟨.snd .., by simp⟩).1) (sup_le (fun _ ⟨_, h⟩ ↦ le_sup_of_le_left hΓ (mem_stdRatPoints_iff.2 fun _ _ ↦ ⟨_, (c ..).substr congr($h.2)⟩)) fun _ h ↦ le_sup_of_le_right hK (mem_levelOf.2 ⟨mem_Kf.2 fun _ _ ↦ (c ..).substr h.1, by ext; simp; exact congr(reduceAt _ ⟨$(c ..), _⟩).trans (h.2 _ (hS _))⟩))))).imp fun _ h g ↦ (h (detFin 1 g)).trans (congrArg (ψ <| .ofMul ⟦·⟧) (by ext; simp [G.det, U.det, Gf.atPlace, c]; rfl : _ = g)); refine ⟨(1 : _ ⧸ Γ ⊔ K).out⁻¹, (exists_norm_finsetSum_le ⊤ _).imp' χ fun _ ↦ (·.2.trans_eq' ?_)⟩; simp [a, ← map_sum, ← sum_div, sum_comm, ← sum_mul, AddChar.sum_apply_eq_ite, k]; erw [mul_div_cancel_left₀]; simp
 namespace Data
-
-/-- Multiplicative pigeonhole: let G be a finite group, ι: ℂ → F a ring homomorphism to a normed
-field, and V^|G| = ∏_χ a(χ)b(χ). Then every ψ in G is a product φχ with ‖ι V‖ ≤
-‖ι(a(φ)b(χ))‖. -/
-lemma exists_factorisation_le {G F} [Group G] [Fintype G] [NormedField F] (ι : ℂ →+* F) {a b :
-  G → ℂ} {V} (e : V ^ card G = ∏ χ, a χ * b χ) ψ : ∃ φ χ, φ * χ = ψ ∧ ‖ι V‖ ≤ ‖ι (a φ * b χ)‖ :=
-  (exists_max_image _ _ univ_nonempty).elim fun χ h ↦ ⟨_, χ, div_mul_cancel ..,
-  le_of_pow_le_pow_left₀ card_ne_zero (by bound) (((prod_le_prod₀ (by bound) h.2).trans_eq
-  (prod_const _)).trans' (by simp [← norm_pow, ← map_pow, e, ← (Equiv.divLeft ψ).prod_comp a]))⟩
-
-/-- For a pair q with c = ⌊m/2⌋: `Data.chosenGroupOrder` times the class sum over h of den·(∏_{w∈Q}
-Nw)^{1−m}·⟨1, den·Ξ(h)⟩·F(h), with Ξ = `Data.Pair.trivialLift` and den = `Data.Pair.denomBound`. -/
-noncomputable def Pair.xiSum ϑ (F : _ → X.auxPair.FormV) :=
-  D.chosenGroupOrder • stdClassSum (lValueData H.2 ϑ).auxPair.levelGroup fun h ↦ (q.denomBound /
-  ϑ.levelNorm ^ (m - 1) * gramForm 1 ((q.denomBound : ℂ) • trivialLift H.2 ϑ h)) • F h
-
-lemma Pair.xiSum_mem [PadicPlace l] (hl : l.Coprime ϑ.levelNorm) {N : Submodule embValRing _} (h :
-  ∀ h, F h ∈ N) : xiSum H ϑ F ∈ N := smul_classSum_mem N (D.card_classAut_dvd_chosenGroupOrder
-  (H.2.1 ▸ D.nat_le_of_hasLogBound) levelOf_le_Kf) (N.smul_mem ⟨_, mul_mem
-  (by simp [← NNReal.coe_le_coe, norm_natCast_le_one, hl.norm_natCast_eq_one, -Nat.cast_prod])
-  (by simpa [trivialLift_apply, smul_sum] using sum_mem fun _ _ ↦ gramForm_mem_embValRing _ (by
-  simp [weylGauge, weylRep, schur_eq_one, H]) (weylGauge_pointKernel_le_one (hl := hl) ..))⟩ <| h ·)
-
-lemma Pair.smul_apply_xiSum g {A B} {L : _ →L⋆[ℂ] ℂ} (e : ∀ h i, L (F h) =
-  B * (A * (lValueData H.2 ϑ).kernelForm g h i)) : ((stdClassSum (lValueData H.2 ϑ).chosenLevel 1 *
-  P.vacuumScale D.s ^ m) • L) (xiSum H ϑ F) = B * intAlgPart H.2 ϑ * A := by
-  have t := congr(star $(inner_trivialLift _ g (lValueData H.2 ϑ).trivialLift))
-  simp [theta_eq_inner_kernelForm, mul_comm' _ g, ← twistedCentralOp_kernelForm,
-    ← inner_twistedCentralOp, twistedCentralOp_trivialLift] at t
-  simp [inner, LevelForm.innerAt_eq_stdClassSum, xiSum, intAlgPart, trivialLift, norm_smul, mul_pow,
-    t, ← Complex.mul_conj', apply_eq_evalForm,
-    map_classSum, ↓classSum_mul, mul_classSum, division_def, H.1, gramForm_apply, mul_sum, sum_mul,
-    dot_mulVec_eq_sum_sum, -norm_pow]; congr! 6; rw [e]; ring!
-
+lemma exists_factorisation_le {G F} [Group G] [Fintype G] [NormedField F] (ι : ℂ →+* F) {a b : G → ℂ} {V} (e : V ^ card G = ∏ χ, a χ * b χ) ψ : ∃ φ χ, φ * χ = ψ ∧ ‖ι V‖ ≤ ‖ι (a φ * b χ)‖ := (exists_max_image _ _ univ_nonempty).elim fun χ h ↦ ⟨_, χ, div_mul_cancel .., le_of_pow_le_pow_left₀ card_ne_zero (by bound) (((prod_le_prod₀ (by bound) h.2).trans_eq (prod_const _)).trans' (by simp [← norm_pow, ← map_pow, e, ← (Equiv.divLeft ψ).prod_comp a]))⟩
+noncomputable def Pair.xiSum ϑ (F : _ → X.auxPair.FormV) := D.chosenGroupOrder • stdClassSum (lValueData H.2 ϑ).auxPair.levelGroup fun h ↦ (q.denomBound / ϑ.levelNorm ^ (m - 1) * gramForm 1 ((q.denomBound : ℂ) • trivialLift H.2 ϑ h)) • F h
+lemma Pair.xiSum_mem [PadicPlace l] (hl : l.Coprime ϑ.levelNorm) {N : Submodule embValRing _} (h : ∀ h, F h ∈ N) : xiSum H ϑ F ∈ N := smul_classSum_mem N (D.card_classAut_dvd_chosenGroupOrder (H.2.1 ▸ D.nat_le_of_hasLogBound) levelOf_le_Kf) (N.smul_mem ⟨_, mul_mem (by simp [← NNReal.coe_le_coe, norm_natCast_le_one, hl.norm_natCast_eq_one, -Nat.cast_prod]) (by simpa [trivialLift_apply, smul_sum] using sum_mem fun _ _ ↦ gramForm_mem_embValRing _ (by simp [weylGauge, weylRep, schur_eq_one, H]) (weylGauge_pointKernel_le_one (hl := hl) ..))⟩ <| h ·)
+lemma Pair.smul_apply_xiSum g {A B} {L : _ →L⋆[ℂ] ℂ} (e : ∀ h i, L (F h) = B * (A * (lValueData H.2 ϑ).kernelForm g h i)) : ((stdClassSum (lValueData H.2 ϑ).chosenLevel 1 * P.vacuumScale D.s ^ m) • L) (xiSum H ϑ F) = B * intAlgPart H.2 ϑ * A := by have t := congr(star $(inner_trivialLift _ g (lValueData H.2 ϑ).trivialLift)); simp [theta_eq_inner_kernelForm, mul_comm' _ g, ← twistedCentralOp_kernelForm, ← inner_twistedCentralOp, twistedCentralOp_trivialLift] at t; simp [inner, LevelForm.innerAt_eq_stdClassSum, xiSum, intAlgPart, trivialLift, norm_smul, mul_pow, t, ← Complex.mul_conj', apply_eq_evalForm, map_classSum, ↓classSum_mul, mul_classSum, division_def, H.1, gramForm_apply, mul_sum, sum_mul, dot_mulVec_eq_sum_sum, -norm_pow]; congr! 6; rw [e]; ring!
 seal Finset.univ Finset.sum Finset.prod in
 open _root_.Nat in
-/-- Let p have rank one, blocks of ranks 12, 4, 4 and 2z − 20, ϑ a twist prime to l, degrees and
-characters matching. Some integral test form at l pairs with the theta kernel to explicit constants
-times three norms `Data.Pair.intAlgPart` times the rank-12 kernel of monomial α. -/
 lemma exists_test_form_inner_kernelForm (H : q.IsFlat (Fin (2 * p.z - 20))) (H₂ : q₂.IsFlat (Fin 4))
   (H₃ : q₃.IsFlat (Fin 4)) {j α b} [PadicPlace l] (hE : p.IsRankOne j) (ϑ : D.Twist) (hl :
   l.Coprime ϑ.levelNorm) x₀ : let X := lValueData hE.1 ϑ; let u := @.one P D; (∀ τ, ∑ i, α (τ, i,
@@ -144,13 +70,7 @@ lemma exists_test_form_inner_kernelForm (H : q.IsFlat (Fin (2 * p.z - 20))) (H�
     simpa using (map_block_eq_blockGL (reduceAt w) _ 1 j).1, fun i ↦ ?_
   simp; erw [(map_block_eq_blockGL _ _ 1 j).2, fromBlocks_mul_fromRows]
   simpa +instances [fromRows_ext_iff] using! J i
-
 seal Finset.univ Finset.sum Finset.prod in
-/-- For m-fold twists θ(ι) satisfying `Data.IsFitFamily`, 1 ≤ j ≤ m and a pair p of rank one for j
-(`Data.Pair.IsRankOne`), the inverse L-value ratios 1/ρ_p(θ(ι)^j), ρ = `Data.Pair.ratio`, have
-height (`HeightLe`) at most 6B₀ − 𝖴, 𝖴 = `Data.dirCost`.
-
-Each ratio of Hecke values repays one direction. -/
 lemma heightLe_inv_ratio {θ} (o : D.IsFitFamily θ) (j : D.LiftIndex) (p : D.Pair) (hE :
   p.IsRankOne j) : HeightLe (6 * D.B₀ - D.dirCost) fun ι ↦ (p.ratio ((θ ι).powTwist j))⁻¹ := by
   obtain ⟨f, _, A, H, _⟩ := ofFinite (tameChars D.finite_isChosen.toFinset), D.le_m,
@@ -214,12 +134,6 @@ lemma heightLe_inv_ratio {θ} (o : D.IsFitFamily θ) (j : D.LiftIndex) (p : D.Pa
     α.degree_eq_sum, sum_prod_type, eq_div_of_mul_eq (by simp [N]) (E _)]
   field_simp [t0]
   ring_nf; rfl
-
-/-- For m-fold twists θ(ι) satisfying `Data.IsFitFamily` and 1 ≤ j ≤ m, the numbers
-(Γ(θ(ι)^j)/Γ(1))⁻¹, Γ = `Data.heckeValueProd`, have height (`HeightLe`) at most
-10m·x^999 + k(6B₀ − 𝖴), 𝖴 = `Data.dirCost`.
-
-Each ratio of Hecke values repays one direction. -/
 lemma heightLe_inv_heckeValueProd_div {θ} (hf : D.IsFitFamily θ) j :
   HeightLe (10 * D.m * D.x ^ 999 + D.k * (6 * D.B₀ - D.dirCost)) fun ι ↦ (heckeValueProd j
   ((θ ι).powTwist j) / heckeValueProd j 1)⁻¹ := hf.heightLe_of_eq_zpow_mul (((HeightLe.prod (s :=

@@ -1,15 +1,5 @@
 import Lib.DiscreteSeries.Haar.HaarColumnChart
-
-/-! Part of: Haar measure of U(J) in Cayley coordinates, volume of U(n), polynomial volume growth
-(known result; see Lib.DiscreteSeries.Haar.RegularRepL2).
-
-This file: Integrating one row and column of the Cayley density gives sphere volume. -/
-
 open Matrix MeasureTheory Real Complex Fintype Haar Subtype
-
-/-- For J = 1, integrating Cayley's density `cayleyDensity` over the coordinates θ of row and column
-k₀, the complementary block η being fixed, gives 2πⁿ/(n−1)! times the density of η in size
-n−1; both sides are divided by 2πⁿa/(n−1)!, a > 0. -/
 lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a} (_ : 0 < a) : ∫⁻ θ,
   .ofReal (cayleyDensity 1 (skewColumnEquiv k₀ (θ, η)) / (sphereDensity (card n) 1 * a)) =
   .ofReal (cayleyDensity 1 η / a) := by

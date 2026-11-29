@@ -1,38 +1,9 @@
 import Lib.Cohomology.Etale.TestRings
 import Lib.GaloisRep.EvenRank.ThetaLift
-
-/-! Known result: the basis problem in the stable range, as a reproducing formula. In this unitary
-version at a fixed level, pairing with a holomorphic discrete series coefficient is a fixed finite
-combination of values of theta lifts to a large definite group. This is deduced from injectivity by
-linear duality. Source: S. Böcherer, Über die Fourier-Jacobi-Entwicklung Siegelscher
-Eisensteinreihen, Math. Z. 183 (1983); J.-S. Li, Crelle 428 (1992).
-
-Part of: Bargmann–Fock model of the harmonic (oscillator) representation of U(p,q) (known result;
-see Lib.Weil.Fock.OscillatorPair).
-
-Part of: Harmonic highest vectors for (U(p,q), U(n)) give holomorphic vectors (known result; see
-Lib.Weil.Lift.Staircase).
-
-This file: Reproducing formula by theta lifts to large definite groups; holomorphic determinant
-vectors. -/
-
-
-open MeasureTheory Set Matrix MvPolynomial Finset Submodule NumberField Sum Sgn Heisenberg.IsVacuum
-  Fintype ComplexConjugate Space Function Complex
-variable {n n'} [Fintype n] [Fintype n'] {s O} (ho :
-  @IsPosFirstOrder n s O) {E} [Field E] [CMType E] {p q} [Fintype.{0} p] [Fintype q] {s' : n' → _}
-attribute [local simp] Matrix.map AlgHom.map_det vacuumWeight pairSign realConv pairHom pairHomInf
-  letterMinor
-
-lemma linSubst_letterMinor {i} {c : p → n} {κ} (hi : ∀ a, s' (i a) = κ) (hc : c.Injective) (h : ∀ k,
-  s k = κ ↔ k ∈ range c) (u : GInf E s) τ : linSubst (complexLinearPart (pairHomInf (s' :=
-  s') (u⁻¹, 1))) (letterMinor τ i c) = principalMinor (u τ) (s · = κ) • letterMinor τ i c := by
-  rw [letterMinor, ← det_transpose, AlgHom.map_det, ← C_mul', principalMinor, ← det_reindex_self
-    (.trans (.subtypeEquivRight h) (.symm (.ofInjective c hc))), C.map_det, ← det_mul]
-  congr with; simp [complexLinearPart, linSubst, posProj, blockDiagonal_apply, (h _).2,
-    @Matrix.mul_apply p, sum_prod_type, mul_eq_one_iff_eq_inv']
-  rw [sum_of_injective c] <;> aesop
-
+open MeasureTheory Set Matrix MvPolynomial Finset Submodule NumberField Sum Sgn Heisenberg.IsVacuum Fintype ComplexConjugate Space Function Complex
+variable {n n'} [Fintype n] [Fintype n'] {s O} (ho : @IsPosFirstOrder n s O) {E} [Field E] [CMType E] {p q} [Fintype.{0} p] [Fintype q] {s' : n' → _}
+attribute [local simp] Matrix.map AlgHom.map_det vacuumWeight pairSign realConv pairHom pairHomInf letterMinor
+lemma linSubst_letterMinor {i} {c : p → n} {κ} (hi : ∀ a, s' (i a) = κ) (hc : c.Injective) (h : ∀ k, s k = κ ↔ k ∈ range c) (u : GInf E s) τ : linSubst (complexLinearPart (pairHomInf (s' := s') (u⁻¹, 1))) (letterMinor τ i c) = principalMinor (u τ) (s · = κ) • letterMinor τ i c := by rw [letterMinor, ← det_transpose, AlgHom.map_det, ← C_mul', principalMinor, ← det_reindex_self (.trans (.subtypeEquivRight h) (.symm (.ofInjective c hc))), C.map_det, ← det_mul]; congr with; simp [complexLinearPart, linSubst, posProj, blockDiagonal_apply, (h _).2, @Matrix.mul_apply p, sum_prod_type, mul_eq_one_iff_eq_inv']; rw [sum_of_injective c] <;> aesop
 lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP :
   P ∈ supported ℂ {p | realSigns E (homSigns s s') p = 1}) {ν c : _ → ℕ} γ e (h : ∀ u : GInf E s,
   linSubst (complexLinearPart (pairHomInf (s' := s') (u⁻¹, 1))) P =
@@ -50,17 +21,12 @@ lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP 
     one_kronecker, jacobi_complementary_minor, ← fun w ↦ prod_fiberwise' s' fun σ ↦
     principalMinor (u w) (σ * s · = 1) / (u w).1.1.det, zpow_add₀, field,
     zpow_sub₀, div_pow, prod_ne_zero_iff, neg_eq_iff_eq_neg]
-
-/-- For signature (p,q) and a definite second space of rank n′, the product over places of the
-d-th power of a p×p minor in the positive columns is nonzero, and its Fock vector is
-holomorphic of weight −d on positive, n′ on negative indices. -/
 lemma prod_letterMinor_mem_holomorphicData {O} (ho : @IsPosFirstOrder (p ⊕ q) (1 ⊕ᵥ -1) O) (i :
   p ↪ n') d γ : let Q := ∏ w, ∏ _ : Fin d, letterMinor w i inl
   Q ≠ 0 ∧ polyVector _ Q ∈ holomorphicData (E := E) (1 ⊕ᵥ -1) 1 O (fun _ ↦ -d ⊕ᵥ card n') γ 0 := by
   apply prod_mem_holomorphicData ho (by tauto) fun w ↦
     IsLayering.joint_highest_prod_det (l := 0) ⟨const _ i.2, ?_, ?_, by tauto⟩
     ⟨const (Fin d) inl_injective, ?_, ?_, ?_⟩ rfl <;> simp [filter_eq']
-
 lemma realPairWeil_mem_span_pairedDetProd i {Y : Matrix n' n' E} (hY : IsUnit Y) d γ y :
   realPairWeil (s := 1 ⊕ᵥ -1) (s' := 1) γ 0 (1, y) (polyVector _ (∏ w, ∏ _ : Fin d,
   letterMinor w i (@inl p q))) ∈ span ℂ (.range fun I : _ → Fin d → _ ↦
@@ -73,14 +39,7 @@ lemma realPairWeil_mem_span_pairedDetProd i {Y : Matrix n' n' E} (hY : IsUnit Y)
   aesop (add safe sum_mem)
   simp [← ext_iff, mul_apply] at *; congr with
   all_goals simp [← e, sum_smul, mul_smul, C_mul', smul_sum] <;> rw [sum_comm]
-
 include ho
-
-/-- Let the orders o, O be those of an injective parameter l, and κ have no column longer than
-the number of signs c. The highest vector of weight κ, in the letters of sign c, is a
-nonzero polynomial, holomorphic of weight `staircaseWeight`.
-
-Known result: Harmonic highest vectors for (U(p,q), U(n)) give holomorphic vectors. -/
 lemma letterPoly_highestVector_holomorphic {o} {l : n → ℤ} (hl : ∀ a b, s a = s b → O a < O b →
   l a < l b) (hi : (-l).Injective) (hO : ∀ a, o a = #{b | s b = s a ∧ s a * l a < s a * l b}) c {κ γ
   w} (hκ : ∀ τ i, card {a // s a = c} < i → κ τ i = 0) : let Q := letterPoly s o c κ (highestVector
@@ -90,13 +49,6 @@ lemma letterPoly_highestVector_holomorphic {o} {l : n → ℤ} (hl : ∀ a b, s 
     (c * equivFin n' ·)) hi ?_ hO _ (by aesop) ?_ (by tauto)) <;> fin_cases c <;> simp [letterPoly,
     highestVector, weylKernel, highestPoly, tableauPoly, minor, _root_.permArray, fockLetters,
     ite_and, sum_filter, rowSubst, apply_ite, Fin.val_inj, decrPosition, Injective]
-
-/-- Reproducing formula. Let 2n < n′, 𝔪 = (N) ≠ (1), c, b unramified, Q₀ ≠ 0 holomorphic of
-dominant weight u, m = `holMinorsPi` s u integrable, Q spanning the U(n′)(ℝ)-translates of Q₀
-at each class. For each x, ψ ↦ ∫ψ(xh)m(h)dh on rapid level-N ψ combines the pairings with
-θ^{S,I_{n′}}_{c,b}[1_e,Q] linearly.
-
-Known result: Basis problem in the stable range, as a reproducing formula. -/
 lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN : 𝔪.ideal =
   .span {N}) (h𝔪 : Nonempty 𝔪.places) (S : Space E n s) {c b γ' γ u} (hc : c.HasWeight γ' 1) (hb :
   b.HasWeight γ 1) (hd : ∀ w, IsKDominant s O (u w)) (hi : Integrable (holMinorsPi s u)) (hn : 2 *

@@ -1,22 +1,8 @@
 import New.RealPlace.FloorKernels
-
-/-! Part of: Tower method: pairings of kernels bounded floor by floor (see
-New.RealPlace.LocalTheorem).
-
-This file: Three weight integrals and sliced Plancherel bounds on quadrics and Heisenberg
-radicals. -/
-
 open ENNReal FI Fintype Level Matrix MeasureTheory Place ProbabilityTheory Set Size U
-
 attribute [-simp] conjTranspose_fromRows_eq_fromCols_conjTranspose
-
-attribute [local simp] AddChar.map_add_eq_mul IsHermUnit.conjTranspose_eq mulVec_neg
-  indicator_apply_le' ascConv heisenbergElem_mulVec mul_add mul_assoc star_mulVec_dotProduct
-
-variable {A ι} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [P : Place A]
-  {𝔰 : Shape} [Fintype ι] {m j} {T : 𝔰.Form A} [IsHermUnit T.splitGram] {F : Level ι T m} (Γ :
-  Gauge F) {x t q : T.G} {b : Fin 𝔰.n} (a : Fin 𝔰.ϱ) {k d p}
-
+attribute [local simp] AddChar.map_add_eq_mul IsHermUnit.conjTranspose_eq mulVec_neg indicator_apply_le' ascConv heisenbergElem_mulVec mul_add mul_assoc star_mulVec_dotProduct
+variable {A ι} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [P : Place A] {𝔰 : Shape} [Fintype ι] {m j} {T : 𝔰.Form A} [IsHermUnit T.splitGram] {F : Level ι T m} (Γ : Gauge F) {x t q : T.G} {b : Fin 𝔰.n} (a : Fin 𝔰.ϱ) {k d p}
 lemma Gauge.floorMassLe_of_chart {f K} (hi : (unitriGroup (b + 1)).FixesLeft f) (h : ∀ g ∈ F.boxSet,
   ∃ Ψ, ∫⁻ v in Γ.vecsOfSize 7, Ψ v ∂F.floorQuadric b ≤ K ∧ Measurable Ψ ∧ ∀ σ ∈ GT b, f (σ * g) ≤
   Ψ (orbitPoint b σ)) (hf : Measurable f := by fun_prop) : F.FloorMassLe b K f :=
@@ -29,9 +15,6 @@ lemma Gauge.floorMassLe_of_chart {f K} (hi : (unitriGroup (b + 1)).FixesLeft f) 
       n, ← lintegral_indicator_le, ← lintegral_floorMeasure_mul_right le_top
       (by simp +contextual [indicator, hi]) ⟨c, ⟨⟩⟩, lintegral_le_of_ae_imp ae_floorMeasure_mem]
     grind [orbitPoint_mem_vecsOfSize, hasMatSize_box, indicator, zero_le]
-
-/-- In a gauge of exponent s, for a position x, a < ϱ and any g, the θ_a-integral of
-vol(𝔤_{a+1}(σg, σgx))^{−s} over the σ with σg near at a+1 is at most Λ^{10⁴(ϱ+1)}. -/
 lemma Gauge.floorMassLe_floorWeight_div (hx : x ∈ F.positions) :
   F.FloorMassLe a (Γ.Λ ^ (10 ^ 4 * 𝔰.n)) fun g ↦ F.floorWeight a g x / F.floorWeight
   (a + 1) g x := Γ.floorMassLe_of_chart (b := a.castSucc) (by grind [floorWeight_mul_left])
@@ -43,25 +26,9 @@ lemma Gauge.floorMassLe_floorWeight_div (hx : x ∈ F.positions) :
   use σ *ᵥ F.orthonormalPart *ᵥ w, by simpa +contextual [↓mem_ofPred, ↓unitriGroup_mulVec_dual
                                         (mem_unitriGroup_of_mem_floorGroup l)] using h.2
   simp [← mulVec_mulVec, ← form_mulVec_mulVec σ, orbitPoint_eq_iff.1 rfl]⟩)
-
-/-- If δ^(b) satisfies the fibre bound `Gauge.HasFibreBound` at size 7 with constant M, then floor
-b has mass at most M·vol(size 11)^{|ι|}: this bounds θ_b{σ : σg near at b+1} for all g. -/
-lemma Gauge.floorMassLe_one b {M} (e : Γ.HasFibreBound b (F.floorQuadric b) 7 M) :
-  F.FloorMassLe b (M * ℙ (Γ.ofSize 11) ^ card ι) 1 := Γ.floorMassLe_of_chart (by simp) fun _ _ ↦
-  ⟨1, by simpa [vecsOfSize, measurable_one, ← mem_univ_pi, volume_pi_pi, -mem_pi] using
-  (setLIntegral_orthonormalPart_le e le_rfl measurable_one)⟩
-
-/-- The constant K_l = fl_l · c^{|ι|} · Λ^{4600(ϱ+1)} of floor l, where fl_l = `Level.floorModulus`
-at the unit of the level and c is the Plancherel constant of the place. -/
+lemma Gauge.floorMassLe_one b {M} (e : Γ.HasFibreBound b (F.floorQuadric b) 7 M) : F.FloorMassLe b (M * ℙ (Γ.ofSize 11) ^ card ι) 1 := Γ.floorMassLe_of_chart (by simp) fun _ _ ↦ ⟨1, by simpa [vecsOfSize, measurable_one, ← mem_univ_pi, volume_pi_pi, -mem_pi] using (setLIntegral_orthonormalPart_le e le_rfl measurable_one)⟩
 noncomputable abbrev Gauge.floorConst l := F.floorModulus l * P.c ^ card ι * Γ.Λ ^ (4600 * 𝔰.n)
-
-attribute [-simp] InvMemClass.coe_inv Subgroup.coe_inv in
-/-- In a gauge, let j ≤ ϱ and g be near at j. The η_{<j}-integral of the weight ℘_j of the pair
-(g, νy), over the ν with g⁻¹νy in `Gauge.positionsOfSize`, is at most ∏_{l<j} K_l, where K_l =
-`Gauge.floorConst`. -/
-lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g → ∫⁻ ν,
-  Γ.positionsOfSize.indicator (F.floorWeight j g) (g⁻¹ * (ν * y))
-  ∂ascConv heisenbergMeasure j ≤ ∏ l ∈ .range j, Γ.floorConst l := fun ⟨ξ, h, hg⟩ ↦ by
+attribute [-simp] InvMemClass.coe_inv Subgroup.coe_inv in lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g → ∫⁻ ν, Γ.positionsOfSize.indicator (F.floorWeight j g) (g⁻¹ * (ν * y)) ∂ascConv heisenbergMeasure j ≤ ∏ l ∈ .range j, Γ.floorConst l := fun ⟨ξ, h, hg⟩ ↦ by
   obtain ⟨⟨γ, k, n, l, rfl⟩, _⟩ :=
     exists_floorGroup_mul_unipotentBelow h, Γ.measurableSet_positionsOfSize
   rw [← indicator_congr fun _ _ ↦ floorWeight_mul_left h,
@@ -88,56 +55,8 @@ lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g →
     star_g, -star_mulVec_dotProduct]
   simp [dotProduct, unipotentBelow_mulVec_apply (inv_mem a) o, j.2.le.trans]; ring
   repeat fun_prop
-
-/-- The constant Λ^{10⁶(ϱ+1)³} of a gauge. -/
 noncomputable abbrev Gauge.globalConst := Γ.Λ ^ (10 ^ 6 * 𝔰.n ^ 3)
-
-/-- Let p be a head of length j ≤ ϱ, x a position, b ≥ j, ρ an s-finite measure, Φ ≥ 0
-measurable, left Q_b-invariant, zero off points near at b. Over g with w_p g near at j,
-∫Φ(g)/℘_j(w_p g, w_p gx) d(η_{<j} ∗ ρ) ≤ Λ^{10⁶(ϱ+1)³} ∏_{a<j} fl_a(p_{a+1}⁻¹) ∫Φ dρ. -/
-lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) (o :
-  x ∈ F.positions) (n : j ≤ b) (k : (unitriGroup b).FixesLeft Φ ∧ ∀ g, ¬F.IsNear b g → Φ g = 0) (l :
-  Measurable Φ) : ∫⁻ g, Φ g * F.invWeight j x (weylElem j p * g) ∂ascConv heisenbergMeasure j ∗ₘ ρ ≤
-  (∏ a ∈ .range j, F.floorModulus a (p a)⁻¹) * Γ.globalConst * ∫⁻ g, Φ g ∂ρ := by
-  rw [lintegral_mconv_symm, mul_comm, ← lintegral_mul_const]; gcongr
-  rw [lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν
-    e ↦ by rw [k.1 ν (unipotentBelow_le_unitriGroup e)], lintegral_const_mul]
-  obtain z | ⟨_, hξ, hg⟩ := em' (F.IsNear b y); simp_all
-  obtain ⟨γ, k, u, l, rfl⟩ := exists_floorGroup_mul_unipotentBelow (unitriGroup_anti n hξ); gcongr
-  grw [← (ascConv_heisenbergMeasure_invariant l).1, lintegral_mconv_dirac,
-    lintegral_eq_of_dirac_mconv_eq (ascConv_heisenbergMeasure_dirac_comm _ k), globalConst,
-    pow_three, ← Nat.mul_le_mul_left _ hj.step]
-  simp [weylElem_mul_left_comm, k, pow_mul]
-  refine j.rec (by simp [invWeight, floorWeight]) (fun a ih hj hp ↦ ?_) hj hp
-  lift a to Fin 𝔰.ϱ using hj
-  grw [ascConv_heisenbergMeasure_succ, lintegral_mconv_symm, Finset.prod_range_succ, pow_succ,
-    mul_mul_mul_comm, ← ih _ (hp · ·.step), ← lintegral_mul_const,
-    lintegral_le_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν l ↦ ?_]
-  refine (Γ.com _ hg x o (ν.1.1 * F.orthonormalPart).toRows₁).elim fun φ ⟨_, h, e⟩ ↦
-    lintegral_heisenbergMeasure_le (-star p a)⁻¹
-    (setLIntegral_orthonormalPart_le hasFibreBound_floorVolume (e _)) fun t n ↦ ⟨⟨_, inv_mem l,
-    (head_entries_mem_ofSize Γ.hasMatSize_box a.2 (by simpa [IsNear, invWeight] using
-    n) ⟨inv_mem (mul_mem (unipotentBelow_le_unitriGroup (heisenbergElem_mem_floorUnipotent a t).2)
-    (unipotentBelow_le_unitriGroup l)), by simpa using hg⟩ hp.star_head .refl).elim fun L k
-    i ↦ by simpa [Γ.neg_star_mem_ofSize] using
-    Γ.mul_mem_ofSize L (sub_mem_ofSize (k.2 i) (HasMatSize.one ..))⟩, ?_⟩
-  grw [invWeight, indicator_le_self .., floorWeight_succ, ENNReal.mul_inv, ENNReal.inv_pow, ← (h
-    _).1, ← show invWeight .. = (floorWeight ..)⁻¹ from ite_eq_left
-      ((mem_of_indicator_ne_zero n).imp (by grind))]; gcongr
-  simp [weylElem_succ, weylElem_mul_left_comm,
-    Subgroup.mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]
-  rintro _ ⟨u, ⟨k, c⟩, rfl⟩
-  use (weylElem a.succ p * (P.heisenbergElem a t * ν)).1.1 *ᵥ F.orthonormalPart *ᵥ u,
-    ⟨by simpa using c, ?_⟩ <;> simp [-mulVec_add, ← mulVec_mulVec, -fromRows_mulVec, funext (g :=
-    F.orthonormalPart *ᵥ u) (Sum.rec (by simpa [↓mulVec_mulVec] using! (congrFun k)) fun i ↦
-    unipotentBelow_mulVec_apply l (by simp) _ (by
-      revert i; simp [level]; lia))] <;> simp [mulVec_apply_eq_sum, weylElem, weylOn, level]; lia
-  repeat first | fun_prop | simp
-
-/-- Let t ∈ H_b, q ∈ t𝒩_{<b}, qx of size j, f(σ) = k_{b+1}(σx, σy), k a kernel
-(`Level.IsPairingKernel`). Then tσ⁻¹f_{b+1} has size j+6 a.e. where f ≠ 0, and G(v) = ∫ψ(ξh(v+y',
-tσ⁻¹f_{b+1}))f dθ_b has ∫_{size i}|G|² ≤ MΛ^{99(ϱ+1)(j+12)}(c/md ξ)^{|ι|}‖f‖² for
-`Gauge.HasFibreBound` measures. -/
+lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) (o : x ∈ F.positions) (n : j ≤ b) (k : (unitriGroup b).FixesLeft Φ ∧ ∀ g, ¬F.IsNear b g → Φ g = 0) (l : Measurable Φ) : ∫⁻ g, Φ g * F.invWeight j x (weylElem j p * g) ∂ascConv heisenbergMeasure j ∗ₘ ρ ≤ (∏ a ∈ .range j, F.floorModulus a (p a)⁻¹) * Γ.globalConst * ∫⁻ g, Φ g ∂ρ := by rw [lintegral_mconv_symm, mul_comm, ← lintegral_mul_const]; gcongr; rw [lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν e ↦ by rw [k.1 ν (unipotentBelow_le_unitriGroup e)], lintegral_const_mul]; obtain z | ⟨_, hξ, hg⟩ := em' (F.IsNear b y); simp_all; obtain ⟨γ, k, u, l, rfl⟩ := exists_floorGroup_mul_unipotentBelow (unitriGroup_anti n hξ); gcongr; grw [← (ascConv_heisenbergMeasure_invariant l).1, lintegral_mconv_dirac, lintegral_eq_of_dirac_mconv_eq (ascConv_heisenbergMeasure_dirac_comm _ k), globalConst, pow_three, ← Nat.mul_le_mul_left _ hj.step]; simp [weylElem_mul_left_comm, k, pow_mul]; refine j.rec (by simp [invWeight, floorWeight]) (fun a ih hj hp ↦ ?_) hj hp; lift a to Fin 𝔰.ϱ using hj; grw [ascConv_heisenbergMeasure_succ, lintegral_mconv_symm, Finset.prod_range_succ, pow_succ, mul_mul_mul_comm, ← ih _ (hp · ·.step), ← lintegral_mul_const, lintegral_le_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν l ↦ ?_]; refine (Γ.com _ hg x o (ν.1.1 * F.orthonormalPart).toRows₁).elim fun φ ⟨_, h, e⟩ ↦ lintegral_heisenbergMeasure_le (-star p a)⁻¹ (setLIntegral_orthonormalPart_le hasFibreBound_floorVolume (e _)) fun t n ↦ ⟨⟨_, inv_mem l, (head_entries_mem_ofSize Γ.hasMatSize_box a.2 (by simpa [IsNear, invWeight] using n) ⟨inv_mem (mul_mem (unipotentBelow_le_unitriGroup (heisenbergElem_mem_floorUnipotent a t).2) (unipotentBelow_le_unitriGroup l)), by simpa using hg⟩ hp.star_head .refl).elim fun L k i ↦ by simpa [Γ.neg_star_mem_ofSize] using Γ.mul_mem_ofSize L (sub_mem_ofSize (k.2 i) (HasMatSize.one ..))⟩, ?_⟩; grw [invWeight, indicator_le_self .., floorWeight_succ, ENNReal.mul_inv, ENNReal.inv_pow, ← (h _).1, ← show invWeight .. = (floorWeight ..)⁻¹ from ite_eq_left ((mem_of_indicator_ne_zero n).imp (by grind))]; gcongr; simp [weylElem_succ, weylElem_mul_left_comm, Subgroup.mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]; rintro _ ⟨u, ⟨k, c⟩, rfl⟩; (use (weylElem a.succ p * (P.heisenbergElem a t * ν)).1.1 *ᵥ F.orthonormalPart *ᵥ u, ⟨by simpa using c, ?_⟩ <;> simp [-mulVec_add, ← mulVec_mulVec, -fromRows_mulVec, funext (g := F.orthonormalPart *ᵥ u) (Sum.rec (by simpa [↓mulVec_mulVec] using! (congrFun k)) fun i ↦ unipotentBelow_mulVec_apply l (by simp) _ (by revert i; simp [level]; lia))] <;> simp [mulVec_apply_eq_sum, weylElem, weylOn, level]; lia); repeat first | fun_prop | simp
 lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSize j (q * x).1.1) (hk :
   F.IsPairingKernel b k d) y (hq : t⁻¹ * q ∈ unipotentBelow b
   := by simp) : let f σ := F.upperPairing (b + 1) k (σ * x) (σ * y); (∀ᵐ σ ∂F.floorMeasure b,
@@ -186,20 +105,7 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
   simp [← integral_const_mul]; congr! 5; generalize e : K _ = k; cases e ▸ c _
   simp [g, r, F.gram_floorBasis]
   simp [fromBlocks_mulVec, dotProduct]; grobner
-
-/-- Plancherel on 𝒩_a. For a kernel k twisted by d with (fw(dsd⁻¹) − fw(s^ε))/g = ξ·fw(s) on
-𝒩_a (fw = `simpleRootSum`), let Φ(n) ≤ C|k_{a+1}(n^ε x, ny)|² vanish off a set S centred
-as in the hypothesis `h`. Then ∫Φ dη_a ≤
-C(c/md(ξu))^{|ι|} fl_a(u) Λ^{100(ϱ+1)(i+j+31)} ∫|k_{a+2}(σx, σy)|² dθ_{a+1}. -/
-lemma Gauge.parseval_heisenbergMeasure_of_box {S : Set _} {i} {Φ : _ → _} (ξ u : Aˣ) (ε : ℕ) C (hk :
-  F.IsPairingKernel (a + 1) k d) x y (e : ∀ s ∈ floorUnipotent a, F.g⁻¹.1 * (simpleRootSum (d * s *
-  d⁻¹) - simpleRootSum (s ^ ε)) = ξ * simpleRootSum s) (o : ∀ n ∈ floorUnipotent a, Φ n ≠ 0 → n ∈
-  S ∧ Φ n ≤ C * ‖F.upperPairing (a + 1) k (n ^ ε * x) (n * y)‖ₑ ^ 2) (h : ∀ m ∈ S, ∃ t ∈ unitriGroup
-  (a + 1) ⊓ GT a, ∃ q ∈ unipotentBelow (a + 1), Γ.HasMatSize i (t * q * x).1.1 ∧ ∀ n ∈ S, ∃ ν ∈
-  unipotentBelow a, u⁻¹.1 • (((ν * (t * m * (t * n)⁻¹)).1.1 - 1) · (eStar a)) ∈ Γ.vecsOfSize j) : ∫⁻
-  n, Φ n ∂heisenbergMeasure a ≤ C * ((P.c / P.md (ξ * u)) ^ card ι * F.floorModulus a u * Γ.Λ ^ (100
-  * 𝔰.n * (i + j + 31)) * ∫⁻ σ, ‖F.upperPairing (a + 1 + 1) k (σ * x) (σ * y)‖ₑ ^ 2 ∂F.floorMeasure
-  (a + 1)) := le_of_not_gt fun H ↦ H.not_ge <| (exists_ne_zero_of_ae ae_mem_floorUnipotent
+lemma Gauge.parseval_heisenbergMeasure_of_box {S : Set _} {i} {Φ : _ → _} (ξ u : Aˣ) (ε : ℕ) C (hk : F.IsPairingKernel (a + 1) k d) x y (e : ∀ s ∈ floorUnipotent a, F.g⁻¹.1 * (simpleRootSum (d * s * d⁻¹) - simpleRootSum (s ^ ε)) = ξ * simpleRootSum s) (o : ∀ n ∈ floorUnipotent a, Φ n ≠ 0 → n ∈ S ∧ Φ n ≤ C * ‖F.upperPairing (a + 1) k (n ^ ε * x) (n * y)‖ₑ ^ 2) (h : ∀ m ∈ S, ∃ t ∈ unitriGroup (a + 1) ⊓ GT a, ∃ q ∈ unipotentBelow (a + 1), Γ.HasMatSize i (t * q * x).1.1 ∧ ∀ n ∈ S, ∃ ν ∈ unipotentBelow a, u⁻¹.1 • (((ν * (t * m * (t * n)⁻¹)).1.1 - 1) · (eStar a)) ∈ Γ.vecsOfSize j) : ∫⁻ n, Φ n ∂heisenbergMeasure a ≤ C * ((P.c / P.md (ξ * u)) ^ card ι * F.floorModulus a u * Γ.Λ ^ (100 * 𝔰.n * (i + j + 31)) * ∫⁻ σ, ‖F.upperPairing (a + 1 + 1) k (σ * x) (σ * y)‖ₑ ^ 2 ∂F.floorMeasure (a + 1)) := le_of_not_gt fun H ↦ H.not_ge <| (exists_ne_zero_of_ae ae_mem_floorUnipotent
   H.ne_bot).rec fun n ⟨hn, k⟩ ↦ (h n (by grind)).elim fun _ ⟨s, q, hq, h, hc⟩ ↦ by
   obtain ⟨t, ht, r, hr, rfl⟩ := exists_floorGroup_mul_floorUnipotent s
   obtain ⟨⟨_, rfl⟩, z, rfl⟩ := exists_eq_heisenbergElem_of_mem hr,

@@ -1,77 +1,21 @@
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback
 import Lib.PadicComparison.HodgeTate.GaloisTwist
 import Lib.Cohomology.Hodge.PointClass
-
-/-! Part of: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles
-(known result; see Lib.Cohomology.PointClass.GaloisRep).
-
-This file: Hodge–Tate image of dX/X is the units extension class mod (ker θ)². Cup product with
-the Hodge–Tate image of a point class on P¹ is injective. -/
-
-open thickeningOver CategoryTheory CommAlgCat MvPolynomial NNRat TotalH PadicTest WittVector freeAb
-  CategoryTheory.Functor
-
+open thickeningOver CategoryTheory CommAlgCat MvPolynomial NNRat TotalH PadicTest WittVector freeAb CategoryTheory.Functor
 set_option backward.isDefEq.respectTransparency false
-
 variable {p k} [Field k] [EmbeddedInQpBar p k]
-
-/-- The morphism from ℤ[𝔸¹∖0] to the multiplicative group A ↦ A^× (written additively) on
-k-algebras, sending [v] to the coordinate of v, a unit. -/
 noncomputable def Gm.ofCoord : freeAb (@unimodular k _ 1).toFunctor ⟶ forget₂ .. ⋙ Gm :=
   desc (fun _ v ↦ ⟨(by
   simpa [unimodular, Set.range_unique] using v.2 : IsUnit (v.1.1 0)).unit⟩) (by simp [ext]; tauto)
-
-/-- The morphism t ↦ 1 − μt from the additive group of T = R[1/p] to the units of B =
-W(R^♭)[1/p]/(ker θ)², on p-adic tests with ring R; μ = [ε] − 1. -/
 noncomputable def thickeningOver.oneSubMu : genericCoeff ⟶ thickeningOver ⋙ forget₂ .. ⋙ Gm :=
   ⟨fun c ↦ AddCommGrpCat.uliftFunctor.map
   (AddCommGrpCat.ofHom (MonoidHom.toAdditiveRight (.toHomUnits ⟨⟨(1 - mulMu c ·.toAdd), by simp⟩, by
     simp [mul_sub, ← mulMu_proj_mul, proj_mulMu, sub_sub]⟩))), fun _ _ _ ↦ AddCommGrpCat.ext fun _ ↦
   Gm.ext.2 ((_root_.map_sub ..).trans (congrArg₂ _ (map_one _) (map_mulMu ..))).symm⟩
-
-lemma thickeningOver.shortExact_oneSubMu : ∃ w,
-  ShortComplex.ShortExact ⟨oneSubMu, whiskerRight proj _, w⟩ := by
-  choose s i e using exact_mulMu_proj
-  exact shortExact_of_app (fun c _ _ h ↦ congr(⟨$(i c (sub_right_inj.1 (Gm.ext.1 h)))⟩)) (fun c
-    ⟨u⟩ ↦ .trans (by simpa [Gm.ext,
-    sub_eq_zero.trans eq_comm, eq_comm.trans sub_eq_iff_comm] using! e c (1 - _)) ULift.exists.symm)
-    fun c ⟨u⟩ ↦ (s ..).elim fun _ h ↦
-    ⟨⟨((IsNilpotent.isUnit_quotient_mk_iff ⟨2, c.ker_thickeningProj_sq⟩).1
-    (.of_map (RingHom.quotientKerEquivOfSurjective (s c)) _ ⟨u, h.symm⟩)).unit⟩, Gm.ext.2 h⟩
-
-/-- For d = 1, λ₁[dT/T] is `restrictToPairs` of the boundary, for the pair (𝔸¹, 𝔸¹ ∖ 0), of the
-pull-back along T of the extension 0 → R[1/p] → B^× → R[1/p]^× → 0, with B =
-`thickeningOver`, first map t ↦ 1 − μt. -/
-lemma hodgeTateMap_symbolClass : hodgeTateMap 1 symbolClass =
-  restrictToPairs (((relFreeAb.shortExact _).2.map_of_exact (restrictAlong _)).extClass.comp
-  (H.map _ (genericOver.whiskerLeft Gm.ofCoord) 1 shortExact_oneSubMu.2.extClass) rfl) := by
-  choose ω hω eω using symbolClass_one k
-  simpa [eω] using!
-    (comp_assoc_of_eq (Comparison.pull_comp_restrictAlong ..) _).symm.trans ((congrArg _ (by
-    simp [Comparison.pull, H.map, H.push, Abelian.Ext.toTotalH]
-    erw [comp_assoc_of_eq (Cocycle.cohomClass_naturality ⟨_,
-      _⟩ _ _ (𝟙 _) (by intros; erw [Category.comp_id])).symm, comp_id, ← homClass_comp_of]
-    refine Cocycle.cohomClass_comp_eq_extClass _ (shortExact_oneSubMu.2.map_of_exact (restrictAlong
-      _)) _ _ (fun _ ↦ Gm.ofCoord _ ≫ Gm.map (CommRingCat.ofHom (.pullbackFst ..))) (fun _ ↦ ?_)
-      fun X _ f ↦ AddCommGrpCat.hom_ext (FreeAbelianGroup.lift_ext _ _ fun ⟨⟨v⟩, u⟩ ↦ (hω _ ⟨_,
-      unimodular.map (X.toSqZero) u⟩).elim fun m ⟨h, e⟩ ↦ ?_) <;> simp [← Functor.map_comp]
-    congr with ⟨⟩; tauto
-    erw [e, ← sub_eq_iff_eq_add', desc_of, Gm.ext]
-    show _ * (1 - (thickeningOver.mulMu ..) (-(contraction f.2 (.ι _ m)).algebraMapInv)) = _ + _
-    erw [mul_one_sub, ← mulMu_proj_mul, proj.naturality_apply, (v 0).2, ← h, map_smulₛₗ]
-    simp [contraction]; rfl
-    simp [Cocycle.cocycle_comp, ↓NatTrans.naturality_assoc])).trans
-    (Comparison.pull_comp_restrictAlong (relFreeAb.shortExact _).2.extClass ..))
-
-lemma thickeningOver.teichmullerLift_epsTilt c : teichmullerLift c (algebraMap _ _ epsTilt) = 1 +
-  mulMu c 1 := by simp [map_one c.thickeningProj ▸ mulMu_thickeningProj c 1, mu]; erw
-  [MonoidHom.comp_apply, ← map_teichmuller]; rfl
-
+lemma thickeningOver.shortExact_oneSubMu : ∃ w, ShortComplex.ShortExact ⟨oneSubMu, whiskerRight proj _, w⟩ := by choose s i e using exact_mulMu_proj; exact shortExact_of_app (fun c _ _ h ↦ congr(⟨$(i c (sub_right_inj.1 (Gm.ext.1 h)))⟩)) (fun c ⟨u⟩ ↦ .trans (by simpa [Gm.ext, sub_eq_zero.trans eq_comm, eq_comm.trans sub_eq_iff_comm] using! e c (1 - _)) ULift.exists.symm) fun c ⟨u⟩ ↦ (s ..).elim fun _ h ↦ ⟨⟨((IsNilpotent.isUnit_quotient_mk_iff ⟨2, c.ker_thickeningProj_sq⟩).1 (.of_map (RingHom.quotientKerEquivOfSurjective (s c)) _ ⟨u, h.symm⟩)).unit⟩, Gm.ext.2 h⟩
+lemma hodgeTateMap_symbolClass : hodgeTateMap 1 symbolClass = restrictToPairs (((relFreeAb.shortExact _).2.map_of_exact (restrictAlong _)).extClass.comp (H.map _ (genericOver.whiskerLeft Gm.ofCoord) 1 shortExact_oneSubMu.2.extClass) rfl) := by choose ω hω eω using symbolClass_one k; simpa [eω] using! (comp_assoc_of_eq (Comparison.pull_comp_restrictAlong ..) _).symm.trans ((congrArg _ (by simp [Comparison.pull, H.map, H.push, Abelian.Ext.toTotalH]; erw [comp_assoc_of_eq (Cocycle.cohomClass_naturality ⟨_, _⟩ _ _ (𝟙 _) (by intros; erw [Category.comp_id])).symm, comp_id, ← homClass_comp_of]; (refine Cocycle.cohomClass_comp_eq_extClass _ (shortExact_oneSubMu.2.map_of_exact (restrictAlong _)) _ _ (fun _ ↦ Gm.ofCoord _ ≫ Gm.map (CommRingCat.ofHom (.pullbackFst ..))) (fun _ ↦ ?_) fun X _ f ↦ AddCommGrpCat.hom_ext (FreeAbelianGroup.lift_ext _ _ fun ⟨⟨v⟩, u⟩ ↦ (hω _ ⟨_, unimodular.map (X.toSqZero) u⟩).elim fun m ⟨h, e⟩ ↦ ?_) <;> simp [← Functor.map_comp]); congr with ⟨⟩; tauto; erw [e, ← sub_eq_iff_eq_add', desc_of, Gm.ext]; show _ * (1 - (thickeningOver.mulMu ..) (-(contraction f.2 (.ι _ m)).algebraMapInv)) = _ + _; erw [mul_one_sub, ← mulMu_proj_mul, proj.naturality_apply, (v 0).2, ← h, map_smulₛₗ]; simp [contraction]; rfl; simp [Cocycle.cocycle_comp, ↓NatTrans.naturality_assoc])).trans (Comparison.pull_comp_restrictAlong (relFreeAb.shortExact _).2.extClass ..))
+lemma thickeningOver.teichmullerLift_epsTilt c : teichmullerLift c (algebraMap _ _ epsTilt) = 1 + mulMu c 1 := by simp [map_one c.thickeningProj ▸ mulMu_thickeningProj c 1, mu]; erw [MonoidHom.comp_apply, ← map_teichmuller]; rfl
 seal genericAlg thickeningOver
-
-/-- For k embedded in Q̄_p, λ_1 of the class of [1:0] in ℙ¹ comes from a degree-2 class η on
-p-adic tests such that x ↦ x × η has zero kernel on Ext^n(N, R[1/p]) for every flat-valued
-abelian functor N and every n. -/
 lemma projSpace.exists_hodgeTateMap_pointClass_line : ∃ η, hodgeTateMap 1 (pointClass 1
   (@affinePoint k _ 1 _ 0 0)) = restrictToPairs η ∧ ∀ {N n} [HasFlatValues N] (x : H N genericCoeff
   n), _root_.cup (genericAlg ⋙ forget₂ ..).mulPairing x η (add_comm 2 n) = 0 → x = 0 := by

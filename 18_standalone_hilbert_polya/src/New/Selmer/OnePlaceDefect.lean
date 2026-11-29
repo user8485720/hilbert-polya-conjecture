@@ -1,17 +1,5 @@
 import New.Selmer.CrystallineBound
-
-/-! Part of: Crystalline losses above ℓ are affordable (see New.Selmer.RibetElement).
-
-This file: Crystalline defect of the dual of a block at one place, by cases. -/
-
 open Lift CoeffRing Module Nat Classical NeZero NumberField Data Finset
-
-/-- Local loss at one place above ℓ. For O large take lattices: one of rank r with row jumps J,
-others with single jump c ∈ [0, t); and a class `Lift.InClass` with jumps among theirs, crystalline,
-or tame for ℓ ∣ g. For L among them and in the class, Z_f(L^∨(1)) modulo `Lift.cupOrthogonal` has
-normalised length ≤ [G_ℓ : j(Γ)]·rk L·loss/x, x = 1 for the row, else D.t.
-
-Crystalline losses above ℓ are affordable. -/
 lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [PadicIso ℓ] [Group Γ] [𝒥 :
   OverGp Γ ℓ] [TopologicalSpace Γ] {e r t J} (hJ : IsRowType D r t J) (hj :
   IsCompletionGroup e 𝒥.toGp) : ∀ᶠ O : CoeffRing ℓ in .atTop, ∀ {L : _ → GalLattice O Γ} {F K U},

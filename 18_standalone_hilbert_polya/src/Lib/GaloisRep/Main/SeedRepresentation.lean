@@ -3,23 +3,9 @@ import Lib.Shimura.Transfer.PELDataExistence
 import Lib.Cohomology.PointClass.GaloisRep
 import Lib.Shimura.IntegralModel.ModelExistence
 import Lib.GaloisRep.HodgeTateCocharacter.HodgeTateCocharacter
-
-/-! Part of: Galois representations attached to forms on definite unitary groups (known result; see
-Lib.GaloisRep.Main.AvatarCompatibility).
-
-This file: Galois representation from geometry for odd-rank forms of cuspidal type and free
-weights. -/
-
 open IsLocalization Subgroup
-
 attribute [local grind =] mem_star_place star_natCast star_star below_star
-
 attribute [local simp] Function.uncurry mul_assoc starRingEnd_apply
-
-/-- Let E ⊃ ℚ(√−d) be stably unramified, f of odd rank with polynomials P off S, of cuspidal type
-at w₀ ∈ S above ℓ, with free jumps at v ∉ S ∪ S̄ over w₀'s split prime u; let w' lie over a split
-prime, u if w' ∣ ℓ. Some continuous r has characteristic polynomial ιP_w at most Frobenii,
-and `SphericalClause` at w' if w', w̄' ∉ S. -/
 lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E]
   [EmbeddedNumberField E] [HasQuadSubfield d E] [StablyUnram E] (ha : Odd a) {κ f} (hf :
   f ∈ (stdSpace E (Fin a)).forms κ) {S P} (hP : IsSphericalOff S f P) {w₀ v}
@@ -124,7 +110,6 @@ lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Fie
       j).1 fun g ↦ by erw [h₃, hL], ht', map_smul, h₃, map_smul, cen]; simp [smul_smul]
   refine (exists_twist_algHeckeChar (.baseChange ⟨_, hω⟩) μ hρ).imp fun _ ⟨c, H₂⟩ ↦ ⟨c,
     .mono ⟨eventually_mostFrobenii (ev w₁) fun y ⟨a, k⟩ ↦ ?_, gv⟩ fun w g A hA ↦ ?_⟩
-  -- modulo a prime of degree one prime to `d`, `QuadField.c₀ d` is an integer multiple of `d`
   have g : IsSplitPrimeToDisc (y.w.below (QuadField d)) := (mem_zmultiples_of_prime_card (hp :=
     ⟨y.prime_q⟩) rfl (Ideal.Quotient.eq_zero_iff_mem.1.mt a.2.2)).elim fun a e ↦ ⟨a * d, by
     simpa using Ideal.Quotient.eq.1 e.symm, 1 - 2 * a * QuadField.sqrtNegDInt d, 2 * a *

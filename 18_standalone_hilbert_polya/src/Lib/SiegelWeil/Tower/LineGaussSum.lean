@@ -1,22 +1,7 @@
 import Lib.Weil.MixedModel.EquivariantCoefficients
-
-/-! Part of: Tower property: constant term of a theta lift along an isotropic line (known result;
-see Lib.SiegelWeil.Tower.LargeSideConstantTerm).
-
-This file: Finite part of isotropic-line term for standard ramified data is a Gauss sum. -/
-
-
 open Matrix WeilData MeasureTheory SemilocalField Space Splitting Fintype MatMul
-variable {E n n' r r' b s s' t t'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n']
-  [Fintype r] [Fintype r'] {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
-  {V' : Space E r' t'} [Fintype b] (A : W'.Splitting W Unit) (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
-attribute [local simp] stdColDatum stdForm adaptedFrame mulVec dotProduct iCoord sum_prod_type
-  vecToMat matToVec mul_assoc Matrix.mul_apply
-
-/-- For adapted A, X there are units κ_β such that, for tame χ, some γ with |γ|² = vol(ϖO) has:
-the term `lineTerm` at x = αa, α = `scaleIdele` E, of the standard datum of s·I′ with
-I′ = (`adaptedFrame` r A).I', is κ_β γ χ⁻¹(a)χ(ϖā) times that
-of s, and 0 unless a is integral off S̄ and a, ϖā are units at S. -/
+variable {E n n' r r' b s s' t t'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} [Fintype b] (A : W'.Splitting W Unit) (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
+attribute [local simp] stdColDatum stdForm adaptedFrame mulVec dotProduct iCoord sum_prod_type vecToMat matToVec mul_assoc Matrix.mul_apply
 lemma exists_lineTerm_localDatum X [IsBaseAdapted A] [IsBaseAdapted X] : ∃ l : _ → ℂˣ,
   ∀ {F} [SemilocalField F] {S π} {χ : MulChar F _} (r : ReadsAt S π) (h : TameLocalChar χ),
   ∃ γ, ‖γ‖ ^ 2 = (Nat.card h.ResidueRing : ℝ)⁻¹ ∧ ∀ s β v x, let a := x * (scaleIdele

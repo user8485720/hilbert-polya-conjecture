@@ -1,27 +1,7 @@
 import Lib.PadicHodge.Limit.HodgeTateProjectors
-
-/-! Limits of crystalline representations with bounded weights are crystalline. The hypothesis here
-is a uniform limit of traces with unbounded coefficients and ranks, and crystallinity is Liu's
-theorem for the image of the group ring. Limit formulas for weight multiplicities and killing
-polynomials are also proved. Source: T. Liu, Torsion p-adic Galois representations and a conjecture
-of Fontaine, Ann. Sci. ENS 40 (2007) 633–674; L. Berger, Limites de représentations cristallines,
-Compositio Math. 140 (2004) 1473–1498; for the passage from traces to the image of the group ring P.
-Wake, C. Wang-Erickson, Deformation conditions for pseudorepresentations, Forum Math. Sigma 7
-(2019).
-
-This file: Uniform limits of traces keep crystallinity, Hodge-Tate weights and killing
-polynomials. -/
-
 attribute [-simp] map_eq_zero isUnit_map_iff
 open Matrix Polynomial MonoidAlgebra Finset Module Metric IsUltrametricDist Submodule Set
   hodgeTateMaps TensorProduct Function LinearMap Amax Classical Filter
-
-/-- Let tr r (r continuous, with `IsTraceNondeg`) be a uniform limit of combinations of traces of
-continuous representations unramified or crystalline at A, finitely many in all or all with jumps J.
-So is r; jump multiplicities and, under coefficientwise uniform convergence, killing polynomials of
-bounded degree pass to r.
-
-Known result: Limits of crystalline representations with bounded weights are crystalline. -/
 lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : Type} [Field E]
   [EmbeddedNumberField E] [Fintype m] {r : GalRep ℓ E m} {A} (hr : Continuous r) (hn : IsTraceNondeg
   r) R {R' J} {ι : I → Type} [∀ η, Fintype (ι η)] F [NeBot F] (a J' : ∀ _ _, _) (ρ : ∀ η, ι η →
@@ -41,7 +21,6 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
     simpa [lift_apply, Finsupp.sum, mul_sum, univ.sum_comm, smul_sub, smul_sum, -mem_ball] using!
       sum_mem (S := ball_openAddSubgroup _ hη) fun g _ ↦ balanced_ball_zero.smul_mem
       (y.coeff g).2 (mem_ball_zero_iff.2 (mem_ball_iff_norm.1 (h g)))
-  -- a linear relation that holds in all `ρ θ x` holds in `r`
   have Z S {b c : ℕ → _} (H : ∀ {l}, W (b l) (c l)) (y : ∀ _ _, _) (h : ∀ θ x, ∑ l ∈ S, c l θ x •
       groupRingHom (ρ θ x) _ = 0) {M} (e : ∀ θ, M = ∑ l ∈ S, b l • groupRingHom ⟨r⟩ (y θ l)) :
     M = 0 := hn _ (by simp (maxDischargeDepth := 9) [e t₀, lift_apply, Finsupp.sum, sum_mem,
@@ -86,7 +65,6 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
   have S o := S θ γ ⟨.toHomUnits _⟩ (u θ o) (by simp [hu]) (by simp) (H θ o).1.isPotCrys
   simpa [← hy, hu, mul_sub, mul_sum, sum_comm (γ := ι _), mul_left_comm (γ _), dist_eq_norm', ← N,
     ↓jump_twist_cyclotomicGp _ ew] using! congr(‖$(S none) - ∑ x, γ (a θ x) * $(S x)‖)
-  -- the powers of a Weil element have bounded denominators; linear forms on `Amax` read them
   obtain ⟨⟨δ, D, S⟩, ⟨c⟩⟩ := Lift.uniform_period_bound Δ _, p ▸ nonempty_adicBasis _ p
   choose Y V using fun θ N ↦ span_le (p := (periodTensorMap _ _ id).range.comap (.restrictScalars _
     _ ∘ₗ periodTensorMap _ _ id)).2 (fun y a ↦ ⟨_,

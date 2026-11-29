@@ -1,25 +1,6 @@
 import Lib.ClassField.GreenbergWiles.ProjectiveCount
-
-/-! Known result: Greenberg–Wiles formula, as a lower bound for the dual side. Only this lower bound
-is proved, under a hypothesis of a central element acting without fixed vectors. The dual Selmer
-group is replaced by relations among values on tame inertia at auxiliary split primes, and no local
-duality is used. Source: H. Darmon, F. Diamond, R. Taylor, Fermat's Last Theorem (1995; 2007 text),
-Thm 2.18–2.19; A. Wiles, Ann. of Math. 141 (1995), Prop. 1.6; J. S. Milne, Arithmetic Duality
-Theorems, I 4.10, 5.1; L. Washington, Galois cohomology (1997), Thm 2.
-
-This file: Bound on trivialised cocycles when a central element acts without fixed vectors. -/
-
-open NumberField Function Set Classical Nat DiscreteModule trivialisedCocycles Quotient Subgroup
-  commutatorElement Fint
+open NumberField Function Set Classical Nat DiscreteModule trivialisedCocycles Quotient Subgroup commutatorElement Fint
 attribute [local simp] commutatorElement_def funext_iff add_smul
-
-/-- Let K be totally complex, s auxiliary primes for l^r (r ≠ 0), N and U (`SplitPlaces`),
-indexed by ι, with
-Frobenii φ_i; V finite, l^r-torsion, U-fixed; z central modulo U, fixing l-power roots of unity,
-z − 1 onto V. If U fixes each l^r-th root, fixed by all φ_i, of a U-fixed N-unit, the trivialised
-cocycles unramified outside N and s are finite in number, at most (#V)^{#ι+1}.
-
-Known result: Greenberg–Wiles formula, as a lower bound for the dual side. -/
 lemma SplitPlaces.hasFewCocycles_of_central {K R ι} [Field K] [EmbeddedNumberField K] [CommRing R]
   {l r N : ℕ} [Fact l.Prime] [NeZero N] {I} {V : DiscreteModule R Gal(Ω/K)} [Fintype ι]
   [IsTotallyComplex K] {U} (s : SplitPlaces (l ^ r) N I U ι) (h : r

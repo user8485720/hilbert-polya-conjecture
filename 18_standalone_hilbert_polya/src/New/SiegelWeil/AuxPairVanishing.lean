@@ -1,44 +1,14 @@
 import New.Exchange.AlgebraicPartDefs
-
-/-! Part of: Non-lifts sharing one Hecke root have zero theta periods (see
-New.Rows.MemberOrthogonality).
-
-This file: Vanishing descent for one level datum passes to all data, via reflection sums. -/
-
 open Classical Finset Fint Gf IsLocalRing Kf MatMul Matrix Space Valued
-
 variable {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n}
-
-lemma AuxPair.exists_atPlace_eq {m} [Fintype m] g : g ∈ (supportedOn m O.places).map (.pi fun i ↦
-  atPlace (O.placeAt i)) := Subgroup.pi_mem_of_mulSingle_mem g fun i ↦
-  ⟨atSplit (O.apart.2 i i) (g i), by simp; grind [atPlace_atSplit_of_ne],
-  Function.eq_update_iff.2 (by simp_all [atPlace_atSplit_of_ne, O.apart.1.ne, O.apart.2])⟩
-
-attribute [local simp] prod_eq_zero_iff vecMulVec_apply MulChar.star_apply' AuxPair.resDetDatum
-  AuxPair.auxLevelChar add_mul residueDatum inclMatrix mul_assoc starRingEnd_apply matToVec v_inv
-
-lemma AuxPair.exists_annihilator_or_congr_inclMatrix {ι : r ↪ n} {w : FinPlace E} (x :
-  Matrix n r (LocField w)) (h : HasLeftInv x) : ∃ l :
-  Matrix n n _, l.map (LocInt w).subtype * x = 0 ∧ ((∀ c, residue _ ∘ l c ∘ ι = 0) → ∃ a : GL r
-  (LocField w), ∀ i j, v ((x * a.1) i j - inclMatrix (LocInt w) ι i j) < 1) := by
+lemma AuxPair.exists_atPlace_eq {m} [Fintype m] g : g ∈ (supportedOn m O.places).map (.pi fun i ↦ atPlace (O.placeAt i)) := Subgroup.pi_mem_of_mulSingle_mem g fun i ↦ ⟨atSplit (O.apart.2 i i) (g i), by simp; grind [atPlace_atSplit_of_ne], Function.eq_update_iff.2 (by simp_all [atPlace_atSplit_of_ne, O.apart.1.ne, O.apart.2])⟩
+attribute [local simp] prod_eq_zero_iff vecMulVec_apply MulChar.star_apply' AuxPair.resDetDatum AuxPair.auxLevelChar add_mul residueDatum inclMatrix mul_assoc starRingEnd_apply matToVec v_inv
+lemma AuxPair.exists_annihilator_or_congr_inclMatrix {ι : r ↪ n} {w : FinPlace E} (x : Matrix n r (LocField w)) (h : HasLeftInv x) : ∃ l : Matrix n n _, l.map (LocInt w).subtype * x = 0 ∧ ((∀ c, residue _ ∘ l c ∘ ι = 0) → ∃ a : GL r (LocField w), ∀ i j, v ((x * a.1) i j - inclMatrix (LocInt w) ι i j) < 1) := by
   obtain ⟨b, -, h⟩ := (isValuationPair_valuationSubring (LocInt w)).exists_isPrimitiveMatrix_mul h
-  obtain ⟨P, ⟨L, e⟩, rfl⟩ := by simpa [← mul_inv_eq_iff_eq_mul_of_invertible] using
-    h.exists_map_subtype_eq
-  use P * L - 1, (congr($Matrix.map_mul * _).trans (Matrix.mul_assoc ..)).symm.trans (by simp
-    [e]), fun H ↦ (isUnit_of_mapMatrix _ (.of_mul_eq_one_right _ (ext
-    (by simpa [mul_apply, funext_iff] using H <| ι ·)))).elim fun T e ↦ ⟨b * .map (algebraMap ..) T,
-    by simpa [↓Matrix.mul_assoc, e, mul_apply] using!
-    (residue_eq_iff_valuation_sub_lt_one.1 <| congrFun₂ (funext H) · ·)⟩
-
+  obtain ⟨P, ⟨L, e⟩, rfl⟩ := by simpa [← mul_inv_eq_iff_eq_mul_of_invertible] using h.exists_map_subtype_eq
+  use P * L - 1, (congr($Matrix.map_mul * _).trans (Matrix.mul_assoc ..)).symm.trans (by simp [e]), fun H ↦ (isUnit_of_mapMatrix _ (.of_mul_eq_one_right _ (ext (by simpa [mul_apply, funext_iff] using H <| ι ·)))).elim fun T e ↦ ⟨b * .map (algebraMap ..) T, by simpa [↓Matrix.mul_assoc, e, mul_apply] using! (residue_eq_iff_valuation_sub_lt_one.1 <| congrFun₂ (funext H) · ·)⟩
 seal CStarMatrix in
-/-- Let k ∈ K₀ have reductions τ_j with ι×ι block s_j and ι-columns (at M), ι-rows (at Q) zero
-outside that block. On y of the pair's level and character, π(k)y is ∏_j ψ_j⁻¹(det s_j)
-times `AuxPair.chosenGLRep` of (s_j)_{j∈M} applied to y. -/
-lemma AuxPair.smul_chosenGLRep_eq {V} [AddCommGroup V] [Module ℂ V] {π :
-  Representation ℂ _ V} y {k τ} (s : ∀ _, GL r _) (e : reduceFamily O.placeAt k = τ) (H : ∀ j,
-  cond j.isLeft (τ j).1 (τ j).1ᵀ * inclMatrix _ O.incl = inclMatrix _ O.incl * cond
-  j.isLeft (s j).1 (s j).1ᵀ) : (∏ j, (O.ψ _)⁻¹ (s j).1.det) • (O.chosenGLRep π (s <| .inl ·) y).1 =
-  π k y := set_option backward.isDefEq.respectTransparency false in (smul_smul ..).trans (by
+lemma AuxPair.smul_chosenGLRep_eq {V} [AddCommGroup V] [Module ℂ V] {π : Representation ℂ _ V} y {k τ} (s : ∀ _, GL r _) (e : reduceFamily O.placeAt k = τ) (H : ∀ j, cond j.isLeft (τ j).1 (τ j).1ᵀ * inclMatrix _ O.incl = inclMatrix _ O.incl * cond j.isLeft (s j).1 (s j).1ᵀ) : (∏ j, (O.ψ _)⁻¹ (s j).1.det) • (O.chosenGLRep π (s <| .inl ·) y).1 = π k y := set_option backward.isDefEq.respectTransparency false in (smul_smul ..).trans (by
   let S := firstBlockHom _ O.incl (s <| .inl ·)
   have := by simpa [entrywise] using (H <| .inr ·)
   have T j : S (.inr j) = 1 := rfl
@@ -47,21 +17,9 @@ lemma AuxPair.smul_chosenGLRep_eq {V} [AddCommGroup V] [Module ℂ V] {π :
     Sum.rec (by simpa [↓mem_stabilizer_col_iff, S, firstBlockHom, -inclMatrix,
     inv_mul_eq_iff_eq_mul_of_invertible] using (H <| .inl ·)) (by simp +contextual
     [mem_rangeParabolic_iff, *, eq_comm])⟩ (by simp [reduceFamily_liftResidue, e]))).symm)
-
-lemma AuxPair.isAutomorphic_star_algFormCoeff u (y : O.FormV) :
-  (stdSpace ..).IsAutomorphic (star (algFormCoeff 1 u y.1)) := (isAutomorphic_algFormCoeff y.1).conj
-
+lemma AuxPair.isAutomorphic_star_algFormCoeff u (y : O.FormV) : (stdSpace ..).IsAutomorphic (star (algFormCoeff 1 u y.1)) := (isAutomorphic_algFormCoeff y.1).conj
 attribute [-simp] Sum.elim_inl Sum.elim_inr map_sub submatrix_id_mul
-
-/-- Suppose ψ ≠ 1 at each place of Q, the reflection sums of all nonzero rows at M kill y, and
-the conjugate u-coordinate of y has zero descent to W for all data P ⊗ Υ. Then its descents
-vanish for all data vacuum off M, Q and conjugates. -/
-lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
-    {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠ 1)
-    (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦
-  reflectionSum (O.ψ _) (v i)) y = 0) (h0 : ∀ P, lift (pairThetaKer _ _ O.a 1).swap (integrated _
-  (polyVector _ P) O.auxDatum.1) (star (algFormCoeff 1 u y.1)) = 0) : DescentsVanish O.W (stdSpace E
-  n) O.a O.places.conjClosureᶜ (star (algFormCoeff 1 u y.1)) := fun f hf ↦ funext fun g ↦ by
+lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E] {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠ 1) (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦ reflectionSum (O.ψ _) (v i)) y = 0) (h0 : ∀ P, lift (pairThetaKer _ _ O.a 1).swap (integrated _ (polyVector _ P) O.auxDatum.1) (star (algFormCoeff 1 u y.1)) = 0) : DescentsVanish O.W (stdSpace E n) O.a O.places.conjClosureᶜ (star (algFormCoeff 1 u y.1)) := fun f hf ↦ funext fun g ↦ by
   obtain ⟨hy, hS⟩ := isAutomorphic_star_algFormCoeff u y,
     (by clear * -; grind [O.apart.2] : O.places.IsConjDisjoint)
   let K := (pairThetaKer O.W (stdSpace _ n) O.a 1).swap

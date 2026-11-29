@@ -1,79 +1,18 @@
 import Lib.Weil.DualPair.ThetaIntegralLaws
-
-/-! Part of: Tower property: constant term of a theta lift along an isotropic line (known result;
-see Lib.SiegelWeil.Tower.LargeSideConstantTerm).
-
-This file: Constant term of a theta integral along an isotropic line, unfolded over orbits. -/
 seal Finset.univ Finset.sum Finset.prod
-
 noncomputable section
-
-
-open Matrix MeasureTheory Measure Units MulAction Space Splitting Submodule Pointwise Function Equiv
-  WeilData
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
-  [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
-  {V' : Space E r' t'} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit) (a b : AutChar E)
-
-/-- The product of the invariant probability measures on 𝔸ⁿ/Eⁿ and 𝔸/E; integrating along
-`lineRadical` against it gives the constant term along an isotropic line. -/
+open Matrix MeasureTheory Measure Units MulAction Space Splitting Submodule Pointwise Function Equiv WeilData
+variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit) (a b : AutChar E)
 abbrev radicalMeasure := (ratMatrices E n Unit).qms.prod (ratMatrices E Unit Unit).qms
-
-/-- The contribution of a rational vector x of V to the constant term along the line of A: the
-mean of its term over the radical if x is isotropic, else 0. -/
-def constTermAt x f := if xᴴ * V.J * x = 0 then ⨍ y,
-  A.thetaTerm V 1 1 f (lineRadical A (y, 0)) x 1 ∂(ratMatrices ..).qms else 0
-
+def constTermAt x f := if xᴴ * V.J * x = 0 then ⨍ y, A.thetaTerm V 1 1 f (lineRadical A (y, 0)) x 1 ∂(ratMatrices ..).qms else 0
 attribute [-instance] locallyCompact_of_proper DiscreteUniformity.instDiscreteTopology
-attribute [local simp] Splitting.thetaTerm sourceTerm_radicalElt star_eq_conjTranspose lineLevi
-  radicalElt_mul_kAdelic radicalElt_inv
-
-lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
-  A.thetaTerm V a b f (lineRadical A q) x 1 ∂radicalMeasure := by
-  erw [constTermAt, ← mul_boole, ← isDualFamily_ratMatrices.quotMean_eq_ite,
-    ← average_quotMeasure_eq_quotMean _ volume (isDualFamily_ratMatrices.1 _), ← integral_prod_mul]
-  simp [↓gram_at_point_eq_map, ← mul_assoc, ← map_mul, -coe_units_inv]
-  simp [trace, entrywise, mul_comm]
-
-lemma hasSum_constTermAt {f} : HasSum (fun x ↦ constTermAt A (replicateCol _ x) f)
-    (∫ q, pairTheta _ V a b f (lineRadical A q, 1) ∂radicalMeasure) := by
-  simp_rw [constTermAt_eq_integral A a b, Splitting.thetaTerm]
-  exact (piCongrRight fun _ ↦ funUnique ..).hasSum_iff.1 (hasSum_integral_of_dominated_convergence _
-    (by fun_prop)
-    (by simpa [↓sourceTerm_radicalElt, ↓sourceTerm_eq_mixedTerm] using fun _ ↦ .of_forall fun _ ↦
-    norm_apply_le ..) (.of_forall fun _ ↦ ((summable_norm_mixedTerm ..).mul_left _).comp_injective
-    uncurry_injective) (by simp) (.of_forall fun _ ↦ hasSum_theta_sourceTerm ..))
-
+attribute [local simp] Splitting.thetaTerm sourceTerm_radicalElt star_eq_conjTranspose lineLevi radicalElt_mul_kAdelic radicalElt_inv
+lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q, A.thetaTerm V a b f (lineRadical A q) x 1 ∂radicalMeasure := by erw [constTermAt, ← mul_boole, ← isDualFamily_ratMatrices.quotMean_eq_ite, ← average_quotMeasure_eq_quotMean _ volume (isDualFamily_ratMatrices.1 _), ← integral_prod_mul]; simp [↓gram_at_point_eq_map, ← mul_assoc, ← map_mul, -coe_units_inv]; simp [trace, entrywise, mul_comm]
+lemma hasSum_constTermAt {f} : HasSum (fun x ↦ constTermAt A (replicateCol _ x) f) (∫ q, pairTheta _ V a b f (lineRadical A q, 1) ∂radicalMeasure) := by simp_rw [constTermAt_eq_integral A a b, Splitting.thetaTerm]; exact (piCongrRight fun _ ↦ funUnique ..).hasSum_iff.1 (hasSum_integral_of_dominated_convergence _ (by fun_prop) (by simpa [↓sourceTerm_radicalElt, ↓sourceTerm_eq_mixedTerm] using fun _ ↦ .of_forall fun _ ↦ norm_apply_le ..) (.of_forall fun _ ↦ ((summable_norm_mixedTerm ..).mul_left _).comp_injective uncurry_injective) (by simp) (.of_forall fun _ ↦ hasSum_theta_sourceTerm ..))
 lemma constTermAt_zero f : constTermAt A 0 f = θ _ (A.sourceTerm V 0 f) := by simp [constTermAt]
-
 open MatMul
-
-lemma constTermAt_smul_k {ξ} (h : ξ ≠ 0) {f} : constTermAt A (ξ • X.k) f =
-  θ _ (lineTerm A X true (toAdele ξ) f) := by
-  let φ : Matrix n Unit (𝔸 E) →+ _ := .mk' (toAdele ξ • matToVec ·ᴴ) (by simp)
-  have h₀ y : y ∈ ratMatrices .. → φ y ∈ _root_.ratVectors .. := .imp' (ξ • matToVec ·ᴴ) (by aesop)
-  erw [Splitting.zeroTerm_apply, ← quotMean_comp _ φ (isContPeriodic_along_k ..) h₀
-    (⟨conjTranspose <| toAdele ξ⁻¹ • vecToMat ·, _⟩) _, ← average_quotMeasure_eq_quotMean _ volume
-    ⟨_, by grind -ring -linarith [(isContPeriodic_along_k ..).2]⟩, constTermAt] <;>
-  simp [X.k.map_smulₛₗ _ toAdele, φ, kAdelic, ↓homTarget_kAdelic, smul_smul, ← map_mul, h,
-    kronecker_mulVec_eq_matToVec, dualFrame, -transpose_mul] <;> fun_prop [matToVec]
-
-/-- If the theta kernel of f is `IsTargetBounded`, the constant term at g, along the isotropic line
-of A, of its theta integral over [U(V)] is the integral over h of the sum over rational x of the
-terms `constTermAt` of ω(g,h)f. -/
-lemma integral_thetaIntegral_lineRadical {f} (h : IsTargetBounded _ V f) g : ∫ q,
-  thetaIntegral _ V a b f (lineRadical A q * g) ∂radicalMeasure = ∫ h, ∑' x, constTermAt A
-  (replicateCol _ x) (pairWeil _ V a b (g, h) f) ∂V.quotMeasure := h.elim fun _ ⟨_, h⟩ ↦ by
-  choose _ k _ _ o e using exists_isCompact_rat_mul_radicalElt_mem A
-  simpa [(hasSum_constTermAt A a b).tsum_eq, ← pairTheta_mul] using! integral_integral_swap
-    (.of_bound (by fun_prop) _ (.of_forall fun _ ↦ (h ..).trans ((exists_mul_height_pow_le
-    (k.image_auto (· * g)) _).choose_spec _ _ (o ..) ⟨_, e .., mul_assoc ..⟩)))
-
-/-- Unfolding: for some real c ≠ 0, if the term x = 0 vanishes, ∫_{[U(V′)]} Σ_x `constTermAt`
-x (ω(g,h)f) dh is c times the integral of |t|^(rk V+1) Σ_{ξ∈E^×} θ(`lineTerm`) over
-ideles mod E^×, [U(V)] and the maximal compact subgroup, when this integrand is integrable.
-
-Known result: Tower property: constant term of a theta lift along an isotropic line. -/
+lemma constTermAt_smul_k {ξ} (h : ξ ≠ 0) {f} : constTermAt A (ξ • X.k) f = θ _ (lineTerm A X true (toAdele ξ) f) := by let φ : Matrix n Unit (𝔸 E) →+ _ := .mk' (toAdele ξ • matToVec ·ᴴ) (by simp); have h₀ y : y ∈ ratMatrices .. → φ y ∈ _root_.ratVectors .. := .imp' (ξ • matToVec ·ᴴ) (by aesop); erw [Splitting.zeroTerm_apply, ← quotMean_comp _ φ (isContPeriodic_along_k ..) h₀ (⟨conjTranspose <| toAdele ξ⁻¹ • vecToMat ·, _⟩) _, ← average_quotMeasure_eq_quotMean _ volume ⟨_, by grind -ring -linarith [(isContPeriodic_along_k ..).2]⟩, constTermAt] <;> simp [X.k.map_smulₛₗ _ toAdele, φ, kAdelic, ↓homTarget_kAdelic, smul_smul, ← map_mul, h, kronecker_mulVec_eq_matToVec, dualFrame, -transpose_mul] <;> fun_prop [matToVec]
+lemma integral_thetaIntegral_lineRadical {f} (h : IsTargetBounded _ V f) g : ∫ q, thetaIntegral _ V a b f (lineRadical A q * g) ∂radicalMeasure = ∫ h, ∑' x, constTermAt A (replicateCol _ x) (pairWeil _ V a b (g, h) f) ∂V.quotMeasure := h.elim fun _ ⟨_, h⟩ ↦ (by choose _ k _ _ o e using exists_isCompact_rat_mul_radicalElt_mem A; simpa [(hasSum_constTermAt A a b).tsum_eq, ← pairTheta_mul] using! integral_integral_swap (.of_bound (by fun_prop) _ (.of_forall fun _ ↦ (h ..).trans ((exists_mul_height_pow_le (k.image_auto (· * g)) _).choose_spec _ _ (o ..) ⟨_, e .., mul_assoc ..⟩))))
 lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h := pairWeil _ V' a b (g, h) f
   let T β ξ (p : _ × maxCompact E t') := θ _ (lineTerm A X β ξ (F (lineLevi X p.1 * p.2)))
   let Θ p := (ideleAbs p.1.1 ^ (Fintype.card r + 1) : ℝ) * ∑' ξ : Eˣ, T true ↑ξ p
@@ -95,7 +34,6 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
     (-X.iCoord * g.mat * X.lAdelic, P (-toAdele (j : E) • X.kCoord * g.mat * X.lAdelic))) (g :=
     η) (by rintro ⟨_, _, b⟩; simp [η, P, radicalElt, IsHermitian.eq b]; match_scalars
     <;> grind) (by fun_prop) (by fun_prop), exists_isCompact_rat_mul_radicalElt_mem X
-   -- the radical and its Haar measure
   let N := Subgroup.ofDiv (.range η) .of_subtype (by
     rintro _ ⟨_, rfl⟩ _ ⟨_, rfl⟩; erw [radicalElt_inv, radicalElt_mul]; apply ρ)
   let e : _ ≃ₜ N := h.toHomeomorph

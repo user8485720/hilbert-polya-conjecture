@@ -1,25 +1,10 @@
 import Lib.Cohomology.Etale.RelativeChains
 import Lib.General.Geometry.OpenSubfunctors
-
-/-! Part of: Descent of torsion étale cohomology along v-covers; excision, transfer, limits (known
-result; see Lib.Cohomology.Etale.ContinuityAtlas).
-
-This file: Compatible classes with supports glue when lower degrees vanish. -/
-
-
 open CategoryTheory Subfunctor CartesianMonoidalCategory Fin Comparison LongExactSeq
 variable {C} [Category C] {V X : C ⥤ Type 1} (U : Subfunctor V) {A B : Subfunctor V} (h : A ≤ B)
-
-/-- For subfunctors U and W' ⊂ W of V, the map ℤ[W']/ℤ[U ∩ W'] → ℤ[W]/ℤ[U ∩ W]. -/
-abbrev relFreeAb.restrict : relFreeAb (U.preimage A.ι) ⟶ relFreeAb (U.preimage B.ι) :=
-  map (homOfLe h) (id le_rfl)
-
+abbrev relFreeAb.restrict : relFreeAb (U.preimage A.ι) ⟶ relFreeAb (U.preimage B.ι) := map (homOfLe h) (id le_rfl)
 attribute [local simp ←] H.map_comp
 attribute [local simp] contravariant exists_fin_succ
-
-/-- Gluing: let finitely many W_i ⊂ V lie in an intersection-closed class whose members A have
-H^n(A, U ∩ A) = 0 for n < d, with U ∪ ⋃ W_i dense. Then classes in H^d(W_i, U ∩ W_i)
-agreeing on overlaps come from H^d(V,U). -/
 lemma relFreeAb.exists_glued_class {r F d} S (hS : InfClosed S) (h : ∀ A ∈ S, ∀ n < d,
   Subsingleton (H (relFreeAb (U.preimage A.ι)) F n)) (W : Fin r → _) (hW : ∀ i, W i ∈ S) (hd :
   IsCohomDense F (iSup W ⊔ U)) (x : ∀ _, _) (hx : ∀ i j, .map F (restrict U inf_le_left) d (x i) =
@@ -45,10 +30,4 @@ lemma relFreeAb.exists_glued_class {r F d} S (hS : InfClosed S) (h : ∀ A ∈ S
         y (sub_eq_zero.1 (J d .refl (by simpa +instances [← hy] using! hx ·.succ 0)))).imp
       fun _ ⟨hz, rfl⟩ ↦ cases hz (by simpa +instances using! hy)⟩
   by simpa using (excision _ (by simpa) rfl d).2.exists.1 this.2
-
-/-- For subfunctors U ⊂ V and W ⊂ X, the map ℤ[V × X]/ℤ[U × X ∪ V × W] → ℤ[V]/ℤ[U] ⊗ ℤ[X]/ℤ[W]
-sending [(x,y)] to [x] ⊗ [y]. -/
-def relFreeAb.prod W : relFreeAb (U.preimage (fst _ X) ⊔ preimage W (snd ..)) ⟶ abTensor
-  (relFreeAb U) (relFreeAb W) := abCoker.desc
-  (freeAb.prod .. ≫ abTensor.map (π U) _ ≫ (abTensor _).map (π W)) (freeAb.hom_ext fun _ x ↦
-  show mk .. ⊗ₜ mk .. = 0 by cases x.2 <;> [rw [mk_eq_zero]; nth_rw 2 [mk_eq_zero]] <;> aesop)
+def relFreeAb.prod W : relFreeAb (U.preimage (fst _ X) ⊔ preimage W (snd ..)) ⟶ abTensor (relFreeAb U) (relFreeAb W) := abCoker.desc (freeAb.prod .. ≫ abTensor.map (π U) _ ≫ (abTensor _).map (π W)) (freeAb.hom_ext fun _ x ↦ show mk .. ⊗ₜ mk .. = 0 by cases x.2 <;> [rw [mk_eq_zero]; nth_rw 2 [mk_eq_zero]] <;> aesop)

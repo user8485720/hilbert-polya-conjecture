@@ -2,25 +2,7 @@ import New.Rows.RowVolume
 import New.Selmer.TwistForRows
 import New.Selmer.RowsExist
 import New.Selmer.DenominatorBound
-
-/-! A twist with few congruences for each prime. For each prime ℓ and each identification of the
-complex numbers with the algebraic closure of the ℓ-adic numbers there is a twist whose first m
-powers have few congruences, and the denominators of projections to theta lifts and the divisibility
-of ratios of Hecke values sum over all ℓ to at most `Data.B₀` per rank and dimension, resp. x^999
-(`Data.IsFitFamily`). It is known that
-denominators of projections to lifts give Selmer classes and that twisting lowers Selmer ranks.
-Related work: Prasanna, Integrality of a ratio of Petersson norms, 2006 (after Ribet, 1976; Wiles);
-Klosin, Congruences among modular forms on U(2,2) and the Bloch–Kato conjecture, 2009; Mazur–Rubin,
-Ranks of twists of elliptic curves, 2010.
-
-This file: Existence of twists, one per embedding, whose first m powers have few congruences. -/
-
 open Submodule Data Polynomial Multiset Finset Real
-
-/-- All data D have m-fold twists ϑ_ι, one for each prime ℓ and isomorphism ι: ℂ ≅ ℚ̄_ℓ, such that
-the family (ϑ_ι^n) is fit (`Data.IsFitFamily`) for 1 ≤ n ≤ m.
-
-A twist with few congruences for each prime. -/
 lemma exists_isFitFamily {P} (D : Data P) : ∃ θ, D.IsFitFamily θ := by
   choose R' F' using fun {ℓ} {_ : ThePrime ℓ} {ι : PadicIso ℓ} (p : {p : D.Pair × D.LiftIndex //
     p.1.IsRankOne p.2}) ↦ exists_row_for_all_twists ι (isApt_rank_one 1 p.2) 1 (fun _ ↦ {0}) 1 (by
@@ -36,7 +18,7 @@ lemma exists_isFitFamily {P} (D : Data P) : ∃ θ, D.IsFitFamily θ := by
     (·.getRight?.map 0 |> @RowBlockIndex _ 1) _
     (Sum.rec _ _) (Sum.rec (⟨_, F · |>.1⟩) (⟨_, F' · |>.1⟩)) ⌊D.r * rowBudget D κ.1⌋₊.succ
   choose s s' using fun T (hT : ∀ l ∈ T, Nat.Prime l) ↦ show ∑ l ∈ T, rowBudget D l * log l ≤ D.B₀ ∧
-      ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 by -- the budgets, summed over the primes
+      ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 by
     clear * - hT
     have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by grw [log_of_nat_eq_posLog,
       log_nat_eq_sum_factorization, Finsupp.sum_of_support_subset _ subset_union_right,

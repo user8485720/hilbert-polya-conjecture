@@ -1,33 +1,11 @@
 import New.Selmer.RootsOfUnityPoints
 import Lib.GaloisRep.WeightCongruence.WeightCongruence
 import New.Selmer.TiltingLemma
-
-/-! Tied conditions at new primes shrink Selmer groups. At new split primes a slope ties a cocycle's
-value on tame inertia to its value at Frobenius, as the twist chosen later nearly imposes, and by
-reciprocity a good prime and a generic slope shorten a long tied Selmer group, so boundedly many
-primes make all these groups short. Lowering Selmer groups mod ℓ^n by new local conditions at
-Chebotarev primes with trivial Frobenius is known. Related work: Fakhruddin–Khare–Patrikis, Relative
-deformation theory and lifting irreducible Galois representations, 2021; Mazur–Rubin, Diophantine
-stability, 2018; Darmon–Diamond–Taylor, Fermat's Last Theorem, 1995.
-
-Part of: One anticyclotomic twist makes all Selmer groups short (see New.Selmer.TwistForRows).
-
-This file: Boundedly many tied primes shorten Selmer groups; one anticyclotomic twist then does,
-controlling L-values. -/
-
 open Module Fintype NeZero Finset Fint
-variable {ℓ} [ThePrime ℓ] {E ι : Type} [Field E] [UnramCMField E] [Finite ι] {n : ι → Type} [∀ i,
-  Fintype (n i)] {S₀ S : Finset (FinPlace E)} {z M} {γ β : ι → _} (hS : S ⊆ S₀) (hz :
-  z ∈ inertiaAbove (S₀ \ placesDividing E ℓ))
+variable {ℓ} [ThePrime ℓ] {E ι : Type} [Field E] [UnramCMField E] [Finite ι] {n : ι → Type} [∀ i, Fintype (n i)] {S₀ S : Finset (FinPlace E)} {z M} {γ β : ι → _} (hS : S ⊆ S₀) (hz : z ∈ inertiaAbove (S₀ \ placesDividing E ℓ))
 include hS hz
 attribute [-simp] Set.insert_eq_of_mem
-
 open IsLocalRing Ideal LinearMap Order Matrix.Module Function Ideal.Quotient in
-/-- Let ρ_i over O (`PadicIntegerRing`) be balanced up to β_i, S ⊆ S₀, W a neighbourhood of z
-inertial at S₀ off ℓ, a ∣ ℓ^M. For some J₀ and every N, some set of at most J₀ primes as in
-`IsPencil` makes each tied Selmer module mod a, zero at γ_i, of length ≤ β_i.
-
-Tied conditions at new primes shrink Selmer groups. -/
 lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _ →* Matrix _ (n i) O}
   {L : ∀ _, Set _} (h : ∀ i, IsBalanced ℓ S (ρ i) (L i) (γ i) (β i) M) (hW : W ∈ nhds z) {a : O} :
   a ∣ ℓ ^ M → ∃ J₀, ∀ N, let X T J x i a := selmerModule (ρ i) (unionWithConj S T) (L i ∪
@@ -92,14 +70,7 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
     ht)) (ENat.lt_add_left (by simp [g, length_ne_top]) y)
   exact W u ⟨r _, B.trans' (le_of_add_le_right (U ‹_› hu)), by
     grw [card_insert_le, Nat.cast_succ, add_right_comm, add_assoc, add_one_le_of_lt L, d]⟩ L
-
 open Matrix Filter MvPolynomial ENNReal NNReal CoeffRing IsDiscreteValuationRing Subalgebra
-
-/-- Let ρ_i be balanced up to β_i, val_k families, z inertial at S₀ off ℓ, v(μ(z) − 1) ≤ c, β_i + v
-det(ρ_i z − 1) + v det(ρ_i z^{−c} − 1) ≤ B_i < ∞, η > 0. Some I, ψ make ψ^d, 1 ≤ d ≤ m, twists
-(`IsAuxTwist`) raising v(val_k) by ≤ 8c + η, with ψ^dρ_i of Selmer length ≤ B_i + η.
-
-One anticyclotomic twist makes all Selmer groups short. -/
 lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : CoeffRing ℓ} {ρ : ∀ i,
   _ →* Matrix _ (n i) O} {μ : κ → T → _} {L : ∀ _, _} {B : ι → _} (hρ : ∀ i, IsBalanced ℓ S (ρ i)
   (L i) (γ i) (β i) M) {val : κ → _} (hf : ∀ k, IsFamily S₀ (μ k) (val k)) (hB : ∀ i, B i ≠ ⊤) (hβ :
@@ -142,7 +113,6 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
   let t (s : ι ⊕ κ) (j : J) := ite (↑j = P₀) 1 (s.elim (e ∘ (x j).2) 0)
   choose G g g' using fun i ↦ exists_sharp_fitting_poly (.id _) _ (a · |>.isLocallyConstant)
     (hρ i).1 (L i ∪ {.single (γ i) 1} ∪ tieRelations (J.erase P₀) x i) _
-  -- First along a line.
   choose u f₃ p s using hk (Fin 1) (J × ι × Bool ⊕ _) le_rfl ((fun (v, i, b) ↦ ((ρ i (idOrConjInv b
     (x v).1.φ)⁻¹).map e).charpoly) ⊕ᵥ (.X - .C ⟨_, hm ·⟩)) (fun s ↦ eval₂ C (fun j ↦ 1 + C (t s.1 j)
     * (X 0 - 1)) (s.1.elim (.map e ∘ G) (V ⟨·, {P₀}, by simpa⟩))) 1 (by simp [↓charpoly_monic,
@@ -158,7 +128,6 @@ lemma exists_anticyclotomic_twist {κ T : Type} [Finite κ] [Finite T] {O : Coef
     ext; simp)
   choose F f ϕ using fun i ↦ exists_sharp_fitting_poly e _ (a · |>.isLocallyConstant) (hρ i).1 ..
   simp [← eval_assoc, Function.comp_def] at f₃ p
-  -- Then to common roots of unity.
   choose ζ f hζ w using hN J (Set.Icc 1 m) (by simpa) _ (·.1.elim F (V ⟨·, J, by simp⟩)) _
     (Polynomial.monic_X_pow_sub_C 1 <| ne_of_gt ·.2.1) (by simp [-map_one]; rfl) (fun s j ↦
     (dvd_one_add_mul_pow_sub_one (t s.1 j) p 0 .refl).1) (by

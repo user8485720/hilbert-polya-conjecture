@@ -1,54 +1,12 @@
 import New.Rows.RealMatching
 import New.Exchange.ExchangeTheorem
-
-/-! Exchange of theta kernels with explicit determinant polynomials. A fixed multiple of a theta
-kernel summed over a definite unitary group equals a kernel integrated over a unitary group of no
-larger rank, with explicit determinant polynomials on both sides, times a non-zero factor sized by
-Hecke L-values and the conductor, and a block form moves the twist onto a square block. The first
-term identity between theta integrals of complementary spaces and determinant harmonics are known.
-Related work: Gan–Qiu–Takeda, The regularized Siegel–Weil formula, 2014 (after Kudla–Rallis, 1994;
-Ichino, 2004); Kashiwara–Vergne, On the Segal–Shale–Weil representations and harmonic polynomials,
-1978; Böcherer–Schulze-Pillot, Siegel modular forms and theta series attached to quaternion
-algebras, 1991.
-
-The carrier, one fixed form under all twists. The twisted theta kernel of an indefinite and a
-definite unitary group of equal rank, summed against an explicit form, is a non-zero multiple of one
-fixed non-zero holomorphic, rapidly decreasing form of level one, and the factor has modulus given
-by Hecke L-values, so the twist survives only as a number. It is known that the theta lift of a
-character in the stable range is non-zero and holomorphic. Related work: J.-S. Li, Non-vanishing
-theorems for the cohomology of certain arithmetic quotients, 1992; Gan–Qiu–Takeda, The regularized
-Siegel–Weil formula, 2014; T. Yang, Theta liftings and Hecke L-functions, 1997.
-
-A class sum of a theta kernel as Hecke values. As the first step in turning the twist into a number,
-the theta kernel of two definite unitary groups of the same even rank 2e with determinant data,
-summed over the classes of one group, is a non-zero constant whose modulus is, up to a fixed factor
-and conductor norms, a product of Hecke L-values at 1,…,e. In Rallis's formula at equal rank 2e for
-a character, the central value folds by the functional equation into Hecke L-values at 1,…,e and a
-conductor power, but the ramified local data need a computation. Related work: Yamana, L-functions
-and theta correspondence for classical groups, 2014; C. Li, Geometric and arithmetic theta
-correspondences (§2.4–2.5), 2024; Yang, Theta liftings and Hecke L-functions, 1997.
-
-Part of: Twisted theta forms lie on one line (see New.Rows.LineArithmetic).
-
-This file: Matched identity summed on a square block; datum reduces to one coset's class sum.
-Exchange of theta kernels with explicit determinant polynomials and Hecke L-value constant. Twisted
-theta class sums equal Hecke-value multiples of a constant and of the carrier. -/
 seal Finset.univ Finset.sum Finset.prod
-
 open Subgroup Fintype IsLevel MatMul Matrix MeasureTheory Space WeilData Ideal.Quotient
-
 variable {E n b : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype b] {𝔪}
-
 lemma isRapid_modKernel {s t} (S : Space E n s) (V : Space E b t) a β (h𝔪 : Nonempty 𝔪.places) {Ψ}
     (hΨ : ∀ y, Ψ y ≠ 0 → HasLeftInv y) P h : S.IsRapid (modKernel S V a β 𝔪 Ψ P · h)
   | B => let ⟨_, _, _, c⟩ :=
       pairTheta_modDatum_decay S V a β h𝔪 hΨ B; ⟨_, (c _ h · (weightedNorm_polyVector_ne_top _ P))⟩
-
-/-- Let ββ′ be tame for (𝔪,χ), 𝔫 ∣ 𝔪, κΣ_hΞ(h)θ^{V,I_b}[χ∘det,1](x,h) = F(x), and κ′Σ_u
-K(Φ,h,u) = ∫θ^{V,I_b⊕U}[Ψ,P](x,(h,g))dx for all χ⁻¹-partners Φ, Ψ. Then for Φ(x′,x″) = χ(det x″)Σ_k
-f(x″⁻¹x′k), k in GL_b(O/𝔫): κκ′|GL_b(O/𝔫)|⁻¹Σ_uΣ_hΞ(h)K(Φ,h,u) = ∫F·θ^{V,U}[f,P](·,g).
-
-Exchange of theta kernels with explicit determinant polynomials. -/
 lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) {a β β' e χ} (hχ :
   IsTameFor 𝔪 (β * β') e χ) {Ξ F : _ → ℂ} {κ} (hF : ∀ x, κ * stdClassSum (Kf ..) (fun h ↦
   Ξ h * modKernelI V a β 𝔪 (χ ·.det) 1 x h) = F x) 𝔫 (φ : 𝔪.ideal ≤ 𝔫.ideal) f {P g} {K : _ → _ →
@@ -73,10 +31,6 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
     modKernel_mul_Kf_left, ↓hχ.apply_det]
   simp_all [← modKernelBilin_apply, classSum, Rat.smul_def, Finset.mul_sum,
     Integrable.const_mul, ← mul_assoc, integral_finsetSum]; field
-
-/-- Let α be tame with character χ mod 𝔪, v_P fixed by U(b)(ℝ), F left invariant under
-H = `rowStabilizer`. The class sum at level K₀ of the kernel with datum χ(det x″)F(x″⁻¹x′) equals
-that at level H with datum `columnDatum`(x″_e)·1[x″ is 1 off e]·F(x′). -/
 lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ χ P g} {W : Space E _
   s} (hα : IsTameFor 𝔪 α γ χ) (hP : ∀ u, realPairWeil (s := s) (s' := 1) γ 0 (1, u) (polyVector _
   P) = polyVector _ P) (φ : 𝔪.ResRing →+* S) (w : Matrix c b S) (e : r ↪ b) {F : Matrix b n _ → ℂ}
@@ -101,14 +55,6 @@ lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ 
     obtain _ | ⟨y, rfl⟩ := em' (IsUnit y) <;> simp_all [χ.map_nonunit, isUnit_iff_isUnit_det,
       ← mul_assoc (χ _), ← map_mul, ← det_mul] <;> norm_cast <;>
       simp_all [← QuotientGroup.eq, mul_mem_cancel_left]
-
-/-- Explicit matching. W, V′ have |l| negative signs, |a| = rk V′ + 2d, rk W ≥ 2|l| + 2. For some C,
-possibly 0,
-each tame α of weight |l| − |ι_τ| has c, |c|² = C/`lValueProd`(α⁻¹υ^{rk V′+d}, d), with c·Σ_h
-θ^{W,I_a}_{α,β}[Φ, stackedDetProd e η](g,h) = ∫θ^{V′,W}_{α/β,α}[Ψ, matchedPoly f j η](x,g)dx for all
-β, η, g, χ⁻¹-partners Φ, Ψ.
-
-Exchange of theta kernels with explicit determinant polynomials. -/
 lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fintype n] [Fintype m]
   [Fintype a] [Fintype b] [Fintype p] [Fintype l] {s} (W : Space E n s) (f : p ⊕ l ≃ b) (V' : Space
   E _ (blockSigns f)) σ e (j : m ⊕ l ≃ n) (hj : s = blockSigns j) {d} (hd : card a = card b + 2 * d)
@@ -144,18 +90,8 @@ lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fin
   simpa [χ.inv_apply, Ring.inverse_inverse] using hP.left_mul (inv_mem (by simp [mem_intGL]))
   rw [modKernelI, modKernel, modDatum, ← hv x, ← pairWeil_integrated_right α, ← pairTheta_mul]
   repeat simp [negCount] <;> lia
-
-attribute [local simp] carrierForm Modulus.disjoint_places_star Modulus.liftFn_one Space.lift
-  name_boxIndicator carrierXi modDatum letterMinor stackedDetProd pairedDetProd matchedPoly
-  pairTheta pairWeil
-
+attribute [local simp] carrierForm Modulus.disjoint_places_star Modulus.liftFn_one Space.lift name_boxIndicator carrierXi modDatum letterMinor stackedDetProd pairedDetProd matchedPoly pairTheta pairWeil
 variable (E) {m : ℕ} [NeZero m]
-
-/-- Let |m| = 2e > 0. Given c, some C works for all α of weight −c, tame for (𝔪, χ): some γ has
-|γ|² = C/`lValueProd`(α⁻¹υ^e, e) and γ·Σ_h θ^{I_m,I_m}_{α,α}[χ∘det, ∏_τ det^{c_τ}](g, h) =
-1 for all g (class sum, level K₀).
-
-A class sum of a theta kernel as Hecke values. -/
 lemma stdClassSum_det_modKernel_eq (he : Even m) (c : _ → ℕ) : ∃ C, ∀ {𝔪 α χ},
   IsTameFor 𝔪 α (-c ·) χ → ∃ γ, ‖γ‖ ^ 2 = C / lValueProd
   𝔪.places (α⁻¹ * upsilonU1 ^ (m / 2)) (m / 2) ∧ ∀ g, γ * stdClassSum (Kf E (Fin m))
@@ -169,12 +105,6 @@ lemma stdClassSum_det_modKernel_eq (he : Even m) (c : _ → ℕ) : ∃ C, ∀ {�
   convert! H 0 (partner_block _ _ 1) .. <;> simp [modKernel, vacElem_apply_eq_prod_lineTheta,
     @Subsingleton.eq_one (G ..), stackedDet,
     ← det_reindex_self (.emptySum ..), det_apply, ← Pi.one_def, funext_iff, prod_empty]
-
-/-- Let m > 0 be even. For some C, every c of weight 0, tame for (𝔪, χ), has γ with
-|γ|² = C/(nL(cυ^{m/2}, m/2)·nL(c⁻¹υ^m, m)) and γ·Σ_h `carrierXi`(h)·θ_{υ^m,c}[χ∘det, 1](x,
-h) = `carrierForm`(x) for all x; nL = `lValueProd` at the places of 𝔪.
-
-The carrier: one fixed form under all twists. -/
 lemma stdClassSum_carrierXi_eq_carrierForm (he : Even m) : ∃ C, ∀ {𝔪 c χ}, IsTameFor 𝔪 c 0 χ →
   ∃ γ, ‖γ‖ ^ 2 = C / (lValueProd 𝔪.places (c⁻¹ * upsilonU1 ^ m) m * lValueProd 𝔪.places
   (c * upsilonU1 ^ (m / 2)) (m / 2)) ∧ ∀ x, γ * stdClassSum (Kf ..) (fun h ↦ carrierXi m c h *

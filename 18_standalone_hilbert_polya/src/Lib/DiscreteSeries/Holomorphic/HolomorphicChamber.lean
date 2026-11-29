@@ -1,18 +1,5 @@
 import Lib.DiscreteSeries.Holomorphic.HolomorphicMinor
-
-/-! Part of: Holomorphic discrete series: highest coefficient and reproducing property (known
-result; see Lib.DiscreteSeries.Holomorphic.HolomorphicExtension).
-
-This file: Discrete series coefficient equals a product of minors in the holomorphic chamber. -/
-
-
 open Finset Fintype GlModule HCParam.IsKHighest Int Finite
-
-/-- Holomorphic discrete series: order o with signs +1 first, w K-dominant, w_i+γ ≤ w_j for ε_i
-= 1, ε_j = −1, γ > 500n³+A+n+1, λ_i = w_i + (n+1)/2 − i with i the rank in o. Then λ has gap
-500n³+A and ψ_λ = `holMinors` ε w on U(diag ε).
-
-Known result: Holomorphic discrete series: highest coefficient and reproducing property. -/
 lemma dsCoeff_eq_holMinors {n} [Fintype n] {ε o} (ho :
   @IsPosFirstOrder n ε o) [Nonempty n] A γ w (hu : IsKDominant ε o w) (hw : HasHolGap ε w γ)
   (h : 500 * card n ^ 3 + A + card n + 1 < γ) : let l : HCParam ε := 2 * w + twoRho (-o) ⊤

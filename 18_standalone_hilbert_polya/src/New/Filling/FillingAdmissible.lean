@@ -1,42 +1,10 @@
 import New.Filling.GlobalToLocal
 import New.Filling.DegreeBounds
-
-/-! Set-up for this proof: size bookkeeping for the data of this proof.
-
-This file: Index and class counts of columns; the filling data are admissible. -/
-
 namespace Data
-
 open Finset Real Filling Subgroup MulAction Fintype Shape NeZero NumberField
 variable {P} (D : Data P)
-
-/-- The elements of the stabiliser of the standard lattice of X₀ that preserve the lattice of Y₀
-have
-index (N^k − 1)^f. -/
-lemma relIndex_latStabilizer : (comap D.filling.inclHFin D.filling.latStabilizer).relIndex (Kf ..) =
-  (D.N ^ D.k - 1 : ℝ) ^ D.f := by
-  rw [(?_ : comap .. = levelOf (↑) (pi ⊤ fun w : D.piPlaces ↦
-    (stabilizer _ (Pi.single D.shape.k₀ 1 : _ → ResField w.1)).comap invTransposeGL.toMonoidHom)),
-    relIndex_levelOf (h := ⟨by simp, by simp [D.isSplitLevel_piPlaces.star_notMem]⟩)]
-  simp [index_pi_univ, index_comap, index_stabilizer_GL_vector, card_ResField,
-    D.isSplitLevel_piPlaces.q_eq, ↓card_X₀, card_piPlaces, Fin.pos']
-  ext; erw [inclHFin_mem_latStabilizer, mem_levelOf]
-  refine exists_prop.symm.trans (exists_congr fun h ↦
-    (?_ : _ ↔ ∀ w _, (transposeGL _)⁻¹ ∈ stabilizer ..))
-  simpa [funext_iff, Units.smul_def, ↓dvd_def, ← mem_piPlaces, Subtype.ext_iff, -reduceAt_eq_zero]
-    using! (forall₂_congr fun (_ : Unit) j ↦ dvd_iff_reduceAt_eq_zero D.intValuation_pi (⟨_,
-    h.isIntMatrix (.inr ()) j⟩ - ite (j = D.shape.k₀) 1 0)).trans forall₂_comm
-
-lemma card_classes_filling : card D.filling.Classes =
-  Nat.card (D.filling.reducedImage besselH) * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k := by
-  erw [card_eq_nat_card, card_classes_eq_classSum D.classAut_columnLevel_eq_bot,
-    classSum_one_of_le IsLevel.le, columnLevel_zero_eq_comap, ← relIndex_mul_relIndex _ _ _
-    (comap_mono (map_subtype_le _)) fun _ ↦ ((inclHFin_mem_latStabilizer _).1 · |>.1),
-    relIndex_comap, map_comap_eq, ← subgroupOf_map_subtype, relIndex_map_map_of_injective _ _ (by
-    simp), relIndex_ker, range_inclHFin, classSum_stdRatPoints_eq_mass,
-    card_X₀]; simp [D.relIndex_latStabilizer, reducedImage]
-
-/-- The filling data of D satisfies `Filling.IsAdmissible`. -/
+lemma relIndex_latStabilizer : (comap D.filling.inclHFin D.filling.latStabilizer).relIndex (Kf ..) = (D.N ^ D.k - 1 : ℝ) ^ D.f := by rw [(?_ : comap .. = levelOf (↑) (pi ⊤ fun w : D.piPlaces ↦ (stabilizer _ (Pi.single D.shape.k₀ 1 : _ → ResField w.1)).comap invTransposeGL.toMonoidHom)), relIndex_levelOf (h := ⟨by simp, by simp [D.isSplitLevel_piPlaces.star_notMem]⟩)]; simp [index_pi_univ, index_comap, index_stabilizer_GL_vector, card_ResField, D.isSplitLevel_piPlaces.q_eq, ↓card_X₀, card_piPlaces, Fin.pos']; ext; erw [inclHFin_mem_latStabilizer, mem_levelOf]; refine exists_prop.symm.trans (exists_congr fun h ↦ (?_ : _ ↔ ∀ w _, (transposeGL _)⁻¹ ∈ stabilizer ..)); simpa [funext_iff, Units.smul_def, ↓dvd_def, ← mem_piPlaces, Subtype.ext_iff, -reduceAt_eq_zero] using! (forall₂_congr fun (_ : Unit) j ↦ dvd_iff_reduceAt_eq_zero D.intValuation_pi (⟨_, h.isIntMatrix (.inr ()) j⟩ - ite (j = D.shape.k₀) 1 0)).trans forall₂_comm
+lemma card_classes_filling : card D.filling.Classes = Nat.card (D.filling.reducedImage besselH) * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k := by erw [card_eq_nat_card, card_classes_eq_classSum D.classAut_columnLevel_eq_bot, classSum_one_of_le IsLevel.le, columnLevel_zero_eq_comap, ← relIndex_mul_relIndex _ _ _ (comap_mono (map_subtype_le _)) fun _ ↦ ((inclHFin_mem_latStabilizer _).1 · |>.1), relIndex_comap, map_comap_eq, ← subgroupOf_map_subtype, relIndex_map_map_of_injective _ _ (by simp), relIndex_ker, range_inclHFin, classSum_stdRatPoints_eq_mass, card_X₀]; simp [D.relIndex_latStabilizer, reducedImage]
 instance : D.filling.IsAdmissible := by
   obtain ⟨m, f, p, _⟩ := @mass_pos D.E, @nsmul_le_nsmul_right ℝ, sub_pos.2 (one_lt_pow₀
     (D.lt_of_hasLogBound (G := D.N)) D.k_pos.ne'), pos D.gProd, D.filling.besselDegree_pos,

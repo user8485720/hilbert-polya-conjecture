@@ -1,23 +1,6 @@
 import New.Exchange.SteepParameters
 import New.Exchange.TriangleArrows
-
-/-! Every row pairs with a restriction of explicit level. Every nonzero form of level g on the
-indefinite U(Y_0) pairs nontrivially with the restriction of a real translate of a form on a unitary
-group of rank one more, descended from a definite group at a principal level of explicit depth, so
-the construction of crude rows reaches all rows. Nonvanishing periods via Poincaré series of deep
-level and restriction results of Burger–Sarnak type are known. Related work: Prasad–Schulze-Pillot,
-Generalised form of a conjecture of Jacquet, 2008; Harris, Testing rationality of coherent
-cohomology of Shimura varieties, 2014; Muić, Fourier coefficients of automorphic forms and
-integrable discrete series, 2015.
-
-This file: Descent chain is the transpose of the lift chain, hence onto. Form orthogonal to
-restrictions of explicit deep level from rank one more vanishes. -/
-
 open ComplexConjugate Finset Matrix MeasureTheory Space Submodule U
-
-/-- For i ≤ m, let U be the lift of y from node (0, 0) to (0, i), each step weighted by
-`Data.triangleOrder`, and ι_b = `Data.iotaPlus`. Then ∫ι_iφ·U = ∫ι₀φ·y for all φ; if i ≠ 0, U and
-all ι_{i−1}φ have principal level `Data.triangleModulus`. -/
 lemma Data.iotaPlus_adjoint_weightedChain {P} (D : Data P) z ϑ {i} (h : i ≤ D.m) y
     : let U := weightedChain (triangleOrder z) (D.triLift z) ϑ 0 i y; let ι := iotaPlus ϑ z
     (i ≠ 0 → (∀ φ u, (triangleModulus z ϑ).reductionK₀ u = 1 → formRep _ _ u.1 (ι (i - 1) φ) = ι _
@@ -32,12 +15,7 @@ lemma Data.iotaPlus_adjoint_weightedChain {P} (D : Data P) z ϑ {i} (h : i ≤ D
      u 1 ..)]; erw [e.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairWeil_modDatum_Kf (k := 1)
      ..)]] <;> simp <;> erw [(gridChar_hasWeight ..).apply_det_eq_charOfTamePart _, k] <;> cases
      z <;> simp <;> first | rfl | use ((auxPair ..).tame_eq_one · <| places_levelModulus.ge.mt ·)
-
-/-- The untwisted descent `Data.iotaPlus` from Z_{m,0} to Z_{0,0} (nodes (0, m) and (0, 0) of the
-grid Z, `Data.gridSpace`) is onto on forms of principal level
-`Data.gridLevelGen`. -/
-lemma Data.gridLevelForms_eq_map_iotaPlus {P} (D : Data P) : D.gridLevelForms 0 = (D.gridLevelForms
-  _).map (D.iotaPlus 1 _ 0) := have : Module.Finite ℂ (D.gridLevelForms D.m) := (finite_levelSpace
+lemma Data.gridLevelForms_eq_map_iotaPlus {P} (D : Data P) : D.gridLevelForms 0 = (D.gridLevelForms _).map (D.iotaPlus 1 _ 0) := have : Module.Finite ℂ (D.gridLevelForms D.m) := (finite_levelSpace
     (isConjKernelPair_gridKernel (by simp) _).1 ⟨_, isOpen_principalLevel Fact.out⟩)
   (sup_orthogonal_inf_of_hasOrthogonalProjection
     (K₁ := (D.gridLevelForms _).map (D.iotaPlus 1 _ 0)) (K₂ := D.gridLevelForms 0)
@@ -54,16 +32,9 @@ lemma Data.gridLevelForms_eq_map_iotaPlus {P} (D : Data P) : D.gridLevelForms 0 
       (congr(integral _ $(mul_comm ..)).trans (inner_eq_zero_symm.1 (hz _ ⟨_,
       mem_levelSpace_formRep_iff.2 fun k h g ↦ congrArg (star <| · g) ((L NeZero.out).2 ⟨k,
       h.1⟩ ((Modulus.mem_principalLevel_iff gridModulus_one_ideal _).1 h)), rfl⟩)))))).1))))
-
 open Norms.L2Operator
-
 attribute [-simp] MulMemClass.coe_mul Subgroup.coe_mul
-
 attribute [local simp] prod_eq_zero_iff prod_pos dsKernel abs_of_pos typeKernel mul_assoc ne_of_gt
-
-/-- Under gap, size and matrix coefficient bounds there is a real g such that a form y of type l,
-principal level `Data.chosenLevel`, on V vanishes if orthogonal to x ↦ φ((x⊕1)g) for all φ of type
-l′, level K(`Data.gridLevelGen`), on V ⊕ ⟨1⟩. -/
 lemma eq_zero_of_petersson_restrict_eq_zero {P : Parameters} {D : Data P} (n : Type) [Fintype n]
   [Nonempty n] {s : n → ℤˣ} {V : Space D.E n s} (A : ℕ) {L N : ℕ} (β : ℝ) {m : ℝ} {t :
   n ⊕ Unit → ℤˣ} {l : _ → HCParam s} {l' : _ → HCParam t} {e : s ⊕ᵥ 1 = t} (hg : ∀ w,
@@ -133,30 +104,4 @@ lemma eq_zero_of_petersson_restrict_eq_zero {P : Parameters} {D : Data P} (n : T
   simp_rw [pi_norm_le_iff_of_nonempty, Pi.sub_apply, ← dsCoeff_inv, _root_.mul_inv_rev, inv_inv]
   intro
   grw [norm_dsCoeff_sub_le (hl _), ← dist_eq_norm, ← hβ, ← h, ← dist_le_pi_dist u 1 ‹_›]; bound
-
-/-- There is a real point g of U(Z_{0,0}) such that a form y of level g₀g₁ on Y₀ vanishes if it is
-orthogonal to x ↦ φ((x ⊕ 1)g) for all forms φ of principal level `Data.gridLevelGen` on
-Z_{0,0} = Y₀ ⊕ ⟨1⟩.
-
-Every row pairs with a restriction of explicit level. -/
-lemma Data.eq_zero_of_orthogonal_gridLevelForms {P} (D : Data P) : ∃ g,
-  ∀ y ∈ D.principalForms (D.spaceY 0), (∀ φ ∈ D.gridLevelForms 0, (spaceY ..).petersson y (fun x ↦
-  φ (G.reindex (.refl _) D.gridSigns_zero.symm (.sum (x, 1)) * (g, 1))) = 0) → y.1 = 0 := by
-  choose e S using D.exists_isSteep
-  obtain ⟨o, a⟩ := pow_right_mono₀ (D.le_of_hasLogBound : 1 ≤ √D.gProd),
-    (D.abs_gridParam_le (z := ·) · bot_le bot_le)
-  have := D.hasLogLower_of_le (o (D.nat_le_of_hasLogBound : 3 ≤ ⌈D.x⌉₊))
-  refine' eq_zero_of_petersson_restrict_eq_zero (D.Y 0) (D.r ^ 4) (√D.gProd ^ ⌈D.x⌉₊)
-    (D.hasGap_signsY_paramW · |>.mono _) (D.hasGap_gridParam · .. |>.neg.mono _) (a false) _ _ _ _ _
-    _ le_rfl (have := congr(√‖Φ · $D.piGBar_mul_star‖); _) fun w ↦ .imp (fun ω ⟨c, T, A⟩ ↦
-    have b := le_trans (by grw [c]) _; ⟨b, (T.laplace_method (h := D.r ^ 7) _ ((hasGap_gridParam
-      ..).mono _) ((D.gridSigns_zero ▸ hasGap_gridParam ..).neg.mono _) D.le_of_hasLogBound
-    (a false w) ((abs_neg _).trans_le <| a true w ·) _ _ _ .monoidHom_id _ fun s o ↦ by
-      grw [eq_add_of_sub_eq (A s), norm_add_le, norm_mul₃_le, ← b, U.norm_inv, norm_fromBlocks, o]
-      simp [sq]).trans_eq congr(_ * ‖$(?_)‖)⟩) ((S _ w).exists_isTwoFactor_restriction (by grind)
-    (D.gridSigns_zero ▸ S ..) (D.gridSigns_zero ▸ hasGap_gridParam ..) D.le_of_hasLogBound)
-  any_goals simp [HCParam.laplaceIntegrand, gapThreshold, cuspConst, ↓card_rowIndex]
-  any_goals first | exact D.le_of_hasLogBound | rfl | fun_prop | use D.nat_lt_of_hasLogBound | grw
-    [(D.le_of_hasLogBound : _ + 1 ≤ √D.gProd),
-    (D.le_of_hasLogBound : 6 * _ ≤ √D.gProd), ← pow_add, ← pow_mul] | simp_all [← pow_mul]
-  repeat use o D.nat_le_of_hasLogBound
+lemma Data.eq_zero_of_orthogonal_gridLevelForms {P} (D : Data P) : ∃ g, ∀ y ∈ D.principalForms (D.spaceY 0), (∀ φ ∈ D.gridLevelForms 0, (spaceY ..).petersson y (fun x ↦ φ (G.reindex (.refl _) D.gridSigns_zero.symm (.sum (x, 1)) * (g, 1))) = 0) → y.1 = 0 := by choose e S using D.exists_isSteep; obtain ⟨o, a⟩ := pow_right_mono₀ (D.le_of_hasLogBound : 1 ≤ √D.gProd), (D.abs_gridParam_le (z := ·) · bot_le bot_le); have := D.hasLogLower_of_le (o (D.nat_le_of_hasLogBound : 3 ≤ ⌈D.x⌉₊)); refine' eq_zero_of_petersson_restrict_eq_zero (D.Y 0) (D.r ^ 4) (√D.gProd ^ ⌈D.x⌉₊) (D.hasGap_signsY_paramW · |>.mono _) (D.hasGap_gridParam · .. |>.neg.mono _) (a false) _ _ _ _ _ _ le_rfl (have := congr(√‖Φ · $D.piGBar_mul_star‖); _) fun w ↦ .imp (fun ω ⟨c, T, A⟩ ↦ have b := le_trans (by grw [c]) _; ⟨b, (T.laplace_method (h := D.r ^ 7) _ ((hasGap_gridParam ..).mono _) ((D.gridSigns_zero ▸ hasGap_gridParam ..).neg.mono _) D.le_of_hasLogBound (a false w) ((abs_neg _).trans_le <| a true w ·) _ _ _ .monoidHom_id _ fun s o ↦ (by grw [eq_add_of_sub_eq (A s), norm_add_le, norm_mul₃_le, ← b, U.norm_inv, norm_fromBlocks, o]; simp [sq])).trans_eq congr(_ * ‖$(?_)‖)⟩) ((S _ w).exists_isTwoFactor_restriction (by grind) (D.gridSigns_zero ▸ S ..) (D.gridSigns_zero ▸ hasGap_gridParam ..) D.le_of_hasLogBound); (any_goals simp [HCParam.laplaceIntegrand, gapThreshold, cuspConst, ↓card_rowIndex]); (any_goals first | exact D.le_of_hasLogBound | rfl | fun_prop | use D.nat_lt_of_hasLogBound | grw [(D.le_of_hasLogBound : _ + 1 ≤ √D.gProd), (D.le_of_hasLogBound : 6 * _ ≤ √D.gProd), ← pow_add, ← pow_mul] | simp_all [← pow_mul]); repeat use o D.nat_le_of_hasLogBound

@@ -1,33 +1,10 @@
 import Lib.Weil.Periods.UnfoldingStep
-
-/-! Part of: Unfolded periods as finite sums with controlled denominators (see
-New.Seesaw.SeesawTheorem).
-
-This file: Finite coset cut with multiplicities dividing powers of q; period as weighted finite
-sum. -/
-
 open MeasureTheory Measure Subgroup QuotientGroup MulAction Set Pointwise ProbabilityTheory
-
-
-variable {H} [Group H] {S A J : Subgroup H} (T : Finset (H ⧸ J)) {E ι X} [Field E] [CMType E]
-  [Fintype ι] [Fintype X] {s ε N} {V : Space E ι ε} {Y : Grading V N X s}
-
+variable {H} [Group H] {S A J : Subgroup H} (T : Finset (H ⧸ J)) {E ι X} [Field E] [CMType E] [Fintype ι] [Fintype X] {s ε N} {V : Space E ι ε} {Y : Grading V N X s}
 variable (S A) in
-/-- The number of cosets r(S ∩ A) in S with t in the translate rT, counted as zero if infinite. -/
 noncomputable def coverMultiplicity t := (mk (s := A.subgroupOf S) '' {r | r⁻¹ • t ∈ T}).ncard
-
-lemma coverMultiplicity_smul (p : S) t : coverMultiplicity S A T (p • t) =
-  coverMultiplicity S A T t := by rw [coverMultiplicity, ← ncard_smul_set p⁻¹,
-  ← image_smul_comm] <;> simp [coverMultiplicity, ← preimage_smul, mul_smul]
-
-/-- Let J ≤ A be levels, A ≤ B, D ⊆ B compact, W ⊆ SD; each x ∈ D has n with (xux⁻¹)^{qⁿ} ∈ A
-for all u ∈ J. Some finite (S ∩ A)-stable T ⊆ B/J has `coverMultiplicity` dividing a power of
-q on T and on W. -/
-lemma exists_cut_coverMultiplicity_dvd {S A J : Subgroup (Gf E ι)} [k : IsLevel A] [o : IsLevel J]
-  (l : J ≤ A) {D q B} (cD : IsCompact D) {W : _ → _} (b : A ≤ B) (hD : ∀ x ∈ D, x ∈ B ∧ ∃ n,
-  ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n ∈ A) (hW : ∀ x, W x → ∃ r ∈ S, r * x ∈ D) : ∃ T : Finset (_ ⧸ J),
-  (∀ p : S, ↑p ∈ A → ∀ t, t ∈ T ↔ p • t ∈ T) ∧ (∀ ⦃x⦄, ↑x ∈ T → x ∈ B) ∧ ∀ x, ↑x ∈ T ∨ W x → ∃ j,
-  coverMultiplicity S A T x ∣ q ^ j := ((mk '' D).exists_subset_bijOn (orbit S)).elim fun C ⟨hC, _,
+lemma coverMultiplicity_smul (p : S) t : coverMultiplicity S A T (p • t) = coverMultiplicity S A T t := by rw [coverMultiplicity, ← ncard_smul_set p⁻¹, ← image_smul_comm] <;> simp [coverMultiplicity, ← preimage_smul, mul_smul]
+lemma exists_cut_coverMultiplicity_dvd {S A J : Subgroup (Gf E ι)} [k : IsLevel A] [o : IsLevel J] (l : J ≤ A) {D q B} (cD : IsCompact D) {W : _ → _} (b : A ≤ B) (hD : ∀ x ∈ D, x ∈ B ∧ ∃ n, ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n ∈ A) (hW : ∀ x, W x → ∃ r ∈ S, r * x ∈ D) : ∃ T : Finset (_ ⧸ J), (∀ p : S, ↑p ∈ A → ∀ t, t ∈ T ↔ p • t ∈ T) ∧ (∀ ⦃x⦄, ↑x ∈ T → x ∈ B) ∧ ∀ x, ↑x ∈ T ∨ W x → ∃ j, coverMultiplicity S A T x ∣ q ^ j := ((mk '' D).exists_subset_bijOn (orbit S)).elim fun C ⟨hC, _,
   i, u⟩ ↦ (Finite.exists_finset (s := {t | ∃ p : S, ↑p ∈ A ∧ p⁻¹ • t ∈ C})
   ((finite_quotient_image_of_isCompact o.2 (k.isCompact.mul cD)).subset fun t ⟨p, h,
   a⟩ ↦ (hC a).elim fun d e ↦ ⟨_, ⟨p, h, d, e.1, rfl⟩, eq_inv_smul_iff.1 e.2⟩)).imp fun T m ↦ by
@@ -49,21 +26,7 @@ lemma exists_cut_coverMultiplicity_dvd {S A J : Subgroup (Gf E ι)} [k : IsLevel
     (Quot.ind fun b ↦ (hD x hx).2.imp fun n h ↦ (eq_one_iff _).2 fun c ↦ by
     simpa using! h _ (QuotientGroup.eq.1 (c * b * c⁻¹).2.symm))), ((m _).1 h).elim fun p ⟨_, e⟩ ↦
       ⟨⟨_, i (by rwa [mul_smul]) ht (by simp)⟩⁻¹, QuotientGroup.eq.2 (by simpa)⟩]
-
-/-- For a measurable subgroup J and a left invariant measure μ, the union of a finite non-empty
-set s of left cosets of J has measure |s|·μ(J). -/
-lemma measure_union_cosets [MeasurableSpace H] [MeasurableMul H] {μ} [IsMulLeftInvariant μ]
-    (h : @MeasurableSet H _ J) {s} (f : ncard s ≠ 0) : μ (mk (s := J) ⁻¹' s) = s.ncard * μ J := by
-  lift s to Finset (H ⧸ J) using finite_of_ncard_ne_zero f
-  rw [← sum_measure_preimage_singleton, Finset.sum_eq_card_nsmul (b := μ J)] <;>
-    simp [forall_mk, preimage, eq_class_eq_leftCoset, h.const_smul, -measurableSet_setOfPred]
-
-/-- For a level A and a on G_∞, one κ gives ∫_{B(E⁺)∖G} f = κ∑_{t∈T} b(t)/mult(t),
-B = `Grading.besselGroup`, for all integrable f = Py (`Grading.IsGeneric` P, y automorphic), levels
-J and finite (A ∩ B_f)-stable T ⊆ G_f/J, if mult ≠ 0 where f ≠ 0 and ∫_{[B]}
-f(ρt)dρ = [K₀:J]a(t_∞)b(t_f) for t_f ∈ T.
-
-Unfolded periods as finite sums with controlled denominators. -/
+lemma measure_union_cosets [MeasurableSpace H] [MeasurableMul H] {μ} [IsMulLeftInvariant μ] (h : @MeasurableSet H _ J) {s} (f : ncard s ≠ 0) : μ (mk (s := J) ⁻¹' s) = s.ncard * μ J := by lift s to Finset (H ⧸ J) using finite_of_ncard_ne_zero f; rw [← sum_measure_preimage_singleton, Finset.sum_eq_card_nsmul (b := μ J)] <;> simp [forall_mk, preimage, eq_class_eq_leftCoset, h.const_smul, -measurableSet_setOfPred]
 lemma Grading.exists_integral_eq_sum_over_cut [WeilData E]
     A [k : IsLevel A] (a : _ → ℂ) : ∃ κ, ∀ {P y J T}
   [IsLevel J] (b : _ ⧸ J → ℂ), Y.IsGeneric P → V.IsAutomorphic y → let f :=

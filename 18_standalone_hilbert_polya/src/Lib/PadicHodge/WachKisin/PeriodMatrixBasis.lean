@@ -1,83 +1,27 @@
 import Lib.PadicHodge.WachKisin.ChartScalars
-
-/-! Part of: Kisin lattice (Breuil–Kisin module) of a crystalline lattice (known result; see
-Lib.PadicHodge.WachKisin.PeriodMatrixFrame).
-
-This file: Kisin lattice of a period matrix is free and dense up to p-powers. -/
-
 attribute [-instance] Subalgebra.moduleLeft
-
 namespace Lift
-
 open Ainf BPlus Fintype RingHom Function Algebra Matrix Amax Fact Ideal
-variable {p} [ThePrime p] {d : Type} (c : Chart) [Fintype d] (U : Matrix d d BPlus) (h : ℕ) (v :
-  Ainfˣ)
-
+variable {p} [ThePrime p] {d : Type} (c : Chart) [Fintype d] (U : Matrix d d BPlus) (h : ℕ) (v : Ainfˣ)
 @[simp] lemma tau_ne_zero : tau ≠ 0 := ne_zero_of_map theta_tau_ne_zero
-
-/-- Lifting the exponent. Let f: A_inf → R be a surjective ring map, v a non-unit dividing x −
-1, with p·f(x − 1)·f(v) dividing f(x − 1)^p. For n ≠ 0, f(x^n − 1) divides p^{v_p(n)} f(x −
-1). -/
-lemma lifting_the_exponent {R} [CommRing R] {f : Ainf →+* R} (hf : Surjective f) x v {n}
-    (hv : ¬IsUnit v) (h : v ∣ x - 1) (H : p * f (x - 1) * f v ∣ f (x - 1) ^ p) (hn : n ≠ 0) :
-    f (x ^ n - 1) ∣ p ^ padicValNat p n * f (x - 1) := by
-  set s := ∑ i ∈ .range (n.divMaxPow p), x ^ i
-  have ⟨y, H⟩ := hf.exists.1 (ZMod.exists_one_add_mul_pow_prime_pow_eq out
-    (by gcongr) H (f s) (padicValNat p n))
-  have := (@isUnit_of_dvd_sub _ _ _ (s + v * y) (n.divMaxPow p) (isAdicComplete_span_singleton hv)
-    (by simp [Ainf.isUnit_iff_isUnit_constantCoeff, CharP.isUnit_natCast_iff out,
-    p.not_dvd_divMaxPow out hn]) (by simp_all [s, ← Quotient.eq_zero_iff_dvd])).map f
-  simp_all [s, mul_geom_sum, ← pow_mul]
-
+lemma lifting_the_exponent {R} [CommRing R] {f : Ainf →+* R} (hf : Surjective f) x v {n} (hv : ¬IsUnit v) (h : v ∣ x - 1) (H : p * f (x - 1) * f v ∣ f (x - 1) ^ p) (hn : n ≠ 0) : f (x ^ n - 1) ∣ p ^ padicValNat p n * f (x - 1) := by set s := ∑ i ∈ .range (n.divMaxPow p), x ^ i; have ⟨y, H⟩ := hf.exists.1 (ZMod.exists_one_add_mul_pow_prime_pow_eq out (by gcongr) H (f s) (padicValNat p n)); have := (@isUnit_of_dvd_sub _ _ _ (s + v * y) (n.divMaxPow p) (isAdicComplete_span_singleton hv) (by simp [Ainf.isUnit_iff_isUnit_constantCoeff, CharP.isUnit_natCast_iff out, p.not_dvd_divMaxPow out hn]) (by simp_all [s, ← Quotient.eq_zero_iff_dvd])).map f; simp_all [s, mul_geom_sum, ← pow_mul]
 namespace Chart
-
-lemma associated_E_mul_tau_mu : Associated (c.E * tau) mu :=
-  xi_mul_tau ▸ c.associated_E_xi.mul_right _
-
-lemma associated_smul_E g : Associated c.E.1 ((g : Gp p) • c.E) := (associated_smul_of_dvd g
-  (by simp [c.associated_E_xi.dvd_iff_dvd_left, ← theta_eq_zero_iff_xi_dvd, theta_E])).symm
-
-lemma exists_tau_mul_E_eq_mul_epsTilt_pow_sub {n} (hn : n ≠ 0) : ∃ α β, tau * c.E * (p ^ padicValNat
-  p n + β * c.z) = α * (.teichmuller p epsTilt ^ n - 1) := match c.associated_E_mul_tau_mu.dvd',
-  c.xi_mem_span_p_z with | ⟨v, _⟩, ⟨u, s, _⟩ => (lifting_the_exponent
-  (Quotient.mkₐ_surjective ℤ (span {-c.z * mu})) _ _ (·.map _ |>.ne_zero toWittResidue_tau)
-  (Dvd.intro_left _ xi_mul_tau) (.trans ⟨u, mk_span_eq_iff_dvd_sub.2
-  ⟨-tau * s, by grind [mu, xi_mul_tau]⟩⟩ (pow_dvd_pow _ (out : 1 < p))) hn).rec (Quot.ind fun α ↦
-  (⟨α * v, ·.imp (by grind [mu])⟩) ∘ mk_span_eq_iff_dvd_sub.1)
-
-/-- U over B^+ is a period matrix: UW = (Eτ)^h for some W; φU = vUF, F over S_B invertible over
-B^+; each g fixing Λ and θ(z) has ρ over A_inf with ρ·gU = U; E^h ∣ Uy implies E^h ∣ U·f̂(y)
-(`Lift.Chart.extendToBPlus`). -/
+lemma associated_E_mul_tau_mu : Associated (c.E * tau) mu := xi_mul_tau ▸ c.associated_E_xi.mul_right _
+lemma associated_smul_E g : Associated c.E.1 ((g : Gp p) • c.E) := (associated_smul_of_dvd g (by simp [c.associated_E_xi.dvd_iff_dvd_left, ← theta_eq_zero_iff_xi_dvd, theta_E])).symm
+lemma exists_tau_mul_E_eq_mul_epsTilt_pow_sub {n} (hn : n ≠ 0) : ∃ α β, tau * c.E * (p ^ padicValNat p n + β * c.z) = α * (.teichmuller p epsTilt ^ n - 1) := match c.associated_E_mul_tau_mu.dvd', c.xi_mem_span_p_z with | ⟨v, _⟩, ⟨u, s, _⟩ => (lifting_the_exponent (Quotient.mkₐ_surjective ℤ (span {-c.z * mu})) _ _ (·.map _ |>.ne_zero toWittResidue_tau) (Dvd.intro_left _ xi_mul_tau) (.trans ⟨u, mk_span_eq_iff_dvd_sub.2 ⟨-tau * s, by grind [mu, xi_mul_tau]⟩⟩ (pow_dvd_pow _ (out : 1 < p))) hn).rec (Quot.ind fun α ↦ (⟨α * v, ·.imp (by grind [mu])⟩) ∘ mk_span_eq_iff_dvd_sub.1)
 structure IsPeriodMatrix where
   exists_inv : ∃ W, U * W = (c.E * tau) ^ h • 1
   exists_frob : ∃ F F', (∀ i j, F i j ∈ c.bicommutant) ∧ F' * F = 1 ∧ U.map frobEnd = v • (U * F)
   exists_gal g : c.FixesThetaZ g → ∃ ρ, .map ρ ainfToBPlus * g • U = U
   hat_stable f y : (∃ w, U *ᵥ y = c.E.1 ^ h • w) → ∃ w, U *ᵥ c.extendToBPlus f ∘ y = c.E.1 ^ h • w
-
 lemma E_ne_zero : c.E.1 ≠ 0 := (c.associated_E_xi.symm.prime prime_xi).1
-
 attribute [local simp] mul_assoc mul_pow funext_iff pow_add mulVec_sum smul_sub
-attribute [local simp↓] mulVec_smul E_ne_zero dotProduct_smul extendToBPlus_ainfToBPlus
-  extendToBPlus_mul mulVec_sub Units.smul_def
-
-lemma exists_p_pow_mul_mem_amaxImage {e} (he : e ∣ mu) : ∃ k, ∀ {y w}, U *ᵥ y = e ^ h • w →
-  (∀ i, y i ∈ amaxImage) → ∀ i, p ^ k * w i ∈ amaxImage :=
-  (IsLocalization.exist_integer_multiples_of_finite (.powers (p : Amax)) U.uncurry).rec fun ⟨_, k,
-  rfl⟩ hk ↦ ⟨_ + k, fun e hy i ↦ by simpa using amaxImage.p_pow_mul_mem_of_dvd_mu he (by
-    erw [← mul_smul_comm, ← Pi.smul_apply, ← e, Finset.mul_sum]
-    simpa [smul_def] using! sum_mem fun j _ ↦ mul_mem (hk (i, j)) (hy j))⟩
-
+attribute [local simp↓] mulVec_smul E_ne_zero dotProduct_smul extendToBPlus_ainfToBPlus extendToBPlus_mul mulVec_sub Units.smul_def
+lemma exists_p_pow_mul_mem_amaxImage {e} (he : e ∣ mu) : ∃ k, ∀ {y w}, U *ᵥ y = e ^ h • w → (∀ i, y i ∈ amaxImage) → ∀ i, p ^ k * w i ∈ amaxImage := (IsLocalization.exist_integer_multiples_of_finite (.powers (p : Amax)) U.uncurry).rec fun ⟨_, k, rfl⟩ hk ↦ ⟨_ + k, fun e hy i ↦ by simpa using amaxImage.p_pow_mul_mem_of_dvd_mu he (by erw [← mul_smul_comm, ← Pi.smul_apply, ← e, Finset.mul_sum]; simpa [smul_def] using! sum_mem fun j _ ↦ mul_mem (hk (i, j)) (hy j))⟩
 variable {c U h v} (hU : c.IsPeriodMatrix U h v)
 include hU
-
 namespace IsPeriodMatrix
-
-lemma mulVec_injective : Injective U.mulVec := mulVec_injective_of_det_ne_zero (by
-  simpa [·, @smul_def _ BPlus] using congr($(hU.1.choose_spec).det).symm)
-
-/-- For a period matrix U there are Q over A_inf with det Q ≠ 0 and Z over S_B with UZ = E^h Q,
-such that Uy = E^h x, y over S_B, gives x in QS^d, and for any y over B^+, δ ∣ lQ and p ∤ δ
-give δ ∣ l·x. -/
+lemma mulVec_injective : Injective U.mulVec := mulVec_injective_of_det_ne_zero (by simpa [·, @smul_def _ BPlus] using congr($(hU.1.choose_spec).det).symm)
 lemma exists_basis : ∃ Q Z, Q.det ≠ 0 ∧ (∀ i j, Z i j ∈ c.bicommutant) ∧ U * Z =
   c.E.1 ^ h • Q.map ainfToBPlus ∧ (∀ x y, (∀ i, y i ∈ c.bicommutant) → U *ᵥ y =
   c.E.1 ^ h • ainfToBPlus ∘ x → ∃ s : d → c.S, Q *ᵥ (↑) ∘ s = x) ∧

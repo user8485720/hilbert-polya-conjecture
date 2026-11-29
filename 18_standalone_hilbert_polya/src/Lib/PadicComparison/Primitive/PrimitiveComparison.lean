@@ -1,27 +1,8 @@
 import Lib.Cohomology.SmoothBaseChange.SmoothBaseChange
-
-/-! General lemmas of algebraic geometry (textbook or folklore).
-
-Part of: Primitive comparison theorem and period isomorphism (known result; see
-Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology).
-
-This file: Primitive comparison and finiteness of mod p cohomology for smooth proper varieties. -/
-seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
-  CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
-  CategoryTheory.Abelian.Ext.mapExactFunctor
-
-
-open CategoryTheory TensorProduct Functor AlgebraTensorModule AlgebraicGeometry TotalH Function
-  PadicTest Abelian.Ext ConcreteCategory Comparison DirectSum ULift CommRingCat Over
+seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
+open CategoryTheory TensorProduct Functor AlgebraTensorModule AlgebraicGeometry TotalH Function PadicTest Abelian.Ext ConcreteCategory Comparison DirectSum ULift CommRingCat Over
 variable {p} [ThePrime p] {M} {R : CommRingCat} (Ω) [Field.{0} Ω] [Algebra R Ω] [Algebra Ω ℂ_[p]]
-
-/-- Valuative criterion in a p-adic test: for Y proper over R and a p-adic test with ring S,
-given a map Spec S → Spec R, restriction from the points of Y over R in S to those in S[1/p]
-is bijective. -/
-lemma PadicTest.bijective_generic_points {Y : Over (Spec R)} [IsProper Y.hom] (c :
-  PadicTest) {a b r w} : Bijective ((uliftYoneda.{1} Y).map (.op (X := .mk b) (Y := .mk a) ⟨Spec.map
-  (ofHom (algebraMap c.ProdRing c.GenericRing)), r,
-  w⟩)) := have := QuasiCompact.compactSpace_of_compactSpace Y.hom
+lemma PadicTest.bijective_generic_points {Y : Over (Spec R)} [IsProper Y.hom] (c : PadicTest) {a b r w} : Bijective ((uliftYoneda.{1} Y).map (.op (X := .mk b) (Y := .mk a) ⟨Spec.map (ofHom (algebraMap c.ProdRing c.GenericRing)), r, w⟩)) := have := QuasiCompact.compactSpace_of_compactSpace Y.hom
   ⟨fun x y h ↦ down_injective
     (OverMorphism.ext (up.inj ((isProperOver_pointsToBase Y.hom).ext_of_jointly_injective
     _ (c.eq_zero_of_algebraMap_genericRing · <| · ()) fun _ ↦ congr(⟨$h.1.1⟩)))), fun z ↦ by
@@ -38,23 +19,12 @@ lemma PadicTest.bijective_generic_points {Y : Over (Spec R)} [IsProper Y.hom] (c
       ?_) fun i ↦ down_injective (((H i).w_assoc x).trans (congrFun e i ▸ (l i).2 :)))))⟩
     obtain ⟨r, u, rfl⟩ := exists_associated_localization t
     simp_all [← funext_iff, ← Pi.zero_def, (u.isUnit.map _).ne_zero]⟩
-
-/-- For a scheme Y over R, the map Y(S) → Y(S[1/p]), natural in the p-adic test S; the hypothesis
-`he` says that R → Ω → ℂ_p agrees with R → O_C → ℂ_p. -/
 noncomputable def toGenericPoints [Algebra R OC] (he : ∀ r, algebraMap Ω ℂ_[p] (algebraMap R Ω r) =
   algebraMap R OC r) Y : testPoints Y ⟶ genericTestOver Ω ⋙ ObjectProperty.ι _ ⋙ algPointsOf Ω R
   Y := whiskerRight (H := _ ⋙ restrictAlg .. ⋙ restrictAlg R Ω) ⟨fun c ↦
   CommAlg.homOfRingHom _ (he · ▸ c.structMap_coe _ |>.symm), by
   intros; ext; symm; apply mapGeneric_algebraMap⟩ (algPointsOf R R Y)
-
 set_option backward.isDefEq.respectTransparency false
-
-/-- Primitive comparison. Let Ω be algebraically closed, Y proper with `IsCharted` over Ω, and
-B ↦ B ⊗ M satisfy `IsAcyclicOnPerfect` (acyclic for tilting at every perfect O^♭-algebra). Then
-ℤ[Y_Ω] satisfies `FP`, each Hⁿ(Y_Ω, 𝔽_p) is finite, and `primitiveMap` ⊗ M is bijective on
-cohomology along Y(S) → Y_Ω(S[1/p]).
-
-Known result: Primitive comparison theorem and period isomorphism. -/
 lemma finite_and_primitive_comparison [IsAlgClosed Ω] (ac : IsAcyclicOnPerfect (moduleCoeff
   (tensorCoeff M))) Y [IsCharted Y Ω] [IsProper Y.hom] : let X := testIncl ⋙ geomPoints R Ω Y; FP
     (freeAb X) ∧ (∀ n, Finite (H (freeAb X) (locConstCoeff ⟨ZMod p⟩) n)) ∧
@@ -72,7 +42,6 @@ lemma finite_and_primitive_comparison [IsAlgClosed Ω] (ac : IsAcyclicOnPerfect 
   let θ i := mk₀ (whiskerLeft _ (tensorWith.mk _ (b i) _ ≫ γ.1) ≫ c.2)
   let D :=
     ComparedTheory.mk _ _ θ (hasLineFormula_tiltTheory _ ac) (hasLineFormula_locallyConstant Ω)
-           -- M ⊗ L is a sum of copies of L
   have i {Y Y'} (h : FP (freeAb Y)) (u : Y' ≅ _ ⋙ Y) : IsLerayHirschBasis D.b (freeAb Y) ↔
     c.IsBijective (freeAbMap u.1) := by
     let E := ((equivFinsuppOfBasisLeft b).symm ≪≫ₗ directSumRight ..).toAddEquiv.trans

@@ -1,94 +1,33 @@
 import Lib.Adelic.Adeles.FinitePlaceDensity
 import New.Filling.NearTerms
 import Lib.Adelic.CuspForms.RealConvolution
-
-/-! Positive kernels and a sieve losing almost nothing. Systems of positive kernels, of one kind at
-real and finite places and with each kernel the integral of the next over a common last entry,
-multiply over places, and one-sided Poisson summation, entry by entry, bounds the sum over rational
-points losing only a factor near 1, as the second moment's main term requires. Inductive Fourier
-transforms of Kloosterman integrals and spectral large sieves losing a constant or X^ε are known.
-Related work: Jacquet, Smooth transfer of Kloosterman integrals, 2003; Jacquet, Kloosterman
-identities over a quadratic extension, 2004; Blomer–Buttcane, GL(3) Kloosterman sums and the
-spectral large sieve, 2015; Deshouillers–Iwaniec, Kloosterman sums and Fourier coefficients of cusp
-forms, 1982.
-
-This file: Adelic sieve: one-sided Poisson summation per pivot, frequency sum bound, final sieve
-inequality. -/
-
 namespace Filling
-
-open NumberField ENNReal Finset Fintype MeasureTheory Measure Real AddSubgroup Matrix ComplexOrder
-  SemilocalField Complex
+open NumberField ENNReal Finset Fintype MeasureTheory Measure Real AddSubgroup Matrix ComplexOrder SemilocalField Complex
 variable {E} [Field E] [CMType E] {𝔰} (S : Filling E 𝔰) (T : Finset (FinPlace E))
-
-/-- The character x ↦ ψ_f(−x/ϖ) of the finite adeles, restricted to ∏_{w∈T} E_w by extending
-elements by zero off T. -/
-noncomputable def charOnPlaces : AddChar (LocProd T) ℂ :=
-  S.selfDualChar.compAddMonoidHom (adeleOfLocal T)
-
-lemma charOnPlaces_evalPlaces {x} (h : x ∈ integralOff T) : S.charOnPlaces T (evalPlaces T x) =
-  S.selfDualChar x := .symm (eq_of_div_eq_one (S.selfDualChar.map_sub_eq_div .. ▸
-  S.selfDualChar_eq_one_of_mem _ ((sub_adeleOfLocal_mem_iff T).2 h)))
-
-/-- The bound [ξ]^((k − n⁷)/2) (den ξ)⁻⁶ b^(n⁹f) at a frequency ξ at the places of T, with n = ϱ
-+ 1, [ξ] = [R : ξR] the generalised index. -/
-noncomputable def frequencyGain (ξ : LocProd T) := √(genIndex ξ) ^ (𝔰.k - 𝔰.n ^ 7) / denomIndex O
-  ξ ^ 6 * S.b ^ (𝔰.n ^ 9 * numInfPlaces E)
-
-/-- The element t of E read as the point ((l_v v(t))_v, t) of ℂ^f × ∏_{w ∈ T} E_w, for scales
-l_v at the infinite places. -/
+noncomputable def charOnPlaces : AddChar (LocProd T) ℂ := S.selfDualChar.compAddMonoidHom (adeleOfLocal T)
+lemma charOnPlaces_evalPlaces {x} (h : x ∈ integralOff T) : S.charOnPlaces T (evalPlaces T x) = S.selfDualChar x := .symm (eq_of_div_eq_one (S.selfDualChar.map_sub_eq_div .. ▸ S.selfDualChar_eq_one_of_mem _ ((sub_adeleOfLocal_mem_iff T).2 h)))
+noncomputable def frequencyGain (ξ : LocProd T) := √(genIndex ξ) ^ (𝔰.k - 𝔰.n ^ 7) / denomIndex O ξ ^ 6 * S.b ^ (𝔰.n ^ 9 * numInfPlaces E)
 noncomputable def ratPoint (l : _ → ℂ) t := (fun v ↦ l v * Φ v t, ratToPlaces T t)
-
-attribute [local simp] frameScaleSq ratPoint unitOrOne intVectors funext_iff wave IsUnit.map
-  prod_eq_zero_iff entrywise pi_pos Prod.isUnit_iff Pi.isUnit_iff toAdele Units.val_inj padTuple
-  selfDualChar stdAddChar mul_mem mul_sum
-
-/-- Assume B ≥ 1, |c_v|⁻¹ ≤ |x_v| ≤ B. Over any finite set of nonzero T-integers y, the sum of
-[y]_T^(k/2) (den y)⁻⁶ ∏_v ℓ_k(1/|c_v y|_v), ℓ_k(r) = r^k min(1,r)⁶, is at most (b rd_E)^(3f) ∏_v
-|x_v|^k (bB²)³. -/
-lemma sum_frequencies_le [WeilData E] [T.StarStable]
-    B k X (c : _ → ℂ) (x : _ → ℝ) (hB : 1 ≤ B) (hx : ∀ v, ‖c v‖⁻¹ ≤ |x v| ∧
-  |x v| ≤ B) (h : ∀ y ∈ X, y ≠ 0 ∧ y ∈ ratIntegralOff T) : ∑ y ∈ X, (∏ v, dampedPower k ‖c v * Φ v
-  y‖⁻¹) * (√(genIndex (ratToPlaces T y)) ^ k / denomIndex O (ratToPlaces T y) ^ 6) ≤
-  (∏ v, |x v| ^ k * (S.b * B ^ 2) ^ 3) * (S.b * rootDiscr E) ^ (numInfPlaces E * 3) := by
-  obtain ⟨Z, _, b⟩ := by simpa using tsum_sublatticeDisc_inv_le (1 : Gf E (Fin 2)) 1,
-    rootDiscr_pos E, S.thousand_le_b
+attribute [local simp] frameScaleSq ratPoint unitOrOne intVectors funext_iff wave IsUnit.map prod_eq_zero_iff entrywise pi_pos Prod.isUnit_iff Pi.isUnit_iff toAdele Units.val_inj padTuple selfDualChar stdAddChar mul_mem mul_sum
+lemma sum_frequencies_le [WeilData E] [T.StarStable] B k X (c : _ → ℂ) (x : _ → ℝ) (hB : 1 ≤ B) (hx : ∀ v, ‖c v‖⁻¹ ≤ |x v| ∧ |x v| ≤ B) (h : ∀ y ∈ X, y ≠ 0 ∧ y ∈ ratIntegralOff T) : ∑ y ∈ X, (∏ v, dampedPower k ‖c v * Φ v y‖⁻¹) * (√(genIndex (ratToPlaces T y)) ^ k / denomIndex O (ratToPlaces T y) ^ 6) ≤ (∏ v, |x v| ^ k * (S.b * B ^ 2) ^ 3) * (S.b * rootDiscr E) ^ (numInfPlaces E * 3) := by
+  obtain ⟨Z, _, b⟩ := by simpa using tsum_sublatticeDisc_inv_le (1 : Gf E (Fin 2)) 1, rootDiscr_pos E, S.thousand_le_b
   simp_rw [dampedPower, norm_mul, mul_inv]; grw [← b, ← show 200 * (numInfPlaces E * 2) ≤ S.b by
     bound [S.f_le_b], ← ofReal_le_ofReal_iff, ENNReal.ofReal_mul, ← Z, ← ENNReal.sum_le_tsum
     (X.image (colSpan !![1; ·])), sum_image fun y _ u _ e ↦ (e.le ⟨1, rfl⟩).elim (by
     simp +contextual), mul_sum, ofReal_sum_of_nonneg, sum_le_sum fun y hy ↦ ?_]
-  obtain ⟨⟨a, e, p, -⟩, u, w, f⟩ := exists_preimageLattice_eq_colLattice (m := finAdeleMat !![1; y])
-    ⟨!![1, 0], by simp [vecMul]⟩, (denomIndex_ne_zero T _).pos, h y hy, show 1 = !![1; y].rank by
+  obtain ⟨⟨a, e, p, -⟩, u, w, f⟩ := exists_preimageLattice_eq_colLattice (m := finAdeleMat !![1; y]) ⟨!![1, 0], by simp [vecMul]⟩, (denomIndex_ne_zero T _).pos, h y hy, show 1 = !![1; y].rank by
     simp [rank_eq_finrank_span_cols, finrank_span_eq_card]
   have : 0 < genIndex a.1.det := genIndex_pos a.det
-  obtain ⟨D, _, -⟩ := sublatticeDisc_mul_index_sq_le (one_mul 1) _ !![,,] f le_rfl a (K := ⊤) (D :=
-    ((∏ v, (1 + ‖Φ v y‖ ^ 2)) * genIndex a.1.det) ^ 2)
-    (by erw [det_unique, genIndex_algebraMap]; simp [abs_norm_eq_prod_norm_sq,
-    conj_mul', mul_pow, ← prod_pow]; norm_cast; simp) (by positivity) (.mul .one p) (by simp)
-  simp [submoduleIndex, -det_unique] at D; grw [ite_eq_left (by tauto), le_of_sq_le_sq D,
-    ← ENNReal.ofReal_mul, sqrt_genIndex_le_prod_norm T w,
-    ← pow_le_pow_right₀ (mod_cast u) (by simp : 3 ≤ 6), ← (?_ : genIndex a.1.det ≤ denomIndex
-    ..), fun v ↦ (?_ : min 1 (‖c v‖⁻¹ * _) ^ 6 ≤ (1000 * B ^ 2 / (1 + ‖Φ v y‖ ^ 2)) ^ 3), (hx _).1]
+  obtain ⟨D, _, -⟩ := sublatticeDisc_mul_index_sq_le (one_mul 1) _ !![,,] f le_rfl a (K := ⊤) (D := ((∏ v, (1 + ‖Φ v y‖ ^ 2)) * genIndex a.1.det) ^ 2) (by erw [det_unique, genIndex_algebraMap]; simp [abs_norm_eq_prod_norm_sq, conj_mul', mul_pow, ← prod_pow]; norm_cast; simp) (by positivity) (.mul .one p) (by simp)
+  simp [submoduleIndex, -det_unique] at D; grw [ite_eq_left (by tauto), le_of_sq_le_sq D, ← ENNReal.ofReal_mul, sqrt_genIndex_le_prod_norm T w, ← pow_le_pow_right₀ (mod_cast u) (by simp : 3 ≤ 6), ← (?_ : genIndex a.1.det ≤ denomIndex ..), fun v ↦ (?_ : min 1 (‖c v‖⁻¹ * _) ^ 6 ≤ (1000 * B ^ 2 / (1 + ‖Φ v y‖ ^ 2)) ^ 3), (hx _).1]
   any_goals intros; positivity
   · gcongr 1; simp [field, prod_pow, div_pow, mul_pow, *]
   · grw [pow_mul _ 2 3, (hx v).1, (hx v).2, min_def]; gcongr
     clear * - w hB; split <;> simp [*, field] at * <;> nlinarith [norm_nonneg (Φ v y)]
   grw [← submoduleIndex_colLattice_div, div_nat_le_self_of_nonnneg (by simp), ← e, Nat.cast_le]
-  exact Nat.le_of_dvd u ((relIndex_dvd_of_le_left _ fun z ↦ by simp_all [preimageLattice, mem_Ô_iff
-    T, -e]).trans (dvd_of_eq ((inf_relIndex_right ..).trans ((relIndex_comap _ (.mk' (evalPlaces
-    T <| · 0) (by simp)) _).trans
-    (congrArg _ (by ext; simp [locProd_O_eq_map_evalPlaces, Fin.exists_fin_succ_pi]))))))
-
-variable [S.IsAdmissible] {A : Finset Eˣ} (hA : ∀ t ∈ A, ↑t ∈ ratIntegralOff T ∧
-  ↑t⁻¹ ∈ ratIntegralOff T) (hg : (↑S.g)⁻¹ ∈ ratIntegralOff T)
+  exact Nat.le_of_dvd u ((relIndex_dvd_of_le_left _ fun z ↦ by simp_all [preimageLattice, mem_Ô_iff T, -e]).trans (dvd_of_eq ((inf_relIndex_right ..).trans ((relIndex_comap _ (.mk' (evalPlaces T <| · 0) (by simp)) _).trans (congrArg _ (by ext; simp [locProd_O_eq_map_evalPlaces, Fin.exists_fin_succ_pi]))))))
+variable [S.IsAdmissible] {A : Finset Eˣ} (hA : ∀ t ∈ A, ↑t ∈ ratIntegralOff T ∧ ↑t⁻¹ ∈ ratIntegralOff T) (hg : (↑S.g)⁻¹ ∈ ratIntegralOff T)
 include hA hg
-
-/-- Iterated Poisson summation for a system on ℂ^f × ∏_T E_w, entries in finite sets V ⊂ A of
-T-units, c_a = vol(Ô)∏_v l(v,a)⁻², l = `Filling.frameScaleSq`: if ε bounds sums of β over
-nonzero T-integral frequencies and (∑_p Λ_i(p))² ≤ Γ∏_{a<i}c_a, then
-Re ∑_{t∈V,p,q} J_{i+1} ≤ ∏_{a≤i}c_a·(En + (2i+1)Γε).
-
-Positive kernels and a sieve losing almost nothing. -/
 lemma one_sided_poisson {n J En Λ β} (K :
   SieveSystem (.map (unitOrOne ∘ ·) unitOrOne) (.map ((·⁻¹.1) ∘ ·) (ratToPlaces T
   S.g⁻¹ * ·⁻¹.1)) n J (fun x ↦ (∏ v, wave (x.1 v)) * S.charOnPlaces T x.2) En Λ β) {Γ ε} (hP : ∀ a
@@ -162,13 +101,6 @@ lemma one_sided_poisson {n J En Λ β} (K :
     simp [hd, y, field, ↓map_sub, ↓map_mul, ↓map_units_inv]]
   any_goals simp [*]
   all_goals grind [Finset.sum_nonneg, mul_nonneg]
-
-/-- The sieve, under `Filling.IsAdmissible`: for the forms J_v of the Bessel systems, a system J' at
-T (bounds e, `finHeadWeight`, `Filling.frequencyGain`), finite sets U ⊂ A of T-units, g⁻¹ a
-T-integer: Re ∑_{t∈U, p,q∈A^ϱ} J'∏J_v ≤ vol(Ô)^(ϱ+1)∏l(v,i)⁻²·(e∏_v((1+b⁻¹⁰)/deg_v) +
-b^(−6kf−10)/deg).
-
-Positive kernels and a sieve losing almost nothing. -/
 lemma sieve [WeilData E] [T.StarStable]
     {J' e U} (h' : SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.1) 𝔰.ϱ J'
   (S.charOnPlaces T) e (finHeadWeight (𝔰.n ^ 6)) (S.frequencyGain T)) (hU : U ⊆ A) :

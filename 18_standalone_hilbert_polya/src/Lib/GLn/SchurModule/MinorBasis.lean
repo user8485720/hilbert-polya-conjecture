@@ -1,22 +1,6 @@
 import Lib.GLn.SchurModule.Interlacing
-
-/-! Known result: Standard basis theorem for Schur (dual Weyl) modules over any ring, with
-character. The module here consists of the polynomials on matrices semi-invariant under a triangular
-group, for several places at once. The basis is a set of products of minors built one row at a time,
-not the semistandard tableaux, and its character is Weyl's quotient of alternants. Source: De
-Concini, Eisenbud, Procesi, Young diagrams and determinantal varieties, Invent. Math. 56 (1980);
-Akin, Buchsbaum, Weyman, Schur functors and Schur complexes, Adv. Math. 44 (1982), II.2.16, II.4.11.
-
-This file: Products of minors form a basis over every ring, with character identity. -/
-
 open MvPolynomial Finset MonomialOrder Submodule Finsupp Nat
 attribute [local simp] zero_lt_iff single_apply sub_mem sum_smul_mem
-
-/-- For finitely many coloured rows and finitely many columns of colours τ and heights h, there
-is one family of minor products that, over every commutative ring R, is linearly independent
-and whose span contains the semi-invariant module of the corresponding weight.
-
-Known result: Standard basis theorem for Schur (dual Weyl) modules over any ring, with character. -/
 lemma PolyRep.exists_minorProduct_basis {Φ J m} [Fintype m] [Fintype J] c τ h :
   ∃ (ι : Type) (_ : Fintype ι) (I : ι → @ColouredTableau Φ J m c τ h), (∀ R [CommRing R],
   LinearIndependent R (fun i ↦ minorProduct R (I i)) ∧ nabla R c (columnWeight τ h) ≤ span R

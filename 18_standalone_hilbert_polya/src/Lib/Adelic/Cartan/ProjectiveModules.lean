@@ -1,65 +1,20 @@
 import Lib.ClassField.GaloisCohomology.DiscreteUnits
-
-/-! Known result: Finiteness of the cokernel of the Cartan map, and Higman's criterion. It is stated
-here for rational multiplicative functions on finite modules killed by a prime on which one element,
-central modulo the level, fixes no nonzero vector, and projective is read as Higman's property. The
-proof uses functions on two parallel affine hyperplanes, with no Brauer characters or Artin
-induction. Source: J.-P. Serre, Linear Representations of Finite Groups (1977), Thm 35; for the
-route by induction from cyclic subgroups in the local Euler characteristic formula, Milne,
-Arithmetic Duality Theorems, I 2.10-2.12.
-
-This file: Multiplicative function trivial on projective modules is trivial; Higman criterion,
-dévissage. -/
-
 namespace DiscreteModule
-
-open MulAction Equiv QuotientGroup Finset Finite Submonoid Function commutatorElement Subgroup
-  Module.End Fintype Fint
-variable {R G : Type} [CommRing R] [Group G] [TopologicalSpace G] (l n : ℕ) [F : Fact l.Prime]
-  (U : OpenNormalSubgroup G) (Q : Subgroup G) [i : Finite (G ⧸ Q)] (z : G) (m j : ℕ) (A :
-  DiscreteModule R G)
-
-/-- Higman's criterion relative to Q of finite index: some additive τ : A → A has ∑ gτg⁻¹ = 1,
-summed over chosen representatives g of G/Q. -/
+open MulAction Equiv QuotientGroup Finset Finite Submonoid Function commutatorElement Subgroup Module.End Fintype Fint
+variable {R G : Type} [CommRing R] [Group G] [TopologicalSpace G] (l n : ℕ) [F : Fact l.Prime] (U : OpenNormalSubgroup G) (Q : Subgroup G) [i : Finite (G ⧸ Q)] (z : G) (m j : ℕ) (A : DiscreteModule R G)
 def IsHigmanProjective := ∃ τ : A →+ A, ∀ a, ∑ g : G ⧸ Q, A.ρ g.out (τ (A.ρ g.out⁻¹ a)) = a
-
-/-- The condition that the subgroup Q of G acts trivially on A. -/
 abbrev TrivialOn := ∀ g ∈ Q, ∀ m, A.ρ g m = m
-
-/-- The G-module A is finite, killed by n, fixed by the subgroup Q, and the endomorphism z − m
-of A (z in G, m a natural number) is injective. -/
 def FiniteKilledFixedInj := Finite A ∧ (∀ a : A, n • a = 0) ∧ A.TrivialOn Q ∧ Injective ⇑(A.ρ z - m)
-
 attribute [local simp] mul_smul QuotientGroup.eq compHom_smul_def TrivialOn
-
-/-- For a finite set Y with an action of a discrete group Δ, the (G × Δ)-module of functions f :
-Y → A, with ((g, δ)f)(x) = g f(δ⁻¹x). -/
 abbrev permModule {Δ} [Group Δ] [TopologicalSpace Δ] [DiscreteTopology Δ] Y [Finite Y] [MulAction Δ
   Y] := of ⟨⟨fun g : G × Δ ↦ .pi fun x : Y ↦ A.ρ g.1 ∘ₗ .proj (g.2⁻¹ • x), by aesop⟩, by aesop⟩
-
-variable {l n U Q i z m j A} (φ : ∀ A : DiscreteModule R G,
-  FiniteKilledFixedInj l U.1.1 z 1 A → ℚ≥0)
-
-lemma FiniteKilledFixedInj.of_isShortExact {B M ι π} (s : A.IsShortExact ι (π : Hom B M)) :
-  B.FiniteKilledFixedInj n Q z m → A.FiniteKilledFixedInj n Q z m ∧ M.FiniteKilledFixedInj n Q z
-  m := by refine s.rec fun r ⟨_, s⟩ ⟨_, _, _, t⟩ ↦ have := of_surjective _ s; ⟨⟨of_injective _
-    r, ?_, ?_, fun a b e ↦ r (t ?_)⟩, this, ?_, ?_, injective_iff_surjective.2 ((s.comp
-  t.bijective_of_finite.2).forall.2 (⟨π ·, ?_⟩))⟩ <;>
+variable {l n U Q i z m j A} (φ : ∀ A : DiscreteModule R G, FiniteKilledFixedInj l U.1.1 z 1 A → ℚ≥0)
+lemma FiniteKilledFixedInj.of_isShortExact {B M ι π} (s : A.IsShortExact ι (π : Hom B M)) : B.FiniteKilledFixedInj n Q z m → A.FiniteKilledFixedInj n Q z m ∧ M.FiniteKilledFixedInj n Q z m := by
+    refine s.rec fun r ⟨_, s⟩ ⟨_, _, _, t⟩ ↦ have := of_surjective _ s; ⟨⟨of_injective _ r, ?_, ?_, fun a b e ↦ r (t ?_)⟩, this, ?_, ?_, injective_iff_surjective.2 ((s.comp t.bijective_of_finite.2).forall.2 (⟨π ·, ?_⟩))⟩ <;>
   simp_all [← r.eq_iff, ι.isIntertwining, s.forall, ← map_nsmul π n, ← π.isIntertwining]
-
-/-- If A is finite, killed by n and fixed by Q, and the index of Q is prime to n, then A has
-Higman's property `DiscreteModule.IsHigmanProjective` for Q. -/
-lemma FiniteKilledFixedInj.isHigmanProjective_of_coprime (c : A.FiniteKilledFixedInj n Q z m) (h :
-  n.Coprime Q.index) : A.IsHigmanProjective Q := have ⟨_, b, e⟩ := h.isCoprime
+lemma FiniteKilledFixedInj.isHigmanProjective_of_coprime (c : A.FiniteKilledFixedInj n Q z m) (h : n.Coprime Q.index) : A.IsHigmanProjective Q := have ⟨_, b, e⟩ := h.isCoprime
   ⟨b • .id _, (by simpa [add_smul, c.2, mul_comm b, index] using congr($e • ·))⟩
-
-/-- Dévissage: for P normal, a property that holds for modules fixed by P and killed by l and is
-stable under extensions holds for every finite l^j-torsion module on which each g in P has
-some g^(l^i) acting trivially. -/
-@[elab_as_elim] lemma devissage_induction (e : l ^ j = n) (P Q : Subgroup G) [P.Normal] {p : ∀ A :
-  DiscreteModule R G, FiniteKilledFixedInj n Q z m A → Prop} (H : ∀ g ∈ P, ∃ i, g ^ l ^ i ∈ Q) (h :
-  ∀ A c, FiniteKilledFixedInj l P z m A → p A c) (k : ∀ {A B C ι π} (s : IsShortExact ι π) c,
-  p A (c.of_isShortExact s).1 → p C (c.of_isShortExact s).2 → p B c) : ∀ B c, p B c :=
+@[elab_as_elim] lemma devissage_induction (e : l ^ j = n) (P Q : Subgroup G) [P.Normal] {p : ∀ A : DiscreteModule R G, FiniteKilledFixedInj n Q z m A → Prop} (H : ∀ g ∈ P, ∃ i, g ^ l ^ i ∈ Q) (h : ∀ A c, FiniteKilledFixedInj l P z m A → p A c) (k : ∀ {A B C ι π} (s : IsShortExact ι π) c, p A (c.of_isShortExact s).1 → p C (c.of_isShortExact s).2 → p B c) : ∀ B c, p B c :=
   (invImage (Module.length R ·.V) inferInstance).2.fix fun B ih ⟨f, a, t, i⟩ ↦
   (IsPGroup.card_eq_or_dvd (G := Multiplicative B) (⟨j, e ▸ a ·⟩)).elim (h _ _ ⟨f,
   card_le_one_iff_subsingleton.1 ·.le |>.rec (by tauto)⟩) fun d ↦ (exists_prime_addOrderOf_dvd_card'
@@ -69,22 +24,12 @@ some g^(l^i) acting trivially. -/
     W fun g b ↦ .imp (B.ρ.le_comap_invariants _ g ·) (by simp_all [← map_nsmul])) _ ((fun c ↦
     h _ c (c.imp_right (by simp [W, ← SetLike.coe_eq_coe]; tauto))) _) (ih _ (W.length_quotient_lt
   (F.1.ne_one <| e ▸ by simpa using ·.le ⟨(o ⟨_, _, ·.2, rfl⟩), e ▸ by simp⟩)) _)
-
-variable (R l U) [IsTopologicalGroup G] [CompactSpace G] (w : ∀ g, ⁅z, g⁆ ∈ U) (h : ∀ {A B D ι π}
-  (s : IsShortExact ι π) c, φ B c = φ A (c.of_isShortExact s).1 * φ D (c.of_isShortExact s).2) (c :
-  A.FiniteKilledFixedInj l U z 1) (k : ∀ {B} c, B.IsHigmanProjective U → φ B c = 1)
-
-/-- Sylow's theorem for G/U: for a compact group G, an open normal subgroup U and a prime l,
-some open subgroup P ⊇ U has index prime to l, and each g in P has g^(l^k) ∈ U for some k. -/
+variable (R l U) [IsTopologicalGroup G] [CompactSpace G] (w : ∀ g, ⁅z, g⁆ ∈ U) (h : ∀ {A B D ι π} (s : IsShortExact ι π) c, φ B c = φ A (c.of_isShortExact s).1 * φ D (c.of_isShortExact s).2) (c : A.FiniteKilledFixedInj l U z 1) (k : ∀ {B} c, B.IsHigmanProjective U → φ B c = 1)
 lemma exists_open_sylow : ∃ P : OpenSubgroup G, U.1.1 ≤ P ∧ l.Coprime P.1.index ∧
   ∀ g ∈ P, ∃ k, g ^ l ^ k ∈ U := have P : Sylow l _ := default
   ⟨⟨_, isOpen_mono (le_comap_mk' _ P.1) U.1.2⟩, le_comap_mk' .., by simp [P.not_dvd_index,
   index_comap, F.1.coprime_iff_not_dvd], (by simpa [Subtype.ext_iff, ← mk_pow] using! P.2 ⟨·, ·⟩)⟩
-
 include w in
-/-- Let z be central modulo U. Some normal S in Δ = G/U satisfies: for finite A killed by l,
-fixed by U, with z − 1 injective, and finite Δ/S-sets Y, Fun(Y, A) keeps these properties,
-and meets Higman's criterion for U if some Y → ℤ/l has trace 1 over Δ/S. -/
 lemma exists_permModule_isHigmanProjective : ∃ S : Subgroup (G ⧸ U.1.1), ∃ _ : S.Normal,
   ∀ {A : DiscreteModule R G}, A.FiniteKilledFixedInj l U z 1 →
   ∀ Y [Finite Y] [MulAction (_ ⧸ S) Y], let := compHom Y (mk' S)
@@ -106,31 +51,8 @@ lemma exists_permModule_isHigmanProjective : ∃ S : Subgroup (G ⧸ U.1.1), ∃
   simp [B, ZMod.map_smul, ← sum_smul, ← sum_div]
   erw [S.groupEquivQuotientProdSubgroup.sum_comp (a <| ·.1⁻¹ • y)]
   simp [S, sum_prod_type_right, card_zpowers, orderOf_pow, ZMod.natCast_eq_zero_iff, F.1.pos, *]⟩
-
-/-- Let f, from finite Δ-sets (Δ finite) to ℚ≥0, be 1 on empty sets, with f(Y) = f(Y − Δy)
-f(Δ/Stab y). If X has a fixed point and f(X × Δ/K) = 1 for all subgroups K, then f(Δ/K) = 1
-for all K. -/
-lemma eq_one_of_prod_quotient.{u, v} (Δ : Type (max u v)) {X : Type v} [Group Δ] [Finite Δ]
-  [Finite X] [MulAction Δ X] (f : ∀ (Y : Type (max u v)) [Finite Y] [MulAction Δ Y], ℚ≥0)
-  (x : fixedPoints Δ X) (h : ∀ Y
-  [Finite Y] [MulAction Δ Y], (IsEmpty Y → f Y = 1) ∧ ∀ y : Y, f Y = f ↥(SubMulAction.mk (orbit Δ y)
-  (mem_orbit_of_mem_orbit ·))ᶜ * f (Δ ⧸ stabilizer Δ y)) (H : ∀ K : Subgroup Δ, f (X × Δ ⧸ K) = 1) :
-  ∀ K : Subgroup Δ, f (Δ ⧸ K) = 1 := WellFoundedLT.fix fun K ih ↦ by
-  rw [← pow_eq_one_iff_left, ← H, (h (X × Δ ⧸ K)).2 (x, ⟦1⟧), pow_succ, (by aesop :
-  stabilizer Δ _ = K), ← (((measure _).2.fix fun Y r _ _ p ↦ (isEmpty_or_nonempty Y).elim
-  (fun _ ↦ by simp [h]) fun ⟨y⟩ ↦ (p
-  y).exists_rep.rec fun g e ↦ (h _).2 (g⁻¹ • y) ▸ mul_mem (r _ (card_subtype_lt (by tauto)) ⟨(p ·),
-  by simp⟩) ((eq_or_lt_of_le (b := K) fun _ a ↦ by simpa [← e] using congr(p $a)).elim (· ▸
-  mem_powers _) (by simp [ih, ·])) : ∀ Y [Finite Y] [MulAction Δ Y], (Y →[Δ] Δ ⧸ K) → f Y ∈ powers
-  (f (Δ ⧸ K))) (Subtype _) ⟨(·.1.2), by simp⟩).choose_spec]; simp
-
+lemma eq_one_of_prod_quotient.{u, v} (Δ : Type (max u v)) {X : Type v} [Group Δ] [Finite Δ] [Finite X] [MulAction Δ X] (f : ∀ (Y : Type (max u v)) [Finite Y] [MulAction Δ Y], ℚ≥0) (x : fixedPoints Δ X) (h : ∀ Y [Finite Y] [MulAction Δ Y], (IsEmpty Y → f Y = 1) ∧ ∀ y : Y, f Y = f ↥(SubMulAction.mk (orbit Δ y) (mem_orbit_of_mem_orbit ·))ᶜ * f (Δ ⧸ stabilizer Δ y)) (H : ∀ K : Subgroup Δ, f (X × Δ ⧸ K) = 1) : ∀ K : Subgroup Δ, f (Δ ⧸ K) = 1 := WellFoundedLT.fix fun K ih ↦ (by rw [← pow_eq_one_iff_left, ← H, (h (X × Δ ⧸ K)).2 (x, ⟦1⟧), pow_succ, (by aesop : stabilizer Δ _ = K), ← (((measure _).2.fix fun Y r _ _ p ↦ (isEmpty_or_nonempty Y).elim (fun _ ↦ by simp [h]) fun ⟨y⟩ ↦ (p y).exists_rep.rec fun g e ↦ (h _).2 (g⁻¹ • y) ▸ mul_mem (r _ (card_subtype_lt (by tauto)) ⟨(p ·), by simp⟩) ((eq_or_lt_of_le (b := K) fun _ a ↦ by simpa [← e] using congr(p $a)).elim (· ▸ mem_powers _) (by simp [ih, ·])) : ∀ Y [Finite Y] [MulAction Δ Y], (Y →[Δ] Δ ⧸ K) → f Y ∈ powers (f (Δ ⧸ K))) (Subtype _) ⟨(·.1.2), by simp⟩).choose_spec]; simp)
 include h k w
-
-/-- Let l be prime, U open normal in the compact group G, z central modulo U, and φ, with values in
-ℚ≥0, multiplicative in short exact sequences of finite l-torsion modules fixed by U on which z − 1
-is injective. If φ = 1 on those with Higman's property, then φ = 1 on all.
-
-Known result: The Cartan map has finite cokernel; Higman's criterion. -/
 lemma IsMultiplicative.eq_one_of_isHigmanProjective :
   φ A c = 1 := have ⟨S, _, P⟩ := exists_permModule_isHigmanProjective R l U w; by
     have I {A B a b} (u : (ρ A).Equiv (ρ B)) : φ A a = φ B b := by simp [@h (of (V := Unit)

@@ -1,80 +1,25 @@
 import New.Filling.GlobalSieve
 import New.Filling.TopFloor
 import New.Filling.AmplitudeSums
-
-/-! Set-up for this proof: dictionaries between two encodings of the same objects.
-
-Set-up for this proof: general results applied to the objects of this proof.
-
-Part of: Phase sums are sharply dominated by local Bessel kernels (see New.Filling.Moments).
-
-This file: Dictionary between global data and the places in T; phase sums as local integrals. -/
-
-open Complex Subgroup Classical ComplexOrder ENNReal Function Matrix MeasureTheory SemilocalField
-  Set Valued
-
+open Complex Subgroup Classical ComplexOrder ENNReal Function Matrix MeasureTheory SemilocalField Set Valued
 namespace Filling
-
 attribute [-instance] NumberField.IsCMField.of_isAbelianGalois
-
-attribute [-simp] Filter.eventually_atTop splitGram_eq_ite_oppositeIndex coe_units_inv
-  Nat.card_eq_fintype_card Nat.cast_mul
-  Sum.forall Unitary.mul_star_self_of_mem inv_mul_cancel₀ star_ofNat
-
+attribute [-simp] Filter.eventually_atTop splitGram_eq_ite_oppositeIndex coe_units_inv Nat.card_eq_fintype_card Nat.cast_mul Sum.forall Unitary.mul_star_self_of_mem inv_mul_cancel₀ star_ofNat
 variable {E} [Field E] [CMType E] {𝔰} (S : Filling E 𝔰) (T : Finset (FinPlace E))
-
-/-- The element x of the finite adelic unitary group and its inverse have entries integral at
-every place outside T. -/
 abbrev IsIntegralOff (x : S.GFin) := x.1 ∈ intGL _ (integralOff T)
-
-/-- The sum of the amplitudes of uγu'⁻¹ over rational u, u' in 𝖴 with uγu'⁻¹ a term over (c, s,
-c') and h_c⁻¹uh_c integral off T. -/
-noncomputable def cosetAmplitude [Side] c s c' γ := ∑' x : besselU .. × besselU ..,
-  ite (S.IsIntegralOff T (S.termPosition c c x.1.1) ∧
-  x.1.1 * γ * x.2.1⁻¹ ∈ S.termsOver c s c') (S.amplitude c c' (x.1.1 * γ * x.2.1⁻¹)) 0
-
-variable {𝔰 : Shape} (S : Filling E 𝔰) (T : Finset (FinPlace E)) [T.StarStable] (x :
-  S.GFin)
-
-/-- The homomorphism from the finite adelic unitary group (lattice basis) to the unitary group
-over the product of the completions at T, taking components at T. -/
+noncomputable def cosetAmplitude [Side] c s c' γ := ∑' x : besselU .. × besselU .., ite (S.IsIntegralOff T (S.termPosition c c x.1.1) ∧ x.1.1 * γ * x.2.1⁻¹ ∈ S.termsOver c s c') (S.amplitude c c' (x.1.1 * γ * x.2.1⁻¹)) 0
+variable {𝔰 : Shape} (S : Filling E 𝔰) (T : Finset (FinPlace E)) [T.StarStable] (x : S.GFin)
 noncomputable def toPlaces :=
   U.map (evalPlaces T) (star_evalPlaces T · |>.symm) (S.map_splitGram_latMiddle _)
-
-/-- F is a standard level on ∏_{w∈T} E_w (3ϱ+6 further hyperbolic pairs, orthonormal part of
-size |κ| − 6ϱ − 13) with modulus g, and P has the character `Filling.charOnPlaces`. -/
 class IsFillingLevel [P : IntegralPlace (LocProd T)] (F : Level (Fin (𝔰.k - (6 * 𝔰.ϱ + 13)))
   (S.latMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)) : Prop extends P.IsStdLevel F where
   psi_eq : P.ψ = S.charOnPlaces T
   g_eq : F.g = S.gIdele.map (evalPlaces T)
-
-/-- A finite adele is integral off T for all sufficiently large finite sets T of finite places. -/
-lemma eventually_mem_integralOff (a : 𝔸f E) : ∀ᶠ T in .atTop, a ∈ integralOff T :=
-  Filter.eventually_atTop.2 ⟨a.2.toFinset, by simp [integralOff, compl_subset_comm]; tauto⟩
-
-/-- A point of the finite adelic unitary group is, with its inverse, integral off T for all
-sufficiently large finite sets T of finite places. -/
-lemma eventually_isIntegralOff : ∀ᶠ T in .atTop,
-  S.IsIntegralOff T x := by simp [mem_intGL, eventually_mem_integralOff]
-
-/-- For finite T₀ ⊂ E^×, there are arbitrarily large finite conjugation-stable sets T of finite
-places off which all t^{±1} (t ∈ T₀), 1/g, 1/N, and the lattice basis matrix `Filling.latBasis`
-and its inverse are integral. -/
-lemma exists_places_integralOff (T₀ : Finset Eˣ) : ∃ᶠ T in .atTop, T.StarStable ∧
-  (∀ t ∈ T₀, ↑t ∈ ratIntegralOff T ∧ ↑t⁻¹ ∈ ratIntegralOff T) ∧ Fact (↑S.gIdele⁻¹ ∈ integralOff T) ∧
-  S.latBasis ∈ intGL _ (integralOff T) ∧ (S.N : E)⁻¹ ∈ ratIntegralOff T :=
-  (Filter.frequently_atTop.2 fun T ↦ ⟨T ∪ T.image star, by simp, ⟨by aesop⟩⟩).and_eventually
-  (by simp [mem_intGL, eventually_mem_integralOff, fact_iff])
-
+lemma eventually_mem_integralOff (a : 𝔸f E) : ∀ᶠ T in .atTop, a ∈ integralOff T := Filter.eventually_atTop.2 ⟨a.2.toFinset, by simp [integralOff, compl_subset_comm]; tauto⟩
+lemma eventually_isIntegralOff : ∀ᶠ T in .atTop, S.IsIntegralOff T x := by simp [mem_intGL, eventually_mem_integralOff]
+lemma exists_places_integralOff (T₀ : Finset Eˣ) : ∃ᶠ T in .atTop, T.StarStable ∧ (∀ t ∈ T₀, ↑t ∈ ratIntegralOff T ∧ ↑t⁻¹ ∈ ratIntegralOff T) ∧ Fact (↑S.gIdele⁻¹ ∈ integralOff T) ∧ S.latBasis ∈ intGL _ (integralOff T) ∧ (S.N : E)⁻¹ ∈ ratIntegralOff T := (Filter.frequently_atTop.2 fun T ↦ ⟨T ∪ T.image star, by simp, ⟨by aesop⟩⟩).and_eventually (by simp [mem_intGL, eventually_mem_integralOff, fact_iff])
 variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
-
-lemma ratToInf_weylElem_mul {σ p} v : S.ratToInf (weylElem 𝔰.ϱ p * σ) v = weylElem 𝔰.ϱ (fun i ↦
-  unitOrOne (S.frameScaleSq v i * Φ v (p i))) * S.ratToInf σ v := by simp; ext i (_ | (_ | _) | _)
-  <;> simp [weylElem, weylOn, FI.level, basisScale, frameScaleSq, unitOrOne, two_mul,
-  pow_add, Nat.add_sub_assoc] <;> split <;> simp [field, ← Complex.ofReal_pow, *]
-
-/-- Every element y of the unitary group over the completions at T is the projection of a finite
-adelic element x integral off T, with x in 𝖴 if y is, and in 𝖧 if y is. -/
+lemma ratToInf_weylElem_mul {σ p} v : S.ratToInf (weylElem 𝔰.ϱ p * σ) v = weylElem 𝔰.ϱ (fun i ↦ unitOrOne (S.frameScaleSq v i * Φ v (p i))) * S.ratToInf σ v := by simp; ext i (_ | (_ | _) | _) <;> simp [weylElem, weylOn, FI.level, basisScale, frameScaleSq, unitOrOne, two_mul, pow_add, Nat.add_sub_assoc] <;> split <;> simp [field, ← Complex.ofReal_pow, *]
 lemma exists_toPlaces_eq y : ∃ x, S.toPlaces T x = y ∧ S.IsIntegralOff T x ∧
   (y ∈ besselU → x ∈ besselU) ∧ (y ∈ besselH →
   x ∈ besselH) := let f : GL 𝔰.BesselIndex _ →* _ :=
@@ -87,18 +32,8 @@ lemma exists_toPlaces_eq y : ∃ x, S.toPlaces T x = y ∧ S.IsIntegralOff T x �
     (by constructor <;> exact IsIntMatrix.one.add fun _ _ ↦ adeleOfLocal_mem_integralOff T _), by
        constructor <;> simpa [mem_besselU, mem_floorGroup, f] using!
          (congrArg (adeleOfLocal T) <| · · · ·)⟩
-
-lemma mem_unitaryLevel_iff {u} (h : ↑u⁻¹ ∈ integralOff T) : x ∈ unitaryLevel (Ô E) u _ ↔
-  S.IsIntegralOff T x ∧ S.toPlaces T x ∈ unitaryLevel O (u.map (evalPlaces T)) _ := by
-  have i (k : x.1 ∈ _) := (k.isIntMatrix.sub .one).smul h
-  simp [unitaryLevel, mem_intGL, IsIntMatrix, mem_Ô_iff T, Units.smul_def, forall_and] at i ⊢; tauto
-
-lemma mem_latStabilizer_iff : x ∈ S.latStabilizer ↔ S.IsIntegralOff T x ∧ S.toPlaces T x ∈
-  unitaryLevel O 1 _ := by simp [latStabilizer, ← unitaryLevel_one, mem_unitaryLevel_iff (T := T)]
-
-/-- For every conjugation-stable finite set T of finite places of E, the product ∏_{w∈T} E_w
-carries the structure of a finite place with character `Filling.charOnPlaces` and a standard level
-of modulus g, as in `Filling.IsFillingLevel`. -/
+lemma mem_unitaryLevel_iff {u} (h : ↑u⁻¹ ∈ integralOff T) : x ∈ unitaryLevel (Ô E) u _ ↔ S.IsIntegralOff T x ∧ S.toPlaces T x ∈ unitaryLevel O (u.map (evalPlaces T)) _ := by have i (k : x.1 ∈ _) := (k.isIntMatrix.sub .one).smul h; simp [unitaryLevel, mem_intGL, IsIntMatrix, mem_Ô_iff T, Units.smul_def, forall_and] at i ⊢; tauto
+lemma mem_latStabilizer_iff : x ∈ S.latStabilizer ↔ S.IsIntegralOff T x ∧ S.toPlaces T x ∈ unitaryLevel O 1 _ := by simp [latStabilizer, ← unitaryLevel_one, mem_unitaryLevel_iff (T := T)]
 lemma exists_isFillingLevel [WeilData E]
     (T : Finset _) [T.StarStable] : ∃ _ : IntegralPlace (LocProd T), ∃ F,
   S.IsFillingLevel T F := by
@@ -131,7 +66,6 @@ lemma exists_isFillingLevel [WeilData E]
     erw [inv_inv, genIndex_eq_inv_prod_norm, ← enorm_pow, ← Finset.prod_pow,
       ← Finset.prod_inv_distrib]; clear * -
     grw [← Real.ofReal_le_enorm]; gcongr; grind [Real.sqrt_nonneg]⟩, by simp [charOnPlaces],
-    -- the kernel of Plancherel's inequality is the indicator of the integers
     by
     have q z := setIntegral_char (ν := volume) (M := O.toAddSubgroup) isOpen_O (χ :=
       S.charOnPlaces T ∘ (star · * z))
@@ -153,7 +87,6 @@ lemma exists_isFillingLevel [WeilData E]
     (exists_toPlaces_eq · |>.elim fun g h ↦ ⟨c.symm g, by simp [mul_mem_cancel_left,
     mul_mem_cancel_right, h]⟩) P.measurableSet_unitaryLevel (C := Kf E 𝔰.BesselIndex)
     (Set.ext fun g ↦ (and_comm.trans mem_latStabilizer_iff.symm).trans (le_normalizer l _).symm)).2
-
 attribute [local simp] classBasis coe_termPosition besselLatticeBasis frameGram entrywise
   toBesselH in
 lemma termPosition_floorGroup_spec {σ} (u :
@@ -171,134 +104,18 @@ lemma termPosition_floorGroup_spec {σ} (u :
     simp_all [middleGram, splitGram]; grind
   simp [Subtype.ext_iff, ← mul_assoc, Units.ext_iff, Sum.forall, weylElem, weylOn]
   bound
-
-/-- Suppose all terms over (c,s,c') have nonzero leading minors and the block `Filling.termsOfLink`
-Λ is nonzero. Then s lifts to K, Λ = link(w₁σ) with σ fixing all e_a, e*_a, t = h(z,σz) ≠ 0,
-|t|_v > N at every infinite place v, and the block is ∑_p lim_T `Filling.cosetAmplitude`(w_pσ). -/
-lemma exists_hasSum_cosetAmplitude [WeilData E] [S.IsAdmissible] {π : Side} {c s c' Λ} (h :
-  S.amplitudeSum (S.termsOfLink Λ) c s c' ≠ 0) (hs : ∀ γ ∈ S.termsOver c s c', ∀ l, leadingMinor
-  (S.frameProducts γ) l ≠ 0) : ∃ (t : Eˣ) (σ : S.G E), ∃ k, (σ ∈ GT 𝔰.ϱ ∧ S.frameProducts σ 𝔰.top
-  𝔰.top = t ∧ (∀ v, S.N ^ 2 < ‖Φ v t.1‖ ^ 2) ∧ S.reduction k = s ∧ Λ = link (weylElem 𝔰.ϱ 1 * σ)) ∧
-  ∃ L, HasSum L (S.amplitudeSum (S.termsOfLink Λ) c s c') ∧ ∀ p : Fin 𝔰.ϱ → _, Filter.Tendsto
-  (fun T ↦ S.cosetAmplitude T c s c' (weylElem 𝔰.ϱ (padTuple p t) * σ)) .atTop (nhds (L p)) := by
-  obtain ⟨γ₀, ⟨h₀, l⟩, h⟩ := not_isEmpty_iff.1 (h ∘ by apply @tsum_empty)
-  obtain ⟨v, m, v', n, r, σ, hσ, e⟩ := exists_big_cell_decomp (hs _ h)
-  have L p : Λ = link (weylElem 𝔰.ϱ p * σ) :=
-    l ▸ by simp [link_besselU_mul, link_big_cell_eq_iff, *]
-  have T := e ▸ hs _ h ⊤
-  simp [-sub_eq_zero, frameDisc_frameGram_besselU_mul, ↓leadingMinor_frameGram_besselU_mul,
-    ↓frameDisc_weylElem_mul hσ, ↓frameGram_weylElem_mul hσ, leadingMinor, *] at T h₀
-  let t := Units.mk0 _ T.2
-  let δ (i : (Fin 𝔰.ϱ → _) × besselU × besselU) :=
-    i.2.1.1 * (weylElem 𝔰.ϱ (padTuple i.1 t) * σ) * i.2.2.1⁻¹
-  have A : HasSum ((S.termsOfLink Λ ∩ S.termsOver c s c').indicator (S.amplitude c c') ∘ δ) _ :=
-    (Injective.hasSum_iff (fun _ _ ↦
-    (by simpa [Prod.ext_iff, funext_iff, padTuple] using big_cell_unique hσ ·))
-    fun γ n ↦ ite_eq_right fun o ↦ ?_).2 (hasSum_subtype_iff_indicator.1
-      (summable_amplitude ..).hasSum)
-  · have D i : δ i ∈ S.termsOfLink Λ := by simp [δ, termsOfLink]; rw [← inv_inv i.2.1.1, termDisc,
-      frameDisc_frameGram_besselU_mul, link_besselU_mul,
-      frameDisc_weylElem_mul] <;> simp [Finset.prod_eq_zero_iff, ← L, *]
-    refine ⟨t, σ, _, ⟨hσ, rfl, fun v ↦ by simpa [mul_conj', sq] using! (((map_ne_zero (Φ v)).2
-      h₀.2).lt_of_le' ((termPosition_floorGroup_spec hσ c
-      c').2.2.1 ▸ by simp [dotProduct, conj_mul']; positivity)).1,
-      h.choose_spec.1, L _⟩, _, A.prod_fiberwise (A.summable.prod_factor · |>.hasSum), fun p ↦
-      tendsto_tsum_of_dominated_convergence (A.summable.prod_factor p).norm (fun q ↦
-      tendsto_const_nhds.congr' ((S.eventually_isIntegralOff (S.termPosition c c q.1)).mono ?_))
-      (.of_forall fun _ q ↦ ?_)⟩ <;> clear * - D <;> grind -ac [indicator, D (p, q), norm_zero]
-  obtain ⟨w, hw, w', hw', p, τ, hτ, rfl⟩ := exists_big_cell_decomp (hs _ o.2)
-  cases (link_big_cell_eq_iff hτ hσ).1 (L 1 ▸ link_besselU_mul hw hw' ▸ o.1.2)
-  exact n ⟨((p ·), ⟨w, hw⟩⁻¹,
-    ⟨w', hw'⟩⁻¹), by simp [δ]; ext; simp [weylElem, weylOn, padTuple]; grind⟩
-
-lemma tailVector_evalPlaces t (x : 𝔰.κ → _) : tailVector (S.piBar.map (evalPlaces T)) (evalPlaces T
-  t) (evalPlaces T ∘ x) = evalPlaces T ∘ tailVector S.piBar t x := funext (by simp [Sum.forall,
-  tailVector, besselLatticeBasis, middleBaseChange, mulVec, dotProduct, Matrix.diagonal,
-  apply_ite (evalPlaces T), ← star_evalPlaces, -Units.val_inv_eq_inv_val])
-
-variable [P : IntegralPlace (LocProd T)] {F} [hF : S.IsFillingLevel T F] [hT :
-  Fact (↑S.gIdele⁻¹ ∈ integralOff T)] (k l : S.latStabilizer)
-
-lemma _root_.IntegralPlace.md_evalPlaces_rpow_half {x : Eˣ} (h : ↑x ∈ ratIntegralOff T ∧
-  ↑x⁻¹ ∈ ratIntegralOff T) : P.md (evalPlaces T x) ^ (2⁻¹ : ℝ) = (∏ v, ‖Φ v x.1‖ₑ)⁻¹ := by
-  let u := x.map (ratToPlaces T).1
-  erw [inv_eq_iff_eq_inv.1 (P.inv_md_eq_sqrt_genIndex_sq u),
-    (sqrt_genIndex_le_prod_norm T ⟨x.ne_zero, h.1⟩).antisymm (by
-    simpa [u, genIndex_eq_inv_prod_norm] using
-      inv_anti₀ (Real.sqrt_pos.2 (genIndex_pos u⁻¹)) (sqrt_genIndex_le_prod_norm T ⟨by simp, h.2⟩))]
-  simp [inv_rpow, ← rpow_natCast_mul, ofReal_prod_of_nonneg]
-
-lemma IsFillingLevel.mem_principalLevel_iff : x ∈ S.principalLevel ↔ S.IsIntegralOff T x ∧
-  S.toPlaces T x ∈ F.congGroup := by rw [principalLevel_eq_unitaryLevel, mem_unitaryLevel_iff hT.1,
-  ← hF.g_eq]
-
-lemma IsFillingLevel.reduction_eq_iff : S.reduction k = S.reduction l ↔
-  (S.toPlaces T k)⁻¹ * S.toPlaces T l ∈ F.congGroup := by
-  obtain ⟨l, rfl⟩ := mul_left_surjective k l
-  simpa [principalLevel, mem_latStabilizer_iff.1 l.2] using hF.mem_principalLevel_iff (x := l)
-
-lemma IsFillingLevel.psi_simpleRootSum_eq_unipotentChar (h : S.IsIntegralOff T x) :
-  P.ψ (F.g⁻¹ * simpleRootSum (S.toPlaces T x)) = S.unipotentChar x := .trans (by simp
-  [hF.g_eq, hF.psi_eq, simpleRootSum, toPlaces, U.map])
-  (S.charOnPlaces_evalPlaces T (mul_mem hT.1 (sum_mem fun _ _ ↦ h.isIntMatrix _ _)) :)
-
-lemma IsFillingLevel.md_g : P.md F.g = (S.g ^ numInfPlaces E : ℝ≥0∞)⁻¹ ^ 2 := by
-  simpa [hF.g_eq, gIdele_val, ↓rpow_inv_rpow, ← ofReal_norm] using congr($(P.md_evalPlaces_rpow_half
-    ⟨((mem_Ô_iff T).1 S.gIdele_mem).2, hT.1⟩) ^ (2 : ℝ))
-
-lemma IsFillingLevel.g_pow_mul_unipotentMass : S.unipOrder * F.unipotentMass = 1 := by
-  simp [-Finset.sum_add_distrib, Level.unipotentMass, Level.floorModulus, hF.md_g,
-    ← rpow_natCast_mul, ← pow_mul _ 2, ← pow_succ, Finset.prod_pow_eq_pow_sum]
-  rw [pow_mul, (?_ : Finset.sum .. = _), ← mul_pow]; simp [ENNReal.mul_inv_cancel]
-  exact 𝔰.ϱ.rec (by simp) (by grind [Finset.sum_range_succ'])
-
-/-- Let 1/g be integral off T, and let μ be s-finite, right invariant under the T-components of
-a subgroup B, and carried by T-components of elements of B integral off T. Then |image of B
-∩ K in Gq|·μ(K(g)) = μ(K), both groups read at T. -/
-lemma IsFillingLevel.card_reducedImage_mul {B μ} [SFinite μ] (a : ∀ᵐ z ∂μ, ∃ x ∈ B, S.toPlaces T x =
-  z ∧ S.IsIntegralOff T x) (r : ∀ x ∈ B, μ ∗ₘ .dirac (S.toPlaces T x) = μ) : Nat.card
-  (S.reducedImage B) * μ F.congGroup = μ (unitaryLevel P.R 1 (S.latMiddle _).splitGram) := by
-  choose k c b using fun s : S.reducedImage B ↦ s.2
-  refine .trans ?_ ((measure_iUnion (fun s t n ↦ disjoint_left.2 fun z u v ↦ n (by
-    ext1; simpa [← b, hF.reduction_eq_iff] using mul_mem (inv_mem u.out) v)) fun s ↦
-    measurable_mul_const (S.toPlaces T (k s)) (P.measurableSet_unitaryLevel (g := F.g))).symm.trans
-    (measure_congr (a.mono fun | _, ⟨x, a, rfl, o⟩ => propext (mem_iUnion.trans ⟨fun ⟨s, n⟩ ↦
-    (mul_mem_cancel_right (mem_latStabilizer_iff.1 (k s).2).2).1 (P.unitaryLevel_le_unitaryLevel_one
-    n), fun n ↦ ⟨_, by simpa using (hF.reduction_eq_iff ..).1 (b ⟨_,
-    ⟨x, mem_latStabilizer_iff.2 ⟨o, n⟩⟩⁻¹, inv_mem a, rfl⟩).symm⟩⟩))))
-  simp_all [← (measurableEmbedding_mulRight _).map_apply, ← μ.mconv_dirac, Nat.card_eq_fintype_card]
-
+lemma exists_hasSum_cosetAmplitude [WeilData E] [S.IsAdmissible] {π : Side} {c s c' Λ} (h : S.amplitudeSum (S.termsOfLink Λ) c s c' ≠ 0) (hs : ∀ γ ∈ S.termsOver c s c', ∀ l, leadingMinor (S.frameProducts γ) l ≠ 0) : ∃ (t : Eˣ) (σ : S.G E), ∃ k, (σ ∈ GT 𝔰.ϱ ∧ S.frameProducts σ 𝔰.top 𝔰.top = t ∧ (∀ v, S.N ^ 2 < ‖Φ v t.1‖ ^ 2) ∧ S.reduction k = s ∧ Λ = link (weylElem 𝔰.ϱ 1 * σ)) ∧ ∃ L, HasSum L (S.amplitudeSum (S.termsOfLink Λ) c s c') ∧ ∀ p : Fin 𝔰.ϱ → _, Filter.Tendsto (fun T ↦ S.cosetAmplitude T c s c' (weylElem 𝔰.ϱ (padTuple p t) * σ)) .atTop (nhds (L p)) := by obtain ⟨γ₀, ⟨h₀, l⟩, h⟩ := not_isEmpty_iff.1 (h ∘ by apply @tsum_empty); obtain ⟨v, m, v', n, r, σ, hσ, e⟩ := exists_big_cell_decomp (hs _ h); have L p : Λ = link (weylElem 𝔰.ϱ p * σ) := l ▸ (by simp [link_besselU_mul, link_big_cell_eq_iff, *]); have T := e ▸ hs _ h ⊤; simp [-sub_eq_zero, frameDisc_frameGram_besselU_mul, ↓leadingMinor_frameGram_besselU_mul, ↓frameDisc_weylElem_mul hσ, ↓frameGram_weylElem_mul hσ, leadingMinor, *] at T h₀; let t := Units.mk0 _ T.2; let δ (i : (Fin 𝔰.ϱ → _) × besselU × besselU) := i.2.1.1 * (weylElem 𝔰.ϱ (padTuple i.1 t) * σ) * i.2.2.1⁻¹; have A : HasSum ((S.termsOfLink Λ ∩ S.termsOver c s c').indicator (S.amplitude c c') ∘ δ) _ := (Injective.hasSum_iff (fun _ _ ↦ (by simpa [Prod.ext_iff, funext_iff, padTuple] using big_cell_unique hσ ·)) fun γ n ↦ ite_eq_right fun o ↦ ?_).2 (hasSum_subtype_iff_indicator.1 (summable_amplitude ..).hasSum); { have D i : δ i ∈ S.termsOfLink Λ := (by simp [δ, termsOfLink]; rw [← inv_inv i.2.1.1, termDisc, frameDisc_frameGram_besselU_mul, link_besselU_mul, frameDisc_weylElem_mul] <;> simp [Finset.prod_eq_zero_iff, ← L, *]); refine ⟨t, σ, _, ⟨hσ, rfl, fun v ↦ by simpa [mul_conj', sq] using! (((map_ne_zero (Φ v)).2 h₀.2).lt_of_le' ((termPosition_floorGroup_spec hσ c c').2.2.1 ▸ by simp [dotProduct, conj_mul']; positivity)).1, h.choose_spec.1, L _⟩, _, A.prod_fiberwise (A.summable.prod_factor · |>.hasSum), fun p ↦ tendsto_tsum_of_dominated_convergence (A.summable.prod_factor p).norm (fun q ↦ tendsto_const_nhds.congr' ((S.eventually_isIntegralOff (S.termPosition c c q.1)).mono ?_)) (.of_forall fun _ q ↦ ?_)⟩ <;> clear * - D <;> grind -ac [indicator, D (p, q), norm_zero] }; obtain ⟨w, hw, w', hw', p, τ, hτ, rfl⟩ := exists_big_cell_decomp (hs _ o.2); cases (link_big_cell_eq_iff hτ hσ).1 (L 1 ▸ link_besselU_mul hw hw' ▸ o.1.2); exact n ⟨((p ·), ⟨w, hw⟩⁻¹, ⟨w', hw'⟩⁻¹), by simp [δ]; ext; simp [weylElem, weylOn, padTuple]; grind⟩
+lemma tailVector_evalPlaces t (x : 𝔰.κ → _) : tailVector (S.piBar.map (evalPlaces T)) (evalPlaces T t) (evalPlaces T ∘ x) = evalPlaces T ∘ tailVector S.piBar t x := funext (by simp [Sum.forall, tailVector, besselLatticeBasis, middleBaseChange, mulVec, dotProduct, Matrix.diagonal, apply_ite (evalPlaces T), ← star_evalPlaces, -Units.val_inv_eq_inv_val])
+variable [P : IntegralPlace (LocProd T)] {F} [hF : S.IsFillingLevel T F] [hT : Fact (↑S.gIdele⁻¹ ∈ integralOff T)] (k l : S.latStabilizer)
+lemma _root_.IntegralPlace.md_evalPlaces_rpow_half {x : Eˣ} (h : ↑x ∈ ratIntegralOff T ∧ ↑x⁻¹ ∈ ratIntegralOff T) : P.md (evalPlaces T x) ^ (2⁻¹ : ℝ) = (∏ v, ‖Φ v x.1‖ₑ)⁻¹ := by let u := x.map (ratToPlaces T).1; erw [inv_eq_iff_eq_inv.1 (P.inv_md_eq_sqrt_genIndex_sq u), (sqrt_genIndex_le_prod_norm T ⟨x.ne_zero, h.1⟩).antisymm (by simpa [u, genIndex_eq_inv_prod_norm] using inv_anti₀ (Real.sqrt_pos.2 (genIndex_pos u⁻¹)) (sqrt_genIndex_le_prod_norm T ⟨by simp, h.2⟩))]; simp [inv_rpow, ← rpow_natCast_mul, ofReal_prod_of_nonneg]
+lemma IsFillingLevel.mem_principalLevel_iff : x ∈ S.principalLevel ↔ S.IsIntegralOff T x ∧ S.toPlaces T x ∈ F.congGroup := by rw [principalLevel_eq_unitaryLevel, mem_unitaryLevel_iff hT.1, ← hF.g_eq]
+lemma IsFillingLevel.reduction_eq_iff : S.reduction k = S.reduction l ↔ (S.toPlaces T k)⁻¹ * S.toPlaces T l ∈ F.congGroup := by obtain ⟨l, rfl⟩ := mul_left_surjective k l; simpa [principalLevel, mem_latStabilizer_iff.1 l.2] using hF.mem_principalLevel_iff (x := l)
+lemma IsFillingLevel.psi_simpleRootSum_eq_unipotentChar (h : S.IsIntegralOff T x) : P.ψ (F.g⁻¹ * simpleRootSum (S.toPlaces T x)) = S.unipotentChar x := .trans (by simp [hF.g_eq, hF.psi_eq, simpleRootSum, toPlaces, U.map]) (S.charOnPlaces_evalPlaces T (mul_mem hT.1 (sum_mem fun _ _ ↦ h.isIntMatrix _ _)) :)
+lemma IsFillingLevel.md_g : P.md F.g = (S.g ^ numInfPlaces E : ℝ≥0∞)⁻¹ ^ 2 := by simpa [hF.g_eq, gIdele_val, ↓rpow_inv_rpow, ← ofReal_norm] using congr($(P.md_evalPlaces_rpow_half ⟨((mem_Ô_iff T).1 S.gIdele_mem).2, hT.1⟩) ^ (2 : ℝ))
+lemma IsFillingLevel.g_pow_mul_unipotentMass : S.unipOrder * F.unipotentMass = 1 := by simp [-Finset.sum_add_distrib, Level.unipotentMass, Level.floorModulus, hF.md_g, ← rpow_natCast_mul, ← pow_mul _ 2, ← pow_succ, Finset.prod_pow_eq_pow_sum]; rw [pow_mul, (?_ : Finset.sum .. = _), ← mul_pow]; simp [ENNReal.mul_inv_cancel]; exact 𝔰.ϱ.rec (by simp) (by grind [Finset.sum_range_succ'])
+lemma IsFillingLevel.card_reducedImage_mul {B μ} [SFinite μ] (a : ∀ᵐ z ∂μ, ∃ x ∈ B, S.toPlaces T x = z ∧ S.IsIntegralOff T x) (r : ∀ x ∈ B, μ ∗ₘ .dirac (S.toPlaces T x) = μ) : Nat.card (S.reducedImage B) * μ F.congGroup = μ (unitaryLevel P.R 1 (S.latMiddle _).splitGram) := by choose k c b using fun s : S.reducedImage B ↦ s.2; refine .trans ?_ ((measure_iUnion (fun s t n ↦ disjoint_left.2 fun z u v ↦ n (by ext1; simpa [← b, hF.reduction_eq_iff] using mul_mem (inv_mem u.out) v)) fun s ↦ measurable_mul_const (S.toPlaces T (k s)) (P.measurableSet_unitaryLevel (g := F.g))).symm.trans (measure_congr (a.mono fun | _, ⟨x, a, rfl, o⟩ => propext (mem_iUnion.trans ⟨fun ⟨s, n⟩ ↦ (mul_mem_cancel_right (mem_latStabilizer_iff.1 (k s).2).2).1 (P.unitaryLevel_le_unitaryLevel_one n), fun n ↦ ⟨_, by simpa using (hF.reduction_eq_iff ..).1 (b ⟨_, ⟨x, mem_latStabilizer_iff.2 ⟨o, n⟩⟩⁻¹, inv_mem a, rfl⟩).symm⟩⟩)))); simp_all [← (measurableEmbedding_mulRight _).map_apply, ← μ.mconv_dirac, Nat.card_eq_fintype_card]
 variable [WeilData E]
-
-/-- The image of the Bessel subgroup in the finite level group has order |image of
-H|·`unipOrder`. -/
-lemma card_reducedImage_besselS : .card (S.reducedImage besselS) =
-  .card (S.reducedImage besselH) * S.unipOrder := by
-  obtain ⟨T, _, -, _, -⟩ := (S.exists_places_integralOff ∅).exists; obtain ⟨P, F, hF⟩ :=
-    S.exists_isFillingLevel T
-  have := hF.card_reducedImage_mul (B := besselU ..) (ae_ascConv_mem_unipotentBelow.mono fun z h ↦
-    (exists_toPlaces_eq z).imp (by
-    simp_all [unipotentBelow_eq_besselU])) fun _ h ↦ (ascConv_heisenbergMeasure_invariant
-    ((unipotentBelow_eq_besselU le_rfl).ge (h.map_mem_unitriangularOn _))).1
-  simp [-Finset.prod_mul_distrib, hF.ascConv_unitaryLevel, hF.integral_data,
-    Level.floorModulus] at this
-  erw [← Nat.card_eq_of_bijective _ ⟨(mul_injective_of_disjoint (disjoint_def.2 ?_)).codRestrict fun
-    ⟨p, q⟩ ↦ mul_mem (map_mono (comap_mono fun _ ↦ mem_unitriGroup_of_mem_besselU) p.2)
-    (map_mono (comap_mono fun _ ↦
-    mem_unitriGroup_of_mem_floorGroup) q.2), ?_⟩, Nat.card_prod, mul_comm]; congr
-  exact_mod_cast (F.unipotentMass_ne_zero_and_ne_top.elim ENNReal.mul_left_inj).1
-    (this.trans hF.g_pow_mul_unipotentMass.symm)
-  rintro _ ⟨u, a, _⟩ ⟨k, b, rfl⟩
-  simpa [← principalLevel_eq_unitaryLevel, principalLevel] using mem_unitaryLevel_of_besselU_mul
-    (inv_mem a) b (S.principalLevel_eq_unitaryLevel.le ⟨u⁻¹ * k, by simp_all⟩)
-  rintro ⟨_, ⟨_, m⟩, j, rfl⟩; obtain ⟨u, a, h, b, rfl⟩ := mem_besselS.1 j
-  lift h to S.latStabilizer using (mem_unitaryLevel_of_besselU_mul a b (unitaryLevel_one.ge m)).1
-  use ⟨⟨_, ⟨_, m⟩ / h, by simpa, rfl⟩, _, h, b, rfl⟩; ext1; simp
-
-/-- Unfolding: let σ fix all e_a, e*_a, γ = w_pσ, h_c⁻¹γh_c' and 1/g be integral off T, k ∈ K,
-k_T⁻¹ab⁻¹ ∈ K(g). Then entry (a,b) of `Level.correlation` at (h_c⁻¹σh_c')_T⁻¹, times the
-archimedean `besselCorrelation` at γ, equals κ_ϱ(p,1)·M(K(g))·`Filling.cosetAmplitude` over (c, k̄,
-c'), cut off at T. -/
+lemma card_reducedImage_besselS : .card (S.reducedImage besselS) = .card (S.reducedImage besselH) * S.unipOrder := by obtain ⟨T, _, -, _, -⟩ := (S.exists_places_integralOff ∅).exists; obtain ⟨P, F, hF⟩ := S.exists_isFillingLevel T; have := hF.card_reducedImage_mul (B := besselU ..) (ae_ascConv_mem_unipotentBelow.mono fun z h ↦ (exists_toPlaces_eq z).imp (by simp_all [unipotentBelow_eq_besselU])) fun _ h ↦ (ascConv_heisenbergMeasure_invariant ((unipotentBelow_eq_besselU le_rfl).ge (h.map_mem_unitriangularOn _))).1; simp [-Finset.prod_mul_distrib, hF.ascConv_unitaryLevel, hF.integral_data, Level.floorModulus] at this; erw [← Nat.card_eq_of_bijective _ ⟨(mul_injective_of_disjoint (disjoint_def.2 ?_)).codRestrict fun ⟨p, q⟩ ↦ mul_mem (map_mono (comap_mono fun _ ↦ mem_unitriGroup_of_mem_besselU) p.2) (map_mono (comap_mono fun _ ↦ mem_unitriGroup_of_mem_floorGroup) q.2), ?_⟩, Nat.card_prod, mul_comm]; congr; exact_mod_cast (F.unipotentMass_ne_zero_and_ne_top.elim ENNReal.mul_left_inj).1 (this.trans hF.g_pow_mul_unipotentMass.symm); rintro _ ⟨u, a, _⟩ ⟨k, b, rfl⟩; simpa [← principalLevel_eq_unitaryLevel, principalLevel] using mem_unitaryLevel_of_besselU_mul (inv_mem a) b (S.principalLevel_eq_unitaryLevel.le ⟨u⁻¹ * k, by simp_all⟩); rintro ⟨_, ⟨_, m⟩, j, rfl⟩; obtain ⟨u, a, h, b, rfl⟩ := mem_besselS.1 j; lift h to S.latStabilizer using (mem_unitaryLevel_of_besselU_mul a b (unitaryLevel_one.ge m)).1; use ⟨⟨_, ⟨_, m⟩ / h, by simpa, rfl⟩, _, h, b, rfl⟩; ext1; simp
 lemma IsFillingLevel.correlation_smul_eq_cosetAmplitude [S.IsAdmissible] [Side] {σ p c c'} {Z :
   F.IntermediateGroup} {k : S.latStabilizer} (u : σ ∈ GT 𝔰.ϱ) (o : S.IsIntegralOff T
   (S.termPosition c c' (weylElem 𝔰.ϱ p * σ))) {a b : Z.Cosets} (e : (S.toPlaces T k)⁻¹ * a.out.1 *

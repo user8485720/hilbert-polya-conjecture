@@ -1,128 +1,28 @@
 import Lib.Shimura.Transfer.MarkedPairs
 import Lib.Shimura.Uniformisation.ModelAlongArc
-
-/-! Part of: Complex uniformisation of PEL abelian varieties; Appell–Humbert; finite class number
-(known result; see Lib.Shimura.Uniformisation.AppellHumbert).
-
-This file: Ball model for signature (1,n-1): periods, polarisation, linearised action at fixed
-points. -/
-
 noncomputable section
-
 open Topology Matrix Polynomial ComplexOrder Complex LinearMap Real Fintype Finset
-
-
-variable (E) {n} [Field E] [Ψ : CMBase E] [Fintype.{0} n] {D : PEL E} (e : (n → ℂ)
-    ≃L[ℂ] ℂ × BallBase n) (H : Matrix n n ℂ)
-attribute [local simp] map_smul' mulVec_sub ModuliPoint.act polarisationForm mul_sum
-  vecMulVec_mulVec roots_eq_map_numberedRoots smul_smul
-  PeriodMap.intAction PEL.xi_im_pos_and_re_eq_zero Prod.ext_iff toBilin'_apply' mulVec_transpose
+variable (E) {n} [Field E] [Ψ : CMBase E] [Fintype.{0} n] {D : PEL E} (e : (n → ℂ) ≃L[ℂ] ℂ × BallBase n) (H : Matrix n n ℂ)
+attribute [local simp] map_smul' mulVec_sub ModuliPoint.act polarisationForm mul_sum vecMulVec_mulVec roots_eq_map_numberedRoots smul_smul PeriodMap.intAction PEL.xi_im_pos_and_re_eq_zero Prod.ext_iff toBilin'_apply' mulVec_transpose
 attribute [local simp ←] Complex.coe_smul dotProduct_mulVec mulVec_mulVec
 attribute [-simp] Prod.forall map_smul map_smul_of_tower map_sum Pi.star_apply Prod.smul_mk
-
-/-- The map, ℂ-linear in q = (q₁,q') and ℝ-linear in w, with value ((e⁻¹q)ᵀHw₀, q₁y₂ − y₁q',
-(q₁w_v)_{v≠v₀}), where w₀ = w_{v₀} and (y₁,y₂) = e(w̄₀). -/
 @[simp] def ballPeriod : ℂ × BallBase n →ₗ[ℂ] RealVectors E n →ₗ[ℝ] BallFibre E
   n := by apply mk₂' ℂ ℝ fun q w ↦
   ((e.symm q ⬝ᵥ H *ᵥ (w · v₀)) • (1, 0) + q.1 • e (star (w · v₀)) - (e (star (w · v₀))).1 • q,
   fun v ↦ q.1 • (w · v)) <;> intros <;> ext <;>
   simp [-smul_eq_mul, ← Pi.add_def, ← Pi.smul_def] <;> ring
-
-/-- The set of b in ℂ^(n−1) such that x = e⁻¹(1, b) in ℂⁿ is positive for H, that is, Re ∑ x_i
-H_ij conj(x_j) > 0. -/
 abbrev positiveBall := {b | 0 < (e.symm (1, b) ⬝ᵥ H *ᵥ star (e.symm (1, b))).re}
-
-/-- The matrix of w ↦ 2(uᴴHw)/(uᴴHu)·u − w; if uᴴHu ≠ 0 it fixes u and is −1 on the w with uᴴHw
-= 0. -/
 abbrev formReflection u := vecMulVec u ((2 / star u ⬝ᵥ H *ᵥ u) • star u ᵥ* H) - 1
-
 variable {E H}
-
 lemma exists_eq_formReflection (hH : H.IsHermitian) {J} (p : (H * J).PosDef) : IsReflection J →
   ∃ u, 0 < star u ⬝ᵥ H *ᵥ u ∧ J = formReflection H u | ⟨u, _, _⟩ => ⟨u, by
               obtain _ := p.dotProduct_mulVec_pos (by aesop : u ≠ 0), star_form p.1
               simp_all [star_form hH, ext_iff_mulVec]
               grind⟩
-
-/-- Assume `IsSignedFrameFor` g ℓ β, H = Φ_{v₀}(β) negative definite on {e(ȳ)₁ = 0}, and
-`positiveBall` connected. Then an analytic family over this ball has frame g and, at b,
-reflection in conj(e⁻¹(1,b)) and period map `ballPeriod` at (1,b). -/
-lemma exists_analyticFamily_positiveBall e {H} (hS : IsConnected (positiveBall e H)) (hn : ∀ y ≠ 0,
-  (e (star y)).1 = 0 → star y ⬝ᵥ H
-  *ᵥ y < 0) {ℓ g β} (hβ : IsSignedFrameFor g ℓ β) (hH : β.map (Φ v₀) = H) : ∃ f : AnalyticFamily D,
-  f.U.1 = positiveBall e H ∧ f.frame = g ∧ ∀ b ∈ f.U, f.reflection b =
-  formReflection H (star (e.symm (1, b))) ∧ ⇑(f.torus b).Q = ⇑(ballPeriod E e H (1, b)) := by
-  let f v := by apply mk₂' ℝ ℂ fun (w : RealVectors E D.Index) (p : BallFibre E D.Index) ↦ 2 * π *
-    (Φ v D.ξ).im * if h : v = v₀ then (e (star (w · v))).1 * p.1.1 - e.symm (p.1 - p.1.1 •
-    (1, 0)) ⬝ᵥ H *ᵥ (w · v) else star (w · v) ⬝ᵥ β.map (Φ v) *ᵥ p.2 ⟨v,
-    h⟩ <;> as_aux_lemma => intros; split <;> simp [-smul_eq_mul, ← Pi.add_def,
-      ← Pi.smul_def] <;> ring
-  have U : IsOpen (positiveBall e H) := by apply isOpen_lt <;> fun_prop
-  choose r hr _ using
-    (hS.1.elim (by grind) : ∀ b, ∃ c ∈ positiveBall e H, b ∈ positiveBall e H → c = b)
-  have z b := ne_zero_of_re_pos (hr b)
-  let P b := ballPeriod E e H (1, r b)
-  have l b w v (hv : (w · v) ≠ 0) : 0 < (f v w (P b w)).re := by
-    by_cases v = v₀ <;> simp [*, f, P, pi_pos]
-    set s := (e _).1
-    linarith [by simpa [normSq, ← star_form (hH ▸ hβ.1.isHermitian_map) (star _)] using (by_cases
-      (fun _ ↦ by simp_all) (hn ((w · v₀) - star (s • e.symm (1, r b))) · (by simp [s])
-      |>.1.trans_le (mul_nonneg s.normSq_nonneg (hr b).le)))]
-    simpa [*] using (hβ.2 v).re_dotProduct_pos hv
-  have pos b w hw := sum_pos (Pi.lt_def.2 ⟨(by_cases (by simp [f, ·]) <|
-    le_of_lt ∘ l b w ·), (Function.ne_iff.1 (mt transpose_eq_zero.1 hw)).imp (l b w)⟩)
-  let Q b := ((P b).linearEquivOfInjective (.of_ker _ fun w ↦ (by simpa [·] using! pos b w))
-    (by zify; simp [Fin.pos']; ring)).toContinuousLinearEquiv
-  have hP b : IsPeriodMap (formReflection H (star (e.symm (1, r b)))) (Q b) := by
-    simp_all [Q, P, IsPeriodMap, funext_iff, -smul_eq_mul, ← Pi.sub_def, ← Pi.smul_def]
-    grind [smul_eq_mul]
-  have d {w} b hb := (((ballPeriod E e H).flip w).toContinuousLinearMap.hasFDerivAt.comp _
-    (hasFDerivAt_prodMk_right 1 b)).congr_of_eventuallyEq (f₁ := (Q · w))
-    (.mono (U.mem_nhds hb) (by simp_all [P, Q]))
-  refine suffices ∀ b, _ from ⟨⟨⟨_, U⟩, hS, g, _, fun b ↦ ⟨⟨β, _, (restrictScalars ℝ
-    toContinuousLinearMap.1 ∘ₗ ∑ v, f v).toContinuousLinearMap ∘L (Q b).symm, hβ.1, hP _, ?_, ?_,
-    isPosRiemann_of_re_pos (this b)⟩, ⟨_, _, by simp [z], rfl⟩, fun c ↦ ?_, .refl .., by
-      simp [LinearMap.ext_iff, reindex_equiv (Q b)]; simp [Q, P, -smul_eq_mul, ← Pi.smul_def]
-      simp [funext_iff, field]⟩, fun _ h _ ↦
-      analyticAt_of_eventually_differentiable (.mono (U.mem_nhds h) (⟨_, d · ·⟩)), fun b hb v p ↦ by
-    simpa [z, ← hP .., (d _ hb).fderiv, two_smul, self_eq_neg, -smul_eq_mul, ← Pi.smul_def] using
-    congr($(p (Q b fun i _ ↦ star (e.symm (1, r b)) i)).1.2), by simp, this⟩, rfl, rfl, by
-      simp +contextual [*, Q, P, funext_iff]⟩; (Q · |> reindex_equiv |>.1.2
-      (by simpa using! pos _)) <;> simp [riemannForm_def, div_eq_iff, reindex_equiv (Q
-    b)] <;> as_aux_lemma => intro y; simp [f, Q, P, ← hH, sum_mul, ← sum_sub_distrib, -smul_eq_mul,
-    ← Pi.smul_def, ← star_form hβ.1.isHermitian_map (y · _)]; congr! 1; split <;> simp [*,
-    mul_sub] <;> ring
-
-/-- If H is hermitian and a = ūᵀHu > 0, there are linear coordinates e : ℂⁿ ≅ ℂ × ℂ^(n−1) with
-a·e(y)₁ = yᵀHu and e(ū) = (1, 0), and the b for which x = e⁻¹(1, b) has Re xᵀHx̄ > 0 form a
-set star-convex at 0. -/
-lemma exists_ball_chart (hH : H.IsHermitian) {u a} (ha : star u ⬝ᵥ H *ᵥ u = a) (hu : 0 < a) : ∃ e,
-  StarConvex ℝ 0 (positiveBall e H) ∧ (∀ y, a * (e y).1 = y ⬝ᵥ H *ᵥ u) ∧ e.symm (1, 0) =
-  star u := by
-  let j := ContinuousLinearEquiv.equivOfRightInverse (a⁻¹ • H.toBilin'.flip u
-    ).toContinuousLinearMap (.toSpanSingleton ℂ (star u)) fun c ↦ by simp [*, hu.ne']
-  refine .imp (fun e h ↦ ⟨fun b hb s t _ _ _ ↦ ?_, h⟩) ⟨j.trans (.prodCongr (.refl ..) (.ofFinrankEq
-    (by simpa -dsimp using congr($j.finrank_eq.symm - 1)))), by simp -dsimp [j, hu.ne']⟩
-  simpa [(e.injective (by simp [← h]) : e.symm (1, ofReal t • b) = star u + t • (e.symm (1, b) -
-    star u)), ← h.1 (e.symm _), *, ← star_form hH (star _), field]
-    using (convex_Ioi 0).add_smul_sub_mem hu.1 hb ⟨sq_nonneg t, by bound⟩
-
-/-- An endomorphism Y of K × K^m that preserves both factors and acts by ν on the first is ν ⊕
-N, and the characteristic roots of N are those of Y with one copy of ν removed. -/
-lemma exists_roots_eq_erase {K} [Field K] ν (Y : Module.End K _) (h₀ : Y (1, 0) = (ν, 0)) (h : ∀ w,
-    (Y (0, w)).1 = 0) : ∃ N : Matrix n n K, (∀ x, Y x = (ν * x.1, N *ᵥ x.2)) ∧ N.charpoly.roots =
-    Y.charpoly.roots.erase ν := .imp (fun N (e : Y = .prodMap (0 - -ν • 1) N.toLin') ↦ e ▸ by
-  simp [↓charpoly_prodMap, roots_mul, X_add_C_ne_zero, N.charpoly_monic.ne_zero, ↓charpoly_sub_smul,
-    -map_neg]) ⟨(snd .. ∘ₗ Y ∘ₗ inr ..).toMatrix', by ext <;> simp [*, Prod.mk_zero_zero]⟩
-
-/-- For an analytic family f and p = (b, z), the point with the frame of f, the reflection ℓ(b),
-and vectors Q_b⁻¹(z_i) + P_i, Q_b the period map. -/
-@[simp] def AnalyticFamily.ballPoint {ν} (f : AnalyticFamily D) (P : Fin ν → _) (p : _ × _) :=
-  ModuliPoint.mk _ _ ((f.torus p.1).Q.symm ∘ p.2 + P) ⟨_,
-  (f.torus p.1).isSignedFrameFor⟩ (f.torus _).reflection
-
-/-- The Hecke translate of an analytic family by γ: frame gγ, same domain, complex structures
-and period maps, forms B scaled by the c > 0 with c·γᴴγ in Ẑ^×. -/
+lemma exists_analyticFamily_positiveBall e {H} (hS : IsConnected (positiveBall e H)) (hn : ∀ y ≠ 0, (e (star y)).1 = 0 → star y ⬝ᵥ H *ᵥ y < 0) {ℓ g β} (hβ : IsSignedFrameFor g ℓ β) (hH : β.map (Φ v₀) = H) : ∃ f : AnalyticFamily D, f.U.1 = positiveBall e H ∧ f.frame = g ∧ ∀ b ∈ f.U, f.reflection b = formReflection H (star (e.symm (1, b))) ∧ ⇑(f.torus b).Q = ⇑(ballPeriod E e H (1, b)) := by let f v := (by apply mk₂' ℝ ℂ fun (w : RealVectors E D.Index) (p : BallFibre E D.Index) ↦ 2 * π * (Φ v D.ξ).im * if h : v = v₀ then (e (star (w · v))).1 * p.1.1 - e.symm (p.1 - p.1.1 • (1, 0)) ⬝ᵥ H *ᵥ (w · v) else star (w · v) ⬝ᵥ β.map (Φ v) *ᵥ p.2 ⟨v, h⟩ <;> as_aux_lemma => intros; split <;> simp [-smul_eq_mul, ← Pi.add_def, ← Pi.smul_def] <;> ring); have U : IsOpen (positiveBall e H) := (by apply isOpen_lt <;> fun_prop); choose r hr _ using (hS.1.elim (by grind) : ∀ b, ∃ c ∈ positiveBall e H, b ∈ positiveBall e H → c = b); have z b := ne_zero_of_re_pos (hr b); let P b := ballPeriod E e H (1, r b); have l b w v (hv : (w · v) ≠ 0) : 0 < (f v w (P b w)).re := (by (by_cases v = v₀ <;> simp [*, f, P, pi_pos]); set s := (e _).1; linarith [by simpa [normSq, ← star_form (hH ▸ hβ.1.isHermitian_map) (star _)] using (by_cases (fun _ ↦ by simp_all) (hn ((w · v₀) - star (s • e.symm (1, r b))) · (by simp [s]) |>.1.trans_le (mul_nonneg s.normSq_nonneg (hr b).le)))]; simpa [*] using (hβ.2 v).re_dotProduct_pos hv); have pos b w hw := sum_pos (Pi.lt_def.2 ⟨(by_cases (by simp [f, ·]) <| le_of_lt ∘ l b w ·), (Function.ne_iff.1 (mt transpose_eq_zero.1 hw)).imp (l b w)⟩); let Q b := ((P b).linearEquivOfInjective (.of_ker _ fun w ↦ (by simpa [·] using! pos b w)) (by zify; simp [Fin.pos']; ring)).toContinuousLinearEquiv; have hP b : IsPeriodMap (formReflection H (star (e.symm (1, r b)))) (Q b) := (by simp_all [Q, P, IsPeriodMap, funext_iff, -smul_eq_mul, ← Pi.sub_def, ← Pi.smul_def]; grind [smul_eq_mul]); have d {w} b hb := (((ballPeriod E e H).flip w).toContinuousLinearMap.hasFDerivAt.comp _ (hasFDerivAt_prodMk_right 1 b)).congr_of_eventuallyEq (f₁ := (Q · w)) (.mono (U.mem_nhds hb) (by simp_all [P, Q])); refine suffices ∀ b, _ from ⟨⟨⟨_, U⟩, hS, g, _, fun b ↦ ⟨⟨β, _, (restrictScalars ℝ toContinuousLinearMap.1 ∘ₗ ∑ v, f v).toContinuousLinearMap ∘L (Q b).symm, hβ.1, hP _, ?_, ?_, isPosRiemann_of_re_pos (this b)⟩, ⟨_, _, by simp [z], rfl⟩, fun c ↦ ?_, .refl .., (by simp [LinearMap.ext_iff, reindex_equiv (Q b)]; simp [Q, P, -smul_eq_mul, ← Pi.smul_def]; simp [funext_iff, field])⟩, fun _ h _ ↦ analyticAt_of_eventually_differentiable (.mono (U.mem_nhds h) (⟨_, d · ·⟩)), fun b hb v p ↦ (by simpa [z, ← hP .., (d _ hb).fderiv, two_smul, self_eq_neg, -smul_eq_mul, ← Pi.smul_def] using congr($(p (Q b fun i _ ↦ star (e.symm (1, r b)) i)).1.2)), by simp, this⟩, rfl, rfl, by simp +contextual [*, Q, P, funext_iff]⟩; (Q · |> reindex_equiv |>.1.2 (by simpa using! pos _)) <;> simp [riemannForm_def, div_eq_iff, reindex_equiv (Q b)] <;> as_aux_lemma => intro y; simp [f, Q, P, ← hH, sum_mul, ← sum_sub_distrib, -smul_eq_mul, ← Pi.smul_def, ← star_form hβ.1.isHermitian_map (y · _)]; congr! 1; split <;> simp [*, mul_sub] <;> ring
+lemma exists_ball_chart (hH : H.IsHermitian) {u a} (ha : star u ⬝ᵥ H *ᵥ u = a) (hu : 0 < a) : ∃ e, StarConvex ℝ 0 (positiveBall e H) ∧ (∀ y, a * (e y).1 = y ⬝ᵥ H *ᵥ u) ∧ e.symm (1, 0) = star u := by let j := ContinuousLinearEquiv.equivOfRightInverse (a⁻¹ • H.toBilin'.flip u ).toContinuousLinearMap (.toSpanSingleton ℂ (star u)) fun c ↦ (by simp [*, hu.ne']); refine .imp (fun e h ↦ ⟨fun b hb s t _ _ _ ↦ ?_, h⟩) ⟨j.trans (.prodCongr (.refl ..) (.ofFinrankEq (by simpa -dsimp using congr($j.finrank_eq.symm - 1)))), by simp -dsimp [j, hu.ne']⟩; simpa [(e.injective (by simp [← h]) : e.symm (1, ofReal t • b) = star u + t • (e.symm (1, b) - star u)), ← h.1 (e.symm _), *, ← star_form hH (star _), field] using (convex_Ioi 0).add_smul_sub_mem hu.1 hb ⟨sq_nonneg t, by bound⟩
+lemma exists_roots_eq_erase {K} [Field K] ν (Y : Module.End K _) (h₀ : Y (1, 0) = (ν, 0)) (h : ∀ w, (Y (0, w)).1 = 0) : ∃ N : Matrix n n K, (∀ x, Y x = (ν * x.1, N *ᵥ x.2)) ∧ N.charpoly.roots = Y.charpoly.roots.erase ν := .imp (fun N (e : Y = .prodMap (0 - -ν • 1) N.toLin') ↦ e ▸ (by simp [↓charpoly_prodMap, roots_mul, X_add_C_ne_zero, N.charpoly_monic.ne_zero, ↓charpoly_sub_smul, -map_neg])) ⟨(snd .. ∘ₗ Y ∘ₗ inr ..).toMatrix', by ext <;> simp [*, Prod.mk_zero_zero]⟩
+@[simp] def AnalyticFamily.ballPoint {ν} (f : AnalyticFamily D) (P : Fin ν → _) (p : _ × _) := ModuliPoint.mk _ _ ((f.torus p.1).Q.symm ∘ p.2 + P) ⟨_, (f.torus p.1).isSignedFrameFor⟩ (f.torus _).reflection
 def AnalyticFamily.heckeTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index) :
   AnalyticFamily D := by
   choose c h k using γ.2.1
@@ -132,10 +32,6 @@ def AnalyticFamily.heckeTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index)
       mul_left_comm], isPosRiemann_of_re_pos (by simpa [h] using f.re_pos b)⟩,
       x.reflection, by simpa [h.ne'] using x.adjoint, x.exists_std_equiv⟩, f.analyticAt,
     f.eq_zero_of_linear, by simp [f.form_const 0], by simpa [h] using f.re_pos⟩
-
-/-- Some analytic family, parametrising points A(q) with A(0) = o, meets every point with frame o.x.
-If z : o·(g,α) ≅ o at level K(𝔑), z separable, o.reflection = `eigenReflection` True z μ, then z :
-A(q)·(g,α) ≅ A(Kq) near 0, K linear, `localTerm`(t) = `localTerm`(0)·det(1 − tK). -/
 lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticFamily D, 0 ∈ f.U ∧
   f.ballPoint o.P 0 = o ∧ (∀ a : ModuliPoint E D.Index ν, a.x = o.x → ∃ p ∈ f.U.1 ×ˢ .univ,
   f.ballPoint 0 p = a) ∧ ∀ {g α z μ}, z.1.charpoly.Separable → o.reflection = eigenReflection True z

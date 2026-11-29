@@ -2,51 +2,11 @@ import New.Patching.OnePrime
 import New.Selmer.RibetFirstOrder
 import Lib.GaloisRep.LocalGlobal.TypeFrobenius
 import Lib.LocalGL.TaylorWiles.AuxPlaceOperators
-
-/-! Deformed trace at one auxiliary level bounds the denominator. At one deep auxiliary level the
-trace to the old level is deformed in parameters, one per prime, tying tame inertia to Frobenius,
-and the top coefficient of Ribet's Hecke element, a polynomial in them, clears the denominator of
-the projection to lifts up to a known factor. Auxiliary tame level and first-order derivatives in
-diamond operators occur in the literature in other settings. Related work: Wiles, The Iwasawa
-conjecture for totally real fields, 1990; Lecouturier, Mazur–Tate conjecture for prime conductor,
-2019; Dotto–Thorne, Residually reducible representations of rank 2, 2026.
-
-Ties hold on forms and weak lifts do not move. At a suitable Frobenius element the Hecke polynomial
-of a weak lift (an eigenform whose normalised Galois representation has the eigenvalue 1 at every
-element) is a full string of roots times a factor integral once normalised, and with the chain
-lemma this gives, at each added prime, an integral operator on forms under which the tie of inertia
-to Frobenius holds and weak lifts do not move. The chain lemma follows from the spherical unitary
-dual and Jacquet modules. Related work: Tadić, Spherical unitary dual of GL(n), 1986; Casselman,
-Unramified principal series of p-adic groups I, 1980; Clozel–Harris–Taylor, Automorphy for some
-l-adic lifts (Lemma 3.1.3, §3.4), 2008.
-
-This file: Tie at each new prime; top coefficient of Ribet's element clears the projection's
-denominator. -/
-
 open Function Nat Algebra ComplexOrder Fint Fintype Group Module MonoidHom Pi Polynomial Submodule
-
-attribute [-instance] LinearMap.instLoewnerPartialOrder SetLike.GradeZero.instCommRing
-  Subalgebra.normedCommRing SubfieldClass.toSubringClass
-
+attribute [-instance] LinearMap.instLoewnerPartialOrder SetLike.GradeZero.instCommRing Subalgebra.normedCommRing SubfieldClass.toSubringClass
 attribute [-simp] _root_.mul_apply
-
-variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [CMType E]
-  [Algebra E Ω] {n} [Fintype n] [Nonempty n] {V κ J} [Fintype J] {ν c}
-  {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (ℓ ^ ν)) (hQ : ∀ j, D.IsOffLevel ![] (Q.w j))
-  {N : Isotypic V κ → GalRep ℓ E n} {L : J → FinPlace E} [V.IsStd] [WeilData E] {a :
-  _ →* EllAdicIntegers} (hN : ∀ x g, (N x g).1 = algebraMap EllAdicIntegers (PadicAlgCl ℓ) (a g) •
-  (x.galRep g).1) (ha : ∀ j, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
-
-omit [Nonempty n] [V.IsStd] [WeilData E] in
-/-- Testing on eigenvectors. Let ρ(Γ) consist of operators at w, g = f(· − k) − i·f, W = ∑_γ
-g(c(γ))ρ(γ), b = B∘W. If r(x)z = s(x)Bz via ι for all nonzero z of a system x on which Γ
-acts by ψ∘c, ψ(k) ≠ i, then W·r = b·s. -/
-lemma BaseLevel.weightedSum_ext {j} {r s : D.heckeAlgebra Q.w} {Γ} [Group Γ] [Fintype Γ] {ρ :
-  Γ →* D.integralEnd Q.w} {c g b} k i (B : _ →ₗ[ℂ] _) (hρ : ∀ g, ρ g ∈ D.localOps Q j) (hb : ∀ y,
-  b.1 y = B ((weightedSum ρ c g).1 y)) (f : ZMod (ℓ ^ ν) → ℂ) (h : ∀ x (ψ : AddChar _ ℂ) z,
-  z.1 ∈ x.1.1 → (∀ g, (ρ g).1 z = ψ (c g).toAdd • z) → z.1 ≠ 0 → ψ k ≠ i → ιℓ.symm (r.1 x) • z.1 =
-  ιℓ.symm (s.1 x) • B z) (e : ∀ x, f (x - k) - i * f x = g x := by simp) :
-  weightedSum ρ c g * heckeAction r = b * heckeAction s := Subtype.ext (formEnd_ext fun x y hy ↦ by
+variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [CMType E] [Algebra E Ω] {n} [Fintype n] [Nonempty n] {V κ J} [Fintype J] {ν c} {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (ℓ ^ ν)) (hQ : ∀ j, D.IsOffLevel ![] (Q.w j)) {N : Isotypic V κ → GalRep ℓ E n} {L : J → FinPlace E} [V.IsStd] [WeilData E] {a : _ →* EllAdicIntegers} (hN : ∀ x g, (N x g).1 = algebraMap EllAdicIntegers (PadicAlgCl ℓ) (a g) • (x.galRep g).1) (ha : ∀ j, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+omit [Nonempty n] [V.IsStd] [WeilData E] in lemma BaseLevel.weightedSum_ext {j} {r s : D.heckeAlgebra Q.w} {Γ} [Group Γ] [Fintype Γ] {ρ : Γ →* D.integralEnd Q.w} {c g b} k i (B : _ →ₗ[ℂ] _) (hρ : ∀ g, ρ g ∈ D.localOps Q j) (hb : ∀ y, b.1 y = B ((weightedSum ρ c g).1 y)) (f : ZMod (ℓ ^ ν) → ℂ) (h : ∀ x (ψ : AddChar _ ℂ) z, z.1 ∈ x.1.1 → (∀ g, (ρ g).1 z = ψ (c g).toAdd • z) → z.1 ≠ 0 → ψ k ≠ i → ιℓ.symm (r.1 x) • z.1 = ιℓ.symm (s.1 x) • B z) (e : ∀ x, f (x - k) - i * f x = g x := by simp) : weightedSum ρ c g * heckeAction r = b * heckeAction s := Subtype.ext (formEnd_ext fun x y hy ↦ by
   let T := ∑ g, (.proj ((c g).toAdd - k) - i • .proj (c g).toAdd : (_ → ℂ) →ₗ[ℂ] ℂ).smulRight
     ((ρ g).1 y); ext1
   simpa [T, hb, weightedSum, e, Int.cast_smul_eq_zsmul, heckeAction, systemAction,
@@ -57,42 +17,16 @@ lemma BaseLevel.weightedSum_ext {j} {r s : D.heckeAlgebra Q.w} {Γ} [Group Γ] [
     smul_smul, mul_left_comm, mul_sub, add_sub])) (o ∘ by simp +contextual) (o <| by simp [← ·, T,
     sub_eq_neg_add, ψ.map_add_eq_mul]) : ιℓ.symm _ • (formsOfLevel _).subtype ∘ₗ T =
     ιℓ.symm _ • B ∘ₗ T)) f))
-
 include hN
-
-/-- Let N_x(g) be a(g) times the Galois representation of x, for a character a with values in O.
-Each coefficient of the characteristic polynomial of N_x(g), as a function of the system x,
-lies in the Hecke algebra of level L. -/
-lemma BaseLevel.charpoly_mem_heckeAlgebra g i :
-  (N ·.1 g |>.1.charpoly.coeff i) ∈ D.heckeAlgebra L := by
-  simp_rw [hN, charpoly_smul_coeff]
-  refine mul_mem (pow_mem (algebraMap_mem _ (a g)) _) (isClosed_heckeAlgebra.mem_of_tendsto
-    (tendsto_pi_nhds.2 (·.2.elim fun _ ⟨m, h⟩ ↦ (Isotypic.attached_galRep m.1
-    h).tendsto_charpoly_coeff ..)) (Filter.mem_inf_of_left (eventually_mostFrobenii
-    (D.eventually_isOffLevel (L := L)) fun w ⟨_, _, k, h⟩ ↦ ?_)))
-  simp [-Int.cast_ite]
-  exact mul_mem (intCast_mem ..) fun y e ↦ (formsOfLevel_le_of_eigensystem (N :=
-    (heckeSplit (V.formTranslation κ) (isSplit_of_q_prime w.prime_q) _).eqLocus (diagOp _))
-    (fun x f m ↦ by simp [diagOp_apply _ x m.1, by simpa [eigenformsAt] using h _ x.2 m]; rfl)
-    y.2).subst (localGroupAlgebra_le_endPreserving k (heckeFun_mem_localGroupAlgebra _ (.id _)) _ e)
-
-/-- The member x ↦ tr(P(N_x(h)) N_x(g)) of the Hecke algebra, where N_x is the Galois
-representation of the system x twisted by the O-valued character a. -/
+lemma BaseLevel.charpoly_mem_heckeAlgebra g i : (N ·.1 g |>.1.charpoly.coeff i) ∈ D.heckeAlgebra L := by simp_rw [hN, charpoly_smul_coeff]; refine mul_mem (pow_mem (algebraMap_mem _ (a g)) _) (isClosed_heckeAlgebra.mem_of_tendsto (tendsto_pi_nhds.2 (·.2.elim fun _ ⟨m, h⟩ ↦ (Isotypic.attached_galRep m.1 h).tendsto_charpoly_coeff ..)) (Filter.mem_inf_of_left (eventually_mostFrobenii (D.eventually_isOffLevel (L := L)) fun w ⟨_, _, k, h⟩ ↦ ?_))); simp [-Int.cast_ite]; exact mul_mem (intCast_mem ..) fun y e ↦ (formsOfLevel_le_of_eigensystem (N := (heckeSplit (V.formTranslation κ) (isSplit_of_q_prime w.prime_q) _).eqLocus (diagOp _)) (fun x f m ↦ by simp [diagOp_apply _ x m.1, by simpa [eigenformsAt] using h _ x.2 m]; rfl) y.2).subst (localGroupAlgebra_le_endPreserving k (heckeFun_mem_localGroupAlgebra _ (.id _)) _ e)
 noncomputable def BaseLevel.traceElem (P : EllAdicIntegers[X]) (h g : Gal(Ω/E)) :
   D.heckeAlgebra L := ⟨fun x ↦ (aeval (N x h).1 P *
   (N x g).1).trace, by simpa [aeval_eq_sum_range, Finset.sum_mul, Finset.sum_fn, neg_def, ←
   Matrix.trace_eq_neg_charpoly_coeff] using (sum_mem fun k _ ↦ (heckeAlgebra L).smul_mem
   (neg_mem (charpoly_mem_heckeAlgebra hN (h ^ k * g) (card n - 1))) (P.coeff k))⟩
-
 include hQ ha
-
 seal weightedSum in
 attribute [-instance] Subalgebra.toCommRing in
-/-- Modulo ℓ^ν (after σ), with N the sum over GL_n(k_{w_j}), k = 2·n!, and e containing the Hecke
-polynomials off the string where T ≠ 0: some F at w_j has cF(g − 1) = NZ, T·(full sum)·Z = 0; and
-r = tr((τ_j − 1)g) has Nr = 0, kFr = kN·tr((φ_j − 1)e(φ_j)g).
-
-Ties hold on forms and weak lifts do not move. -/
 lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigensystem ![] → T.1
     x ≠ 0 → HasRootString (x.1.heckePolyAt (Q.w j)) (e.map (algebraMap EllAdicIntegers ℂ)) (Q.w j).q
   (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t) {R} [Ring R] (σ : _ →+* R) (hm :
@@ -129,7 +63,7 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
     (by simp [ρ, mul_assoc,
     ← map_mul, Finset.sum_mul, (mulRight_bijective _).sum_comp]) (fun _ _ h ↦ Subtype.ext
     (smul_right_injective _ card_ne_zero congr($h))) bu).imp fun F ↦ .imp_right (.imp_right ?_)
-  · -- `u = T N B y = N B T y` (with `N = ∑ g, residueRep g`) is a sum of base-level eigenforms `w`
+  ·
     obtain ⟨F, hF, hF'⟩ := V.exists_isUnitary_formTranslation κ; ext y : 3
     refine by_contra (hF _ · |>.ne' (congr(F _ ($((Commute.sum_right _ _ _ fun g _ ↦
       Submonoid.pi_mem_of_mulSingle_mem (H := (Submonoid.centralizer {_}).comap _) g (fun
@@ -143,7 +77,6 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
     simp [diagOp_apply _ ξ m.1, ← Finset.mul_sum] at h
     obtain ⟨hK, _, i, o⟩ :=
       hasHeckePolyAt_iff_localFormRep.1 (hasHeckePolyAt_of_mem_eigenformsAt (W _ x.2 m) _)
-    -- `w` is orthogonal to the image of `B` by the chain lemma, hence to `u`
     refine h.2 (sum_eq_zero _ fun g ↦ congr(F $(mem_baseLevel_iff_residueRep_fixed (y := ⟨_,
       formsOfLevel_base_le _ m.2⟩).1 m.2 g).1 _).symm.trans ((hF' ..).trans ?_))
     erw [coe_subtype, eB, ← aeval_map_algebraMap ℂ]
@@ -155,7 +88,6 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
   let r := P (θ.isPlaceOver.tameGenerator * g) - P g
   rw [(congr(σ (heckeAction $(by ext; simp [r, P, traceElem, sub_mul]))) : u =
     σ (heckeAction (r 1)))]
-  -- where `GL n` acts through `det`, the tame generator is the diamond operator
   have hS p f : weightedSum ρ b.transfer f * heckeAction (r p) =
     (ρ γ - 1) * _ * heckeAction (P g p) := weightedSum_ext Q 0 0
     ((formsOfLevel _).subtype ∘ₗ (ρ γ - 1).1) (residueRep_mem_localOps hQ) (by tauto) (f ·) fun x ψ
@@ -176,17 +108,8 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
       (act o z).trans (by simp [h, hK])⟩).symm)) (hS p)).trans congr(_ • (_ * $(show _ =
     σ (heckeAction (P g _)) by simp [↓p, ↓sub_mul, -nsmul_eq_mul, ↓nsmul_eq_mul _
     (σ _), -map_smul, by simpa using hm.symm.dvd.trans (Q.dvd_q_sub_one j).natCast])))⟩
-
-attribute [-instance] Ideal.Quotient.isScalarTower IsScalarTower.to_smulCommClass
-  Module.End.instDivisionRing Subalgebra.seminormedCommRing Subalgebra.smulCommClass_left
-
+attribute [-instance] Ideal.Quotient.isScalarTower IsScalarTower.to_smulCommClass Module.End.instDivisionRing Subalgebra.seminormedCommRing Subalgebra.smulCommClass_left
 attribute [-simp] CompTriple.comp_eq map_pow map_smul _root_.mul_eq_zero smul_eq_zero
-
-/-- Given the string condition, the divisibility of ℓ^ν and Ribet's element with v(md) ≤ γ, some
-eigenvalues s have v(m s(π)) ≤ γ and make c·s(y) integral for base forms y supported on 𝓧 agreeing
-with an integral base form where p(b) ≠ 0.
-
-Deformed trace at one auxiliary level bounds the denominator. -/
 lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → PadicAlgCl ℓ) (p :
   EllAdicIntegers[X]) (𝓧 : Set (D.Eigensystem Q.w)) (π : 𝓧) e {t} (ht : t ≠ 0) (he :
   ∀ j (x : D.Eigensystem Q.w), x.1 ∈ D.Eigensystem ![] → aeval (b x) p ≠ 0 → (∀ u : D.heckeAlgebra
@@ -223,7 +146,6 @@ lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → Pa
     ring)
   lift l to D.formsOfLevel Q.w using formsOfLevel_base_le _ hl; lift y to D.formsOfLevel Q.w using
     formsOfLevel_base_le _ hy
-  -- the module that l spans over the integral operators, modulo ℓ ^ ν
   obtain ⟨B, σ, z, hm, ker⟩ : ∃ (B : ModuleCat EllAdicIntegers) (σ : _ →ₐ[EllAdicIntegers] End
     EllAdicIntegers B), ∃ z, ((ℓ ^ ν : ℕ) : End EllAdicIntegers B) = 0 ∧ ∀ s, T ∣ s →
     (σ (heckeAction s) (σ (∑ g, D.residueRep Q g) z) = 0 ↔ ∃ V : integralEnd _, ℓ ^ ν • V.1 l =
@@ -239,7 +161,6 @@ lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → Pa
     simpa [T, A, _root_.mul_eq_zero, Finset.prod_eq_zero_iff, aeval_eq_sum_range, -not_exists,
       -Subtype.exists] using fun e f ↦ he j x h f fun v a ↦ not_le.1 (e ⟨_, u₀ ⟨x, v, a, ·⟩⟩)) σ hm
   generalize 2 * _ = κ at hw hu
-  -- Θ d is the coefficient complementary to d of the family ∏ (M j + α j F j)
   let Φ := noncommPiCoprod (fun j ↦ (σ.comp (D.localOps Q j).val).toMonoidHom) fun i j h ⟨_, p,
     a⟩ ⟨_, q, b⟩ ↦ .map (by
     ext y : 3; simpa [*] using congr($(commute_of_mem_adjoin_of_forall_mem_commute q.2 fun _
@@ -261,7 +182,6 @@ lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → Pa
   have step {j t r d} : σ (F j) * t = σ (M j) * r → σ (M j) * t = 0 → Θ d * t = Θ (d + .single j
       1) * r := by rcases h : d j with _ | _ | n <;> simp +contextual +unfoldPartialApp
       [Θ, S, U j, Function.update, mul_assoc, h]
-  -- the lifts do not move (kernel form)
   have F2 n d z (e : k ≤ d.degree + n) (H : Θ o (σ (heckeAction T) z) = 0) :
     σ (heckeAction (P ^ n)) (Θ d z) = 0 := by
     induction' n with n ih generalizing d z
@@ -281,7 +201,6 @@ lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → Pa
     Θ d • (σ.comp heckeAction).toAddMonoidHom.comp (MvPolynomial.coeffAddMonoidHom d)
   have Lm e s : L (.monomial e s) =
     Θ e * σ (heckeAction s) := by simp +contextual [L, apply_ite, zero]
-  -- the family kills the ideal
   simp [sub_mul] at hu
   have K := closure_induction (p := fun F _ ↦ κ • L F = 0) (by simp) (by simp +contextual)
     (·.induction_on' (by

@@ -1,20 +1,8 @@
 import New.DiscreteSeries.MinorExpansion
 import Lib.DiscreteSeries.FlenstedJensen.TailBounds
-
-/-! Part of: Discrete series coefficients near 1 and explicitly large Bessel functions (see
-New.DiscreteSeries.RestrictionLemma).
-
-This file: Near 1 the coefficient is explicit phase times real factor, uniform error. -/
-
 open Matrix MeasureTheory Finset Fintype Ring Complex ComplexOrder Norms.L2Operator Norms.Frobenius
-
-
-variable {n} [Fintype n] {ε} {l : @HCParam n ε} {δ T : ℝ} {L A : ℕ} (w : n → ℤ)
-  (X : Matrix n n ℂ)
-
-/-- For an integer vector w and a complex matrix X, the real number ∑_{i,j} |w_i − w_j|·|X_ij|². -/
+variable {n} [Fintype n] {ε} {l : @HCParam n ε} {δ T : ℝ} {L A : ℕ} (w : n → ℤ) (X : Matrix n n ℂ)
 noncomputable abbrev gapWeightedNormSq := ∑ i, ∑ j, |w i - w j| * ‖X i j‖ ^ 2
-
 lemma sum_norm_lie_coordProj_sq : letI a := ∑ j, |w j|; ∑ t ∈ Ioc (-a) a, ‖⁅coordProj (t ≤ w ·),
     X⁆‖ ^ 2 = gapWeightedNormSq w X ∧
     ∑ t ∈ Ioc (-a) a, (coordProj (t ≤ w ·) * X).trace = ∑ i, (w i + a) * X i i := by
@@ -23,7 +11,6 @@ lemma sum_norm_lie_coordProj_sq : letI a := ∑ j, |w j|; ∑ t ∈ Ioc (-a) a, 
     apply_ite norm, ← Order.lt_add_one_iff]; simp [sum_ite, ← add_mul,
     ← Ico_add_one_add_one_eq_Ioc, -Order.lt_add_one_iff, -Order.add_one_le_iff]
   constructor <;> congr! <;> norm_cast <;> grind
-
 lemma norm_weightMinors_sq_le_exp (k : maxCompactU ε) : ‖weightMinors w k‖ ^ 2 ≤
   (-(gapWeightedNormSq w k / 2)).exp := by
   simp [weightMinors_eq_det_zpow_mul_prod _ _ _ (neg_sum_abs_le_and_le_sum_abs w),
@@ -39,12 +26,6 @@ lemma norm_weightMinors_sq_le_exp (k : maxCompactU ε) : ‖weightMinors w k‖ 
   simp [lie_def, b.isHermitian.eq, mul_sub, sub_mul, mul_assoc, ← maxCompactU.coe_inv, a.eq,
     (coordProj _).trace_mul_comm, trace_mul_comm _⁻¹ (_ * _)]
   grind
-
-/-- Gaussian shape: let l = 2λ have gap 500n³, |l_a| ≤ L, T ≥ max(1, n², n² log(n+L+1)), 10¹²δT ≤ 1,
-‖g−1‖ ≤ δ (Frobenius). Then |ψ_λ(g)/exp tr(diag(Λ) log g) − κ| ≤ κ/10 + e^{−100T} for some κ∈[0,1],
-log g = `logOneAdd`(g−1), Λ = `HCParam.lowestKType`.
-
-Discrete series coefficients near 1 and explicitly large Bessel functions. -/
 lemma dsCoeff_gaussian_shape [Nonempty n]
     (hg : l.HasLargeGap A) (hL : ∀ a, |l a| ≤ L) {g : USign ε} (hZ : ‖g.1.1
   - 1‖ ≤ δ) (hT : 1 ≤ T) (a : card n ^ 2 ≤ T := by nlinarith) (b : card n ^ 2 * Real.log (card n +

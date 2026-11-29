@@ -2,41 +2,9 @@ import New.Heights.OneDeterminant
 import New.Trace.BadShare
 import New.Filling.CrudeEnergy
 import New.Filling.FiniteSystem
-
-/-! Second moment of the Poincaré series with constant one. For the normalised Poincaré series P on
-columns, the mean over level translates s of the squared Hilbert–Schmidt norm of P*sP is at most
-nearly (columns)²/(expected rows), bad types carry little of P, and a variance inequality turns this
-into large rank of some translate modulo any subspace of the rows. In rank one, Poisson summation on
-a product of two Kloosterman sides with a sharp diagonal term is known. Related work: Herman, Beyond
-endoscopy for the Rankin–Selberg L-function, 2011; Iwaniec–Li, The orthogonality of Hecke
-eigenvalues, 2007; Michel–Ramakrishnan–Yang, Bessel periods on U(2,1)×U(1,1), 2023.
-
-Phase sums are sharply dominated by local Bessel kernels. In the unfolded second moment of the
-Poincaré series, the summed main terms are dominated by the quadratic form of a positive kernel of
-local Bessel (orbital) integrals at a finite set of primes, with a constant near 1. With the sieve
-this bounds the main term sharply. Literature: Kloosterman sums as local orbital integrals, normal
-forms for Bessel double cosets and Siegel's formula are known. Related work: Jacquet–Ye, Germs of
-Kloosterman integrals for GL(3), 1999; Y. Liu, Relative trace formulae toward Bessel and
-Fourier–Jacobi periods, 2014; Siegel, Über die analytische Theorie der quadratischen Formen, 1935.
-
-Part of: Translates of the columns fill the rows (see New.Filling.FillingTheorem).
-
-Part of: Incoherent and degenerate pairs are negligible (see New.Filling.CrudeEnergy).
-
-This file: Trace of a small central projection on the Bessel-subgroup terms is small. Sharp bound
-for the second moment over elements fixing vectors with unit minors. Moment bounds for the Poincaré
-series and spread of translates modulo any subspace. -/
-
-open Module Classical Complex EuclideanSpace Finset Fint Fintype InnerProductSpace Matrix
-  MeasureTheory IntegralPlace Real Matrix.Module
-
+open Module Classical Complex EuclideanSpace Finset Fint Fintype InnerProductSpace Matrix MeasureTheory IntegralPlace Real Matrix.Module
 namespace Filling
-
-variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [ok :
-  S.IsAdmissible] {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
-
-/-- Let x be a central idempotent of ℂ[𝖦_i] with Re x(1) ≤ b⁻⁸/2. Then Re ∑_s x(s)·ν⁻¹∑_c tr
-A_S(c,s⁻¹,c) ≤ b⁻⁴D_c, where A_S sums the amplitudes of terms in the Bessel subgroup. -/
+variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [ok : S.IsAdmissible] {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdmissible] {i x} (hx :
   IsCentralProj x) (b : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :
   (∑ s, x.coeff s * ∑ y : _ × _, S.amplitudeSum (S.ratMiddle E).besselS y.1
@@ -98,13 +66,7 @@ lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdm
     reduction_apply_congr k, reduction_apply_congr 1, -Matrix.one_apply])
   exact ⟨_, (by simpa [y] using f : k⁻¹.1 ∈ besselU).map_mem_unitriangularOn _,
     (G k⁻¹ _).1 (by simp [*])⟩
-
-/-- Main-term estimate: under the standing hypotheses, for every set Σ of chosen places
-above q₀, the `Filling.energy` of all terms over `Filling.fixingSet` Σ is
-at most (1 − b⁻⁴)(1 + 9b⁻⁴)·𝖽·b^{−6k|Σ|}, where k = |κ|. -/
-lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D :
-  energy (S.amplitudeSum .univ) (fixingSet Sg D) ≤ (1 - (S.b ^ 4)⁻¹) *
-  ((1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg) := S.of_size_bounds (by
+lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D : energy (S.amplitudeSum .univ) (fixingSet Sg D) ≤ (1 - (S.b ^ 4)⁻¹) * ((1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg) := S.of_size_bounds (by
   intros; set y : ℝ := _ ^ #Sg
   obtain ⟨⟨x, u, e⟩, a, c⟩ := exists_nonneg_add_of_le S.thousand_le_b, S.ϱ_le_k,
     S.card_chosenPlaces 0 ▸ Sg.card_le_univ
@@ -163,7 +125,7 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
     grw [add_comm, add_one_le_exp, ← Real.exp_nat_mul, S.f_le_b, Real.exp_bound' _ _ one_pos] <;>
       simp [field] <;> bound
   intro i j l e; ext <;> simp only [ht, by simpa [ht] using e]; swap
-  · -- the correlation integrals of the product vector are the products of the local ones
+  ·
     intro i j; ext
     rw [Finset.prod_congr rfl fun v _ ↦
       (S.besselSys v).band_limits.2 _ ((ht j).1.ratToInf_mem_unitriangularOn v) _ _ ?_ ?_]
@@ -180,12 +142,7 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
       P.md_evalPlaces_rpow_half (h₀ _ (p _).2), @prod_comm (Fin 𝔰.ϱ), prod_eq_zero_iff, field]
     simp [sqrt_eq_rpow, rpow_pow_comm, finsetProd_rpow, ((ht i).2.2.1 _).le, prod_nonneg]
   simp [↓Filter.eventually_all, eventually_isIntegralOff, -Filter.eventually_atTop])
-
 attribute [-simp] mul_re univ_unique Fintype.card_pi
-
-/-- Second moment bound: under `Filling.IsAdmissible`, for i = 0, 1, the energy `Filling.energy` of
-the terms outside the Bessel subgroup S(E⁺), over the s whose i-th component is that of an element
-of the image S̄ of S, is at most b⁻¹²d₁, d₁ = |S̄|·D_c, D_c = `Filling.columnDim`. -/
 lemma energy_compl_besselS_le [StablyUnram E] i :
     energy (S.amplitudeSum (S.ratMiddle E).besselSᶜ) {s | ∃ t ∈ S.reducedImage besselS, s i = t i} ≤
   (S.b ^ 12)⁻¹ * S.besselEnergy := S.of_size_bounds (by
@@ -216,13 +173,6 @@ lemma energy_compl_besselS_le [StablyUnram E] i :
   obtain ⟨_, ⟨k, hk, rfl⟩, h⟩ := h; have := (mem_besselS_iff_frameImage.1 hk · 0)
   simp [h, ← intGL_map_reduceAboveG, Units.smul_def]; simp_all [funext_iff, mulVec_eq_sum,
     inclMatrix, -Sum.forall, ite_eq_iff', ← Submonoid.one_def, ← ZeroMemClass.zero_def])
-
-/-- Let Θ ≥ 0 on 𝖦 have positive type, sum over each Ω at most the `Filling.energy` of all
-terms over Ω, and vanish unless s
-fixes given nonzero frame vectors modulo w or w̄ for all w ∈ A (chosen places above q₀). Then
-∑Θ ≤ (1 + 9b⁻⁴)·𝖽·b^(−6|κ||A|).
-
-Second moment of the Poincaré series with constant one. -/
 lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ Θ s) (u : _ → V) (hu :
   ∀ a b, ⟪u a, u b⟫_ℂ = Θ (a⁻¹ * b)) A (D : ∀ _, _) (hB : ∀ Ω, ∑ s with s ∈ Ω, Θ s ≤ energy
   (S.amplitudeSum .univ) Ω) (hA : ∀ s, Θ s ≠ 0 → ∀ w ∈ A, s ∈ S.vectorFixer (i := 0) w (D w)) :
@@ -255,10 +205,6 @@ lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ �
   grw [mul_div_left_comm, div_le_one_of_le₀]; linarith
   grw [← sq_le_sq₀, mul_pow, sq_sqrt, card_eq_nat_card, card_resField_eq_levelPrime, hq, hq]
   simp [← pow_mul, ← pow_add]; repeat bound [l.2]
-
-/-- Under `Filling.IsAdmissible`, let x be a central idempotent of ℂ[𝖦_i]. The ℓ² norms of the rows
-of the block matrix (∑_t x(t)ν⁻¹A_T(c, t⁻¹, c')), T the complement of 𝖲(E⁺), sum to at most
-b⁻⁴D_c, D_c = `Filling.columnDim`. -/
 lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : ∑ a :
   _ × _, ‖WithLp.toLp 2 fun b : _ × _ ↦ ∑ t, x.coeff t * (S.amplitudeSum (S.ratMiddle E).besselSᶜ
   a.1 (Pi.mulSingle i t)⁻¹ b.1 (a.2, b.2) / S.unipCovolume)‖ ≤ (S.b ^ 4)⁻¹ * S.columnDim := by
@@ -294,10 +240,6 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
     hx.sum_norm_conv_le φ fun s ↦ ite (∃ t, _) (S.amplitudeSum ..) 0)
   grw [← subset_univ]
   congr!; aesop
-
-/-- Filling: let ρ be unitary, ⟨ρ(s)Qe_y, Qe_x⟩ = c·(amplitude sums), c > 0, R = ρ(∏g_i) for
-central idempotents with Re(1−g_i)(1) ≤ b⁻⁸/2, rank R ≤ |𝖦|·deg·mass. Each subspace F of im
-R, of share φ, has an s with dim (Rρ(s)Q)⁻¹F ≤ ½(1 + φ + 19b⁻⁴)D_c. -/
 lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite ℂ V] {ρ :
   Representation ℂ _ V} (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {Q :
   EuclideanSpace ℂ (_ × _) →ₗ[ℂ] V} (hQ : ∀ s x y, ⟪ρ s (Q (.single y 1)), Q (.single x 1)⟫_ℂ =

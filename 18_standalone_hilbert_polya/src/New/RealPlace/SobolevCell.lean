@@ -1,25 +1,8 @@
 import New.RealPlace.BesselOrthonormal
-
-/-! Part of: Real-place Bessel integrals: band limits, energy and open-cell bound (see
-New.Filling.FillingData).
-
-This file: Lower bound for Haar integral via open-cell double coset chart, explicit constant.
-Unfolding bound over the Bessel unipotent group when frame entries stay bounded. Schur's bound read
-at one section point, via Sobolev chain in derivative words. -/
-
 attribute [-instance] MeasurableSingletonClass.toDiscreteMeasurableSpace
-
 open MeasureTheory Measure Shape ENNReal Matrix.Norms.L2Operator Subgroup
-
 set_option synthInstance.maxSize 999
-
-/-- Let f ≥ 0 be measurable on G₁ and g = `gramDiscReal`, Ω = `Shape.openCell`, c_G =
-`Shape.openCellConst`. If L ≤ ∫_Ω c_G g(Z)^{|κ|−1}
-∫_H∫_{𝖴⁰}∫_{𝖴⁰} f(u k γ_Z (v h)⁻¹) du dv dh dZ for every k in H, then L ≤ ∫_{G₁} f. -/
-lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : ∀ k,
-  L ≤ ∫⁻ Z in openCell, .ofReal (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) * ∫⁻ h, ∫⁻ v, ∫⁻ u,
-  f (u.1 * (embedH k * (gramSection Z * (v.1 * embedH h)⁻¹))) ∂besselHaar₀ ∂𝔰.besselHaar₀) :
-  L ≤ ∫⁻ γ, f γ := have ⟨e, he, h_jac⟩ := @openCellChart_jacobian 𝔰
+lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : ∀ k, L ≤ ∫⁻ Z in openCell, .ofReal (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) * ∫⁻ h, ∫⁻ v, ∫⁻ u, f (u.1 * (embedH k * (gramSection Z * (v.1 * embedH h)⁻¹))) ∂besselHaar₀ ∂𝔰.besselHaar₀) : L ≤ ∫⁻ γ, f γ := have ⟨e, he, h_jac⟩ := @openCellChart_jacobian 𝔰
   (Haar.lintegral_chart_rotate_le e he
   (isOpen_openCell.measurableSet.prod .univ) (@openCellChart_injOn 𝔰) h_jac).exists.elim fun t e ↦
     by
@@ -31,34 +14,8 @@ lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : 
     lintegral_eq_cayleyChart, besselHaar₀, volU,
     lintegral_map, ← lintegral_const_mul, ← mul_assoc, ← ofReal_mul, ← ofReal_mul', openCellConst]
   rw [lintegral_lintegral_swap]; gcongr; simp [field]; repeat fun_prop
-
-/-- Let w, φ ≥ 0 be measurable on G₁, w left `besselS`-invariant, ∫_{𝖴⁰} φ(uy)du ≤ K for all y,
-and the frame matrix of s ∈ 𝖴 have entries ≤ R (R ≥ 1) whenever φ(y), φ(sy) ≠ 0. Then ∫φw ≤
-K(2R)^{2(ϱ+1)²}∫_{𝖴∖G₁}w. -/
-lemma lintegral_mul_le_of_frameMatrix_le {𝔰 : Shape} {w φ : 𝔰.G₁ → _} {K R} (hw : Measurable w)
-  (hφ : Measurable φ) (hwU : besselS.FixesLeft w) (h : ∀ y, ∫⁻ u, φ (u * y) ∂𝔰.besselHaar₀ ≤
-  K) (hR : ∀ y, φ y ≠ 0 → ∀ s ∈ besselU, φ (s * y) ≠ 0 → ∀ a b, ‖frameMatrix s a b‖ ≤ R) (h1 : 1 ≤
-  R) : ∫⁻ y, φ y * w y ≤ K * .ofReal ((2 * R) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ y, w y ∂besselQuotMeasure := by
-  grw [← lintegral_orbitMeasure_lintegral (ν := 𝔰.besselHaar), ← lintegral_const_mul]; gcongr with y
-  simp [Subgroup.smul_def, hwU]
-  by_cases! e : ∀ u : besselU, φ (u.1 * y) = 0; simp [e]
-  rw [lintegral_mul_const, ← lintegral_mul_right_eq_self _ e.choose, Shape.besselHaar,
-    lintegral_map, lintegral_prod, ← setLIntegral_eq_of_support_subset
-    (s := .pi ⊤ fun _ ↦ Metric.closedBall 0 R) fun x c p _ ↦ (not_forall.1
-    (c ∘ lintegral_eq_zero_of_ae_eq_zero ∘ .of_forall)).elim fun u _ ↦ ?_]
-  simp [mul_assoc]; grw [h, setLIntegral_const, mul_assoc]; gcongr; simp (disch := finiteness)
-    [volume_pi, pow_mul, ← ENNReal.toReal_le_toReal]
-  grw [Real.pi_le_four, Fintype.card_subtype_le]; simp [sq]; grind; bound
-  simpa [frameMatrix_mul, liftUnitri_mem_besselU, mem_besselU0_iff.1, unitriMatrix, p.2] using
-    hR _ e.choose_spec _ (mul_mem u.2.1 (liftUnitri_mem_besselU x)) (by simp_all [mul_assoc]) p.1.1
-    p.1.2; repeat fun_prop
-
+lemma lintegral_mul_le_of_frameMatrix_le {𝔰 : Shape} {w φ : 𝔰.G₁ → _} {K R} (hw : Measurable w) (hφ : Measurable φ) (hwU : besselS.FixesLeft w) (h : ∀ y, ∫⁻ u, φ (u * y) ∂𝔰.besselHaar₀ ≤ K) (hR : ∀ y, φ y ≠ 0 → ∀ s ∈ besselU, φ (s * y) ≠ 0 → ∀ a b, ‖frameMatrix s a b‖ ≤ R) (h1 : 1 ≤ R) : ∫⁻ y, φ y * w y ≤ K * .ofReal ((2 * R) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ y, w y ∂besselQuotMeasure := by grw [← lintegral_orbitMeasure_lintegral (ν := 𝔰.besselHaar), ← lintegral_const_mul]; gcongr with y; simp [Subgroup.smul_def, hwU]; by_cases! e : ∀ u : besselU, φ (u.1 * y) = 0; simp [e]; rw [lintegral_mul_const, ← lintegral_mul_right_eq_self _ e.choose, Shape.besselHaar, lintegral_map, lintegral_prod, ← setLIntegral_eq_of_support_subset (s := .pi ⊤ fun _ ↦ Metric.closedBall 0 R) fun x c p _ ↦ (not_forall.1 (c ∘ lintegral_eq_zero_of_ae_eq_zero ∘ .of_forall)).elim fun u _ ↦ ?_]; simp [mul_assoc]; grw [h, setLIntegral_const, mul_assoc]; gcongr; simp (disch := finiteness) [volume_pi, pow_mul, ← ENNReal.toReal_le_toReal]; grw [Real.pi_le_four, Fintype.card_subtype_le]; simp [sq]; grind; bound; simpa [frameMatrix_mul, liftUnitri_mem_besselU, mem_besselU0_iff.1, unitriMatrix, p.2] using hR _ e.choose_spec _ (mul_mem u.2.1 (liftUnitri_mem_besselU x)) (by simp_all [mul_assoc]) p.1.1 p.1.2; repeat fun_prop
 open Complex ComplexOrder Fintype Matrix Metric Real Set Norms.L2Operator
-
-/-- Let F satisfy `HasSchurBound` with constants P ≥ 8r, D; let 𝗀 ≥ c > 0 and `IsBoundedInCell`
-(bound P) hold within P⁻⁶ of Z; let φ be measurable, integrable, zero where ‖y‖ > P²⁰. Then
-c_G c^{k−1} ∬ ‖∫ φ(y)F(γ_Z(uh)⁻¹y) dy‖² dh du ≤ P^{2000(ϱ+1)²} D ∫|φ|², over h ∈ U(κ), u ∈
-𝖴⁰, ‖u‖ ≤ P²⁰. -/
 lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : ℝ} {D rep F}
   {Z : 𝔰.FrameMat} (hP : 8 * 𝔰.r ≤ P) (hV : HasSchurBound (I := I) F rep P D) (hc : 0 < c) (B : ∀
     {y}, y ∈ ball Z (P ^ 6)⁻¹ → c

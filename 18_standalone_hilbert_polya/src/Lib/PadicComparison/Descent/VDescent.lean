@@ -1,44 +1,19 @@
 import Lib.Cohomology.Etale.RelativeChains
 import Lib.PadicComparison.Descent.TestCover
-
-/-! Part of: Almost acyclicity of the structure sheaf for the v-topology (known result; see
-Lib.PadicComparison.Descent.AlmostAcyclic).
-
-This file: v-covers of perfect rings descend: follow a class by Zorn to a valuation ring. -/
-seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
-  CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
-  CategoryTheory.Abelian.Ext.mapExactFunctor
-
+seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
 noncomputable section
-
-
 open RingHom hiding mk
 open LinearMap hiding lTensor rTensor mk ker rTensor_tensor
-open TensorProduct Ideal Quotient Function ValuationRing Module NeZero Algebra ULift IsLocalRing
-  CategoryTheory Limits Functor AlgebraTensorModule ConcreteCategory ObjectProperty H Comparison Ten
-  Filter Localization MonoidalCategory Flat WittVector AlgHom
+open TensorProduct Ideal Quotient Function ValuationRing Module NeZero Algebra ULift IsLocalRing CategoryTheory Limits Functor AlgebraTensorModule ConcreteCategory ObjectProperty H Comparison Ten Filter Localization MonoidalCategory Flat WittVector AlgHom
 open ModuleCat hiding ofHom
-variable {p} [ThePrime p] {S M M' M'' V A} [CommRing S] [AddCommGroup M] [AddCommGroup M']
-    [AddCommGroup M''] [CommRing V] [CommRing A] (N : Type) [AddCommGroup N] [Module OFlat N]
-  [Algebra OFlat S] [Module S M] [Module S M'] [Module S M''] {a b d : PerfectAlg S} (φ :
-  b ⟶ d) {C} [Category C] {K n} {Φ : C ⥤ ModuleCat S} {z :
-  H K (moduleCoeff (Φ ⋙ tensorWith S M)) n} {f : M →ₗ[S] M'} {g : M' →ₗ[S] M''}
-
-/-- 𝔪 ⊗ S is torsion-free, so flat, for reduced S -/
+variable {p} [ThePrime p] {S M M' M'' V A} [CommRing S] [AddCommGroup M] [AddCommGroup M'] [AddCommGroup M''] [CommRing V] [CommRing A] (N : Type) [AddCommGroup N] [Module OFlat N] [Algebra OFlat S] [Module S M] [Module S M'] [Module S M''] {a b d : PerfectAlg S} (φ : b ⟶ d) {C} [Category C] {K n} {Φ : C ⥤ ModuleCat S} {z : H K (moduleCoeff (Φ ⋙ tensorWith S M)) n} {f : M →ₗ[S] M'} {g : M' →ₗ[S] M''}
 instance MaxIdealTensor.isTorsionFree_of_isReduced [IsReduced S] : IsTorsionFree OFlat (MaxIdealFlat
   ⊗[OFlat] S) := ⟨fun t k ↦ congr(⇑$(lTensor_smul_action ..)).subst ((injective_iff_eq_zero_of_exact
   (lTensor_exact _ (lsmul _ _ t).exact_subtype_ker_map)).2 (ext' fun m ⟨x, h⟩ ↦ by
     obtain ⟨s, k, rfl, n, d, e⟩ := m.exists_smul_eq k.ne_zero
     simp at h
     simp [smul_tmul, IsReduced.eq_zero (s • x) ⟨n + 1, by grind [smul_pow, Algebra.smul_def]⟩]))⟩
-
-/-- Let V be a perfect valuation ring over O^♭ in which π is a non-zero non-unit. There are a
-p-adic test c and an O^♭-algebra map φ: V → c^♭ with kernel inside πV such that V/ker φ →
-c^♭ is faithfully flat. -/
-lemma exists_faithfullyFlat_padicTest (V : CommAlg OFlat) [IsDomain V] [ValuationRing V]
-  [PerfectRing V p] (h : IsSMulRegular V pFlat) (u : ¬IsUnit (algebraMap _ V pFlat)) : ∃ (c :
-  PadicTest) (φ : V →ₐ[OFlat] c.TiltRing), φ.kerLift.FaithfullyFlat ∧ ∀ y, φ y = 0 → algebraMap _ V
-  pFlat ∣ y := (exists_cell_over (ker_isPrime (TensorProduct.productMap (.liftOfSurjective (ofId ..)
+lemma exists_faithfullyFlat_padicTest (V : CommAlg OFlat) [IsDomain V] [ValuationRing V] [PerfectRing V p] (h : IsSMulRegular V pFlat) (u : ¬IsUnit (algebraMap _ V pFlat)) : ∃ (c : PadicTest) (φ : V →ₐ[OFlat] c.TiltRing), φ.kerLift.FaithfullyFlat ∧ ∀ y, φ y = 0 → algebraMap _ V pFlat ∣ y := (exists_cell_over (ker_isPrime (TensorProduct.productMap (.liftOfSurjective (ofId ..)
   theta_surjective (ofId ..) fun _ a ↦ eq_zero_iff_mem.2 (u <| isUnit_of_dvd_unit (map_dvd _
   (map_dvd _ (theta_eq_zero_iff_xi_dvd.1 a))) ·)) ⟨.comp _ constantCoeff, by tauto⟩ : OC ⊗[Ainf]
   wittFunctor.obj V →ₐ[_] ResidueField V)) (isSMulRegular_tensor_witt (.of_ne_zero out) ⟨‹_›,
@@ -58,47 +33,19 @@ lemma exists_faithfullyFlat_padicTest (V : CommAlg OFlat) [IsDomain V] [Valuatio
   exact ⟨_, ⟨_, r⟩, .of_flat_of_isLocalHom, fun y e ↦ (dvd_total ..).resolve_right
     (IsLeftRegular.ne_zero (R := c.1.TiltRing) c.1.isPerfectTorsionFree_tilt.2 <| zero_dvd_iff.1 <|
     e ▸ r _ ▸ map_dvd _ ·)⟩
-
 local instance : IsScalarTower S S M := inferInstance
-
-/-- For an S-linear map f: M → M' and a functor Φ to S-modules, the induced homomorphism H^n(K,
-M ⊗ Φ) → H^n(K, M' ⊗ Φ). -/
 def tensorPush := (pushHom K _ _ n).comp (.mk' (fun f ↦ coeffMap (Φ.whiskerLeft
   ((curriedTensor _).map (↟f)) : Φ ⋙ tensorWith S M ⟶ Φ ⋙ tensorWith S M')) (by aesop))
-
-@[simp] lemma tensorPush_comp : tensorPush (g ∘ₗ f) z =
-  tensorPush g (tensorPush f z) := by erw [← push_comp]; simp [tensorPush]; rfl
-
-/-- Let M → M' → M'' → 0 be exact via f, g, with f ⊗ Φ(A) injective for all A. If H^m(K, M'' ⊗
-Φ) = 0 for all m < n, then a class in H^n(K, M ⊗ Φ) killed by f is zero. -/
-lemma eq_of_tensorPush_eq {y} (e : Exact f g) (s : Surjective g) (i : ∀ A, Injective
-  (f.rTensor (Φ A))) (h : ∀ m < n, Subsingleton (H K (moduleCoeff (Φ ⋙ tensorWith S M'')) m)) :
-  tensorPush f z = tensorPush f y → z = y := ((LongExactSeq.covariant
-  ((shortExact_of_app (g := whiskerRight (Φ.whiskerLeft ((curriedTensor _).map (↟g)))
-  (forget₂ ..)) i (fun _ ↦ rTensor_exact _ e s) fun _ ↦ rTensor_surjective _ s).2.map_of_exact
-  (.obj (whiskeringRight ..) _)) _).f_injective_of_g_surjective (⟨0, h · · |>.1 _ ·⟩) ·)
-
-open WidePushout in
-/-- Let S be an O^♭-algebra and φ: b → d a map of perfect S-algebras. On perfect S-algebras, the
-(m+1)-fold fibre power of h_d over h_b is representable. -/
-lemma exists_repr_cech m : ∃ D z, AllBijective (@pointMap _ _ (cech (reprMap φ) m) D z ·) :=
+@[simp] lemma tensorPush_comp : tensorPush (g ∘ₗ f) z = tensorPush g (tensorPush f z) := by erw [← push_comp]; simp [tensorPush]; rfl
+lemma eq_of_tensorPush_eq {y} (e : Exact f g) (s : Surjective g) (i : ∀ A, Injective (f.rTensor (Φ A))) (h : ∀ m < n, Subsingleton (H K (moduleCoeff (Φ ⋙ tensorWith S M'')) m)) : tensorPush f z = tensorPush f y → z = y := ((LongExactSeq.covariant ((shortExact_of_app (g := whiskerRight (Φ.whiskerLeft ((curriedTensor _).map (↟g))) (forget₂ ..)) i (fun _ ↦ rTensor_exact _ e s) fun _ ↦ rTensor_surjective _ s).2.map_of_exact (.obj (whiskeringRight ..) _)) _).f_injective_of_g_surjective (⟨0, h · · |>.1 _ ·⟩) ·)
+open WidePushout in lemma exists_repr_cech m : ∃ D z, AllBijective (@pointMap _ _ (cech (reprMap φ) m) D z ·) :=
   have := @PerfectAlg.closed_under_widePushoutShape p S _ _ p_eq_zero_of_algebra_oFlat; ⟨_,
     ⟨(⟨ι (fun _ ↦ φ) ·⟩), by simp [reprMap, reprFunctor, DFunLike.coe,
     arrow_ι fun _ ↦ φ]⟩, fun _ ↦ bijective_iff_has_inverse.2 ⟨fun e ↦ ⟨desc _ _ (congr($(e.2 ·
   0).1))⟩, by constructor <;> intro <;> solve_by_elim [Subtype.ext, funext,
     ULift.ext, ι_desc fun _ ↦ φ, (eq_desc_of_comp_eq ..).symm, (arrow_ι_assoc ..).symm]⟩⟩
-
-/-- For a map φ: b → d of perfect S-algebras, the functor D ↦ ℤ[Hom(b,D)]/ℤ[maps that factor
-through φ] from perfect S-algebras to abelian groups. -/
 abbrev relFreeAbOfHom := _root_.relFreeAb (.range (reprMap φ))
-
-/-- Flat base change. Let S be an O^♭-algebra, φ: b → d perfect S-algebras, Q = ℤ[h_b]/ℤ[im h_d],
-V → A a flat map of S-algebras. If x in H^n(Q, V⊗Φ) dies in H^n(Q, A⊗Φ), then 1⊗x = 0 in A ⊗_V
-H^n(Q, V⊗Φ). -/
-lemma one_tmul_eq_zero_of_tensorPush {Φ : _ ⥤ ModuleCat S} [Algebra S V] [Algebra V A] [Algebra S A]
-  [IsScalarTower S V A] [Flat V A] (x : H (relFreeAbOfHom φ) (moduleCoeff (Φ ⋙ tensorWith V V)) n)
-  (e : tensorPush (algHom S V A).toLinearMap x = 0) :
-  (1 : A) ⊗ₜ[V] x = 0 := let r D := (cancelBaseChange S V V A (Φ D)).symm.1
+lemma one_tmul_eq_zero_of_tensorPush {Φ : _ ⥤ ModuleCat S} [Algebra S V] [Algebra V A] [Algebra S A] [IsScalarTower S V A] [Flat V A] (x : H (relFreeAbOfHom φ) (moduleCoeff (Φ ⋙ tensorWith V V)) n) (e : tensorPush (algHom S V A).toLinearMap x = 0) : (1 : A) ⊗ₜ[V] x = 0 := let r D := (cancelBaseChange S V V A (Φ D)).symm.1
   (map_eq_zero_iff _ ((Ten.devissage.isClosedClass.2 _ (relFreeAb.shortExact _).2
     (Ten.devissage.bijective_range_of_cech _ fun _ ↦ Ten.devissage.isClosedClass.of_bijective _
     (exists_repr_cech ..).choose_spec.choose_spec (Ten.freeAb_reprBy _))).1 (Ten.freeAb_reprBy _)
@@ -106,21 +53,10 @@ lemma one_tmul_eq_zero_of_tensorPush {Φ : _ ⥤ ModuleCat S} [Algebra S V] [Alg
     ext D; congrm ⟨$(show mk _ _ _ 1 = r D ∘ₗ rTensor _ _ (Algebra.linearMap ..) by aesop)
     _⟩)).trans ((push_comp _ (coeffMap (⟨fun D ↦ ↟(r D), by delta tensorWith; aesop⟩ :
     Φ ⋙ tensorWith V A ⟶ _)) _).trans ((congrArg _ e).trans (map_zero _))))
-
 instance (priority := low) [Algebra V S] : Algebra V a.1 := .compHom _ (algebraMap V S)
-
 instance [Algebra V S] : IsScalarTower V S a.1 := .of_compHom ..
-
-/-- The functor sending a perfect S-algebra D to D ⊗ N ⊗ 𝔪, tensor products over O^♭ with 𝔪 its
-maximal ideal, regarded as an S-module. -/
-def perfectAlmostCoeff : PerfectAlg S ⥤ ModuleCat S :=
-  .mk _ fun f ↦ ↟(rTensor OFlat (N ⊗[OFlat] MaxIdealFlat) f.1.1.toLinearMap)
-
+def perfectAlmostCoeff : PerfectAlg S ⥤ ModuleCat S := .mk _ fun f ↦ ↟(rTensor OFlat (N ⊗[OFlat] MaxIdealFlat) f.1.1.toLinearMap)
 variable {N} {z : H (relFreeAbOfHom φ) (moduleCoeff (perfectAlmostCoeff N ⋙ tensorWith S a.1)) n}
-
-/-- Let φ: b → d and a be perfect S-algebras, 0 ≠ z ∈ H^n(ℤ[h_b]/ℤ[im h_d], D ↦ a ⊗_S D ⊗ N ⊗
-𝔪). Among maps ψ from a to perfect S-algebras keeping z non-zero, one has maximal relation
-{(f, g) : ψ(f) ∣ ψ(g)}. -/
 lemma exists_maximal_tensorPush_ne_zero (hz : z ≠ 0) : ∃ m, Maximal (fun s ↦
   ∃ (B : PerfectAlg S) (ψ : _ →ₐ[S] B.1), tensorPush ψ.toLinearMap z ≠ 0 ∧ s = (ψ · ∣ ψ ·)) m :=
   .imp (fun _ ↦ And.right) (zorn_le_nonempty₀ _ (fun c hc hc' _ h₀ ↦ by
@@ -142,10 +78,6 @@ lemma exists_maximal_tensorPush_ne_zero (hz : z ≠ 0) : ∃ m, Maximal (fun s �
       (ite_eq_left <| e · |>.le f g <|
     · f g a), by simp [pi_dvd_iff, apply_ite]⟩⟩) _ ⟨_, .id .., by
     simp [tensorPush]; exact z.comp_mk₀_id.trans_ne hz, rfl⟩)
-
-/-- Let S be an O^♭-algebra, ψ: a → d and k: d → b maps of perfect S-algebras, k ≠ 0, each image
-totally preordered by divisibility in the target. Then kψ factors, by S-linear maps, through
-a perfect S-algebra that is a valuation domain. -/
 lemma exists_perfect_valuationRing_factor {ψ : a.1 →ₐ[S] d.1} {k : _ →ₐ[S] b.1} (q :
   k.toLinearMap ≠ 0) (T : ∀ x y, ψ x ∣ ψ y ∨ ψ y ∣ ψ x) (T' : ∀ x y, k x ∣ k y ∨ k y ∣ k x) : ∃ (V :
   PerfectAlg S) (α : _ →ₗ[S] V.1),
@@ -165,10 +97,6 @@ lemma exists_perfect_valuationRing_factor {ψ : a.1 →ₐ[S] d.1} {k : _ →ₐ
     apply (T (v' * u) (v * u')).imp <;> exact (map_dvd (mkₐ S _) · |>.elim fun w h ↦ by_contra fun
       n ↦ n ⟨⟨w, _, ⟨⟨_, rfl⟩, by by_contra; aesop⟩, _, h⟩, Subtype.ext (by
       simp; simp_all [f, mul_assoc, mul_left_comm])⟩)⟩⟩
-
-/-- Let π kill N, φ: b → d and a be perfect S-algebras, I an ideal of a, with I ⊂ πa or πa
-radical. A non-zero class in H^n(ℤ[h_b]/ℤ[im h_d], D ↦ a ⊗_S D ⊗ N ⊗ 𝔪) stays non-zero over
-a/I. -/
 lemma tensorPush_quotient_ne_zero (hN : ∀ x : N, pFlat • x = 0) (q : z ≠ 0) (I : Ideal a.1) (hI :
   (∀ y ∈ I, algebraMap _
   _ pFlat ∣ y) ∨ IsRadical (algebraMap _ a.1 pFlat)) : tensorPush (mkₐ S I).toLinearMap z ≠ 0 :=
@@ -178,10 +106,6 @@ lemma tensorPush_quotient_ne_zero (hN : ∀ x : N, pFlat • x = 0) (q : z ≠ 0
     obtain ⟨z, hz⟩ := hI.elim (· _ y.2 |>.mul_left _) (· k _ (by grw [e, map_pow]) |>.mul_right _)
     simpa [smul_tmul, ← tmul_smul, ↓smul_tmul', hN, ← Algebra.smul_def] using! congr($hz ⊗ₜ[S]
       (w ⊗ₜ[OFlat] (n ⊗ₜ[OFlat] c)))))), rTensor_surjective _ exists_rep⟩).isIso_hom n).1).2 q
-
-/-- Let S be a perfect O^♭-algebra with p = 0, S → d → a maps of perfect S-algebras, a
-faithfully flat over the S-algebra V, N an O^♭-module. Then H^n(ℤ[h_S]/ℤ[im h_d], D ↦ V ⊗_S
-D ⊗ N ⊗ 𝔪) = 0. -/
 lemma faithfullyFlat_descent [PerfectRing S p] [Algebra S V] (ρ : V →ₐ[S] a.1) (F :
   ρ.FaithfullyFlat) (i : ⟨.of _ S, ‹_›⟩ ⟶ d) (k : d ⟶ a) (x :
   H (relFreeAbOfHom i) (moduleCoeff (perfectAlmostCoeff N ⋙ tensorWith V V)) n) : x = 0 := by
@@ -197,19 +121,8 @@ lemma faithfullyFlat_descent [PerfectRing S p] [Algebra S V] (ρ : V →ₐ[S] a
       relFreeAb.mk_eq_zero ⟨⟨k ≫ ⟨ofHom TensorProduct.includeLeft⟩⟩, congr(⟨⟨$(by ext)⟩⟩)⟩)
       (by ext D ⟨x⟩; exact congrArg _ (LinearMap.congr_fun (show rTensor _ _
       (Algebra.linearMap ..) = r D ∘ₗ lTensor _ _ (rTensor _ _ (mk _ _ _ 1)) by ext; simp [r]) x))))
-
-/-- For a map φ: b → d of perfect S-algebras, the ring d regarded as a perfect b-algebra through
-φ. -/
 def perfectAlgAlong : PerfectAlg b.1 := ⟨@.of _ _ _ _ φ.1.1.toAlgebra, d.2⟩
-
-/-- Almost v-descent: let π kill N. If y: b → b' of perfect O^♭-algebras makes Hom(b', S^♭) →
-Hom(b, S^♭) onto for all p-adic tests S, then on perfect D, h_b and the image of h_{b'} have
-the same cohomology for D ⊗ N ⊗ 𝔪.
-
-Known result: Almost acyclicity of the structure sheaf for the v-topology. -/
-lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg _} (y : b ⟶ b')
-    (hy : IsPointwiseSurjective (PadicTest.perfectTilt.whiskerLeft (reprMap y))) :
-  IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
+lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg _} (y : b ⟶ b') (hy : IsPointwiseSurjective (PadicTest.perfectTilt.whiskerLeft (reprMap y))) : IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
   let R : PerfectAlg b.1 ⥤ PerfectAlg OFlat := lift _ (ι _ ⋙ restrictAlg ..) (·.2)
   let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom ⟨.id _, (φ.1.1.2 · |>.symm)⟩⟩
   let i : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y := ⟨structureMap⟩

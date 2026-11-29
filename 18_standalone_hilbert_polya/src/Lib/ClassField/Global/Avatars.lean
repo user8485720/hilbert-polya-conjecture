@@ -1,31 +1,11 @@
 import Lib.ClassField.Chebotarev.FrobeniusFilter
-
-/-! Part of: Global class field theory: Albert–Brauer–Hasse–Noether, reciprocity, existence, norms
-(known result; see Lib.ClassField.Global.AlbertBrauerHasseNoether).
-
-This file: Existence theorem of class field theory for totally complex fields, by Kummer counting.
-p-adic avatar of algebraic Hecke characters over totally complex fields; values off p. -/
-
 open Function Nat Set QZChar Fact Fint NumberField Pi QZ QuotientGroup Subgroup DiscreteUnits
-
-variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] (n : ℕ) [NeZero n]
-  (S :
-  Set (FinPlace K)) {L M} [Field L] [NumberField L] [Algebra K L] [Field M] [NumberField M] (n' : ℕ)
-
-@[simp] lemma adeleNorm_adeleNorm [Algebra K M] [Algebra L M] [IsScalarTower K L M] :
-    ∀ y, adeleNorm K L (adeleNorm L M y) = adeleNorm K M y :=
-  denseRange_algebraMap_finAdele.eq (by simp [Algebra.norm_norm])
-
-/-- The group of finite ideles of K whose component at every place v in S is an n-th power in
-K_v^×. -/
+variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] (n : ℕ) [NeZero n] (S : Set (FinPlace K)) {L M} [Field L] [NumberField L] [Algebra K L] [Field M] [NumberField M] (n' : ℕ)
+@[simp] lemma adeleNorm_adeleNorm [Algebra K M] [Algebra L M] [IsScalarTower K L M] : ∀ y, adeleNorm K L (adeleNorm L M y) = adeleNorm K M y := denseRange_algebraMap_finAdele.eq (by simp [Algebra.norm_norm])
 noncomputable abbrev idelesPowAt := ⨅ v : S, (powMonoidHom n').range.comap (ideleAt v.1)
-
 lemma index_range_pow_eq {Y} [CommGroup Y] {n t : ℕ} (h : let q := cokerKerIndex (n : Module.End ℤ
     (Additive Y)); q ≠ 0 ∧ q = t) : let f := @powMonoidHom Y _ n; f.range.index ≠ 0 ∧ f.range.index
     = t * .card f.ker := (div_ne_zero_iff.1 h.1).imp (by tauto) (mod_cast div_eq_iff · |>.1 h.2)
-
-/-- For n ≠ 0 the n-th powers have finite index in K_v^×, at most n²/|n|_v, that is n² times the
-norm of the v-part of the ideal (n). -/
 lemma index_pow_local_le (v : FinPlace K) : let i :=
     (@powMonoidHom (LocField v)ˣ _ n).range.index; i ≠ 0 ∧ i ≤ n ^
     2 * (v.1 ^ multiplicity v.1 (.span {↑n})).absNorm := let := (Ω.fieldEmb K).toAlgebra
@@ -38,48 +18,15 @@ lemma index_pow_local_le (v : FinPlace K) : let i :=
                ((Valuation.isEquiv_iff_valuationSubring ..).2 F.valRingBelow_eq).eq_iff]
              simpa [v.intValuation_eq_exp_neg_multiplicity, NeZero.ne] using
                @v_algebraMap_eq_intValuation K _ _ v n
-
-/-- For n ≠ 0 and a finite set S of finite places, the finite ideles that are n-th powers at all
-places of S have finite index, at most n^(2|S| + [K:ℚ]). -/
-lemma index_pow_at_places_le [Fintype S] :
-  (idelesPowAt S n).index ≠ 0 ∧ (idelesPowAt S n).index ≤ n ^ (2 * S.ncard + Module.finrank ℚ K) :=
+lemma index_pow_at_places_le [Fintype S] : (idelesPowAt S n).index ≠ 0 ∧ (idelesPowAt S n).index ≤ n ^ (2 * S.ncard + Module.finrank ℚ K) :=
   have l v := index_comap_of_surjective _ (⟨_, @ideleAt_locIdele K _ _ v ·⟩) ▸ index_pow_local_le ..
   ⟨index_iInf_ne_zero (l · |>.1), by grw [index_iInf_le, (l _).2, Finset.prod_mul_distrib,
     ← map_prod, le_of_dvd _ (map_dvd _ (Fintype.prod_dvd_of_coprime (fun (v : S) _
     _ ↦ (v.1.isCoprime_of_ne _ (by lia)).pow) (pow_multiplicity_dvd ·.1.1 _)))] <;>
     simp [↓Ideal.absNorm_span_natCast, RingOfIntegers.rank, pow_add, pow_mul, NeZero.pos]⟩
-
-variable [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] {C} [Group C]
-  [TopologicalSpace C]
-
-/-- Let χ kill all complex conjugations, the inertia groups off S, and let nχ kill the
-decomposition groups at S. Then χ∘Art kills the principal finite ideles and the ideles that
-are n-th powers at S and units off S. -/
-lemma QZChar.sup_le_ker_abelianLift_artinMap n χ (hc : ∀ {c}, IsComplexConj c → χ.1 c = 0) (h :
-  ∀ w ∈ S, ∀ g ∈ decompGroup Γ (placeOver w), n • χ.1 g = 0) (h' : ∀ w ∉ S,
-  ∀ g ∈ inertiaGroup Γ (placeOver w), χ.1 g = 0) : principalIdele.range ⊔ idelesPowAt S n ⊓
-  idelesUnitOff S ≤ (abelianLift χ).ker.comap (artinMap Γ) :=
-  sup_le (range_subset_iff.2 (char_artinMap_principalIdele_eq_one _ · @hc)) fun _ a ↦
-  .trans (abelianLift_artinMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases
-  (mem_iInf.1 a.1 ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
-  (((v.isPlaceOver_placeOver.range_abelianLift_artinAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _
-  ‹_› _ k)) ((v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <|
-  mem_idelesUnitOff.1 a.2 _ ·))
-
-/-- Let K^× and the ideles that are units outside S generate the finite ideles. A continuous
-homomorphism from Γ to a discrete abelian group killing complex conjugations, the chosen
-decomposition groups over S and inertia groups outside S is zero. -/
-lemma QZChar.eq_zero_of_unramified_off (hd : principalIdele.range ⊔ idelesUnitOff S = ⊤) {V}
-  [AddCommGroup V] [TopologicalSpace V] [DiscreteTopology V] (z : Z1 (.trivial ℤ Γ V)) (hc : ∀ c,
-  IsComplexConj c → z.1 c = 0) (h : ∀ w ∈ S, ∀ g ∈ decompGroup Γ (placeOver w), z.1 g = 0) (h' :
-  ∀ w ∉ S, ∀ g ∈ inertiaGroup Γ (placeOver w), z.1 g = 0) g : z.1 g =
-  0 := eq_zero_of_forall_hom_eq_zero fun u ↦ congr(abelianLift (pairMapZ1 (.id _) u.toIntLinearMap
-  (by simp) z) $((artinMap_surjective Γ g).choose_spec)).symm.trans
-  (by apply sup_le_ker_abelianLift_artinMap S 1 <;> simp_all [inf_of_le_right, LE.le] <;> grind)
-
-/-- Let nχ = 0, χ(Art x) = 0, χ unramified at distinct w_j with Frobenii φ_j. At each other v
-let χ(Art_v x) = 0, or χ be unramified and x/r^n a unit for some inertia-fixed r ∈ Ω^×. Then
-∑_j ord_{w_j}(x)χ(φ_j) = 0. -/
+variable [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] {C} [Group C] [TopologicalSpace C]
+lemma QZChar.sup_le_ker_abelianLift_artinMap n χ (hc : ∀ {c}, IsComplexConj c → χ.1 c = 0) (h : ∀ w ∈ S, ∀ g ∈ decompGroup Γ (placeOver w), n • χ.1 g = 0) (h' : ∀ w ∉ S, ∀ g ∈ inertiaGroup Γ (placeOver w), χ.1 g = 0) : principalIdele.range ⊔ idelesPowAt S n ⊓ idelesUnitOff S ≤ (abelianLift χ).ker.comap (artinMap Γ) := sup_le (range_subset_iff.2 (char_artinMap_principalIdele_eq_one _ · @hc)) fun _ a ↦ .trans (abelianLift_artinMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases (mem_iInf.1 a.1 ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans (((v.isPlaceOver_placeOver.range_abelianLift_artinAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _ ‹_› _ k)) ((v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <| mem_idelesUnitOff.1 a.2 _ ·))
+lemma QZChar.eq_zero_of_unramified_off (hd : principalIdele.range ⊔ idelesUnitOff S = ⊤) {V} [AddCommGroup V] [TopologicalSpace V] [DiscreteTopology V] (z : Z1 (.trivial ℤ Γ V)) (hc : ∀ c, IsComplexConj c → z.1 c = 0) (h : ∀ w ∈ S, ∀ g ∈ decompGroup Γ (placeOver w), z.1 g = 0) (h' : ∀ w ∉ S, ∀ g ∈ inertiaGroup Γ (placeOver w), z.1 g = 0) g : z.1 g = 0 := eq_zero_of_forall_hom_eq_zero fun u ↦ congr(abelianLift (pairMapZ1 (.id _) u.toIntLinearMap (by simp) z) $((artinMap_surjective Γ g).choose_spec)).symm.trans (by apply sup_le_ker_abelianLift_artinMap S 1 <;> simp_all [inf_of_le_right, LE.le] <;> grind)
 lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ} (hn : n • χ = 0) {x} (hc : abelianLift χ
   (artinMap Γ (principalIdele x)) = 1) {J} [Fintype J] {w} (i : @Injective J (FinPlace K) w) {A :
   J → ClosurePlace} {s : J → Γ} (hA : ∀ j, IsPlaceOver (A j) (w j) ∧
@@ -98,9 +45,6 @@ lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ} (hn : n • χ = 0) {x} (hc : abe
   norm_cast at a
   simpa [v.isPlaceOver_placeOver.abelianLift_artinAt_of_unramified _ c F, mul_zsmul',
     a] using! congr(k • $hn.1 _)
-
-/-- Let A lie over v, x ∈ K^× be an n-th power in K_v, and r^n = x. Every g in the decomposition
-group of A that fixes the n-th roots of unity fixes r. -/
 lemma IsPlaceOver.smul_root_eq_of_local_pow {n : ℕ} [NeZero n] {A : ClosurePlace} {v : FinPlace K}
   (h : IsPlaceOver A v) {x} (z : ideleAt v (principalIdele x) ∈ (powMonoidHom n).range) {r} (R : r ^
   n = algebraMap K Ω x) g (hg : g ∈ decompGroup Γ A) (e : cycCharMod Ω n g = 1) : g • r = r := by
@@ -109,10 +53,6 @@ lemma IsPlaceOver.smul_root_eq_of_local_pow {n : ℕ} [NeZero n] {A : ClosurePla
     cycCharMod_eq_iff] at e
   simpa [smul_div₀', ← F.equivariant, j.injective.eq_iff] using e (j r / algebraMap _ _ z.1)
     (by simpa [div_pow, ← map_pow, R, F.map_algebraMap, field] using! congr($a.1).symm)
-
-/-- Let ζ ∈ μ_n ⊂ K be primitive. Kummer characters κ_x, ζ^{κ_x(g)} = ga/a for a^n = x, exist;
-for K totally complex, finite S ⊃ {v ∣ n} generating the class group, an idele killed by all
-κ_u∘Art (u an S-unit) is principal times one that is an n-th power at S, a unit elsewhere. -/
 lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n g = 1) : ∃ κ : _ →+ _,
   (∀ x a, n • a = ↑x → ∀ g, (rootPowHom Ω n).1 ((κ x).1 g) = unitsRep g a - a) ∧ ∀ [IsTotallyComplex
   K] {S}, S.Finite → principalIdele.range ⊔ idelesUnitOff S = ⊤ → (∀ v, ↑n ∈ v.1 → v ∈ S) → ∀ a,
@@ -152,12 +92,7 @@ lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n 
     (by grw [q.2, p.2, ← le_of_dvd (by lia) (z.2 (.card _) (by simpa [o, ← hx.symm] using! congr((o
     ($(@pow_card_eq_one' (powMonoidHom n).ker _ ⟨_, k⟩)).1).1))), ← pow_succ, rk]; simp [← pow_mul,
     ← InfinitePlace.sum_mult_eq]; lia)).trans_eq (sq _)) p.1.bot_lt))).2.forall.2 (ha ·.out)))
-
 variable (Γ)
-
-/-- Existence theorem: for K totally complex, a continuous homomorphism θ from the finite ideles
-to a group C with a T₁ topology, trivial on K^×, is μ∘Art for a continuous homomorphism μ: Γ
-→ C. -/
 lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h : Continuous θ) (h' :
   ∀ x, θ (principalIdele x) = 1) : ∃ μ : Γ →* C, Continuous μ ∧ ∀ x (g : Γ), artinMap Γ x = g →
   μ g = θ x := by
@@ -202,14 +137,8 @@ lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h :
     (isClosed_of_isOpen _ (.trans ((artinMap U).isOpenMap_of_sigmaCompact
     (artinMap_surjective U) continuous_artinMap _ out) out)) ((eq_one_iff _).1 ((artinMap_adeleNorm
     (artinMap U y).out_eq.symm).symm.trans (by simp_all [artinMap_principalIdele]))))))
-
 variable [IsTotallyComplex K] {K'} [Field K'] [EmbeddedNumberField K'] {p : ℕ} [Fact p.Prime]
   [PadicIso p] [IsTotallyComplex K'] (θ : AlgHeckeChar K')
-
-/-- Let K be totally complex and let the ideles that are m-th powers at all places of S have
-finite index I. Then some finitely many p_i in Γ and n_i ≥ 2 with ∏n_i ∣ h_K·I detect each
-locally constant homomorphism x killed by m and unramified outside S: n_i x(p_i) = 0, and x
-= 0 if all x(p_i) = 0. -/
 lemma exists_detecting_points_hom m (h : (idelesPowAt S m).index ≠ 0) : ∃ (ι : Type) (_ :
   Fintype ι) (p n : ι → _), (∀ i, 2 ≤ n i) ∧ ∏ i, n i ∣ classNumber K * (idelesPowAt S m).index ∧
   ∀ {B} [AddCommGroup B] {x : Γ → B}, IsLocallyConstant x → (∀ g h, x (g * h) = x g + x h) →
@@ -233,35 +162,7 @@ lemma exists_detecting_points_hom m (h : (idelesPowAt S m).index ≠ 0) : ∃ (�
   simpa using! (@H · (p g ^ n g) (ε.injective (by simp [p, ← mulSingle_pow]; aesop)))
   simpa [h] using fun f ↦ (@H f (QuotientGroup.mk g / ∏ i, QuotientGroup.mk (p i) ^
     (ε g i).toAdd.valMinAbs) :) (ε.injective (by ext; simp [p, mulSingle, update]))
-
-/-- For K' totally complex and ι : ℂ ≅ Q̄_p, some homomorphism sends each algebraic Hecke character
-(θ, n) to a continuous μ : Gal(Ω/K') → Q̄_p^× with μ(g) = ι(θ(x)) ∏_σ (ισ)(x_p)^{n_σ} whenever g has
-image Art x in Gal(Ω/K')^ab.
-
-Known result: ℓ-adic avatar of an algebraic Hecke character and its local behaviour. -/
-lemma exists_avatar : ∃ av : AlgHeckeChar K' →* Gal(Ω/K') →* _ˣ, ∀ θ, Continuous (av θ) ∧ ∀ x g,
-  artinMap _ x = ⟦g⟧
-  → (av θ g).1 = ιℓ (θ.1.1 x) * ∏ σ, adeleExtension (ιℓ.toRingHom.comp σ) x ^ θ.1.2.toAdd σ := by
-  choose μ h using fun θ : AlgHeckeChar K' ↦ exists_comp_artinMap Gal(Ω/K') ((Units.map ιℓ).comp
-    θ.1.1 * ∏ σ, Units.map (adeleExtension (ιℓ.toRingHom.comp σ)).1 ^ θ.1.2.toAdd σ) (.mul
-    (.of_isOpen_ker _ (isOpen_mono (by aesop_cat) θ.2.1)) (by
-   eta_expand; simpa using continuous_finsetProd _ fun _ _ ↦ (continuous_adeleExtension
-     _).units_map.zpow _)) (by
-    simp [Units.ext_iff, θ.2.2, inv_mul_cancel₀, Finset.prod_ne_zero_iff, zpow_ne_zero])
-  use .mk' μ fun a b ↦ by ext; simp [(h _).2 _ _ (artinMap_surjective ..).choose_spec,
-    zpow_add, field], by simpa [Units.ext_iff] using h
-
-/-- The p-adic avatar: a chosen homomorphism sending the algebraic Hecke character (θ, n) to the
-continuous character μ of Gal(Ω/K') with μ(Art x) = ι(θ(x)) ∏_σ (ισ)(x_p)^{n_σ}. -/
+lemma exists_avatar : ∃ av : AlgHeckeChar K' →* Gal(Ω/K') →* _ˣ, ∀ θ, Continuous (av θ) ∧ ∀ x g, artinMap _ x = ⟦g⟧ → (av θ g).1 = ιℓ (θ.1.1 x) * ∏ σ, adeleExtension (ιℓ.toRingHom.comp σ) x ^ θ.1.2.toAdd σ := by choose μ h using fun θ : AlgHeckeChar K' ↦ exists_comp_artinMap Gal(Ω/K') ((Units.map ιℓ).comp θ.1.1 * ∏ σ, Units.map (adeleExtension (ιℓ.toRingHom.comp σ)).1 ^ θ.1.2.toAdd σ) (.mul (.of_isOpen_ker _ (isOpen_mono (by aesop_cat) θ.2.1)) (by eta_expand; simpa using continuous_finsetProd _ fun _ _ ↦ (continuous_adeleExtension _).units_map.zpow _)) (by simp [Units.ext_iff, θ.2.2, inv_mul_cancel₀, Finset.prod_ne_zero_iff, zpow_ne_zero]); use .mk' μ fun a b ↦ by ext; simp [(h _).2 _ _ (artinMap_surjective ..).choose_spec, zpow_add, field], by simpa [Units.ext_iff] using h
 noncomputable def AlgHeckeChar.avatar := exists_avatar (K' := K').choose
-
 @[fun_prop] lemma AlgHeckeChar.continuous_avatar : Continuous (avatar θ) := by grind [avatar]
-
-/-- Let A lie over v, with v ∤ p or n_σ = 0 whenever ιℓ∘σ induces v. If g in the decomposition
-group D of A has class Art_v(x) in D^ab, the avatar of (θ, n) at g is ιℓ(θ(x)), x an idele
-at v. -/
-lemma AlgHeckeChar.avatar_localArtin {A v} (h : IsPlaceOver A v) (hv : ↑p ∉ v.1 ∨ ∀ σ, inducedPrime
-  σ = v → θ.1.2.toAdd σ = 0) {x g} (hg : localArtin Gal(Ω/K') A v x = ⟦g⟧) : (avatar θ g).1 =
-  ιℓ (θ.1.1 (locIdele v x)) := by erw [(exists_avatar.choose_spec θ).2 (locIdele v x),
-  Finset.prod_eq_one fun σ _ ↦ by by_cases inducedPrime σ = v <;> subst_vars <;> simp_all
-  [adeleExtension, -RingEquiv.toRingHom_eq_coe]] <;> simp [h.artinAt_eq_of_localArtin_eq hg]
+lemma AlgHeckeChar.avatar_localArtin {A v} (h : IsPlaceOver A v) (hv : ↑p ∉ v.1 ∨ ∀ σ, inducedPrime σ = v → θ.1.2.toAdd σ = 0) {x g} (hg : localArtin Gal(Ω/K') A v x = ⟦g⟧) : (avatar θ g).1 = ιℓ (θ.1.1 (locIdele v x)) := by erw [(exists_avatar.choose_spec θ).2 (locIdele v x), Finset.prod_eq_one fun σ _ ↦ by by_cases inducedPrime σ = v <;> subst_vars <;> simp_all [adeleExtension, -RingEquiv.toRingHom_eq_coe]] <;> simp [h.artinAt_eq_of_localArtin_eq hg]

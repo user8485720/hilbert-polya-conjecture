@@ -1,58 +1,9 @@
 import Lib.ClassField.GreenbergWiles.GreenbergWilesBound
-
-/-! Part of: Greenberg–Wiles formula, as a lower bound for the dual side (known result; see
-Lib.ClassField.GreenbergWiles.GreenbergWilesBound).
-
-This file: Selmer conditions against trivialisations; many relations at split primes:
-Greenberg–Wiles lower bound. -/
-
 namespace selmerZ1
-
-open NumberField Function Finset Classical QuotientGroup InfinitePlace DiscreteModule Fintype
-  Submodule Filter Set Pi NeZero
-variable {K R} [Field K] [EmbeddedNumberField K] [CommRing R] {M : DiscreteModule R Gal(Ω/K)} {S :
-  Finset (FinPlace K)} {A : FinPlace K → ClosurePlace} (hu : ∀ g ∈ inertiaAbove Sᶜ, M.ρ g = 1) (hA :
-  ∀ v, IsPlaceOver (A v) v) (L : ∀ _, Submodule R (_ → M)) (hL : ∀ v ∈ S,
-  (d0 (M.restrictTo _).ρ).range ≤ L v) (hcM : ∀ {c}, IsComplexConj c → M.ρ c = 1) {m : ℕ} [NeZero m]
+open NumberField Function Finset Classical QuotientGroup InfinitePlace DiscreteModule Fintype Submodule Filter Set Pi NeZero
+variable {K R} [Field K] [EmbeddedNumberField K] [CommRing R] {M : DiscreteModule R Gal(Ω/K)} {S : Finset (FinPlace K)} {A : FinPlace K → ClosurePlace} (hu : ∀ g ∈ inertiaAbove Sᶜ, M.ρ g = 1) (hA : ∀ v, IsPlaceOver (A v) v) (L : ∀ _, Submodule R (_ → M)) (hL : ∀ v ∈ S, (d0 (M.restrictTo _).ρ).range ≤ L v) (hcM : ∀ {c}, IsComplexConj c → M.ρ c = 1) {m : ℕ} [NeZero m]
 include hu hA hL hcM
-
-/-- Let M be finite, unramified outside S (primes dividing N), fixed by complex conjugations, with
-at most (#M)^k trivialised cocycles, and B¹ ⊂ L_v on S. Then `selmerZ1`, ramification allowed at the
-primes of s, has #selmerZ1·(#M)^(#S+#∞) ≤ (#M)^k·∏_{v∈S} #(L_v ∩ Z¹), ∞ the infinite places of K. -/
-theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N I U ι) (hk :
-  M.HasFewCocycles (PlaceAboveS N) I k)
-  (hT : ∀ v ∈ S, ↑N ∈ v.1) : .card (selmerZ1 M S A L (range s.v)) * .card M ^ (#S + card
-  (InfinitePlace K)) ≤ Nat.card M ^ k * ∏ v ∈ S, .card ↥(L v ⊓ Z1 (M.restrictTo _).ρ) := by
-  let J := (L · ⊓ Z1 (M.restrictTo _).ρ)
-  let T := {v : FinPlace K | ↑N ∈ v.1}
-  obtain ⟨_ : Finite T, ⟨⟩⟩ := finite_natCast_mem N, Nat.card_pos_iff.1 hk.1
-  let F : selmerZ1 M S A L (range s.v) × (T ⊕ InfinitePlace K → M) →+ (∀ v : S, J v) × (↥(T \ S) →
-    M) := .mk' (fun (y, m) ↦ (fun ⟨v, h⟩ ↦ ⟨_, sub_mem ⟨y.2.2.1 v h, .imp (·.comp (by fun_prop)) (by
-    tauto) y.2.1.1⟩ ⟨hL v h ⟨m (.inl ⟨v, hT v h⟩), rfl⟩, (coboundary _ _).2⟩⟩, fun v ↦ (y - d0 M.ρ
-    (m (.inl ⟨v, v.2.1⟩))) ((hA v).exists_isFrob _).choose)) (by intros; ext <;> simp <;> abel)
-  choose f hf e using fun a : F.ker ↦ a.1.1.2.elim fun ⟨b, u⟩ C ↦
-    trivialisedCocycles.exists_mem_of_orbit_reps (PlaceAboveS.bijective_orbits _ N hA) b (u · ∘
-    .imp (by grind) ∘ (s.mem_inertia_iff _).1) a.1.2 (by
-    rintro ⟨v, n⟩ g e <;> injections
-    · exact sub_eq_zero.1 (byCases (congr($(a.2).1 ⟨v, ·⟩ |>.1 ⟨g, ‹_›⟩)) fun h ↦
-        Z1.eq_zero_on_decompGroup (⟨_, b⟩ - M.coboundary _) (hA v) (choose_spec _)
-        (fun g i ↦ by simpa [hu g ⟨v, by tauto⟩] using u g ⟨v,
-        (·.elim h fun ⟨j, e⟩ ↦ s.level_notMem j (e ▸ n)), _, hA v, i⟩)
-          (congr($(a.2).2 ⟨v, n, h⟩) :) g ‹_›)
-    cases eq_one_or_isComplexConj ‹_›; simpa [*] using b.2 1 1; simp [*, by simpa using C.2])
-  have {v} : Finite (J v) :=
-    .inter_of_right (((hA v).decompGroup_spec _).1.finite_Z1_local (M.restrictTo _)) _
-  simpa [Nat.card_fun, Nat.card_pi, ← ncard_sdiff_add_ncard_of_subset (t := T) hT, pow_add,
-    ← S.prod_attach, add_rotate (ncard _), ← mul_assoc] using! F.ker.card_mul_index.ge.trans
-    (mul_le_mul' (hk.2.trans' (Nat.card_le_card_of_injective (⟨_, hf ·⟩) fun _ _ _ ↦ by
-    ext <;> grind)) ((AddSubgroup.index_ker F).trans_le F.range.card_le_card_addGroup))
-
-/-- Relations at split primes. For U fixing M and μ_m, without complex conjugations, there are
-split primes, Frobenii φ_i and elements γ_i such that each family (n_i) with ∑ n_i(x(γ_i)) =
-0 on Selmer cocycles x extends to an equivariant homomorphism on U giving such relations at
-other split primes. A bound on trivialised cocycles bounds their number below.
-
-Known result: Greenberg–Wiles formula, as a lower bound for the dual side. -/
+theorem card_mul_pow_le [Finite M] {k U N I ι} [NeZero N] (s : SplitPlaces m N I U ι) (hk : M.HasFewCocycles (PlaceAboveS N) I k) (hT : ∀ v ∈ S, ↑N ∈ v.1) : .card (selmerZ1 M S A L (range s.v)) * .card M ^ (#S + card (InfinitePlace K)) ≤ Nat.card M ^ k * ∏ v ∈ S, .card ↥(L v ⊓ Z1 (M.restrictTo _).ρ) := by let J := (L · ⊓ Z1 (M.restrictTo _).ρ); let T := {v : FinPlace K | ↑N ∈ v.1}; obtain ⟨_ : Finite T, ⟨⟩⟩ := finite_natCast_mem N, Nat.card_pos_iff.1 hk.1; let F : selmerZ1 M S A L (range s.v) × (T ⊕ InfinitePlace K → M) →+ (∀ v : S, J v) × (↥(T \ S) → M) := .mk' (fun (y, m) ↦ (fun ⟨v, h⟩ ↦ ⟨_, sub_mem ⟨y.2.2.1 v h, .imp (·.comp (by fun_prop)) (by tauto) y.2.1.1⟩ ⟨hL v h ⟨m (.inl ⟨v, hT v h⟩), rfl⟩, (coboundary _ _).2⟩⟩, fun v ↦ (y - d0 M.ρ (m (.inl ⟨v, v.2.1⟩))) ((hA v).exists_isFrob _).choose)) (by intros; ext <;> simp <;> abel); choose f hf e using fun a : F.ker ↦ a.1.1.2.elim fun ⟨b, u⟩ C ↦ trivialisedCocycles.exists_mem_of_orbit_reps (PlaceAboveS.bijective_orbits _ N hA) b (u · ∘ .imp (by grind) ∘ (s.mem_inertia_iff _).1) a.1.2 (by (rintro ⟨v, n⟩ g e <;> injections); { exact sub_eq_zero.1 (byCases (congr($(a.2).1 ⟨v, ·⟩ |>.1 ⟨g, ‹_›⟩)) fun h ↦ Z1.eq_zero_on_decompGroup (⟨_, b⟩ - M.coboundary _) (hA v) (choose_spec _) (fun g i ↦ by simpa [hu g ⟨v, by tauto⟩] using u g ⟨v, (·.elim h fun ⟨j, e⟩ ↦ s.level_notMem j (e ▸ n)), _, hA v, i⟩) (congr($(a.2).2 ⟨v, n, h⟩) :) g ‹_›) }; cases eq_one_or_isComplexConj ‹_›; simpa [*] using b.2 1 1; simp [*, by simpa using C.2]); have {v} : Finite (J v) := .inter_of_right (((hA v).decompGroup_spec _).1.finite_Z1_local (M.restrictTo _)) _; simpa [Nat.card_fun, Nat.card_pi, ← ncard_sdiff_add_ncard_of_subset (t := T) hT, pow_add, ← S.prod_attach, add_rotate (ncard _), ← mul_assoc] using! F.ker.card_mul_index.ge.trans (mul_le_mul' (hk.2.trans' (Nat.card_le_card_of_injective (⟨_, hf ·⟩) fun _ _ _ ↦ (by ext <;> grind))) ((AddSubgroup.index_ker F).trans_le F.range.card_le_card_addGroup))
 lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU :
   M.TrivialOn U.1.1) (hUm : ∀ g ∈ U, cycCharMod Ω m g = 1) (hc : ∀ {c}, IsComplexConj c →
   c ∉ U) : let Y := selmerZ1 M S A L; ∃ q ι I, ∃ (_ : NeZero q) (_ : Fintype ι) (s :
@@ -76,7 +27,6 @@ lemma exists_split_primes_relations N [AddCommGroup N] [Module (ZMod m) M] U (hU
     _ : NumberField F ↦ (exists_sup_idelesUnitOff_eq_top finite_empty).elim fun _ ⟨e, _, _, f⟩ ↦ (h
     e).mono fun _ k ↦ eq_top_mono (sup_le_sup_left (idelesUnitOff_mono (K := F) k) _) f)))).exists
   have n := mk r.factorial_ne_zero
-  -- the m-th roots of the U-fixed r!-units form a finitely generated group
   obtain ⟨T, j⟩ := fg_of_fg_map_of_fg_inf_ker (m • .id) (.of_le (Module.Finite.iff_fg.1
     (dirichlet_fixedSUnits _ r.factorial U).1) (map_comap_le ..)) (.of_le
     (fg_range (rootPowHom Ω m).1.toIntLinearMap) fun _ h ↦ by exact ((rootPowHom ..).2.2 _).2 h.2)

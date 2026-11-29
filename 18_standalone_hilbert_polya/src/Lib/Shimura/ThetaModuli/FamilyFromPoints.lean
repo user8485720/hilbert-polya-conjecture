@@ -1,31 +1,10 @@
 import Lib.Shimura.Uniformisation.ModelAlongArc
-
-/-! Part of: Moduli of abelian varieties by theta values (theta-null embedding, universal family)
-(known result; see Lib.Shimura.ThetaModuli.UniversalFamily).
-
-This file: Closure of theta points is an abelian scheme with action and theta structure. -/
-
-
-open CategoryTheory AlgebraicGeometry Limits MonoidalCategory CartesianMonoidalCategory NumberField
-  ThetaObject Obj LineBundle PointFn AddObj Scheme ThetaTorus PeriodMap Category Over Spec
-  IsLocalRing Fint
-attribute [local simp] pullback.lift_fst pullback.lift_snd IsHomogCoords.pull_iff paddingTuple
-  doubledCoeffs thetaProduct pull_pi coordSection
-  landsIn_iInf AddChar.map_add_eq_mul Finset.prod_ne_zero_iff Int.cast_smul_eq_zsmul funext_iff
+open CategoryTheory AlgebraicGeometry Limits MonoidalCategory CartesianMonoidalCategory NumberField ThetaObject Obj LineBundle PointFn AddObj Scheme ThetaTorus PeriodMap Category Over Spec IsLocalRing Fint
+attribute [local simp] pullback.lift_fst pullback.lift_snd IsHomogCoords.pull_iff paddingTuple doubledCoeffs thetaProduct pull_pi coordSection landsIn_iInf AddChar.map_add_eq_mul Finset.prod_ne_zero_iff Int.cast_smul_eq_zsmul funext_iff
 attribute [-simp] map_smul
-variable {V ι κ : Type} [FinComplexSpace V] {S} [IsReduced S] [IsLocallyNoetherian S] [Finite ι]
-  {η : κ → _} (j : ι → κ) (hη : @IsDenseFamily ι S (η <| j ·))
-
-omit [Finite ι] in
-lemma LineBundle.IsHomogCoords.pi {K X t V} [Fintype K] {M : K → LineBundle X ι} {θ : ι →
-  V → ℂ} {w : K → V} (h : ∀ l, (M l).IsHomogCoords (A := ⟨ℂ⟩) t (θ · (w l))) :
-  (LineBundle.pi M).IsHomogCoords t fun μ ↦ ∏ l, θ (μ l) (w l) := by simp_all [IsHomogCoords]
-
+variable {V ι κ : Type} [FinComplexSpace V] {S} [IsReduced S] [IsLocallyNoetherian S] [Finite ι] {η : κ → _} (j : ι → κ) (hη : @IsDenseFamily ι S (η <| j ·))
+omit [Finite ι] in lemma LineBundle.IsHomogCoords.pi {K X t V} [Fintype K] {M : K → LineBundle X ι} {θ : ι → V → ℂ} {w : K → V} (h : ∀ l, (M l).IsHomogCoords (A := ⟨ℂ⟩) t (θ · (w l))) : (LineBundle.pi M).IsHomogCoords t fun μ ↦ ∏ l, θ (μ l) (w l) := by simp_all [IsHomogCoords]
 include hη
-
-/-- Let A be flat and proper over S with reduced closed fibres, with maps e_i: V → A(ℂ) dense in
-reduced fibres over dense points. If addition, zero and an O-action on V extend to morphisms
-of A, then A is an abelian scheme with O-action. -/
 lemma exists_isAbelianScheme {O A} [CommRing O] {e : ∀ i, V → (Over.mk (η i) ⟶ A)} (he : ∀ i,
   IsSeparatingFamily fun v ↦
   (lift (e i v) (𝟙 _)).1) (s : IsSeparatingFamily fun s : κ × V ↦ (e s.1 s.2).left) [Flat A.hom]
@@ -66,15 +45,7 @@ lemma exists_isAbelianScheme {O A} [CommRing O] {e : ∀ i, V → (Over.mk (η i
     : ℂ) • z.2)).1).trans (by simp [← smul_assoc, hm]), ‹_›, (.mk' _ <| hm ·), rfl, q⟩ <;> exact
     IsSeparatingFamily.hom_ext ‹_› (by simp +zetaDelta [← hm, q, ← assoc, Hom.add_def,
     AddMonObj.add] <;> grind)
-
 unseal ThetaObject.groupScheme ThetaObject.toFamily in
-/-- Let S be reduced, locally Noetherian, embedded over R (Spec R → Spec O_E mono, β̄ − β and
-|T| units) by systems c lifting level coordinates of theta tori x_k at points η_k over
-Φ_{v₀}, finitely many dense. Under cl (`IsCutOutAt`) and cv, S carries a family
-modelled on x_k at η_k.
-
-Known result: Moduli of abelian varieties by theta values (theta-null embedding, universal
-family). -/
 theorem exists_thetaFamily_of_points {E} [Field E] [CMBase E] {D : PEL E} {R} {π : S ⟶ Spec R}
   {φ : 𝓞 E →+* R} (hd : Mono (specMap φ)) (ho : ∀ i c, (preimage (η i ≫ π ≫ specMap φ)).hom c = Φ v₀
   c.val) {g ℓ : κ → _} {c : D.levelTorsion → LineBundle S D.T} {x : ∀ k, ThetaTorus D (g k) (ℓ k) V}
@@ -94,7 +65,6 @@ theorem exists_thetaFamily_of_points {E} [Field E] [CMBase E] {D : PEL E} {R} {�
   have s₀ : IsSeparatingFamily fun i ↦ (toUnit (Over.mk (η i))).1 := ⟨‹_›, hη.of_comp⟩
   obtain ⟨s₂, ⟨a, hA, h₁⟩, b, -, h₂⟩ := s₁.prod hη s₁.1 (he ·.1), D.exists_padding
   choose σ hσ hσ' using (s₀.exists_map_of_coords (hW := hc ·) hN (hx · _) (hl · _))
-  -- Riemann's relation has regular coefficients where suitable theta constants are units
   have H (a : Fin (D.r - 3) → 𝓞 E) (c : 𝓞 E) (h : star c * c + 3 + ∑ l, star (a l) * a l = D.r)
     (ψ := fun c : _ × _ ↦ ite (c.1 = 1) (fst ..) (ite (c.2 = 1) (snd ..) (toUnit _ ≫ σ 0))) (b := by
     simp +zetaDelta [← comp_left, -lift_left, hσ, hl, hA]) :=

@@ -2,33 +2,10 @@ import Lib.General.Geometry.Lefschetz
 import Lib.LocalGL.Iwahori.ExponentOfLabel
 import Lib.GaloisRep.Main.SplitPlaceCount
 import Lib.DiscreteSeries.Character.WeylTrace
-
-/-! Known result: Transfer of eigensystems between inner forms of a unitary group differing at a
-real place. It is shown here only that the Hecke eigensystem of a definite form occurs, in each
-Hodge weight, on the variety for signature (1, n-1), for n odd and with a cuspidal type at one split
-place. The proof compares two finite counts, without stabilisation. Source: Harris and Labesse,
-Conditional base change for unitary groups, Asian J. Math. 8 (2004), Thm 2.1.2; Labesse, Changement
-de base CM et séries discrètes (2011), Thm 5.4; count as in Goresky and MacPherson, The topological
-trace formula (2003), and Shimura, On the trace formula for Hecke operators, Acta Math. 132 (1974).
-
-Part of: Integral Kuga–Sato models for GU(1,n−1) with level covers and congruence relation (known
-result; see Lib.Shimura.IntegralModel.ModelExistence).
-
-Part of: Simple trace formula: Hecke trace on a definite group; non-elliptic terms vanish (known
-result; see Lib.Shimura.TraceFormula.MarkedEqDefinite).
-
-This file: Regular test function with cuspidal type that does not kill the given vector. Eigensystem
-of a definite form occurs in each Hodge weight for signature (1,n-1). Lagrangians exist; PEL data
-with odd theta group, good at the safe places. -/
 seal Finset.univ Finset.sum Finset.prod
-
 section
-
 open NumberField Matrix Polynomial Submodule Set Subgroup Valued Fin Finset Fintype LinearMap
 variable {E} [Field E] [NumberField E] [IsCMField E] {a 𝔑 W} [AddCommGroup.{0} W] [Module ℂ W]
-
-/-- w₀ ≠ w₁, w₁ ∣ 𝔑, w̄₀, w̄₁ ∤ 𝔑; through `conjAtSplit`, K(𝔑) at w₀ lies in J ≤ GL_n(O_w₀),
-at w₁ in I₁; χ satisfies `IsCuspidalType`; J acts on v ≠ 0 by χ, GL_n(O_w₁) trivially. -/
 structure IsTestVector 𝔑 (π : Representation ℂ (GL (Fin a) (𝔸f E)) W) (v : W) (w₀ w₁ :
   SplitFinPlace E) {J} χ where
   places : w₀ ≠ w₁.1 ∧ 𝔑 ∉ (star w₀.1).1 ∧ 𝔑 ∈ w₁.1.1 ∧ 𝔑 ∉ (star w₁.1).1
@@ -38,10 +15,6 @@ structure IsTestVector 𝔑 (π : Representation ℂ (GL (Fin a) (𝔸f E)) W) (
   ne_zero : v ≠ 0
   mem_levelSpace : v ∈ levelSpace (π.comp (conjAtSplit _)) J χ
   fixed : v ∈ levelSpace (π.comp (conjAtSplit w₁)) (Kw ..)
-
-/-- Let 𝔑 ≠ 0, w̄ ∤ 𝔑, K(𝔑) ∩ GL(E_w) ≤ ker χ ≤ J ≤ GL(O_w), z central, zt in `GUPlus`.
-Some Hecke element b supported on Jzt sends K(𝔑)-fixed vectors to χ-eigenvectors, and Tz⁻¹bx
-= y whenever T(jt·x) = χ(j)y for all j in J. -/
 lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J ≤ Kw ..) (χ :
   J →* ℂ) (hχ : ∀ g, conjAtSplit w g ∈ levelGU (Fin a) 𝔑 → ∃ h, χ ⟨g, h⟩ = 1) (hw :
   𝔑 ∉ (star w.1).1) t (cz : ∀ g, Commute g z)
@@ -62,10 +35,6 @@ lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J �
   simpa [r, heckeFun] using heckeFun_mem_levelSpace (χ' := χ.domRestrict ⊤) (π := π.comp
     (.domRestrict ..)) (toFinite _) (fun _ k ↦ by simp [f, (hχ k k.2.1).2]) (by simp [*, field])
     (map_mem_levelSpace_of_commute (fun k : U ↦ by simpa using h ⟨_, k.2.2⟩) fun _ ↦ (cz _).map π)
-
-/-- Let φ be K(𝔑)-fixed with `IsTestVector`, c a Hecke element supported on similitudes trivial at
-w₁, cφ = φ. For some Hecke element b and all m ≥ 1: (bc)^m φ ≠ 0, (bc)^m is regular, and sends
-K(𝔑)-fixed vectors to χ-eigenvectors of J at w₀. -/
 lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpace π (levelGU (Fin a) 𝔑)) :
   IsTestVector 𝔑 π φ _ w₁ χ → ∀ {c : heckeAlgebra _ ℂ 𝔑}, c.1 ∈ spanOn ℂ (GU E _ ⊓ (dualComponent
   w₁).ker).carrier → π.asAlgebraHom c φ = φ → ∃ b, ∀ m, π.asAlgebraHom ((b * c) ^ m).1
@@ -112,24 +81,8 @@ lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpac
   exact .of_comp (f :=
     v) (.subst (by simpa [funext_iff] using v_diag_eq_one_of_mem_proIwahori hd) ht.injective)
   erw [pow_succ', ← C, mul_assoc, mul_assoc, map_mul]; use a₀.1 ((c * _).2.2 h)
-
 attribute [-simp] univ_val_map
-
-/-- For a odd and E⁺ ≠ ℚ, the weight κ extends to ξ on GL_a(E), with x̄ ∈ ℚ(√−d₀)^× acting by
-s₀(x)^{−μ} s̄₀(x)^{−A}. For σ over s₀, a CM type with Φ(v₀) = σ alone over s₀ and neat
-level, eigenvalues of test vectors in `definiteForms` occur in weights z + μ ≥ 0, z the
-jumps of κ at σ.
-
-Known result: Transfer of eigensystems between inner forms of a unitary group differing at a real
-place. -/
-lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d₀ E] (ha : Odd a) (i :
-  QuadField d₀ →+* E) s₀ (κ : Weight E) : ∃ (ξ : Representation ℂ (GL (Fin a) E) _) (μ N : ℕ) (A : _
-  → ℤ), A s₀ = μ ∧ (∀ y, (stdSpace E _).weightRep κ.1 κ.2 (entryConj y) = ξ y.1) ∧ (∀ x : (QuadField
-  d₀)ˣ, ξ (.scalar _ (star (x.map i))) = (∏ s, s x ^ (-A s)) • 1) ∧ ∀ σ, σ.comp i = s₀ → ∀ z ∈ jumps
-  κ a σ, 0 ≤ z + μ ∧ ∀ [Ψ : CMBase E] {𝔑 w₀ w₁ J χ φ} {θ : SafePlace 𝔑 → ℕ → ℂ}, Ψ.Φ v₀ = σ →
-  (∀ v ≠ v₀, (Ψ.Φ v).comp i ≠ (Ψ.Φ v₀).comp i) → IsNeat (Fin a) 𝔑 → IsTestVector 𝔑 (rightRegular ..)
-  φ w₀ w₁ (J := J) χ → φ ∈ definiteForms 𝔑 ξ → (∀ w j, (rightRegular ..).asAlgebraHom (heckeSum _ ℂ
-  w.1 j) φ = θ w j • φ) → OccursInWeight a N.succ θ (z + μ).toNat := have := NeZero.of_pos ha.pos
+lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d₀ E] (ha : Odd a) (i : QuadField d₀ →+* E) s₀ (κ : Weight E) : ∃ (ξ : Representation ℂ (GL (Fin a) E) _) (μ N : ℕ) (A : _ → ℤ), A s₀ = μ ∧ (∀ y, (stdSpace E _).weightRep κ.1 κ.2 (entryConj y) = ξ y.1) ∧ (∀ x : (QuadField d₀)ˣ, ξ (.scalar _ (star (x.map i))) = (∏ s, s x ^ (-A s)) • 1) ∧ ∀ σ, σ.comp i = s₀ → ∀ z ∈ jumps κ a σ, 0 ≤ z + μ ∧ ∀ [Ψ : CMBase E] {𝔑 w₀ w₁ J χ φ} {θ : SafePlace 𝔑 → ℕ → ℂ}, Ψ.Φ v₀ = σ → (∀ v ≠ v₀, (Ψ.Φ v).comp i ≠ (Ψ.Φ v₀).comp i) → IsNeat (Fin a) 𝔑 → IsTestVector 𝔑 (rightRegular ..) φ w₀ w₁ (J := J) χ → φ ∈ definiteForms 𝔑 ξ → (∀ w j, (rightRegular ..).asAlgebraHom (heckeSum _ ℂ w.1 j) φ = θ w j • φ) → OccursInWeight a N.succ θ (z + μ).toNat := have := NeZero.of_pos ha.pos
   have hu :=
     eq_univ_of_card {star s₀, s₀} (by simp [NumberField.Embeddings.card, QuadField.finrank_K])
   let p := (.comp · i = s₀)
@@ -216,31 +169,14 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
     lieRoots, ↓roots_map_conjugate, @Subtype.prop _ (· ≠ _), ← rootCoeffEval_map, -ite_mul, pow_add,
     (RingHom.injective _).eq_iff, comp_eq_aeval, mul_pow, ← mul_assoc, ← mul_sum,
     ← sum_mul, prod_ite, filter_ne', IsLieRoot] at this ⊢; rw [this]; ring
-
 end
-
 open NumberField InfinitePlace FractionalIdeal Algebra Ideal Nat AddSubgroup QuadField Quotient
-
 attribute [local simp] xiForm map_ofNat RingOfIntegers.ext_iff mul_sub AddChar.map_sub_eq_div
-
-/-- Existence of Lagrangians. For an alternating bimultiplicative pairing `e` on an abelian
-group, every isotropic set lies in a subgroup equal to its own annihilator. -/
-lemma exists_lagrangian {V G} [AddCommGroup V] [CommGroup G] (e : V → V → G) (l : ∀ x y z, e (x -
-  y) z = e x z / e y z ∧ e z (x - y) = e z x / e z y) (h : ∀ x, e x x = 1) S (i : IsChain (e · · =
-  1) S) : ∃ Λ : AddSubgroup V, S ⊆ Λ ∧ ∀ x, x ∈ Λ ↔ ∀ y ∈ Λ, e x y = 1 := i.exists_maxChain.rec
+lemma exists_lagrangian {V G} [AddCommGroup V] [CommGroup G] (e : V → V → G) (l : ∀ x y z, e (x - y) z = e x z / e y z ∧ e z (x - y) = e z x / e z y) (h : ∀ x, e x x = 1) S (i : IsChain (e · · = 1) S) : ∃ Λ : AddSubgroup V, S ⊆ Λ ∧ ∀ x, x ∈ Λ ↔ ∀ y ∈ Λ, e x y = 1 := i.exists_maxChain.rec
   fun M ⟨hM, k⟩ ↦ have H x : x ∈ M ↔ ∀ y ∈ M, e x y = 1 := ⟨fun hx y ↦ by grind [hM.1 hx,
     h (x - y), div_eq_one], fun H ↦ hM.2 (hM.1.insert (by tauto)) (by simp) ▸ by simp⟩
   ⟨.ofSub M (hM.nonempty_iff.1 ⟨0⟩) (by grind [=_ sub_eq_add_neg, div_self']), k, H⟩
-
-/-- For E ⊇ ℚ(√−d) stably unramified, σ: E → ℂ, finitely many places B: some CM type with Φ_{v₀}
-= σ, other Φ_v ≠ σ on ℚ(√−d), and N prime to B give at each level 0 ≠ 𝔑 ∈ (N) PEL data with
-signs, β = (1 + √−d)/2, good at safe places.
-
-Known result: Integral Kuga–Sato models for GU(1,n−1) with level covers and congruence relation. -/
-lemma exists_pel n {d E} [Field E] [NumberField E] [IsCMField E] [HasQuadSubfield d E] [NeZero n] [StablyUnram E]
-    σ (B : Finset (FinPlace E)) : ∃ Ψ : CMBase E, (Ψ.Φ v₀ = σ ∧ ∀ v ≠ v₀, (Φ v).comp (algebraMap (QuadField d)
-    E) ≠ (Ψ.Φ v₀).comp (algebraMap ..)) ∧ ∃ N : ℕ+, (∀ w ∈ B, ↑N ∉ w.1) ∧ ∀ 𝔑 ≠ 0, ↑N ∣ 𝔑 → ∃ D :
-    PEL E, D.rank = n ∧ D.𝔑 = 𝔑 ∧ D.β = algebraMap _ _ (c₀ d) ∧ ∀ w, IsSafe 𝔑 w → D.IsGoodAt w.1 :=
+lemma exists_pel n {d E} [Field E] [NumberField E] [IsCMField E] [HasQuadSubfield d E] [NeZero n] [StablyUnram E] σ (B : Finset (FinPlace E)) : ∃ Ψ : CMBase E, (Ψ.Φ v₀ = σ ∧ ∀ v ≠ v₀, (Φ v).comp (algebraMap (QuadField d) E) ≠ (Ψ.Φ v₀).comp (algebraMap ..)) ∧ ∃ N : ℕ+, (∀ w ∈ B, ↑N ∉ w.1) ∧ ∀ 𝔑 ≠ 0, ↑N ∣ 𝔑 → ∃ D : PEL E, D.rank = n ∧ D.𝔑 = 𝔑 ∧ D.β = algebraMap _ _ (c₀ d) ∧ ∀ w, IsSafe 𝔑 w → D.IsGoodAt w.1 :=
   have P c : ∀ᶠ r in .atTop, HasPadding E r c := open Filter Fin Finset in let b := Module.finBasis ℤ _
     let v := append ![c] b
     (b.equivFun.symm.surjective (univ.sum (1 - star v * v))).elim fun n h ↦ map_add_atTop_eq_nat

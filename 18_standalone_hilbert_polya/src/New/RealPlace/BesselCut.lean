@@ -1,29 +1,9 @@
 import New.DiscreteSeries.BesselExistence
 import New.RealPlace.OpenCellBound
-
-/-! Normalise a real-place Bessel function and cut it off. A Bessel function at a real place, an
-average of a discrete series coefficient that is large at one point, inherits the coefficient's
-decay, and normalising it and multiplying by a scalar cut-off gives a continuous approximant, close
-in L² and compactly supported modulo the unipotent group, with an explicit tail bound. Averages of
-integrable discrete series coefficients over a unipotent group and their decay are known, and the
-normalisation and scalar cut-off with a tail bound are standard. Related work: Muić, Fourier
-coefficients of automorphic forms and integrable discrete series, 2015; Miličić, Asymptotic behavior
-of matrix coefficients of the discrete series, 1977; Wallach, Real Reductive Groups II, 1992.
-
-Part of: Real-place Bessel integrals: band limits, energy and open-cell bound (see
-New.Filling.FillingData). -/
 seal Finset.univ Finset.sum Finset.prod
-
 open ENNReal Fintype Matrix MeasureTheory Set Norms.L2Operator
-
 attribute [local simp] CStarRing.norm_mem_unitary_mul CStarRing.norm_mul_mem_unitary
-
 variable {𝔰} {I : Type} {ε} [Fintype I] [p : Frame 𝔰 ε] {rep} {A : ℕ} {l : HCParam ε} {L : ℕ}
-
-/-- Let F be Bessel, integrable on 𝖴\G₁, with F(y) = ∫ deg·ψ_λ(g⁻¹)F(yg) dg (unitary frame p, l
-= 2λ with `HCParam.HasLargeGap`, |l_a| ≤ L, rank N). Then F has continuous iterated right
-derivatives satisfying `HasSchurBound` with constant deg⁻¹‖F‖₂², for every B ≥
-(N+1)⁴(L+N+1+2(ϱ+1)²). -/
 lemma IsBesselFunction.hasSchurBound_of_convolve_eq (hg : l.HasLargeGap A) (hL : ∀ a, |l a| ≤ L) {F}
   (hW : IsBesselFunction (I := I) rep F) (h2 : Integrable F besselQuotMeasure) (B : ℝ) : let e :=
     (l.formalDegree * l.psiInFrame ·); convolve F e = F → (𝔰.r + 1) ^ 4 * (L +
@@ -62,13 +42,6 @@ lemma IsBesselFunction.hasSchurBound_of_convolve_eq (hg : l.HasLargeGap A) (hL :
     mul_pow, ← integral_comp_frameEquiv] using! congr($(hg.toL2_spec.2.2 x x 1).re),
     ← hW.lintegral_sq_convolve_convolve_le rfl ?_ hW.2 h2 j k ?_ fx hb ex i] <;> simp [convolve,
     HCParam.psiInFrame]
-
-/-- Given a peaked Bessel function (`HasPeakAt`) at x with `besselSize` x ≤ b^{5(ϱ+1)}, and
-numerical bounds
-on b, n, l, there are F, reproduced by convolution with deg·ψ_l, and V such that (F, V) satisfies
-`IsCutPair`.
-
-Normalise a real-place Bessel function and cut it off. -/
 lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ a, |l a| ≤
   L) f [NeZero f] {n Y b x}
   (H : HasPeakAt (I := I) l rep Y x (b ^ n)) (hR : besselSize x ≤ b ^ (5 * 𝔰.n)) (b2 : 2000 ≤ b)

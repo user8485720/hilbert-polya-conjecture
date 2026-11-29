@@ -1,22 +1,7 @@
 import New.SiegelWeil.AuxPairVanishing
-
-/-! Part of: Non-lifts sharing one Hecke root have zero theta periods (see
-New.Rows.MemberOrthogonality).
-
-This file: Climbing the theta tower: bounded descents with a too small Hecke root vanish. -/
-
 open Matrix MeasureTheory WeilData Space Splitting Finset Fintype Real G MatMul
-variable {E r n m p} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] [Fintype m]
-  [Fintype p] {s t} {W : Space E r s} {W' : Space E m t} {V : Space E n 1} {a S Y}
-  (h0 : DescentsVanish W V a S Y) (D : W'.Splitting W p)
-
-omit [WeilData E] in
-/-- Let F be a bounded function on the adelic unitary group of rank m, spherical at a split
-place w and killed by the Hecke polynomial at w evaluated at X. If q_w^{m+1}|X| ≤ 1, then F
-= 0. -/
-lemma eq_zero_of_heckePolyOp_eq_zero {F w X} (hw : w.IsSplit) (hK : F ∈ sphericalAt (finRightRep E
-  t) w) (h : heckePolyOp (finRightRep ..) hw X F = 0) (hX : w.q ^ (card m + 1) * ‖X‖ ≤ 1) (b :
-  BddAbove (.range (‖F ·‖))) : F = 0 := have P := q_binomial_submodule m (ResField w) ⊤ (-‖X‖); by
+variable {E r n m p} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] [Fintype m] [Fintype p] {s t} {W : Space E r s} {W' : Space E m t} {V : Space E n 1} {a S Y} (h0 : DescentsVanish W V a S Y) (D : W'.Splitting W p)
+omit [WeilData E] in lemma eq_zero_of_heckePolyOp_eq_zero {F w X} (hw : w.IsSplit) (hK : F ∈ sphericalAt (finRightRep E t) w) (h : heckePolyOp (finRightRep ..) hw X F = 0) (hX : w.q ^ (card m + 1) * ‖X‖ ≤ 1) (b : BddAbove (.range (‖F ·‖))) : F = 0 := have P := q_binomial_submodule m (ResField w) ⊤ (-‖X‖); by
   let r U : G E t := (1, atSplit hw (transposeGL (basicCosetRep U)))
   refine' funext (norm_le_zero_iff.1 <|
     maximum_principle b (heckePolyCoeff X) (· / r ⊥ * r ·) (l := 2) _ (fun g
@@ -26,26 +11,9 @@ lemma eq_zero_of_heckePolyOp_eq_zero {F w X} (hw : w.IsSplit) (hK : F ∈ spheri
     mem_range.1, pow_succ, ← Nat.mul_le_mul_left _ w.one_lt_q] at *; grind
   simpa [h, r, two_mul, le_sub_iff_add_le] using norm_sum_le (univ.erase ⊥) fun U ↦
     heckePolyCoeff X U * F (g / r ⊥ * r U)
-
 include h0 D
-attribute [local simp] sourceTerm lt_sqrt lCoord CharUnramifiedAt AutChar.frobValue
-  kronecker_mulVec_eq_matToVec name_boxIndicator projOn_empty
-  Splitting.zeroTerm_apply coordMatrix kAdelic
-
-lemma DescentsVanish.integral_sourceTerm_eq_zero [IsBaseAdapted D] {f} (hf : projOn _ S f =
-  f) g : ∫ h, θ _ (D.sourceTerm V 0 (pairWeil _ V (a * upsilonU1 ^ card p) 1 (g, h) f)) * Y
-  h ∂V.quotMeasure = 0 := by
-  choose κ hκ t _ _ c z u e using D.iwasawa g
-  simp [show ∀ h : G E 1, (g, h) = (D.radicalElt c z, 1) * (D.levi (t, u),
-    h) * (κ⁻¹, 1) by simp [← e], -Prod.mk_mul_mk, -sourceTerm, -sourceTerm_zero,
-    sourceTerm_radicalElt, sourceTerm_levi, mul_assoc]
-  exact congr($(h0 _ (projOn_pairWeil hf (κ⁻¹, 1) (by simp [mem_Kf_iff.1 hκ.2]) ▸ by
-    simpa [mixedTerm_zero] using
-      ((isAdapted_homSource D V).omega_projOn_of_isMixedLaw isMixedLaw_mixedTerm 0 _).symm)) _)
-
-/-- Let W' = W ⊕ ℍ^p (adapted), V definite, r = rk W, n = rk V > 2r + 2p + 3, w split, w̄ ∈ S,
-a's base change unramified at w̄, Y automorphic, spherical at w, H_w(X)Y = 0, |X| =
-q_w^{(r+2−2n)/2}. Then `DescentsVanish` for W, a implies it for W', aυ^p. -/
+attribute [local simp] sourceTerm lt_sqrt lCoord CharUnramifiedAt AutChar.frobValue kronecker_mulVec_eq_matToVec name_boxIndicator projOn_empty Splitting.zeroTerm_apply coordMatrix kAdelic
+lemma DescentsVanish.integral_sourceTerm_eq_zero [IsBaseAdapted D] {f} (hf : projOn _ S f = f) g : ∫ h, θ _ (D.sourceTerm V 0 (pairWeil _ V (a * upsilonU1 ^ card p) 1 (g, h) f)) * Y h ∂V.quotMeasure = 0 := by choose κ hκ t _ _ c z u e using D.iwasawa g; simp [show ∀ h : G E 1, (g, h) = (D.radicalElt c z, 1) * (D.levi (t, u), h) * (κ⁻¹, 1) by simp [← e], -Prod.mk_mul_mk, -sourceTerm, -sourceTerm_zero, sourceTerm_radicalElt, sourceTerm_levi, mul_assoc]; exact congr($(h0 _ (projOn_pairWeil hf (κ⁻¹, 1) (by simp [mem_Kf_iff.1 hκ.2]) ▸ (by simpa [mixedTerm_zero] using ((isAdapted_homSource D V).omega_projOn_of_isMixedLaw isMixedLaw_mixedTerm 0 _).symm))) _)
 lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (hw :
   w.IsSplit) (ha : CharUnramifiedAt a.baseChange.finPart (star w))
   (hw' : star w ∈ S) (hK : Y ∈ sphericalAt (finRightRep ..) w) {X} (hX : ‖X‖ = (√w.q ^ card r *

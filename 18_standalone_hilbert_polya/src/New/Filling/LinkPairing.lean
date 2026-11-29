@@ -1,27 +1,10 @@
 import New.Filling.BoxPartition
-
-/-! Part of: Incoherent and degenerate pairs are negligible (see New.Filling.CrudeEnergy).
-
-This file: Bordered determinant bounds the discriminant of the lattice of lifts of a link.
-Discriminant gain for congruent terms with differing links, via lattices of lifts. -/
 seal Finset.univ Finset.sum Finset.prod
-
 open Fin Module Equiv Fintype MatMul Matrix Pointwise Submodule Sum
-
 namespace Filling
-
-variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} {c c' j} {γ :
-  S.G E} {τ : Type}
-
+variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} {c c' j} {γ : S.G E} {τ : Type}
 section
-
-attribute [local simp] paddedLeading forall_fin_succ' init is_le IsHermUnit.conjTranspose_eq
-  Matrix.map_add mulVec Matrix.mul_apply
-  Units.smul_def abs_norm_eq_prod_norm_sq dotProduct leadingMinor mul_pow
-
-/-- Let γ have level j. The Gram matrix of (e_a for a ≤ ϱ; γe_a for a ≤ j; e*_a for a > j; z;
-γz), with N added on the diagonal at the last three groups, has determinant of absolute norm
-(N^(2f)·`Filling.minorNorm` j γ)². -/
+attribute [local simp] paddedLeading forall_fin_succ' init is_le IsHermUnit.conjTranspose_eq Matrix.map_add mulVec Matrix.mul_apply Units.smul_def abs_norm_eq_prod_norm_sq dotProduct leadingMinor mul_pow
 lemma HasLevel.abs_norm_bordered_det (h :
   S.HasLevel j γ) : let r := sumCompl (@val _ · < j); let m := isotropicFramePair γ
     let f := .map r (r ∘ inl); let s := (diagonal 1).submatrix id (inr ∘ inr ∘ r ∘ inr)
@@ -48,10 +31,6 @@ lemma HasLevel.abs_norm_bordered_det (h :
   obtain ⟨⟩ := (congr(‖Φ · $(star_mul_last_eq_of_frameImage_eq
     e)‖)), congr(diag $h.inv.paddedLeading_mul_inv 𝔰.top)
   simp_all [tsub_eq_zero_of_le, ← sq, minorNorm, ← conjTranspose_submatrix, j.le_last.not_gt]; ring
-
-/-- Let γ have level j, k = h_c⁻¹γh_c' ∈ K, and w = i(k)·i(k⁻¹)·`Filling.saturationIndex` k with i =
-`Filling.xRowsIndex` j. Then w ≠ 0, and for each basis v of link γ some v·e satisfies
-`Filling.HasIntegralLifts` with `Filling.linkDiscSq`(v,e)·w² ≤ (`Filling.minorNorm` j γ)². -/
 lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
     {t} (hk : γ ∈ S.termsOver c t c') (hj : S.HasLevel j γ) {v :
   Matrix _ τ E} (hv : HasLeftInv v) (hL : colSpan v = link γ) : let k := S.termPosition c c' γ
@@ -120,13 +99,9 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
   simp [*, fromBlocks_smul, ← ext_iff,
     ← by simpa [← two_smul E, *] using gram_linkMatrix_mul h₇ h₇ 2⁻¹ (-2⁻¹)]
   simp [Q, finAdeleMat_conjTranspose, map_splitGram_ratMiddle, ← classCoord_conj_splitGram c]
-
 end
-
 attribute [-simp] fromBlocks_map
-
 variable {S : Filling E 𝔰} {c : S.Classes} {γ : S.G E} {m}
-
 lemma HasIntegralLifts.exists_isIntMatrix c' : HasIntegralLifts c γ
   m → let k := S.termPosition c c' γ; let T := S.latMiddle (𝔸f E); ∃ n : Matrix 𝔰.BesselIndex
       τ _, IsIntMatrix (Ô E) n ∧ zFormPair T * linkMatrix k * n = finAdeleMat (zFormPair
@@ -136,23 +111,9 @@ lemma HasIntegralLifts.exists_isIntMatrix c' : HasIntegralLifts c γ
     ← Matrix.mul_assoc _ _ w]; erw [classCoord_gram, framePair_last_eq_zFormPair_mul,
     classCoord_gram, a]
   simp +contextual [← e, ← ext_iff, classCoord_eq_fromBlocks, linkMatrix, mul_apply]⟩
-
 variable [StablyUnram E] [Fintype τ]
-
-variable {c' : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ + 1 + 1)} {s x} {m : Matrix _ τ _} (hs :
-  S.Agrees s)
-  (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) (hq : S.FixesNormAtLeast s x) {γ' : S.G E}
-
-/-- Let m, y be rational with columns orthogonal for `Filling.linkMetric`, and let the columns of
-(m | y)f be lifts of γ,
-f invertible adelic. Then for some adelic z and invertible a, v, the columns of ma and mz + yv are
-lifts, and the squared discriminants multiply: linkDiscSq(m,a)·linkDiscSq(y,v) = linkDiscSq((m | y),
-f). -/
-lemma HasIntegralLifts.exists_orthogonal_split {s} {y : Matrix _ (Fin s) E} {f} (o :
-  mᴴ * S.linkMetric * y = 0) : HasIntegralLifts c γ (finAdeleMat (fromCols
-  m y) * f.1) → ∃ᵉ (a) (v) (z : Matrix τ _ (𝔸f E)), HasIntegralLifts c γ (finAdeleMat m * a.1) ∧
-  HasIntegralLifts c γ (finAdeleMat m * z + finAdeleMat y * v.1) ∧ S.linkDiscSq m a * S.linkDiscSq y
-  v = S.linkDiscSq (fromCols m y) f := fun ⟨_, _, t, u, p, q, k⟩ ↦ by
+variable {c' : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ + 1 + 1)} {s x} {m : Matrix _ τ _} (hs : S.Agrees s) (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) (hq : S.FixesNormAtLeast s x) {γ' : S.G E}
+lemma HasIntegralLifts.exists_orthogonal_split {s} {y : Matrix _ (Fin s) E} {f} (o : mᴴ * S.linkMetric * y = 0) : HasIntegralLifts c γ (finAdeleMat (fromCols m y) * f.1) → ∃ᵉ (a) (v) (z : Matrix τ _ (𝔸f E)), HasIntegralLifts c γ (finAdeleMat m * a.1) ∧ HasIntegralLifts c γ (finAdeleMat m * z + finAdeleMat y * v.1) ∧ S.linkDiscSq m a * S.linkDiscSq y v = S.linkDiscSq (fromCols m y) f := fun ⟨_, _, t, u, p, q, k⟩ ↦ by
   choose a v z h using exists_isPrimitiveMatrix_mul_fromBlocks _ ⟨_, f.3⟩
   have T {ι} g : HasIntegralLifts (τ := ι) c γ _ := ⟨_, _, t, _, p, ((Matrix.mul_assoc _ u _ ▸ q.mul
     h.1) · <| g ·), congr(submatrix $(Matrix.mul_assoc ..) _ g).symm⟩
@@ -160,36 +121,9 @@ lemma HasIntegralLifts.exists_orthogonal_split {s} {y : Matrix _ (Fin s) E} {f} 
   use a, v, z, T .inl, T .inr, (isPrimitiveMatrix_iff.1 h).elim fun V ⟨i,
     e⟩ ↦ by simp [linkDiscSq, o, field, by simpa [genIndex_det_eq_one _ _ i,
     IsAdelic.exists_topology] using congr(genIndex (f * $e).det)]
-
-omit [StablyUnram E] in
-/-- If γ has level j, its link contains a pair (a − z, yz) with a in X₀ and y in E such that
-𝗀(γ) = D_j D̄_j(1 − yȳ), D_j the leading minor of Z(γ). -/
-lemma HasLevel.exists_mem_link_termDisc_eq (h : S.HasLevel j γ) : ∃ a y,
-  (a ⊕ᵥ -1 ⊕ᵥ (0 ⊕ᵥ y) : _ → E) ∈ link γ ∧ S.termDisc γ = leadingMinor
-  (S.frameProducts γ) j * star (leadingMinor (S.frameProducts γ) j) * (1 - star (y ()) * y ()) := by
-  refine .elim ?_ fun x (h : _ ∧ _) ↦ ⟨(frameImage γ *ᵥ x) ∘ 𝔰.indexX₀, _,
-    mem_link.2 ⟨init x, by erw [← frameImage_one_mulVec, ← frameImage_mulVec]; use h.1⟩, h.2⟩
-  cases j using lastCases
-  choose y e _ using exists_mulVec_eq_single_det (S.frameProducts γ)
-  cases norm_sq_middle_part_eq e rfl
-  use (S.N / (S.frameProducts γ).det) • y, by simp_all [HasLevel, funext_iff, leadingMinor]; grind
-  simp_all [HasLevel, frameDisc, leadingMinor, field]
-  choose y x hx e using exists_frameImage_eq_of_isNormalForm h.1.inv (-1)
-  use y; rw [frameImage_mulVec, star_mul_last_eq_of_frameImage_eq e, e, frameImage_mulVec]
-  simpa [funext_iff, frameImage_one_mulVec, hx, is_le, ← not_le] using h.2.2
-
-lemma one_le_xRowsIndex_and_saturationIndex (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) : 1 ≤
-  S.xRowsIndex j (S.termPosition c c' γ) ∧ 1 ≤ S.saturationIndex (S.termPosition c c' γ) ∧ 0 <
-  S.classGauge j c c' γ := (exists_basis_matrix _).choose_spec.elim (exists_lifts_linkDiscSq_le h
-  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, zero_lt_iff])
-
+omit [StablyUnram E] in lemma HasLevel.exists_mem_link_termDisc_eq (h : S.HasLevel j γ) : ∃ a y, (a ⊕ᵥ -1 ⊕ᵥ (0 ⊕ᵥ y) : _ → E) ∈ link γ ∧ S.termDisc γ = leadingMinor (S.frameProducts γ) j * star (leadingMinor (S.frameProducts γ) j) * (1 - star (y ()) * y ()) := by refine .elim ?_ fun x (h : _ ∧ _) ↦ ⟨(frameImage γ *ᵥ x) ∘ 𝔰.indexX₀, _, mem_link.2 ⟨init x, by erw [← frameImage_one_mulVec, ← frameImage_mulVec]; use h.1⟩, h.2⟩; cases j using lastCases; choose y e _ using exists_mulVec_eq_single_det (S.frameProducts γ); cases norm_sq_middle_part_eq e rfl; use (S.N / (S.frameProducts γ).det) • y, (by simp_all [HasLevel, funext_iff, leadingMinor]; grind); simp_all [HasLevel, frameDisc, leadingMinor, field]; choose y x hx e using exists_frameImage_eq_of_isNormalForm h.1.inv (-1); use y; rw [frameImage_mulVec, star_mul_last_eq_of_frameImage_eq e, e, frameImage_mulVec]; simpa [funext_iff, frameImage_one_mulVec, hx, is_le, ← not_le] using h.2.2
+lemma one_le_xRowsIndex_and_saturationIndex (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) : 1 ≤ S.xRowsIndex j (S.termPosition c c' γ) ∧ 1 ≤ S.saturationIndex (S.termPosition c c' γ) ∧ 0 < S.classGauge j c c' γ := (exists_basis_matrix _).choose_spec.elim (exists_lifts_linkDiscSq_le h hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, zero_lt_iff])
 include hs h hc hq
-
-/-- Let γ have level j over (c, s, c'), s agreeing, `Filling.FixesNormAtLeast` s x;
-y be r vectors of link γ
-independent modulo X₀²; w satisfy `Filling.HasIntegralLifts` with w ≡ yv modulo X₀². Then r ≤ 1 +
-(j−ϱ)₊ and (x'D)² ≤ `Filling.linkDiscSq`(y,v)·max(∏_v|𝗀(γ)|_v, N^fD)², D = `Filling.minorNorm` j γ;
-x' = x if j > ϱ and the premise of hp (forcing r maximal) holds, else 1. -/
 lemma minorNorm_sq_le_linkDiscSq_mul {r i w} (y : Matrix _ (Fin r) E) v (hp : i = 0 → finrank
   E ↥(link γ ⊓ (zFormPair (S.ratMiddle E)).mulVecLin.ker) + r = finrank E (link γ)) (hy : colSpan
   y ≤ link γ) (hi : HasLeftInv (zFormPair (S.ratMiddle E) * y)) (hl : HasIntegralLifts c γ w) (o :
@@ -230,12 +164,6 @@ lemma minorNorm_sq_le_linkDiscSq_mul {r i w} (y : Matrix _ (Fin r) E) v (hp : i 
     (g (by simp_all [← b ▸ card_eq_finrank_colSpan a]; omega)) · hq)
   exact_mod_cast one_le_genIndex (IsIntMatrix.det_mem fun _ _ ↦
     (isIntMatrix_framePair K.isIntMatrix).isInt_conjTranspose.mul I _ _)
-
-/-- Let γ have level j over an agreeing s with `Filling.FixesNormAtLeast` s x. Then link γ ∩ link γ'
-has codimension i in link γ, |κ| ≤ dim T° + i + (j−ϱ)₊ (T° = `commonLink` γ γ'),
-and a lifting complement (y,v) has
-(`Filling.pairInvariant`·x')²·`Filling.linkDiscSq`(y,v) ≤ `Filling.classGauge`²; x' = x if j > ϱ, i
-= 0, else 1. -/
 lemma exists_link_split_le_classGauge γ' : (0 < S.latticeDisc c (commonLink γ γ') ∧ 1 ≤
   S.frameValueIndex c (S.termPosition c c' γ) 1 (commonLink γ γ')) ∧ ∃ᵉ (i) (ρ) (_ : Fintype ρ) (m :
   Matrix _ ρ E) (y : Matrix _ (Fin i) E) (v) (z : Matrix ρ _ (𝔸f E)), let L := link γ ⊓ link γ'; i =
@@ -276,40 +204,4 @@ lemma exists_link_split_le_classGauge γ' : (0 < S.latticeDisc c (commonLink γ 
   unfold linkDiscSq at *; grw [← mul_le_mul_iff_left₀ (pow_pos hc.minorNorm_pos 2), mul_pow,
     mul_right_comm (_ ^ 2), mul_assoc, G, ← q, ← q₁, ← q₂, mul_pow, X,
     classGauge]; apply le_of_eq; clear * - w; grind-linarith
-
-/-- For γ, γ' of level j over one agreeing s with `Filling.FixesNormAtLeast` s x, some i has
-|κ| ≤ dim T° + i + (j−ϱ)₊ (T° = `commonLink` γ γ'), is 0
-only for equal links, and P(γ,γ')P(γ',γ)x'² ≤ (2/g)^(2if)·G(γ)G(γ') (P = `Filling.pairInvariant`,
-G = `Filling.classGauge` j c c'); x' = x if j > ϱ and i = 0, else 1. -/
-lemma pairInvariant_mul_le (h' : γ' ∈ S.termsOver c s c') (hd : S.HasLevel j γ') : ∃ i, 𝔰.k ≤
-  finrank E (commonLink γ γ') + i + (j - 𝔰.ϱ) ∧ (i = 0 → link γ = link γ') ∧
-  S.pairInvariant c c' γ γ' * S.pairInvariant c c' γ' γ * (if 𝔰.ϱ < j ∧ i = 0 then x else 1) ^ 2 ≤
-  (2 / S.g) ^ (2 * i * numInfPlaces E) * (S.classGauge j c c' γ * S.classGauge j c c' γ') := by
-  obtain ⟨⟨-, _, _, _, _, y, v, z, rfl, r, _, e, e₆, -, e₇, ⟨_, _, _, w, a, i, k⟩, h₉⟩, -, _, _, _,
-    _, y', v', _, rfl, -, _, _, y₂, h₇, -, ⟨_, _, _, u, b, l, k'⟩, h₉'⟩ :=
-    exists_link_split_le_classGauge hs h hc hq γ',
-    inf_comm (link γ) _ ▸ exists_link_split_le_classGauge hs h' hd hq γ
-  exists _, r, by grind
-  let Q := diagonal (S.linkForm.diag / S.linkMetric.diag)
-  have L := by simpa [Matrix.mul_assoc _ _ Q, y'ᴴ.mul_assoc _ S.linkForm, (by
-    simp [← ext_iff, Q, linkMetric, mul_apply, diagonal_apply, middleGram]; grind :
-    S.linkMetric * Q = S.linkForm ∧ Qᴴ * S.linkForm = (2 : E) ^ 2 • S.linkMetric),
-    ← Matrix.mul_assoc, abs_norm_eq_prod_norm_sq, map_ofNat, ← pow_mul, -Nat.cast_mul] using
-    (liouville_gram S.linkMetric_posDef ((S.g⁻¹ : E) • y) (Q * y') v v' · zero_le_one <|
-    one_le_genIndex <| IsIntMatrix.det_mem ·)
-  apply le_of_sq_le_sq <;> simp_rw [linkDiscSq, classGauge, termDiscNorm, abs_norm_eq_prod_norm_sq,
-    mul_pow] at *
-  grw [← h₉, ← h₉', ← mul_one (_ ^ 2), L (mt exists_mulVec_eq_zero_iff.2 fun ⟨t, ht, h⟩ ↦ ht (h₇ t
-    ⟨mem_link_iff_orthogonal.2 (by simp [← e₇, star_mulVec_dotProduct, ← Matrix.mul_assoc, h,
-    gram_linkForm_eq_zero_of_le_link _ y₂, e]), y₂ ⟨t, rfl⟩⟩))
-    (by simpa [gram_linkForm_eq_zero_of_le_link e₆, gram_linkForm_eq_zero_of_le_link (γ := γ'),
-    ← finAdeleMat_conjTranspose, ← Matrix.map_mul, *, ← (finAdeleMat _).mul_assoc, -Nat.cast_mul]
-    using (congr($kᴴ * finAdeleMat ((S.g⁻¹ : E) • S.linkForm) * $k').subst (by
-    convert ((i.isInt_conjTranspose.mul S.isUnimodular_latMiddle.splitGram.isIntMatrix).mul
-      ((S.principalLevel_eq_unitaryLevel.le (mul_inv_cancel s ▸ termsOver.mul h
-      (.inv h'))).2.mul l)).neg
-    simpa [Matrix.map_sub, Units.smul_def, smul_sub, coe_termPosition, classCoord, gIdele,
-      finAdeleMat_conjTranspose, -map_mul, map_splitGram_ratMiddle, ← classCoord_conj_splitGram c,
-      fromBlocks_smul] using congr(wᴴ * finAdeleMat ($(gram_linkMatrix_mul a b ..)) * u))))]
-  ring_nf; rfl
-  positivity
+lemma pairInvariant_mul_le (h' : γ' ∈ S.termsOver c s c') (hd : S.HasLevel j γ') : ∃ i, 𝔰.k ≤ finrank E (commonLink γ γ') + i + (j - 𝔰.ϱ) ∧ (i = 0 → link γ = link γ') ∧ S.pairInvariant c c' γ γ' * S.pairInvariant c c' γ' γ * (if 𝔰.ϱ < j ∧ i = 0 then x else 1) ^ 2 ≤ (2 / S.g) ^ (2 * i * numInfPlaces E) * (S.classGauge j c c' γ * S.classGauge j c c' γ') := by obtain ⟨⟨-, _, _, _, _, y, v, z, rfl, r, _, e, e₆, -, e₇, ⟨_, _, _, w, a, i, k⟩, h₉⟩, -, _, _, _, _, y', v', _, rfl, -, _, _, y₂, h₇, -, ⟨_, _, _, u, b, l, k'⟩, h₉'⟩ := exists_link_split_le_classGauge hs h hc hq γ', inf_comm (link γ) _ ▸ exists_link_split_le_classGauge hs h' hd hq γ; exists _, r, (by grind); let Q := diagonal (S.linkForm.diag / S.linkMetric.diag); have L := (by simpa [Matrix.mul_assoc _ _ Q, y'ᴴ.mul_assoc _ S.linkForm, (by simp [← ext_iff, Q, linkMetric, mul_apply, diagonal_apply, middleGram]; grind : S.linkMetric * Q = S.linkForm ∧ Qᴴ * S.linkForm = (2 : E) ^ 2 • S.linkMetric), ← Matrix.mul_assoc, abs_norm_eq_prod_norm_sq, map_ofNat, ← pow_mul, -Nat.cast_mul] using (liouville_gram S.linkMetric_posDef ((S.g⁻¹ : E) • y) (Q * y') v v' · zero_le_one <| one_le_genIndex <| IsIntMatrix.det_mem ·)); (apply le_of_sq_le_sq <;> simp_rw [linkDiscSq, classGauge, termDiscNorm, abs_norm_eq_prod_norm_sq, mul_pow] at *); grw [← h₉, ← h₉', ← mul_one (_ ^ 2), L (mt exists_mulVec_eq_zero_iff.2 fun ⟨t, ht, h⟩ ↦ ht (h₇ t ⟨mem_link_iff_orthogonal.2 (by simp [← e₇, star_mulVec_dotProduct, ← Matrix.mul_assoc, h, gram_linkForm_eq_zero_of_le_link _ y₂, e]), y₂ ⟨t, rfl⟩⟩)) (by simpa [gram_linkForm_eq_zero_of_le_link e₆, gram_linkForm_eq_zero_of_le_link (γ := γ'), ← finAdeleMat_conjTranspose, ← Matrix.map_mul, *, ← (finAdeleMat _).mul_assoc, -Nat.cast_mul] using (congr($kᴴ * finAdeleMat ((S.g⁻¹ : E) • S.linkForm) * $k').subst (by convert ((i.isInt_conjTranspose.mul S.isUnimodular_latMiddle.splitGram.isIntMatrix).mul ((S.principalLevel_eq_unitaryLevel.le (mul_inv_cancel s ▸ termsOver.mul h (.inv h'))).2.mul l)).neg; simpa [Matrix.map_sub, Units.smul_def, smul_sub, coe_termPosition, classCoord, gIdele, finAdeleMat_conjTranspose, -map_mul, map_splitGram_ratMiddle, ← classCoord_conj_splitGram c, fromBlocks_smul] using congr(wᴴ * finAdeleMat ($(gram_linkMatrix_mul a b ..)) * u))))]; ring_nf; rfl; positivity

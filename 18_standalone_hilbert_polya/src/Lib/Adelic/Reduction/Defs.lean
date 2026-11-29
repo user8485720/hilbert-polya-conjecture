@@ -1,53 +1,15 @@
 import Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs
 import Lib.Adelic.Reduction.MahlerForms
-
-/-! Known result: reduction theory, namely Mahler-Godement compactness, finite covolume and adelic
-Minkowski theorems. Only unitary groups over CM fields are treated, by counting reduced bases, and
-Weil's convergence criterion is given only when twice the number of vectors is below the rank.
-Minkowski's second theorem and the class number come with crude explicit bounds. Source: A. Borel,
-Some finiteness properties of adele groups over number fields, Publ. IHES 16 (1963), pp. 5–30,
-4.5-5.8; A. Weil, Sur la formule de Siegel dans la théorie des groupes classiques, Acta Math. 113
-(1965), pp. 1–87, Prop. 8; Bombieri-Vaaler, On Siegel's lemma, Invent. Math. 73 (1983).
-
-Part of: Cusp forms: rapid decay, finite dimension, Poincaré series; algebraic modular forms (known
-result; see Lib.Adelic.CuspForms.Petersson).
-
-This file: Haar measure on the adelic unitary group and on its automorphic quotient. Finite covolume
-of unitary groups and Weil's convergence criterion for 2t < n. Automorphic functions, forms of a
-type, Petersson product, theta kernels, right convolution at infinity. -/
-
 noncomputable section
-
 open Finset ENNReal Fintype MatMul Matrix MeasureTheory Set Submodule
-
 deriving instance MeasurableMul₂, MeasurableInv for G
-
 attribute [-instance] instSecondCountableTopologySubtypeMem_new
-
-variable {E : Type} {n : Type} [Field.{0} E] [NumberField E] [NumberField.IsCMField E] [Fintype n]
-  {s : n → _}
-
-/-! `GInf` and `G` carry product measures (`volume`): compact-dual measure at the infinite places,
-and the Haar measure on `Gf` that gives `Kf` mass one. -/
-
+variable {E : Type} {n : Type} [Field.{0} E] [NumberField E] [NumberField.IsCMField E] [Fintype n] {s : n → _}
 instance : (@volume (G E s) _).IsHaarMeasure := Measure.prod.instIsHaarMeasure ..
-
 instance : @SFinite (G E s) _ volume := inferInstance
-
-variable {E n : Type} [Field.{0} E] [CMType E] [Fintype n] {s : n → _} in
-/-- The measure on G that computes integrals over the quotient Γ\G for the space V: Haar measure
-weighted by a chosen cutoff for counting measure on Γ. -/
-abbrev Space.quotMeasure (V : Space E n s) := V.Γ.qms
-
-variable {E' n' : Type*} {E n : Type} [Field.{0} E] [CMType E] [Fintype n] {s : n → ℤˣ}
-  (V : Space E n s)
-
-/-- For a compact set B of adelic n × n matrices there is a finite C such that, for all integers
-x_i, at most C·2^{f∑_{i,j} max(x_i+x_j,0)} hermitian T over E lie in B after scaling T_ij by
-2^{−(x_i+x_j)} at infinity; f counts infinite places. -/
-lemma encard_hermitian_le [Field E'] [CMType E'] [Fintype n'] {B} (hB : IsCompact B) : ∃ C ≠ ∞,
-  ∀ x : n' → ℤ, {T | Tᴴ = T ∧ (of fun i j ↦ ↑(twoAtInfinity E' ^ (-(x i + x j))) * toAdele (T i j :
-  E')) ∈ B}.encard ≤ C * .ofReal ((2 ^ numInfPlaces E') ^ ∑ i, ∑ j, (x i + x j).toNat) :=
+variable {E n : Type} [Field.{0} E] [CMType E] [Fintype n] {s : n → _} in abbrev Space.quotMeasure (V : Space E n s) := V.Γ.qms
+variable {E' n' : Type*} {E n : Type} [Field.{0} E] [CMType E] [Fintype n] {s : n → ℤˣ} (V : Space E n s)
+lemma encard_hermitian_le [Field E'] [CMType E'] [Fintype n'] {B} (hB : IsCompact B) : ∃ C ≠ ∞, ∀ x : n' → ℤ, {T | Tᴴ = T ∧ (of fun i j ↦ ↑(twoAtInfinity E' ^ (-(x i + x j))) * toAdele (T i j : E')) ∈ B}.encard ≤ C * .ofReal ((2 ^ numInfPlaces E') ^ ∑ i, ∑ j, (x i + x j).toNat) :=
   exists_isUnit_sub_star.elim fun θ h ↦ ((rpow_left_surjective two_ne_zero).exists.1
   (encard_le_of_dyadic_box ((hB.add (hB.smul (toAdele (θ : E')))).image_auto
   vec (by fun_prop [vec])))).imp fun C ↦ .imp (by simp) fun k x ↦ by
@@ -57,22 +19,9 @@ lemma encard_hermitian_le [Field E'] [CMType E'] [Fintype n'] {B} (hB : IsCompac
     simp [← ext_iff, ↓funext_iff] at *
     grind) fun T a ↦ ⟨_, add_mem_add a.1.2 (smul_mem_smul_set a.2.2), by ext1 ⟨⟩; simp; ring⟩]
   simp [mul_pow, sum_prod_type, ← pow_mul]
-
 namespace Space
-
-lemma ideleAbs_det_x [Field n'] [CMType n'] [Fintype E'] {s} (V : Space n' E' s) : ideleAbs
-  V.x.det = 1 := by simpa [field, pow_eq_one_iff_of_nonneg] using congr(ideleAbs $(show (star V.x *
-  .map toAdele V.isUnit_J.unit * V.x) ^ 2 = 1 by ext1; simp [sq, star, V.3]).det)
-
-/-- For V = (J, x), a compact set Ω of adelic n×t matrices and 2t < n (or n = 0), the number of
-rational n×t matrices ξ with (xgx⁻¹)⁻¹ξ ∈ Ω has finite integral in g over Γ\G for
-`Space.quotMeasure`.
-
-Known result: Reduction theory: Mahler-Godement compactness, finite covolume, adelic Minkowski
-theorems. -/
-lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Nonempty n → 2 * card t <
-    card n) : ∫⁻ g, {ξ : Matrix n t E | (V.toRatCoords g).1⁻¹.1 * ξ.map toAdele ∈ Ω}.encard
-  ∂V.quotMeasure ≠ ⊤ := ne_of_lt ((exists_isCompact_profileBases E n).rec fun M ⟨c, hM, h₀⟩ ↦ by
+lemma ideleAbs_det_x [Field n'] [CMType n'] [Fintype E'] {s} (V : Space n' E' s) : ideleAbs V.x.det = 1 := by simpa [field, pow_eq_one_iff_of_nonneg] using congr(ideleAbs $(show (star V.x * .map toAdele V.isUnit_J.unit * V.x) ^ 2 = 1 by ext1; simp [sq, star, V.3]).det)
+lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Nonempty n → 2 * card t < card n) : ∫⁻ g, {ξ : Matrix n t E | (V.toRatCoords g).1⁻¹.1 * ξ.map toAdele ∈ Ω}.encard ∂V.quotMeasure ≠ ⊤ := ne_of_lt ((exists_isCompact_profileBases E n).rec fun M ⟨c, hM, h₀⟩ ↦ by
   have hN := (hM.mul
     (isCompact_setOf_le_ideleAbs_det isCompact_closedBall_prod_integral.matrix one_pos)).union hM
   choose S hS s using exists_compact_gram_entry hN isCompact_singleton
@@ -125,109 +74,49 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
     diagGL, -map_inv, mul_comm, _root_.zpow_sub, mul_assoc]
   simp [← tsum_even_add_odd (f := (_ ^ ·.div2)), one_lt_pow₀, ENNReal.tsum_add, b.measure_lt_top,
     mul_lt_top_iff, Ne.lt_top, *])
-
 instance isFiniteMeasure_quotMeasure : IsFiniteMeasure V.quotMeasure :=
   ⟨by simpa [ENat.card, Cardinal.mk_eq_one]
   using (V.lintegral_encard_ne_top (t := Empty) isCompact_univ (by simp [card_pos_iff])).lt_top⟩
-
-/-- The function x ↦ ∏_w e_{l_w}(x_w) on G_∞, the product over the infinite places of the
-functions `dsKernel` on U(diag s) with parameters l_w. -/
 abbrev _root_.typeKernel (l : _ → n → ℤ) (s : n → _) (x : GInf E s) := ∏ w, dsKernel (l w) (x w)
-
-/-- Right convolution over the real points: R(k)F(g) = ∫_{G_∞} k(x) F(gx) dx, for k on G_∞ and F
-on G. -/
 def _root_.realConv (k F : _ → ℂ) (g : G E s) := ∫ x, k x * F (g * (x, 1))
-
-variable (E s) in
-/-- The representation of G_f on complex functions on G by right translation. -/
-abbrev _root_.finRightRep : Representation ℂ (Gf E n) (G E s → ℂ) :=
-  (rightRegular ..).comp (.inr ..)
-
-/-- A theta kernel θ(ω(g,h)φ) for spaces S, T: a jointly continuous representation ω of both
-groups on X and a bounded functional θ, the kernel left invariant under rational points. -/
+variable (E s) in abbrev _root_.finRightRep : Representation ℂ (Gf E n) (G E s → ℂ) := (rightRegular ..).comp (.inr ..)
 structure _root_.ThetaKernel {n'} [Fintype.{0} n'] {t} (X) [NormedAddCommGroup X] [NormedSpace ℂ X]
     (S : Space E n s) (T : Space E n' t) where
   ω : G E s × G E t →* X →L[ℂ] X
   θ : X →L[ℂ] ℂ
   continuous : Continuous ↿(ω · ·)
   rat_mul {γ γ'} : γ ∈ S.Γ → γ' ∈ T.Γ → ∀ g k φ, θ (ω (γ * g, γ' * k) φ) = θ (ω (g, k) φ)
-
 attribute [fun_prop] ThetaKernel.continuous
-
-/-- F on G is automorphic: continuous, left Γ-invariant, and right invariant under some open
-subgroup of G_f. -/
 structure IsAutomorphic (F : G E s → ℂ) where
   continuous : Continuous F
   rat_mul : V.Γ.FixesLeft F
   exists_level : ∃ K : OpenSubgroup _, HasLevel F K
-
 lemma isAutomorphic_const c : V.IsAutomorphic fun _ ↦ c := by use ?_ <;> continuity
-
-/-- The Petersson product ⟨F, F'⟩ = ∫_{Γ\G} conj(F) F', taken with the measure
-`Space.quotMeasure`. -/
 def petersson (F F' : G E s → ℂ) := ∫ g, starRingEnd ℂ (F g) * F' g ∂V.quotMeasure
-
 attribute [local simp] petersson realConv funext_iff mul_assoc
-
-/-- F is a form of type e, for a function e on G_∞: F is automorphic, bounded, and R(e)F = F if
-e is integrable. -/
 structure IsForm (e : GInf E s → ℂ) (F : G E s → ℂ) extends V.IsAutomorphic F where
   bounded : ∃ C, ∀ g, ‖F g‖ ≤ C
   realConv_eq : Integrable e → realConv e F = F
-
 variable {V} {F F' : G E s → ℂ} (V' : Space E n s) (e : GInf E s → ℂ)
-
-/-- If F and F' are automorphic functions on G for V, and f : ℂ × ℂ → ℂ is jointly continuous,
-then g ↦ f(F(g), F'(g)) is automorphic for V. -/
-lemma IsAutomorphic.map₂ (h : V.IsAutomorphic F) (h' : V.IsAutomorphic F') (f : _ → _ → ℂ)
-    (c : Continuous ↿f := by fun_prop) : V.IsAutomorphic fun g ↦ f (F g) (F' g) := by
-  obtain ⟨⟨_, _, ⟨K⟩⟩, _, _, ⟨L⟩⟩ := h, h'
-  use by fun_prop, ?_, K ⊓ L <;> aesop
-
+lemma IsAutomorphic.map₂ (h : V.IsAutomorphic F) (h' : V.IsAutomorphic F') (f : _ → _ → ℂ) (c : Continuous ↿f := by fun_prop) : V.IsAutomorphic fun g ↦ f (F g) (F' g) := by obtain ⟨⟨_, _, ⟨K⟩⟩, _, _, ⟨L⟩⟩ := h, h'; use by fun_prop, ?_, K ⊓ L <;> aesop
 lemma IsAutomorphic.conj (h : V.IsAutomorphic F) : V.IsAutomorphic (star F) := h.map₂ h fun _ ↦ star
-
-lemma IsAutomorphic.comp_mul_right (h : V.IsAutomorphic F) a :
-  V.IsAutomorphic (F <| · * a) := have ⟨_, _, K, k⟩ := h
+lemma IsAutomorphic.comp_mul_right (h : V.IsAutomorphic F) a : V.IsAutomorphic (F <| · * a) := have ⟨_, _, K, k⟩ := h
   ⟨by fun_prop, by aesop, K.comap (MulAut.conj a.2⁻¹) (.mul_const (by fun_prop) _),
                                         fun _ r _ ↦ .trans (by aesop) (k _ r _)⟩
-
-/-- The Petersson product is definite: an automorphic function F that is square integrable on
-Γ\G and has ⟨F, F⟩ = 0 vanishes everywhere. -/
-lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F) (b :
-  MemLp F 2 V.quotMeasure) (e : V.petersson F F = 0) : F = 0 := by
-  apply h.1.ext_on
-    (dense_of_ae_orbitMeasure _ ((integral_eq_zero_iff_of_nonneg _ b.integrable_norm_pow').1
-    _)) (by fun_prop) <;> simp_all [h.2, RCLike.conj_mul, EqOn, Pi.le_def, -Prod.forall]
-  assumption_mod_cast
-
-lemma IsForm.isBoundedMeasurable {e} {F : G E s → ℂ} (k : V.IsForm e F) : IsBoundedMeasurable F :=
-  .of k.2 k.1.1
-
-lemma IsForm.memLp {e} (k : V.IsForm e F) : MemLp F 2 V.quotMeasure :=
-  k.isBoundedMeasurable.memLp_top.mono_exponent le_top
-
-lemma IsForm.comp_mul_right {e} (k : V.IsForm e F) a :
-    V.IsForm e (F <| · * (1, a)) := by use k.1.comp_mul_right _ <;> cases k <;> aesop
-
-/-- The complex vector space of forms of type e for the space V, as a type; it carries the
-Petersson inner product. -/
+lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F) (b : MemLp F 2 V.quotMeasure) (e : V.petersson F F = 0) : F = 0 := by (apply h.1.ext_on (dense_of_ae_orbitMeasure _ ((integral_eq_zero_iff_of_nonneg _ b.integrable_norm_pow').1 _)) (by fun_prop) <;> simp_all [h.2, RCLike.conj_mul, EqOn, Pi.le_def, -Prod.forall]); assumption_mod_cast
+lemma IsForm.isBoundedMeasurable {e} {F : G E s → ℂ} (k : V.IsForm e F) : IsBoundedMeasurable F := .of k.2 k.1.1
+lemma IsForm.memLp {e} (k : V.IsForm e F) : MemLp F 2 V.quotMeasure := k.isBoundedMeasurable.memLp_top.mono_exponent le_top
+lemma IsForm.comp_mul_right {e} (k : V.IsForm e F) a : V.IsForm e (F <| · * (1, a)) := by use k.1.comp_mul_right _ <;> cases k <;> aesop
 def Form := ↥(ofLinearComb {F | V'.IsForm e F} ⟨0, isAutomorphic_const .., by aesop, by simp⟩ fun _
   h _ k x y ↦ ⟨h.map₂ k.1 (x * · + y * ·), ⟨_, (by simp; grw [norm_add_le, norm_mul, norm_mul,
   h.2.choose_spec ·, k.2.choose_spec])⟩, have j F (h : V'.IsForm e F) i :=
     (And.intro (h.3 i) fun g ↦ (h.isBoundedMeasurable.integrable_mul_comp i (g * ⟨·, 1⟩)).const_mul)
   by simp_all [mul_add, integral_add, mul_left_comm]⟩) deriving AddCommGroup, Module ℂ
-
 instance : CoeFun (V'.Form e) fun _ ↦ G E s → ℂ := ⟨(·.1)⟩
-
 instance peterssonCore : InnerProductSpace.Core ℂ (V'.Form e) := have k (F F' : V'.Form e) :=
        (integral_congr_ae (F.2.memLp.coeFn_toLp.comp₂ (inner ℂ) F'.2.memLp.coeFn_toLp)).symm
   ⟨by use! (V'.petersson · ·) <;> simp_all [↓← L2.inner_def, mul_comm, sq, ← inner_add_left,
     ← inner_smul_left] <;> bound, fun ⟨_, h⟩ ↦ Subtype.ext ∘ h.eq_zero_of_petersson_self h.memLp⟩
-
 instance : NormedAddCommGroup (V'.Form e) := (peterssonCore ..).toNormedAddCommGroup
-
 instance : InnerProductSpace ℂ (V'.Form e) := .ofCore _
-
-/-- The representation of G_f on forms of type e by right translation. -/
-def formRep (V : Space E n s) (e : GInf E s → ℂ) : Representation ℂ (Gf E n) (V.Form e) :=
-  (finRightRep ..).subrepresentation _ fun _ _ ↦ (·.comp_mul_right _)
+def formRep (V : Space E n s) (e : GInf E s → ℂ) : Representation ℂ (Gf E n) (V.Form e) := (finRightRep ..).subrepresentation _ fun _ _ ↦ (·.comp_mul_right _)

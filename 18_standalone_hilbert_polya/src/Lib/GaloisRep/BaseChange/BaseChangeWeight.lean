@@ -1,25 +1,9 @@
 import Lib.GaloisRep.BaseChange.TwistedTraceSum
-
-/-! Part of: Cyclic base change of prime degree for definite unitary groups (weak lift, local
-matching) (known result; see Lib.GaloisRep.BaseChange.BaseChangeEigenchar).
-
-This file: Matching of spherical Hecke functions at places splitting completely in the extension.
-Twisted character of base-changed weight equals character at the norm. -/
-
 open Set Matrix RingHom Polynomial Gf Module
-variable {E E' n W} [Field E] [CMType E] [Field E'] [CMType E'] [Algebra E E'] [Fintype n] {σ :
-  Gal(E'/E)} [AddCommGroup W] [Module ℂ W] {π : Representation ℂ (Gf E' n) W} {u : FinPlace E'}
-
-attribute [local simp] map_aeval_matrix map_smul' adeleMap_apply star_idem Matrix.map_add
-  atPlace_baseChangeGf twistedNorm_map_eq_prod adeleMap_gal_pow indicator_subgroup_mul_left
-  idem_apply Polynomial.map_prod cutGL Set.ext_iff below_star atPlace_atSplit_of_ne
-  placesAbove mul_mem_cancel_left mul_mem_cancel_right leftTranslation funext_iff
-
+variable {E E' n W} [Field E] [CMType E] [Field E'] [CMType E'] [Algebra E E'] [Fintype n] {σ : Gal(E'/E)} [AddCommGroup W] [Module ℂ W] {π : Representation ℂ (Gf E' n) W} {u : FinPlace E'}
+attribute [local simp] map_aeval_matrix map_smul' adeleMap_apply star_idem Matrix.map_add atPlace_baseChangeGf twistedNorm_map_eq_prod adeleMap_gal_pow indicator_subgroup_mul_left idem_apply Polynomial.map_prod cutGL Set.ext_iff below_star atPlace_atSplit_of_ne placesAbove mul_mem_cancel_left mul_mem_cancel_right leftTranslation funext_iff
 attribute [-simp] evalAt_apply in
 omit [CMType E'] in
-/-- Let μ be trivial at T, T contain no place with its conjugate, B be the places above T and their
-conjugates. If z = 1 off T and P ∣ Nm z − X above T, z is a root on B, and z(γ)/z(γ)* is z(γ) above
-T. -/
 lemma IsStep.isNormRoot_of_one_side {μ} (hμ : IsStep E' μ) {B T} (e : B = placesAbove E' T) (hD :
   ∀ w ∈ T, ∀ x, μ (locIdele w x) = 1) (s : ∀ w ∈ T, star w ∉ T) {p P z} [NeZero p] (hz : ∀ u,
   .below E u ∉ T → z.map (evalAt u) = 1) (N : ∀ u, .below E u ∈ T →
@@ -42,7 +26,6 @@ lemma IsStep.isNormRoot_of_one_side {μ} (hμ : IsStep E' μ) {B T} (e : B = pla
     matrix_ext_evalAt fun u ↦ by simp_all [← U.inv_val_eq_conjTranspose, Matrix.map_sub]; aesop⟩,
     fun _ _ a u _ ↦ by simpa [*, fun M ↦ (id rfl : Mᴴ.map (evalAt u) =
     (M.map (evalAt _))ᵀ.map (conjLoc (star_star u)))] using! congr(map $a (evalAt u))⟩
-
 lemma heckeSplit_comp_baseChangeGf hu hw (s : (⇑(locMap _ (.refl (u.below E)))).Surjective) {j x}
   (hx : x ∈ sphericalAt π u) (h : ∀ k ∈ supportedOn n (.below E ⁻¹' {u.below E} \ {u}), π k x = x) :
   heckeSplit (π.comp baseChangeGf) (w :=
@@ -52,12 +35,7 @@ lemma heckeSplit_comp_baseChangeGf hu hw (s : (⇑(locMap _ (.refl (u.below E)))
      by_cases star v = u <;> [rw [← atPlace_star_eq_one_iff]; by_cases v = u] <;> aesop)
   (by simp [basicDoubleCoset, indicator_apply, ← map_inv, -coe_units_inv, ← map_det,
   ← mapMatrix_apply, v_locMap_eq_of_isUnit_log _ rfl ((s (uniformizer u)).imp (by simp_all))])
-
 attribute [local grind =] star_star below_star below_comap atPlace_star_mem_iff InjOn
-
-/-- For a step E'/E, σ ≠ 1 and a set S of split matched places (`IsMatched`), some set of
-matching pairs (`IsMatchingPairAbove`) contains the pair of level indicators and, for each w ∈ S, is
-stable under all (T_{w,j}, T_{u,j}) for some place u above w. -/
 lemma exists_hecke_stable_matching {μ} (hσ : σ ≠ 1) [hμ : IsStep E' μ] {S} (h : ∀ w ∈ S, w.IsSplit ∧
   IsMatched E' μ w) : let B := localLevel n (placesAbove _ S); ∃ St : Set _, (indicator B 1 ∘
     baseChangeGf (E' := E'), indicator B 1) ∈ St ∧ (∀ x ∈ St, IsMatchingPairAbove σ μ S B x.1 x.2) ∧
@@ -110,22 +88,11 @@ lemma exists_hecke_stable_matching {μ} (hσ : σ ≠ 1) [hμ : IsStep E' μ] {S
     (hF _ (trivialOn_le_localLevel (supportedOn_le_trivialOn (by grind) a))).1) ▸ map_heckeSplit _ _
     (LinearMap.funLeft ℂ ℂ baseChangeGf) ?_) ?_ <;> simp +contextual [heckeSplit, *, by simpa using
     hF, heckeGL, heckeFun_sum, ← mul_assoc, mem_localLevel, mem_Kf_iff, Finset.mul_sum]
-
 open NumberField ComplexEmbedding ComplexConjugate Finset Fin Equiv Function
-
 attribute [local implicit_reducible] stdSpace
-
-variable {E E' n : _} [Field E] [Field E'] [Algebra E E'] [IsGalois E E'] [Fintype n] {σ :
-  Gal(E'/E)}
-
-/-- Base change of a weight κ from E to E': its column numbers and determinant exponent at an
-infinite place are those of κ at the place of E below. -/
+variable {E E' n : _} [Field E] [Field E'] [Algebra E E'] [IsGalois E E'] [Fintype n] {σ : Gal(E'/E)}
 noncomputable def Weight.baseChange (κ : Weight E) : Weight E' :=
   ((κ.1 <| ·.comap (algebraMap ..)), (κ.2 <| ·.comap (algebraMap ..)))
-
-/-- For E'/E Galois of prime degree p, σ ≠ 1, compatible CM types and ρ the pulled-back weight
-representation, some s has sρ(δ) = ρ(σδ)s, and tr(ρ(δ)s) is the character of weight κ at γ
-whenever δσ(δ)⋯σ^{p−1}(δ) = γ. -/
 lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').Prime] [CMType E] [c :
   CMOver E E'] (κ : Weight E) : let j := U.map (J := 1) (algebraMap E E') (map_star_CM _)
   let ω := U.mapEnd (map_star_CM σ)

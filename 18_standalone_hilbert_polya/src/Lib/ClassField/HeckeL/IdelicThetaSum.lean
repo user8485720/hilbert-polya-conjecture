@@ -1,64 +1,17 @@
 import Lib.Adelic.Adeles.AdelicModulus
-
-/-! Part of: Hecke L-functions: Euler product, continuation to s = 1, non-vanishing, prime densities
-(known result; see Lib.ClassField.HeckeL.HeckeContinuation).
-
-This file: Adelic theta sum of a tent; Riemann-sum estimate replacing Poisson summation. -/
-
 noncomputable section
-
-open NumberField MeasureTheory Measure Metric mixedEmbedding Set ENNReal Module Algebra AddSubgroup
-  ContinuousLinearMap Units Continuous Real
-
-
-/-- The subgroup of principal ideles: the image of K^× in the idele group. -/
-def principalIdeles K [Field K] [NumberField K] :=
-  ((map (mixedEmbedding K).1).prod principalIdele).range
-
+open NumberField MeasureTheory Measure Metric mixedEmbedding Set ENNReal Module Algebra AddSubgroup ContinuousLinearMap Units Continuous Real
+def principalIdeles K [Field K] [NumberField K] := ((map (mixedEmbedding K).1).prod principalIdele).range
 variable {K} [Field K] [NumberField K] (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
-
-/-- The module of an idele: the absolute value of the norm to ℝ of its infinite part times the
-module of its finite part. -/
-def ideleModule :=
-  (normHom.toMonoidHom.comp ((norm ℝ).comp (coeHom (mixedSpace K)))).coprod (@finIdeleAbs K _ _)
-
-/-- The function on adeles x = (x_∞, x_f) equal to the tent max(r − dist(x_∞, 1), 0) if x_f lies
-in 1 + d⁻¹Ô, and 0 otherwise. -/
-@[simp] def adelicTent (x : mixedSpace K × _) :=
-  ite (d.1 * (x.2 - 1) ∈ Ô K) (max (r - dist x.1 1) 0) 0
-
+def ideleModule := (normHom.toMonoidHom.comp ((norm ℝ).comp (coeHom (mixedSpace K)))).coprod (@finIdeleAbs K _ _)
+@[simp] def adelicTent (x : mixedSpace K × _) := ite (d.1 * (x.2 - 1) ∈ Ô K) (max (r - dist x.1 1) 0) 0
 deriving instance PolishSpace for mixedSpace K
-
-@[simp] lemma ideleModule_pos : 0 < ideleModule a :=
-  mul_pos (a.1.map (norm ℝ)).norm_pos ideleAbs_pos
-
-@[fun_prop] lemma continuous_ideleModule : Continuous (@ideleModule K _ _) :=
-  (continuous_det.comp ((mul ℝ (mixedSpace K)).2.comp continuous_val)).abs.fst'.mul
-  (continuous_ideleAbs.comp (units_map _ (prodMk_right _))).snd'
-
-@[fun_prop] lemma continuous_adelicTent : Continuous (adelicTent r d) := (IsClopen.preimage
-  ⟨isCompact_Ô.isClosed, isOpen_Ô⟩ (by fun_prop)).continuous_indicator (by fun_prop)
-
-lemma measurePreserving_idele_mul :
-  MeasurePreserving (a.map val val * ·) volume (ENNReal.ofReal (ideleModule a)⁻¹ • volume) := by
-  simpa [ideleModule, prod_smul_left, prod_smul_right, mul_smul, ofReal_mul',
-    genIndex_eq_inv_distribHaarChar, genIndex_eq_inv_finIdeleAbs] using!
-    MeasurePreserving.prod ⟨(LinearMap.continuous_of_finiteDimensional _).measurable,
-    map_linearMap_addHaar_eq_smul_addHaar _ (a.1.map (norm
-    ℝ)).ne_zero⟩ ⟨by fun_prop, map_smul_eq_inv_distribHaarChar_smul (ν := @volume (𝔸f K) _) a.2⟩
-
-@[simp] lemma ideleModule_principal_eq_one : ∀ γ : principalIdeles K,
-  ideleModule γ.1 = 1 := by simp [principalIdeles, ideleModule, field]; simp [← map_mul,
-  norm_eq_matrix_det (latticeBasis K), Matrix.det_apply', norm_eq_matrix_det (integralBasis K),
-  leftMulMatrix_eq_repr_mul, latticeBasis_repr_apply]
-
-lemma hasCompactSupport_adelicTent_mul : HasCompactSupport (adelicTent r d <| a.map val val * ·) :=
-  .intro (.prod ((isCompact_closedBall 1 r).preimage_smul a.1) (((isCompact_Ô.preimage_smul
-  d).image_auto (· + 1)).preimage_smul a.2)) (by simp [Units.smul_def, sub_eq_add_neg]; grind)
-
-/-- For 0 < r < 1 the principal ideles are discrete and, with Θ_r(b) = ∑_γ `adelicTent` r d (γb)
-over them, some δ > 0, C satisfy: each l > 0 has an i with |i − Θ_{r/3}(b)| ≤ C l^δ |Θ_r(b)| for all
-ideles b of module l. -/
+@[simp] lemma ideleModule_pos : 0 < ideleModule a := mul_pos (a.1.map (norm ℝ)).norm_pos ideleAbs_pos
+@[fun_prop] lemma continuous_ideleModule : Continuous (@ideleModule K _ _) := (continuous_det.comp ((mul ℝ (mixedSpace K)).2.comp continuous_val)).abs.fst'.mul (continuous_ideleAbs.comp (units_map _ (prodMk_right _))).snd'
+@[fun_prop] lemma continuous_adelicTent : Continuous (adelicTent r d) := (IsClopen.preimage ⟨isCompact_Ô.isClosed, isOpen_Ô⟩ (by fun_prop)).continuous_indicator (by fun_prop)
+lemma measurePreserving_idele_mul : MeasurePreserving (a.map val val * ·) volume (ENNReal.ofReal (ideleModule a)⁻¹ • volume) := by simpa [ideleModule, prod_smul_left, prod_smul_right, mul_smul, ofReal_mul', genIndex_eq_inv_distribHaarChar, genIndex_eq_inv_finIdeleAbs] using! MeasurePreserving.prod ⟨(LinearMap.continuous_of_finiteDimensional _).measurable, map_linearMap_addHaar_eq_smul_addHaar _ (a.1.map (norm ℝ)).ne_zero⟩ ⟨by fun_prop, map_smul_eq_inv_distribHaarChar_smul (ν := @volume (𝔸f K) _) a.2⟩
+@[simp] lemma ideleModule_principal_eq_one : ∀ γ : principalIdeles K, ideleModule γ.1 = 1 := by simp [principalIdeles, ideleModule, field]; simp [← map_mul, norm_eq_matrix_det (latticeBasis K), Matrix.det_apply', norm_eq_matrix_det (integralBasis K), leftMulMatrix_eq_repr_mul, latticeBasis_repr_apply]
+lemma hasCompactSupport_adelicTent_mul : HasCompactSupport (adelicTent r d <| a.map val val * ·) := .intro (.prod ((isCompact_closedBall 1 r).preimage_smul a.1) (((isCompact_Ô.preimage_smul d).image_auto (· + 1)).preimage_smul a.2)) (by simp [Units.smul_def, sub_eq_add_neg]; grind)
 lemma exists_abs_sub_thetaSum_le (h : 0 < r) (hr :
   r < 1) : let Θ r b := ∑' γ : principalIdeles K, adelicTent r d ((↑γ * b).map val val)
   DiscreteTopology (principalIdeles K) ∧ ∃ δ > (0 : ℝ), ∃ C, ∀ l > 0, ∃ i, ∀ b, ideleModule b = l →

@@ -1,21 +1,7 @@
 import Lib.Weil.MixedModel.RapidSections
 import New.Exchange.LowRankIdentity
-
-/-! Part of: Exchange theorem for theta integrals of complementary rank (see
-New.Exchange.ExchangeTheorem).
-
-This file: Matched real data giving the exchange identity at the top of the tower. -/
-
-
-open Matrix NumberField MeasureTheory Complex Space Filter ContDiff Norms.Elementwise Finset
-  Function Splitting Measure MixedModel GeneralLinearGroup ENNReal IsHermInvolution U MatMul
-variable {E n a b m} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype a] [Fintype b]
-  [Fintype m] {s r} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b) [IsBaseAdapted D]
-
-/-- For an adapted splitting D, τ ≥ 0 smooth, compactly supported, not identically zero, and v
-rapid (`IsRapidDatum`), there
-are κ in ℂ and a rapid Λ with real slices τ(x_∞)κ·v at all x, whose slice at 0 for the
-opposite splitting is v. -/
+open Matrix NumberField MeasureTheory Complex Space Filter ContDiff Norms.Elementwise Finset Function Splitting Measure MixedModel GeneralLinearGroup ENNReal IsHermInvolution U MatMul
+variable {E n a b m} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype a] [Fintype b] [Fintype m] {s r} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b) [IsBaseAdapted D]
 lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
   ContDiff ℝ ∞ τ) {v} (hv : IsRapidDatum v) (k : HasCompactSupport τ) (h : 0 ≤ τ) y (o : τ y ≠ 0) :
   ∃ κ Λ, IsRapidDatum Λ ∧ realSlice D.symm V' 0 Λ = v ∧ ∀ x,
@@ -33,10 +19,6 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
   simp [(adelicSum E 1).integral_eq_integral_prod, adelicSum, realCoord.eq_unfold, l]
   repeat rw [(congrArg _ (funext (by simp; tauto))).trans (integral_prod_smul ..)]
   erw [integral_mul_const, integral_ofReal, ← this]
-
-/-- Witt's theorem, smooth local form: for `J` Hermitian and a frame `x` with invertible Gram
-matrix, elements `k y` of `U J`, smooth in `y`, carry the span of `x` to that of `y` near
-`x`. -/
 lemma exists_contDiff_witt {J : Matrix m m ℂ} (hJ : Jᴴ = J) {x : Matrix m b ℂ}
     (d : (xᴴ * J * x).det ≠ 0) : ∃ k : _ → U J, ContDiff ℝ ∞ (fun y ↦ (k y).1.1) ∧
       ∀ᶠ y in nhds x, ∃ c : Matrix b b ℂ, (k y).1.1 * x * c = y := by
@@ -52,10 +34,6 @@ lemma exists_contDiff_witt {J : Matrix m m ℂ} (hJ : Jᴴ = J) {x : Matrix m b 
     .mono ((by fun_prop : Continuous p).tendsto' _ _ (by simp [L, p]) ((e.fun_comp _).trans
     (HasStrictFDerivAt.eventually_right_inverse _))) fun y e ↦ ⟨_, by
     simpa +zetaDelta [xᴴ.mul_assoc J x ▸ d] using congr($e * x)⟩
-
-/-- For adapted splittings of X over W₁ (even rank) and of W₁ along a line, and rapid v, v₁,
-some x, x' satisfy `StdExchange` for (X, V' ⊕ W₁, V') with factor `equalRankThetaRatio` of v₁,
-and x' has slice v at 0 for the opposite splitting. -/
 lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   W₁.Splitting W Unit) [IsBaseAdapted D₁] (V' : Space E b t') σ' (hn : 2 ∣ Fintype.card n) μ {v v₁ :
   PairFock ..} (hv : IsRapidDatum v) (r₁ : IsRapidDatum v₁) : ∃ x x', realSlice D.symm V' 0 x' = v ∧

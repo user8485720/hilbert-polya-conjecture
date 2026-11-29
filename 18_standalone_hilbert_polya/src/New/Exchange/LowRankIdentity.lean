@@ -1,29 +1,9 @@
 import Lib.SiegelWeil.Tower.LargeSideConstantTerm
 import New.Exchange.StandardCoefficients
 import New.Exchange.NonnegativeVanishing
-
-/-! Part of: Exchange theorem for theta integrals of complementary rank (see
-New.Exchange.ExchangeTheorem).
-
-This file: Orbit terms of theta kernel with standard ramified datum at parabolic points. Slice of
-the standard datum factors over the two summands. Equal-rank theta integral is constant; exchange
-identity at top of the tower. -/
-
 open Fintype MatMul Matrix MeasureTheory Prod SemilocalField Space WeilData Splitting
-
-variable {E : Type} [Field E] [CMType E] [WeilData E] {n} {a : Type} {b m} [Fintype n] [Fintype a]
-  [Fintype b] [Fintype m] {s t r} {X : Space E m r} (W₁ : Space E n s) (D : X.Splitting W₁ b)
-  (V : Space E a t) [IsBaseAdapted D] {W : Space E a t} (D₁ : X.Splitting W Unit) {μ} (𝔠 :
-  SplitTameChar E μ)
-
-/-- The functional v ↦ θ(ϱ(x)ω_{α,γ}(p)(v ⊗ F)) on real data of the pair (W₁,V), for a vector F,
-an adelic matrix x and a point p. -/
-noncomputable def thetaOnRealData α γ F x p :=
-  θ _ ∘L ϱ _ (matToVec x) ∘L pairWeil W₁ V α γ p ∘L (integrated _).flip F
-
-/-- For an adapted splitting, rapid v and Schwartz–Bruhat Φ(y) = ε·1_O(y)χ⁻¹(det y(K|I)N), the
-terms of the theta kernel of v ⊗ Φ at a point n(c,z)m(q,g) are integrable, and each is an
-explicit factor times `thetaOnRealData` of a finite and a real slice, or 0. -/
+variable {E : Type} [Field E] [CMType E] [WeilData E] {n} {a : Type} {b m} [Fintype n] [Fintype a] [Fintype b] [Fintype m] {s t r} {X : Space E m r} (W₁ : Space E n s) (D : X.Splitting W₁ b) (V : Space E a t) [IsBaseAdapted D] {W : Space E a t} (D₁ : X.Splitting W Unit) {μ} (𝔠 : SplitTameChar E μ)
+noncomputable def thetaOnRealData α γ F x p := θ _ ∘L ϱ _ (matToVec x) ∘L pairWeil W₁ V α γ p ∘L (integrated _).flip F
 lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : ReadsAt A π) {Φ U v β β'}
   γ χ ε (N : Matrix (b ⊕ n) a (LocProd P)) (hΦ : Φ ∈ schwartzBruhat U) (e : Φ =
   (adaptedFrame h D).stdDatum fun y : Matrix a _ (LocProd P) ↦ ε * invOnUnits χ (y * N).det) (hv :
@@ -59,55 +39,16 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
     hx, sourceTerm_levi, k⁻¹.mat.mul_assoc, hY,
     Matrix.mul_smul, h.sourceTerm_localDatum D V hΦ _ _ (imp_intro congr($e ·))]
   simp_rw [one_mul, map_smul, Matrix.map_mul]; rfl
-
-/-- For the target V′ ⊕ W₁ and product data, the theta term at the map (c; 0) is the term for V′ at
-c times the theta kernel of (W₁, W₁). -/
-lemma thetaOnRealData_boxProd_eq_mul {E n b} {s t'} [Field E] [CMType E] [WeilData E] [Fintype n]
-  [Fintype b] {W₁ : Space E n s} (V' : Space E b t') α β f F c g u φ v l : thetaOnRealData W₁
-  (V'.sum W₁) α (α * β) (Space.boxProd homSigns_sum_target f F) (.fromRows c 0) (g, .sum (u, l))
-  (realBoxProd (realSigns_comp_split homSigns_sum_target) φ v) =
-  thetaOnRealData W₁ V' α β f c (g, u) φ * pairTheta W₁ W₁ α α (integrated _ v F) (g, l) := by
-  dsimp [thetaOnRealData]; erw [← boxProd_integrated, mul_comm, pairWeil_boxProd_target,
-    rho_boxProd, theta_boxProd_target, Heisenberg.Rep.rho_zero_apply] <;> bound
-
-/-- Equal rank: if X has even rank and an adapted splitting along an isotropic line, and v is rapid,
-the theta integral for (X, X) with a tame character and finite datum χ⁻¹∘det is constant in g. -/
-lemma thetaLarge_eq_apply_one_of_even_rank [IsBaseAdapted D₁] {v} (hn : 2 ∣ card m) (hv :
-  IsRapidDatum v) g :
-  thetaLarge X X 𝔠 v (stdColDatum 𝔠.χ 1) g = thetaLarge X X 𝔠 v (stdColDatum 𝔠.χ 1) 1 := by
-  obtain ⟨⟨_, _, _, _, L⟩, _, _, R, H⟩ := exists_constant_term_thetaLarge D₁ D₁ (.emptySum Empty _)
-    (.emptySum ..) (by grind [D₁.card_eq]) μ,
-    exists_isEquivariantLift X X (stdSpace E Empty) 𝔠 (.emptySum ..) hn hv isRapidDatum_vacVector 0
-  obtain ⟨O,
-    e⟩ := by simpa using H (.of_discrete _) (isPartner_stdRowDatum_stdColDatum (s := 0) _ nofun)
-  erw [← e, (R.isAutFunction O).apply_eq_apply_one D₁ 𝔠.nonempty (by convert (R.law_on
-    O · · |>.2) <;> simp [← ext_iff, MulChar.inv_apply_eq_inv']) (R.law_off _ O) fun N ↦
-    ⟨_, fun t g ↦ by simpa [← e, N,
-    (by ext <;> simp : .scalar _ t.det = t)] using (L 𝔠).choose_spec.2.2 v hv 0 nofun t.det g⟩]
-
-/-- The real number |λ(v)|²/Π(rk V/2), with λ(v) the value at 1 of the theta integral `thetaLarge`
-for (V, V), real datum v, finite datum χ⁻¹∘det, and Π = `lValueProdInt`. -/
-noncomputable def equalRankThetaRatio v := ‖thetaLarge V V 𝔠 v (stdColDatum 𝔠.χ 1) 1‖ ^ 2 /
-  lValueProdInt 𝔠 (card a / 2)
-
-/-- v, y are rapid, and for some real C each tame character 𝔠 of weight μ has c with I(v) =
-cI′(y) on standard pairs and C|c|² = Π(rk V − rk X/2)·ℓ(𝔠); I = `thetaLarge`, I′ = `thetaSmall`,
-Π = `lValueProdInt`. -/
-def StdExchange {t' r} (X : Space E m r) (V : Space E n s) (V' : Space E b t') μ σ v y (ℓ :
-  _ → ℝ) := IsRapidDatum v ∧ IsRapidDatum y ∧ ∃ C, ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ, C * ‖c‖ ^ 2 =
-  lValueProdInt 𝔠 (card n - card m / 2) * ℓ 𝔠 ∧ ∀ z, IsIntMatrix O z →
-  thetaLarge X V 𝔠 v (stdRowDatum σ 𝔠.χ z) = c • thetaSmall X V' 𝔠 y (stdColDatum 𝔠.χ z)
-
+lemma thetaOnRealData_boxProd_eq_mul {E n b} {s t'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype b] {W₁ : Space E n s} (V' : Space E b t') α β f F c g u φ v l : thetaOnRealData W₁ (V'.sum W₁) α (α * β) (Space.boxProd homSigns_sum_target f F) (.fromRows c 0) (g, .sum (u, l)) (realBoxProd (realSigns_comp_split homSigns_sum_target) φ v) = thetaOnRealData W₁ V' α β f c (g, u) φ * pairTheta W₁ W₁ α α (integrated _ v F) (g, l) := by dsimp [thetaOnRealData]; erw [← boxProd_integrated, mul_comm, pairWeil_boxProd_target, rho_boxProd, theta_boxProd_target, Heisenberg.Rep.rho_zero_apply] <;> bound
+lemma thetaLarge_eq_apply_one_of_even_rank [IsBaseAdapted D₁] {v} (hn : 2 ∣ card m) (hv : IsRapidDatum v) g : thetaLarge X X 𝔠 v (stdColDatum 𝔠.χ 1) g = thetaLarge X X 𝔠 v (stdColDatum 𝔠.χ 1) 1 := by
+  obtain ⟨⟨_, _, _, _, L⟩, _, _, R, H⟩ := exists_constant_term_thetaLarge D₁ D₁ (.emptySum Empty _) (.emptySum ..) (by grind [D₁.card_eq]) μ, exists_isEquivariantLift X X (stdSpace E Empty) 𝔠 (.emptySum ..) hn hv isRapidDatum_vacVector 0
+  obtain ⟨O, e⟩ := by simpa using H (.of_discrete _) (isPartner_stdRowDatum_stdColDatum (s := 0) _ nofun)
+  erw [← e, (R.isAutFunction O).apply_eq_apply_one D₁ 𝔠.nonempty (by convert (R.law_on O · · |>.2) <;> simp [← ext_iff, MulChar.inv_apply_eq_inv']) (R.law_off _ O) fun N ↦ ⟨_, fun t g ↦ by simpa [← e, N, (by ext <;> simp : .scalar _ t.det = t)] using (L 𝔠).choose_spec.2.2 v hv 0 nofun t.det g⟩]
+noncomputable def equalRankThetaRatio v := ‖thetaLarge V V 𝔠 v (stdColDatum 𝔠.χ 1) 1‖ ^ 2 / lValueProdInt 𝔠 (card a / 2)
+def StdExchange {t' r} (X : Space E m r) (V : Space E n s) (V' : Space E b t') μ σ v y (ℓ : _ → ℝ) := IsRapidDatum v ∧ IsRapidDatum y ∧ ∃ C, ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ, C * ‖c‖ ^ 2 = lValueProdInt 𝔠 (card n - card m / 2) * ℓ 𝔠 ∧ ∀ z, IsIntMatrix O z → thetaLarge X V 𝔠 v (stdRowDatum σ 𝔠.χ z) = c • thetaSmall X V' 𝔠 y (stdColDatum 𝔠.χ z)
 attribute [local simp] IsIntMatrix blockGL mem_integralBox
-
 attribute [local simp↓] Circle.coe_ne_zero mul_eq_zero ne_eq pow_eq_zero_iff'
-
 variable (X) {W₁} {t'} (D₁ : W₁.Splitting W Unit) (V' : Space E b t')
-
-/-- `StdExchange` holds for X, V′ ⊕ W₁, V′ and ℓ = |l|²/Π(rk W₁/2) if the splittings are
-adapted, rk W₁ is even, v, v′ are rapid, slices of v integrate over [U(W₁)] to ρ·l(𝔠) times
-those of v′ up to the Levi factor (ρ ≥ 0, non-zero near 1), and a support or sign condition
-holds. -/
 lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn : 2 ∣ card n) {ρ :
   GInf E (t' ⊕ᵥ s) → ℝ} (h₀ : 0 ≤ ρ) (h₁ : ∀ᶠ h in nhds 1, ρ h ≠ 0) (hv : IsRapidDatum v) (hv' :
   IsRapidDatum v') (hc : ∀ 𝔠 : SplitTameChar E μ, let γ := rankTwist 𝔠.ν⁻¹ n; ∀ h, ∃ p,

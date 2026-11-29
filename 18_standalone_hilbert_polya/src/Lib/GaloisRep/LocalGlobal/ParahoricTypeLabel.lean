@@ -1,33 +1,9 @@
 import Lib.General.LinearAlgebra.BlockMatrices
 import Lib.LocalGL.Shintani.ShintaniLifting
-
-/-! Part of: Local-global compatibility at tame level, away from and at l (known result; see
-Lib.GaloisRep.LocalGlobal.LabelCompatibility).
-
-This file: Parahoric types and depth-zero labels; type implies label by Frobenius reciprocity. -/
-
-
 open NumberField Matrix Polynomial Fintype Function Fint Fin Set MulChar Finset
-variable {E n M K ρ : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {w :
-  FinPlace E} [Field K] [Algebra (ResField w) K] [Fintype ρ] {s V} [AddCommGroup V] [Module ℂ V]
-  {σ : Representation ℂ (GL ρ (ResField w)) V}
-
-/-- Parahoric type: block 0 of b is the image of e; each k in GL_n(O_w), block triangular mod w
-with block 0 equal to x, sends f to ∏χ_l(det k_{l+1})·ψ(det x)·F(x), k_j its block j mod w. -/
-def HasParahoricType f hw (e : ρ ↪ n) b (ψ : MulChar (ResField w) ℂ) (χ : Fin s →
-  MulChar (ResField w) ℂ) (F : GL ρ (ResField w) → _) := (∀ i, b i = 0 ↔ i ∈ range e) ∧ ∀ k x h,
-  submatrix (reduceGL k) e e = x.1 → rightRegular ℂ _ (M → ℂ)
-  (atSplit hw k.1) f = (∏ l, χ l (blockHom b l.succ ⟨reduceGL k, h⟩).det.1) • ψ x.det • F x
-
-/-- c is monic squarefree of degree d, c(0) ≠ 0, c∏(X − x_{χ_l}) is separable, d + Σt_l = n, and
-f has label Ξ_c * ∏(χ_l∘det on GL_{t_l}) at w. -/
-def HasProductLabel (f : Gf E n → M → ℂ) hw T [IsFaithfulMulChar K T] d (c : (ResField w)[X])
-  (χ : _ → _) (t : Fin s → ℕ) := IsLabel d c ∧ Separable (c * ∏ l, (X - C (charName T (χ l)).1)) ∧
-  d + ∑ l, t l = card n ∧ HasLabel f hw (labelChar T c * ∏ l, (detChar (χ l)).rankPart (t l)).evalGL
-
-/-- Type implies label (Frobenius reciprocity): let c be a label of degree |ρ|, c' its roots
-scaled by x_ψ, the χ_l distinct, c'(x_{χ_l}) ≠ 0, and Σ conj(Ξ_c(x))F(x) ≠ 0. Then
-`HasParahoricType` gives `HasProductLabel` for c', the χ_l and the block sizes. -/
+variable {E n M K ρ : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {w : FinPlace E} [Field K] [Algebra (ResField w) K] [Fintype ρ] {s V} [AddCommGroup V] [Module ℂ V] {σ : Representation ℂ (GL ρ (ResField w)) V}
+def HasParahoricType f hw (e : ρ ↪ n) b (ψ : MulChar (ResField w) ℂ) (χ : Fin s → MulChar (ResField w) ℂ) (F : GL ρ (ResField w) → _) := (∀ i, b i = 0 ↔ i ∈ range e) ∧ ∀ k x h, submatrix (reduceGL k) e e = x.1 → rightRegular ℂ _ (M → ℂ) (atSplit hw k.1) f = (∏ l, χ l (blockHom b l.succ ⟨reduceGL k, h⟩).det.1) • ψ x.det • F x
+def HasProductLabel (f : Gf E n → M → ℂ) hw T [IsFaithfulMulChar K T] d (c : (ResField w)[X]) (χ : _ → _) (t : Fin s → ℕ) := IsLabel d c ∧ Separable (c * ∏ l, (X - C (charName T (χ l)).1)) ∧ d + ∑ l, t l = card n ∧ HasLabel f hw (labelChar T c * ∏ l, (detChar (χ l)).rankPart (t l)).evalGL
 lemma HasParahoricType.hasProductLabel {f hw e y b c ψ} {χ : Fin s → _} (L : V →ₗ[ℂ] Gf E n →
   M → ℂ) (hL : Injective L) (h₂ : σ.asAlgebraHom (labelIdem ρ c) y ≠ 0) (h :
   HasParahoricType f hw e b ψ χ (L <| σ · y)) (hχ : Injective χ) : let T := faithfulChar (ResField

@@ -1,35 +1,9 @@
 import Lib.General.Geometry.ChartedSchemes
-
-/-! Part of: Class of the diagonal and Künneth surjectivity in Hodge cohomology (Grothendieck
-symbols) (known result; see Lib.Cohomology.Hodge.FixedPointFormula).
-
-This file: Local cohomology vanishes below the depth; Zariski descent for Hodge tests. -/
-
-open Localization CategoryTheory Fin Function Ideal IsLocalizedModule LinearMap MvPolynomial RingHom
-  ConcreteCategory CategoryTheory.Functor IsLocalization.Away RingTheory.Sequence
-
+open Localization CategoryTheory Fin Function Ideal IsLocalizedModule LinearMap MvPolynomial RingHom ConcreteCategory CategoryTheory.Functor IsLocalization.Away RingTheory.Sequence
 variable {k ι : Type} [CommRing k] {c : HodgeTest k} {n} [Fintype ι] {f : ι → c.baseAlg} {d}
-
-/-- For a pair c = (A,M) and a family (f_i) in A, the subfunctor of h_c of morphisms whose ring
-map sends some f_i to a unit. -/
-def someUnitLocus (f : ι → c.baseAlg) : Subfunctor (reprBy c) :=
-    ⟨fun _ ↦ {y | ∃ i, IsUnit (y.1.1 (f i))}, fun a _ ↦ .imp fun _ ↦ .map a.1.1⟩
-
-/-- Depth vanishing (Rees, Grothendieck): suppose each H^n(M) is I-power torsion elementwise,
-and each M-regular r is regular on H^n(M) once H^m(M/rM) = 0 for m < n. Then H^n(M) = 0 if I
-contains a weakly M-regular sequence longer than n. -/
-lemma depth_vanishing (H : ℕ → _ → ModuleCat k) {I l} (hI : ∀ n M x, I ≤
-    (torsionOf k (H n M) x).radical) (hδ : ∀ n (M : ModuleCat k) (r : k), IsSMulRegular M r → (∀ m <
-    n, Subsingleton (H m (.of k (QuotSMulTop r M)))) → IsSMulRegular (H n M) r) (hl : ofList l ≤ I)
-    (hn : n < l.length) (M : ModuleCat k) (h : IsWeaklyRegular M l) : Subsingleton (H n M) := by
-  induction l generalizing M n <;> simp at *
-  exact subsingleton_of_forall_eq 0 (hI _ _ · hl.1 |>.elim ((hδ _ _ _ h.1 (by bound)).pow ·
-    |>.right_eq_zero_of_smul))
-
+def someUnitLocus (f : ι → c.baseAlg) : Subfunctor (reprBy c) := ⟨fun _ ↦ {y | ∃ i, IsUnit (y.1.1 (f i))}, fun a _ ↦ .imp fun _ ↦ .map a.1.1⟩
+lemma depth_vanishing (H : ℕ → _ → ModuleCat k) {I l} (hI : ∀ n M x, I ≤ (torsionOf k (H n M) x).radical) (hδ : ∀ n (M : ModuleCat k) (r : k), IsSMulRegular M r → (∀ m < n, Subsingleton (H m (.of k (QuotSMulTop r M)))) → IsSMulRegular (H n M) r) (hl : ofList l ≤ I) (hn : n < l.length) (M : ModuleCat k) (h : IsWeaklyRegular M l) : Subsingleton (H n M) := by induction l generalizing M n <;> simp at *; exact subsingleton_of_forall_eq 0 (hI _ _ · hl.1 |>.elim ((hδ _ _ _ h.1 (by bound)).pow · |>.right_eq_zero_of_smul))
 seal exteriorMap in
-/-- For a pair c = (A,M) and finitely many f_i in A whose ideal contains a weakly A-regular
-sequence l, the cohomology with coefficients ⋀M of h_c relative to the locus where some f_i
-is a unit vanishes below the length of l. -/
 lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (.range f)) (hn :
   n < l.length) (h : IsWeaklyRegular c.baseAlg l) :
   Subsingleton (H (relFreeAb (someUnitLocus f)) hodgeCoeff n) := by
@@ -73,32 +47,6 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (
     = lTensor .. by ext; simp [TensorProduct.smul_tmul']; rfl)).mp (isBaseChange (.powers (f i)) _
     ((TensorProduct.assoc ..).1 ∘ₗ TensorProduct.map (TensorProduct.mk c.baseAlg _ _ 1)
     (IsScalarTower.toAlgHom _ B.1 (Away (algebraMap _ _ (f i)))).toLinearMap))))).eqv
-
-lemma isCohomEquiv_someUnitLocus (h : span (.range f) = ⊤) : IsCohomEquiv hodgeCoeff
-  (freeAb.map (someUnitLocus f).ι) := (relFreeAb.isCohomEquiv_iff_subsingleton _).2 fun n ↦
-  DepthVanishing.subsingleton_of_isWeaklyRegular
-  (.replicate n.succ 1) (by aesop) (by simp) ⟨by simp⟩
-
-/-- For a pair c = (R, M) over k and étale coordinates x_1, …, x_{2d} on R, the cohomology of
-h_c with coefficients ⋀M and supports in the common zeros of the x_i − x_{d+i} vanishes in
-degrees below d. -/
-lemma hodge_vanishing_along_diagonal {x : _ → c.baseAlg} (hx : (polyEval x).Etale) (hn : n < d) :
-  Subsingleton (H (relFreeAb (someUnitLocus (x ∘ castAdd d - x ∘ natAdd d))) hodgeCoeff n) :=
-  DepthVanishing.subsingleton_of_isWeaklyRegular _ (by simp [ofList, Set.range, algebraMap])
-  (by simpa) (@.of_flat _ _ _ _ (_) (Flat.comp (.of_bijective (f := (bind₁ (append (X ∘ castAdd d
-  - X ∘ natAdd d) (-X ∘ natAdd d))).1) (Involutive.bijective (by apply ·.induction_on <;> simp_all
-  [forall_fin_add, -natAdd_eq_addNat]))) (Etale.iff_flat_and_formallyUnramified.1 hx).1)
-  (.ofFn (X ∘ castAdd d)) ⟨fun i _ ↦ (isSMulRegular_quotient_iff_mem_of_smul_mem ..).2 fun p h ↦ by
-  rw [smul_eq_mul, mul_top, ofList, show {r | r ∈ _} = X '' castAdd d '' {j | j < i} by
-    grind [List.mem_take_iff_getElem], mem_ideal_span_X_image] at *
-  exact fun m _ ↦ (h (.single ⟨i, by grind⟩ 1 + m) (by simp_all)).imp (by simp; grind)⟩)
-
-/-- Open covers are dense for Hodge cohomology: the coefficients (A,M) ↦ ⋀_A M satisfy Zariski
-descent `HasZariskiDescent` for the rings A ⊕ M. -/
-lemma hasZariskiDescent_hodgeCoeff : HasZariskiDescent (@HodgeTest.sqZeroExt k _ ⋙ forget₂ _ _)
-  hodgeCoeff := fun Y U h X y ↦ ((span_eq_top_iff_finite _).1
-  (ne_top_iff_exists_maximal.not_right.2 fun ⟨m, l, e⟩ ↦ (h X y m l).elim fun _ a ↦ a.1
-  (e (subset_span a.2)))).elim fun s ⟨l, e⟩ ↦ (IsCohomDense.mono (U := someUnitLocus fun i : s ↦
-  X.baseProj _) (fun _ g ↦ isCohomEquiv_someUnitLocus (by erw
-  [← Set.image_eq_range (X.baseProj ≫ _), ← Ideal.map_span, e, Ideal.map_top])) fun _ _ ⟨i, u⟩ ↦
-  l i.2 _ _ (TrivSqZeroExt.isUnit_iff_isUnit_fst.2 u)).isCohomEquiv
+lemma isCohomEquiv_someUnitLocus (h : span (.range f) = ⊤) : IsCohomEquiv hodgeCoeff (freeAb.map (someUnitLocus f).ι) := (relFreeAb.isCohomEquiv_iff_subsingleton _).2 fun n ↦ DepthVanishing.subsingleton_of_isWeaklyRegular (.replicate n.succ 1) (by aesop) (by simp) ⟨by simp⟩
+lemma hodge_vanishing_along_diagonal {x : _ → c.baseAlg} (hx : (polyEval x).Etale) (hn : n < d) : Subsingleton (H (relFreeAb (someUnitLocus (x ∘ castAdd d - x ∘ natAdd d))) hodgeCoeff n) := DepthVanishing.subsingleton_of_isWeaklyRegular _ (by simp [ofList, Set.range, algebraMap]) (by simpa) (@.of_flat _ _ _ _ (_) (Flat.comp (.of_bijective (f := (bind₁ (append (X ∘ castAdd d - X ∘ natAdd d) (-X ∘ natAdd d))).1) (Involutive.bijective (by apply ·.induction_on <;> simp_all [forall_fin_add, -natAdd_eq_addNat]))) (Etale.iff_flat_and_formallyUnramified.1 hx).1) (.ofFn (X ∘ castAdd d)) ⟨fun i _ ↦ (isSMulRegular_quotient_iff_mem_of_smul_mem ..).2 fun p h ↦ by rw [smul_eq_mul, mul_top, ofList, show {r | r ∈ _} = X '' castAdd d '' {j | j < i} by grind [List.mem_take_iff_getElem], mem_ideal_span_X_image] at *; exact fun m _ ↦ (h (.single ⟨i, by grind⟩ 1 + m) (by simp_all)).imp (by simp; grind)⟩)
+lemma hasZariskiDescent_hodgeCoeff : HasZariskiDescent (@HodgeTest.sqZeroExt k _ ⋙ forget₂ _ _) hodgeCoeff := fun Y U h X y ↦ ((span_eq_top_iff_finite _).1 (ne_top_iff_exists_maximal.not_right.2 fun ⟨m, l, e⟩ ↦ (h X y m l).elim fun _ a ↦ a.1 (e (subset_span a.2)))).elim fun s ⟨l, e⟩ ↦ (IsCohomDense.mono (U := someUnitLocus fun i : s ↦ X.baseProj _) (fun _ g ↦ isCohomEquiv_someUnitLocus (by erw [← Set.image_eq_range (X.baseProj ≫ _), ← Ideal.map_span, e, Ideal.map_top])) fun _ _ ⟨i, u⟩ ↦ l i.2 _ _ (TrivSqZeroExt.isUnit_iff_isUnit_fst.2 u)).isCohomEquiv

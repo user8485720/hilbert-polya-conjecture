@@ -1,31 +1,15 @@
 import Lib.General.Measure.HaarModulus
 import Lib.Weil.Construction.OrthogonalSum
 import Lib.Weil.Fock.FockVacuum
-
-/-! Part of: Bargmann–Fock model of the harmonic (oscillator) representation of U(p,q) (known
-result; see Lib.Weil.Fock.OscillatorPair).
-
-This file: Cocycle identity for U(p,q): oscillator representation splits, by a complex Gaussian
-determinant. -/
-
 open Complex ComplexOrder Matrix U
-
 attribute [local simp] fromBlocks_add fromBlocks_smul mul_assoc realHeis realVac realMultiplier
-
 variable {ι : Type*} [Fintype ι]
-
-/-- For a bijection e: ι₁ ⊔ ι₂ → ι compatible with signs, the isomorphism ℂ^ι₁ × ℂ^ι₂ ≅ ℂ^ι
-under which β of ε is the product of those of ε₁, ε₂. -/
 noncomputable def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {ε ε₁ ε₂} {e :
   ι₁ ⊕ ι₂ ≃ ι} (he : ε ∘ e = ε₁ ⊕ᵥ ε₂) : (realHeis ε).OrthogonalSum (realHeis ε₁) (realHeis ε₂)
   realVac := by use { (.funCongrLeft ℂ ℂ e ≪≫ₗ
   .sumArrowLequivProdArrow ..).symm.toContinuousLinearEquiv with toFun x := (x.1 ⊕ᵥ x.2) ∘
   e.symm } <;> simp_all [← exp_add, ← e.sum_comp, funext_iff, dotProduct, signMatrix] <;> grind
-
 @[simp] lemma unitary_smul_eq_mulVec {ε} (g : USign ε) (x : ι → ℂ) : g • x = g.1.1 *ᵥ x := rfl
-
-/-- The linear action of U(ε) on ℂ^ι, preserving β and the measure, with multiplier Δ(g) =
-conj(det d), d the negative–negative block of g, and trivial cocycle for the Gaussian. -/
 noncomputable def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι) realVac (USign ε) :=
   ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_haar ·.1.det_ne_zero]⟩),
   realMultiplier, by fun_prop [realMultiplier], by simp, by simp [↓principalMinor_coe_inv],

@@ -1,33 +1,10 @@
 import Lib.Cohomology.Etale.EllAdicCohomology
 import Lib.PadicComparison.Primitive.TiltedTheory
-
-/-! Part of: Primitive comparison theorem and period isomorphism (known result; see
-Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology).
-
-This file: Primitive comparison modulo p lifts to period-ring coefficients. -/
-
-
-open CategoryTheory TensorProduct Functor PadicTest AlgebraTensorModule WittVector PadicInt ZMod
-  Comparison
-variable {p} [ThePrime p] {S} [CommRing S] [Algebra Ainf S] [Algebra ℤ_[p] S] [IsScalarTower ℤ_[p]
-  Ainf S] (b) [CommRing b] [Algebra (ZMod p) b] (K) [CommRing K] [Algebra S K] [Module.Flat S K]
-  [Algebra ℤ_[p] K] [IsScalarTower ℤ_[p] S K] {Ψ} (θ :
-  asModules (tilt ⋙ periodAlg S) ⋙ tensorWith K K ≅ Ψ)
-
+open CategoryTheory TensorProduct Functor PadicTest AlgebraTensorModule WittVector PadicInt ZMod Comparison
+variable {p} [ThePrime p] {S} [CommRing S] [Algebra Ainf S] [Algebra ℤ_[p] S] [IsScalarTower ℤ_[p] Ainf S] (b) [CommRing b] [Algebra (ZMod p) b] (K) [CommRing K] [Algebra S K] [Module.Flat S K] [Algebra ℤ_[p] K] [IsScalarTower ℤ_[p] S K] {Ψ} (θ : asModules (tilt ⋙ periodAlg S) ⋙ tensorWith K K ≅ Ψ)
 noncomputable local instance : Algebra ℤ_[p] b := .compHom _ (constantCoeff.comp (fromPadicInt p))
-
 local instance : IsScalarTower ℤ_[p] (ZMod p) b := .of_compHom ..
-
-/-- Primitive comparison: let (S, K) satisfy `IsPeriodRingPair`, K flat over S, Ψ ≅ K ⊗ (S ⊗
-W(c^♭))^ on p-adic tests c. The natural map K ⊗ W(LC(Spec c[1/p], 𝔽_p)) → Ψ is bijective on
-cohomology along α: N' → N if N, N' have flat base change, all Hⁿ(N, ℤ_p) are finitely
-generated, and `primitiveMap` ⊗ (S/p) ⊗ 𝔪 is. -/
-lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ :
-  genericTest ⋙ asModules ((testIncl ⋙ locConstAlg) ⋙ wittFunctor ℤ_[p]) ⋙ tensorWith K K ⟶
-  Ψ, (∀ A a x, γ A (a ⊗ₜ x) = θ.1 A (a ⊗ₜ .of _ _ (1 ⊗ₜ .map (locConstToTilt A).1.1 x))) ∧
-  ∀ {N N'} {α : N' ⟶ _ ⋙ N}, FP N → FP N' → (∀ n, Module.Finite ℤ_[p] (H N ellAdicCoeff n)) →
-  CoeffCompBij primitiveMap α (almostCoeff (OFlat ⊗[Ainf] S)) →
-  (ofModuleHom _ γ).IsBijective α := let Θ := (testIncl ⋙ locConstAlg) ⋙ wittFunctor _
+lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ : genericTest ⋙ asModules ((testIncl ⋙ locConstAlg) ⋙ wittFunctor ℤ_[p]) ⋙ tensorWith K K ⟶ Ψ, (∀ A a x, γ A (a ⊗ₜ x) = θ.1 A (a ⊗ₜ .of _ _ (1 ⊗ₜ .map (locConstToTilt A).1.1 x))) ∧ ∀ {N N'} {α : N' ⟶ _ ⋙ N}, FP N → FP N' → (∀ n, Module.Finite ℤ_[p] (H N ellAdicCoeff n)) → CoeffCompBij primitiveMap α (almostCoeff (OFlat ⊗[Ainf] S)) → (ofModuleHom _ γ).IsBijective α := let Θ := (testIncl ⋙ locConstAlg) ⋙ wittFunctor _
   let c := NatIso.ofComponents (fun _ ↦ (cancelBaseChange ..).symm.toModuleIso) fun _ ↦ by
     exact ModuleCat.hom_ext tmul_ext
   let j : Θ ⋙ _ ⟶ (oFlatLocConst ⋙ wittFunctor ⋙ algBaseChange S) ⋙ 𝟭

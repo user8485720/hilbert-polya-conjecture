@@ -2,26 +2,9 @@ import New.Selmer.ValueFamilies
 import New.Lift.ExponentTheorems
 import New.Selmer.CrystallineRank
 import New.Selmer.TwistTheorem
-
-/-! Set-up for this proof: dictionaries between two encodings of the same objects.
-
-Part of: Crystalline losses above ℓ are affordable (see New.Selmer.RibetElement).
-
-Part of: One anticyclotomic twist makes all Selmer groups short (see New.Selmer.TwistForRows).
-
-This file: Roots of unity give a tame class; lattices in columns read above ℓ. Local duality bounds
-Ribet cocycles' distance from crystalline by the dual lattice's defect. Rows are balanced: local
-conditions and mirror scalar within explicit bound. -/
-
 open Lift Polynomial Multiset minpoly Pi Filter Function
 variable {P} {D : Data P} {ℓ} [ThePrime ℓ] {O : CoeffRing ℓ} {n} [Fintype n]
-
-/-- Let M consist of at most N elements of ℚ̄_ℓ, each killed by y^(ℓ^a − 1) − 1 for some 1 ≤ a ≤
-r. A class of polynomials over O containing all those vanishing on M is tame
-(`Lift.IsTameType`) for r and degree Nr. -/
-lemma isTameType_of_roots {N r K M} (b : card M ≤ N) (k : ∀ y ∈ M, ∃ a ∈ Set.Icc 1 r,
-  y ^ (ℓ ^ a - 1) = 1) (h : ∀ Q : O[X], (∀ y ∈ M, Q.aeval (y : PadicAlgCl ℓ) = 0) → K Q) :
-  Lift.IsTameType ℓ r (N * r) K :=
+lemma isTameType_of_roots {N r K M} (b : card M ≤ N) (k : ∀ y ∈ M, ∃ a ∈ Set.Icc 1 r, y ^ (ℓ ^ a - 1) = 1) (h : ∀ Q : O[X], (∀ y ∈ M, Q.aeval (y : PadicAlgCl ℓ) = 0) → K Q) : Lift.IsTameType ℓ r (N * r) K :=
   have H y c : (minpoly _ y).Monic ∧ (minpoly ℤ_[ℓ] y).natDegree ≤ r := by
     choose f hf hx using k y c
     obtain ⟨a, rfl : wittToQpBar _ = _⟩ := exists_flatFq_root (f := f.toPNat hf.1) _ _ fun _ ↦ hx
@@ -30,16 +13,8 @@ lemma isTameType_of_roots {N r K M} (b : card M ≤ N) (k : ∀ y ∈ M, ∃ a �
   ⟨h _ (k · · |>.elim fun a h ↦ by rw [(Finset.dvd_lcm (mem_Icc.2 h.1)).choose_spec]; simp [pow_mul,
     h]), _, monic_multiset_prod_of_monic _ _ (H · · |>.1), by grw [natDegree_multiset_prod_le,
     sum_le_card_nsmul, ← b] <;> aesop, h _ (by aesop (add simp map_multiset_prod))⟩
-
 variable [PadicIso ℓ] {τ} {u : AbsGal D →* Matrix n n O}
-
-lemma IsColumn.eq_one_of_mem_inertiaAbove {t S R} (h : IsColumn (n := n) D t τ S R) :
-  ∀ g ∈ inertiaAbove (placesDividing _ ℓ ∪ placesAboveG D ∪ S)ᶜ, R g = 1 := by grind [IsColumn,
-  IsGoodAt, IsPlaceOver.valuation_natCast_eq_one_iff, placesDividing, inertiaAbove]
-
-/-- Let u be a lattice in a column R ∈ 𝓡, and w ∣ ℓ. At w, u has jumps τ and is potentially
-crystalline, crystalline unless w ∣ g; if w ∣ g, inertial s is killed by each Q vanishing,
-for every R' ∈ 𝓡, at the roots of some polynomial killing s on R'. -/
+lemma IsColumn.eq_one_of_mem_inertiaAbove {t S R} (h : IsColumn (n := n) D t τ S R) : ∀ g ∈ inertiaAbove (placesDividing _ ℓ ∪ placesAboveG D ∪ S)ᶜ, R g = 1 := by grind [IsColumn, IsGoodAt, IsPlaceOver.valuation_natCast_eq_one_iff, placesDividing, inertiaAbove]
 lemma inClass_of_isLatticeIn {R t S} w {𝓡 : _ → Prop} (h : IsColumn D t τ S R) (m : 𝓡 R) :
   let v := matrixLattice (u.comp (decompGroup _ (placeOver w.1)).subtype)
   let J g := τ (complexEmbOf ((localChart ℓ _ w).e.comp (algebraMap ..)) g)
@@ -64,12 +39,7 @@ lemma inClass_of_isLatticeIn {R t S} w {𝓡 : _ → Prop} (h : IsColumn D t τ 
     ..⟩ (basisFun ..) ((basisFun ..).map L) (fun _ ↦ congr(L $(by ext; simp [apply_ite])))
     (.of_forall hf), ← @d _ _ g]
   all_goals simp [F, v, J, funext_iff]; tauto
-
 open DistribSMul LinearMap NeZero Submodule crysCocycles Ideal.Quotient Matrix.Module
-
-/-- Let j be an open embedding and the lattices u_x∘η, L = ρ∘η lie in `Lift.InClass` F K U. The
-cocycles `obeyingCocycles` mod ℓ^m, modulo those obeying along η the relations of Z_f(L), are
-no longer than Z_f(L^∨(1)) modulo `Lift.cupOrthogonal` of this class. -/
 lemma relLength_obeyingCocycles_le {ℓ} [ThePrime ℓ] {X n R Γ G d : Type} [Fintype X] [Fintype n]
   [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
   [Group G] [Fintype d] [𝒥 : OverGp Γ ℓ] (hj : Topology.IsOpenEmbedding 𝒥.toGp) {η : Γ →* _} {u :
@@ -103,7 +73,6 @@ lemma relLength_obeyingCocycles_le {ℓ} [ThePrime ℓ] {X n R Γ G d : Type} [F
       domRestrict (snd ..) _, by tauto, (⟨_, hx · 0⟩) ∘ η, of_smul (a := (ℓ ^ m) ^ k) out
       ((_root_.funext fun _ ↦ i (by ext; simp [mul_sub, Subrepresentation.toRepresentation,
       ← algebraMap_smul R])).subst (coboundary_mem ⟨_, hx 1 1⟩)), s
-  -- the form given by a lift `p` of the map to `L / ℓ^m`, and its coboundary divided by `ℓ^m`
   choose p P using Module.projective_lifting_property τ t o; subst P E
   simp at q
   let ψ p : (y.tensor L.tateDual).tateDual := TensorProduct.lift (dualMap p).flip
@@ -113,14 +82,8 @@ lemma relLength_obeyingCocycles_le {ℓ} [ThePrime ℓ] {X n R Γ G d : Type} [F
   exact ⟨⟨continuous_comp hj hY.isPotCrys (τ ∘ₗ p).toAddMonoidHom (C <| p ·) ha, by simp [*,
     apply_mul ha]⟩, _, rfl, fun _ ↦ (· y ⟨m, ψ p, f,
     ⟨_, of_smul out (_root_.funext E ▸ coboundary_mem _)⟩, mod_cast E⟩ hY a ha)⟩
-
 open Finset Fintype IsLocalRing Matrix
 variable {P : _} {D : Data P} {ℓ : _} [ThePrime ℓ] [PadicIso ℓ] {n : Type} [Fintype n]
-
-/-- For a row R of rank n, a chosen place w off ℓ and all large O, some lattice u is balanced
-(`IsBalanced`) for Z_f above ℓ, and β plus v(det(u(σ) − 1)) for σ = σ_w, σ_w^{−c}
-(σ_w a tame generator at w) has
-normalised length ≤ 10fn·cr_ℓ. -/
 lemma IsRow.eventually_isBalanced {t J R w} (r : IsRow D t J R) (hG : D.IsChosen w) (hℓ :
   w ∈ placesAboveG D \ placesDividing _ ℓ) M (h := (Finset.finite_toSet _).subset
   (placesDividing_union_subset_badPlaces D ℓ)) : ∀ᶠ O : CoeffRing ℓ in .atTop, ∃ u :

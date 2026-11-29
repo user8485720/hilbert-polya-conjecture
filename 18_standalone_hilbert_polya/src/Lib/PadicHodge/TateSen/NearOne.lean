@@ -1,29 +1,8 @@
 import Lib.ClassField.Places.CyclotomicRamification
 import Lib.PadicHodge.Crystalline.Defs
-
-/-! Known result: Ax–Sen–Tate theorem and Tate's vanishing of the invariants of C_p(i). Ax's theorem
-is given for any subgroup, without the constant, and Tate's for H⁰ only, on any open subgroup, from
-the boundedness of the normalised trace to Q_p. As a consequence, invariants of B_dR modulo a
-submodule come from the base field. Source: J. Ax, Zeros of polynomials over local fields: the
-Galois action, J. Algebra 15 (1970); J. Tate, p-divisible groups (1967), §3; see also
-Fontaine–Ouyang 3.3-3.5 and Brinon–Conrad §14.
-
-Part of: Potentially crystalline representations, Hodge–Tate weights, Weil–Deligne Frobenius (known
-result; see Lib.PadicHodge.Crystalline.RegularityFrobenius).
-
-This file: Tate: normalised trace bounded on cyclotomic tower; H^0 of C_p(i) vanishes. Filter near
-1, fixed field, embeddings of Q̄_p into C_p are Galois elements. -/
-
 section
-
-open Algebra Finset Polynomial IntermediateField Submodule Units NeZero Set
-  IsUltrametricDist InfiniteGalois AdjoinSimple NonarchimedeanGroup PadicComplex Subgroup
-
-/-- Tate: there is a constant C, depending only on p, such that every z in Q̄_p fixed by the
-kernel of the cyclotomic character, that is z in Q_p(μ_{p^∞}), has normalised trace to Q_p
-of absolute value at most C·|z|. -/
-lemma exists_norm_normalizedTrace_le p [ThePrime p] : ∃ C, ∀ z ∈ fixedField cyclotomicGp.ker,
-    ‖normalizedTrace ℚ_[p] _ z‖ ≤ C * ‖z‖ := let T := normalizedTrace ℚ_[p] (PadicAlgCl p)
+open Algebra Finset Polynomial IntermediateField Submodule Units NeZero Set IsUltrametricDist InfiniteGalois AdjoinSimple NonarchimedeanGroup PadicComplex Subgroup
+lemma exists_norm_normalizedTrace_le p [ThePrime p] : ∃ C, ∀ z ∈ fixedField cyclotomicGp.ker, ‖normalizedTrace ℚ_[p] _ z‖ ≤ C * ‖z‖ := let T := normalizedTrace ℚ_[p] (PadicAlgCl p)
   ((nthRoots p 1).map T).finite_toSet.isBounded.exists_pos_norm_le.imp' (· * p) fun C ⟨c,
     d⟩ z _ ↦ by
   choose n ζ h k using by simpa using
@@ -49,13 +28,7 @@ lemma exists_norm_normalizedTrace_le p [ThePrime p] : ∃ C, ∀ z ∈ fixedFiel
   simp_all [Set.Pairwise, norm_smul, ← inv_eq_iff_eq_inv.2 e, ← zpow_natCast, ← zpow_mul,
     Padic.norm_eq_zpow_neg_valuation, ← zpow_add₀, l.ne, Int.emod_eq_of_lt,
     h.sub_one_ne_zero (by simp [Fact.out]), ne_of_apply_ne (· % ((p ^ n.succ).totient : ℤ))]
-
-/-- Tate's theorem: if x ∈ C_p, u ≠ v are integers and χ(g)^u·g(x) = χ(g)^v·x for all g near 1
-in G_p, χ the cyclotomic character, then x = 0.
-
-Known result: Ax–Sen–Tate theorem and Tate's vanishing of the invariants of C_p(i). -/
-lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu : u ≠ v) (h : ∀ᶠ g in
-  nhds 1, (cyclotomicGp g ^ u).1 • g • x = (cyclotomicGp g ^ v).1 • x) : x = 0 := (is_nonarchimedean
+lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu : u ≠ v) (h : ∀ᶠ g in nhds 1, (cyclotomicGp g ^ u).1 • g • x = (cyclotomicGp g ^ v).1 • x) : x = 0 := (is_nonarchimedean
   _ h).rec fun U _ ↦ mem_span.1 (mem_span_fixed (.id _) (smulMonoidHom.comp ((cyclotomicGp ^ (-u +
   v))⁻¹.prod (actionRep ℤ_[p] _ (.id _)))) (by simp [smul_def', ← coe_eq, mul_smul_comm]) (by simpa
   [inv_smul_eq_iff, zpow_add, mul_smul]) (fixingSubgroup_fixedFieldOf _).le) ⊥ fun y h ↦ by
@@ -73,31 +46,14 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
   congr! 3; match_scalars <;> simp [field]
   norm_cast; simpa [map_sub, normalizedTrace_minpoly, ← C_1, -map_one] using
     H _ (sub_mem (one_mem _) (sub_mem (smul_mem_fixedPoints_of_normal γ hz) hz))
-
 end
-
 open UniformSpace.Completion Submodule Units Module Filter Topology nonZeroDivisors AlgHom
-
-/-- Elimination in a free module. Suppose that for each nonzero v in W proportional to all y in W
-supported within its support, some u in W∩W' supported there has a coordinate equal to 1. Then
-W ⊂ W'. -/
-lemma le_of_echelon {A V ι} [CommRing A] [AddCommGroup V] [Module A V] (b :
-    V ≃ₗ[A] ι →₀ A) {W W' : Submodule A _} (hP : ∀ v ∈ W, v ≠ 0 → (∀ y ∈ W, (∀ i, b v i = 0 →
-    b y i = 0) → ∀ k, b v k • y = b y k • v) → ∃ u ∈ W ⊓ W', (∃ k, b u k = 1) ∧ ∀ i, b v i = 0 →
-    b u i = 0) : W ≤ W' := ((InvImage.wf (b · |>.1) wellFounded_lt).fix (C := (· ∈ _ → _ ∧ _))
+lemma le_of_echelon {A V ι} [CommRing A] [AddCommGroup V] [Module A V] (b : V ≃ₗ[A] ι →₀ A) {W W' : Submodule A _} (hP : ∀ v ∈ W, v ≠ 0 → (∀ y ∈ W, (∀ i, b v i = 0 → b y i = 0) → ∀ k, b v k • y = b y k • v) → ∃ u ∈ W ⊓ W', (∃ k, b u k = 1) ∧ ∀ i, b v i = 0 → b u i = 0) : W ≤ W' := ((InvImage.wf (b · |>.1) wellFounded_lt).fix (C := (· ∈ _ → _ ∧ _))
   (fun w ih hw ↦ by refine have h := (by_cases id fun _ ↦ hP w hw · fun y _ _ k ↦ ?_); ⟨by_cases
   (by bound) (h · |>.rec fun y ⟨_, ⟨k, _⟩, _⟩ ↦ ?_), h⟩ <;> (
   have := by simpa [mul_comm, LT.lt, LE.le, InvImage] using ih (b y k • w - b w k • y)
   grind [sub_mem_iff_left, smul_mem, one_smul, mem_inf, smul_eq_zero_of_left])) · · |>.1)
-
-/-- F a filter of neighbourhoods of 1 in G_p, ι finite; each a ∈ W ⊂ C_p^ι has (χ(g)^u_i·g a_i)
-∈ W for F-almost all g. Then W ⊂ W' once W' contains each integral a ∈ W over Q̄_p, F-almost
-fixed, with some a_k = 1, a_i = 0 if u_i ≠ u_k. -/
-lemma le_of_hodgeTate_stable {p} [ThePrime p] {ι} [_root_.Finite ι] {F} (hF : nhds 1 ≤ F) (u :
-  ι → ℤ) (W W' : Submodule ℂ_[p] (ι → ℂ_[p])) (hW : ∀ a ∈ W, ∀ᶠ g in F, (fun i ↦
-  (cyclotomicGp g ^ u i).1 • g • a i) ∈ W)
-  (H : ∀ a k, (↑) ∘ a ∈ W → (∀ i, ‖a i‖ ≤ 1) → (∀ i, u i = u k ∨ a i = 0) → a k = 1 → (∀ i, ∀ᶠ g in
-  F, g (a i) = a i) → (↑) ∘ a ∈ W') : W ≤ W' := le_of_echelon (Pi.basisFun ..).1 fun v hv n h ↦ by
+lemma le_of_hodgeTate_stable {p} [ThePrime p] {ι} [_root_.Finite ι] {F} (hF : nhds 1 ≤ F) (u : ι → ℤ) (W W' : Submodule ℂ_[p] (ι → ℂ_[p])) (hW : ∀ a ∈ W, ∀ᶠ g in F, (fun i ↦ (cyclotomicGp g ^ u i).1 • g • a i) ∈ W) (H : ∀ a k, (↑) ∘ a ∈ W → (∀ i, ‖a i‖ ≤ 1) → (∀ i, u i = u k ∨ a i = 0) → a k = 1 → (∀ i, ∀ᶠ g in F, g (a i) = a i) → (↑) ∘ a ∈ W') : W ≤ W' := le_of_echelon (Pi.basisFun ..).1 fun v hv n h ↦ by
   obtain ⟨k, z, _⟩ := by simpa [n] using v.support.toFinite.exists_maximalFor (‖v ·‖)
   have M := W.smul_mem (v k)⁻¹ hv
   have e i := by simpa [*, -smul_mul'] using (hW _ M).mono fun _ ↦
@@ -108,22 +64,10 @@ lemma le_of_hodgeTate_stable {p} [ThePrime p] {ι} [_root_.Finite ι] {F} (hF : 
   simp [*, Pi.smul_def] at M h₂ f
   refine ⟨_, ⟨M, H a k M ?_ ?_ (coe_inj.1 ?_) f⟩, ?_⟩ <;>
     simp [← norm_coe (a _), ← ha, field, coe_one] <;> grind [norm_zero]
-
 variable {p} [ThePrime p] {Γ} [Group Γ] [𝒥 : OverGp Γ p]
-
-instance flat_padicInt_of_algebra_padic {B} [CommRing B] [Algebra ℤ_[p] B] [Algebra ℚ_[p] B]
-    [IsScalarTower ℤ_[p] ℚ_[p] B] : Flat ℤ_[p] B := .trans _ ℚ_[p] _
-
-lemma nearOne_eq_nhds_one [TopologicalSpace Γ] (hj : IsOpenEmbedding 𝒥.toGp) : nearOne Γ = 𝓝 1 := by
-  simp [nearOne, hj.nhds_eq_comap]
-
-variable (Γ) in
-/-- The local field cut out by `toGp`. -/ noncomputable abbrev localFieldOf := fixedFieldOf 𝒥.toGp.range
-
+instance flat_padicInt_of_algebra_padic {B} [CommRing B] [Algebra ℤ_[p] B] [Algebra ℚ_[p] B] [IsScalarTower ℤ_[p] ℚ_[p] B] : Flat ℤ_[p] B := .trans _ ℚ_[p] _
+lemma nearOne_eq_nhds_one [TopologicalSpace Γ] (hj : IsOpenEmbedding 𝒥.toGp) : nearOne Γ = 𝓝 1 := by simp [nearOne, hj.nhds_eq_comap]
+variable (Γ) in noncomputable abbrev localFieldOf := fixedFieldOf 𝒥.toGp.range
 lemma mem_localFieldOf {x} : x ∈ localFieldOf Γ ↔ ∀ g, 𝒥.toGp g x = x := by simp
-
-lemma exists_gp_eq_algHom (γ : _ →ₐ[ℤ_[p]] ℂ_[p]) : ∃ s : Gp p, ∀ x, γ x = s x := ⟨restrictNormal'
-  (γ.extendScalarsOfIsLocalization _ _⁰) _, by simp [restrictNormal', PadicComplex.coe_eq]⟩
-
-variable (Γ) in lemma nhds_one_le_map_nearOne : 𝓝 1 ≤ Filter.map toGp (nearOne Γ) :=
-  (map_comap_of_mem (𝒥.2.1.mem_nhds (one_mem _))).ge
+lemma exists_gp_eq_algHom (γ : _ →ₐ[ℤ_[p]] ℂ_[p]) : ∃ s : Gp p, ∀ x, γ x = s x := ⟨restrictNormal' (γ.extendScalarsOfIsLocalization _ _⁰) _, by simp [restrictNormal', PadicComplex.coe_eq]⟩
+variable (Γ) in lemma nhds_one_le_map_nearOne : 𝓝 1 ≤ Filter.map toGp (nearOne Γ) := (map_comap_of_mem (𝒥.2.1.mem_nhds (one_mem _))).ge

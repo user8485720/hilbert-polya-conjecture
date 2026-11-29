@@ -1,110 +1,48 @@
 import Lib.General.Algebra.ZerosCostDegree
 import New.RealPlace.BesselOrthonormal
 import New.DiscreteSeries.TwoFactorSetup
-
-/-! Part of: Discrete series coefficients near 1 and explicitly large Bessel functions (see
-New.DiscreteSeries.RestrictionLemma).
-
-This file: Record tying a Bessel system to its weight, degree and discrete series projector. Point
-of controlled size, from Lagrange weights, where the Bessel phases cancel. A discrete series Bessel
-function explicitly large at a point where phases cancel. -/
-
 open Matrix
-
-/-- A fixed unitary matrix p with pᴴJ₁p the diagonal matrix of the signs ε, where J₁ =
-`Shape.J₁`. -/
 class Frame (𝔰 : Shape) (ε :
   outParam _) extends SignFrame 𝔰.J₁ ε where mem_unitary : p.1 ∈ unitary _
-
-/-- B has type (l, kw): degree given by Weyl's dimension formula for l, full function transforming
-under U(κ) by weight kw and fixed by right integration against `dsKernel` ε l. -/
 structure Filling.IsBessel {𝔰 ε b f} [Frame 𝔰 ε] (B : BesselSystem 𝔰 b f) (l : HCParam ε) kw where
   deg_eq : B.deg = weylDimensionPoly l
   equiv_schur : letI V := WeylIndex 𝔰.κ fun _ : Unit ↦
       kw; ∃ (A : Matrix V ..) (A' : Matrix B.I V ℂ), A * A' = 1 ∧ A' * A = 1 ∧ ∀ g y,
       A *ᵥ B.W .full (toBesselH 𝔰 1 g * y) = (schur _ fun _ ↦ gᵀ)ᵀ *ᵥ A *ᵥ B.W .full y
   kernel_fix y i : ∫ x, l.dsKernel x * B.W .full (y * frameEquiv.symm x) i = B.W .full y i
-
-open Fin Subgroup Complex ComplexConjugate Filling Finset IsHermInvolution MatMul MeasureTheory
-  Norms.L2Operator
+open Fin Subgroup Complex ComplexConjugate Filling Finset IsHermInvolution MatMul MeasureTheory Norms.L2Operator
 variable (𝔰 : Shape)
-
-/-- The group S = H𝖴 as a graph: the pairs (g, h) in G₁ × U(κ) with h⁻¹g in the unipotent group
-𝖴, h embedded in G₁ by `embedH`. -/
 noncomputable def Shape.besselGraph : Subgroup (𝔰.G₁ × U (1 : Matrix 𝔰.κ _ ℂ)) := .ofDiv
     {s | (embedH s.2)⁻¹ * s.1 ∈ besselU} ⟨1, by simp⟩ fun _ a t b ↦ by
   simpa [mul_assoc] using (besselS_le_normalizer_besselU
     (mem_unitriGroup_of_mem_floorGroup (toBesselH_mem t.2)) _).1 (mul_mem a (inv_mem b))
-
-instance : IsClosed (SetLike.coe 𝔰.besselGraph) :=
-  (isClosed_of_entries_eq_one mem_besselU).preimage_of_continuous
-
+instance : IsClosed (SetLike.coe 𝔰.besselGraph) := (isClosed_of_entries_eq_one mem_besselU).preimage_of_continuous
 attribute [simp] ofDiv
-
-/-- The homeomorphism 𝖴 × U(κ) → S (S = `Shape.besselGraph`) sending (u, h) to the pair (hu, h). -/
 @[simps!] noncomputable def Shape.besselGraphChart :=
   (.mk ⟨fun q ↦ ⟨(embedH q.2 * q.1.1, q.2), by simp [besselGraph]⟩,
   fun s ↦ (⟨_, s.2⟩, s.1.2), by simp_intro _, by simp_intro _⟩ : besselU × _ ≃ₜ 𝔰.besselGraph)
-
-/-- The measure on S = `Shape.besselGraph` that is the image, under (u, h) ↦ (hu, h), of the
-product of `Shape.besselHaar` on 𝖴 and the compact dual measure on U(κ). -/
 noncomputable def Shape.besselGraphMeasure := (𝔰.besselHaar.prod volume).map 𝔰.besselGraphChart
-
-instance : 𝔰.besselGraphMeasure.IsOpenPosMeasure :=
-  𝔰.besselGraphChart.2.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
-
-instance Shape.besselGraphMeasure_finiteOnCompacts :
-  IsFiniteMeasureOnCompacts 𝔰.besselGraphMeasure := Measure.IsFiniteMeasureOnCompacts.map ..
-
+instance : 𝔰.besselGraphMeasure.IsOpenPosMeasure := 𝔰.besselGraphChart.2.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
+instance Shape.besselGraphMeasure_finiteOnCompacts : IsFiniteMeasureOnCompacts 𝔰.besselGraphMeasure := Measure.IsFiniteMeasureOnCompacts.map ..
 instance Shape.besselGraphMeasure_isMulRightInvariant : 𝔰.besselGraphMeasure.IsMulRightInvariant :=
   ⟨(reindex_equiv 𝔰.besselGraphChart).1.2 fun t ↦ ((𝔰.besselGraphChart.measurable.measurePreserving
   _).of_semiconj (((measurePreserving_conj_bessel mem_besselU besselS_le_normalizer_besselU
   (mem_unitriGroup_of_mem_floorGroup (toBesselH_mem t.2⁻¹))).mul_right _ t.1).prod
   (measurePreserving_mul_right _ t.2)) (by intro; ext1; simp; group) (by fun_prop)).2⟩
-
 variable {𝔰} (s : 𝔰.besselGraph) {x : 𝔰.G₁} {ε} [p : Frame 𝔰 ε]
-
-@[simp] lemma besselGraph_fst_mem_besselS : s.1.1 ∈ besselS := mem_besselS.2 ⟨_, inv_mem s⁻¹.2,
-  embedH s.1.2, by simp⟩
-
-/-- Unfolding: for x in G₁ and measurable f ≥ 0 on G₁, ∫f(g)dg = ∫∫f(xsy) dν_S(s) dν(y), with s
-in S = `Shape.besselGraph` read in G₁, ν_S = `Shape.besselGraphMeasure`, and ν = `besselQuotMeasure`
-the measure for integrating over G₁ modulo 𝖴. -/
-lemma lintegral_unfold_besselGraphMeasure f (m : Measurable f) : ∫⁻ g, f g = ∫⁻ y, ∫⁻ s,
-  f (x * (s.1.1 * y)) ∂𝔰.besselGraphMeasure ∂besselQuotMeasure := by
-  simp (disch := fun_prop) [lintegral_map, lintegral_prod, Shape.besselGraphMeasure, mul_assoc]
-  erw [lintegral_orbitMeasure_lintegral (f := fun g ↦ ∫⁻ k, f (x * (embedH k * g))),
-    lintegral_lintegral_swap] <;> simp [← mul_assoc, lintegral_mul_left_eq_self] <;> fun_prop
-
+@[simp] lemma besselGraph_fst_mem_besselS : s.1.1 ∈ besselS := mem_besselS.2 ⟨_, inv_mem s⁻¹.2, embedH s.1.2, by simp⟩
+lemma lintegral_unfold_besselGraphMeasure f (m : Measurable f) : ∫⁻ g, f g = ∫⁻ y, ∫⁻ s, f (x * (s.1.1 * y)) ∂𝔰.besselGraphMeasure ∂besselQuotMeasure := by simp (disch := fun_prop) [lintegral_map, lintegral_prod, Shape.besselGraphMeasure, mul_assoc]; erw [lintegral_orbitMeasure_lintegral (f := fun g ↦ ∫⁻ k, f (x * (embedH k * g))), lintegral_lintegral_swap] <;> simp [← mul_assoc, lintegral_mul_left_eq_self] <;> fun_prop
 attribute [local simp] FI.level forall_fin_succ' BlockTriangular inclMatrix val_toBesselH_apply_coe
-
-/-- Let s = (g, h) lie in `Shape.besselGraph`, that is g ∈ h𝖴 with h in U(κ) embedded in G₁. Then
-tr(Mg) = tr(Mh) for every M that is block upper triangular for the levels `FI.level`. -/
-lemma besselGraph_trace_mul_sub_eq_zero {M : Matrix _ _ ℂ} (h : M.BlockTriangular FI.level) :
-    trace (M * (s.1.1.1.1 - (embedH s.1.2).1.1)) = 0 := by
-  erw [← mul_inv_cancel_left _ s.1.1, ← mul_sub_one, ← mul_assoc]
-  exact sum_eq_zero fun i _ ↦ sum_eq_zero fun j _ ↦ mul_eq_zero.2 ((lt_or_ge ..).imp (h.mul (by
-    simp; lia) ·) (sub_eq_zero.2 ∘ mem_besselU.1 s.2 j i))
-
-/-- For x in `Shape.G₁`, the homomorphism (g, k) ↦ (p⁻¹x⁻¹gxp, k) from `Shape.besselGraph` to U(diag
-ε) × U(κ), where p is a basis with Gram matrix diag ε. -/
+lemma besselGraph_trace_mul_sub_eq_zero {M : Matrix _ _ ℂ} (h : M.BlockTriangular FI.level) : trace (M * (s.1.1.1.1 - (embedH s.1.2).1.1)) = 0 := by erw [← mul_inv_cancel_left _ s.1.1, ← mul_sub_one, ← mul_assoc]; exact sum_eq_zero fun i _ ↦ sum_eq_zero fun j _ ↦ mul_eq_zero.2 ((lt_or_ge ..).imp (h.mul (by simp; lia) ·) (sub_eq_zero.2 ∘ mem_besselU.1 s.2 j i))
 noncomputable def besselPairHom (x : 𝔰.G₁) : 𝔰.besselGraph →* USign ε × @USign 𝔰.κ _ 1 :=
   .domRestrict (.prodMap (.comp (frameEquiv (ε := ε)) (MulAut.conj x⁻¹).toMonoidHom)
   (inclusion (by simp [USign]))) _
-
-/-- W is a Bessel function for rep with W∗(deg_λ ψ) = W, W(x) ≠ 0, and for all y: ‖W(y)‖ ≤ ∫_S
-|ψ(x⁻¹sy)| dν, ∫_S (2/‖p⁻¹x⁻¹syp‖)^{8r²+1} dν ≤ P‖W(x)‖, ψ = `HCParam.psiInFrame`,
-ν = `Shape.besselGraphMeasure`. -/
 structure HasPeakAt {I} [Fintype I] (l : HCParam ε) rep W x P extends IsBesselFunction (I :=
   I) rep W where
   (convolve_eq : convolve W (l.formalDegree * l.psiInFrame ·) = W) (apply_ne_zero : W x ≠ 0)
   enorm_le y : ‖W y‖ₑ ≤ ∫⁻ s, ‖l.psiInFrame (x⁻¹ * (s.1.1 * y))‖ₑ ∂𝔰.besselGraphMeasure
   lintegral_le y : ∫⁻ s, .ofReal ((2 / ‖(frameEquiv (x⁻¹ * (s.1.1 * y))).1.1‖) ^
     (8 * 𝔰.r ^ 2 + 1)) ∂𝔰.besselGraphMeasure ≤ .ofReal P * ‖W x‖ₑ
-
-/-- Assume `IsSteep`, p unitary, `lowestKType` 1 u = (0,…,0,a), B ≥ 1, 3B+a ≤ 2b², b ≥ 8(ϱ+1).
-For some x with `besselSize` x ≤ b^{5(ϱ+1)}, the map `besselPairHom` x satisfies `IsTwoFactor`, with
-phase σ − σ̄, σ(s) = `simpleRootSum` of s. -/
 lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam ε} {e :
   X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} (H : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ) {u : HCParam 1}
   {a : ℕ} (ha : ∀ i, u.lowestKType i = ite (i = τ (.inr ())) a 0) {b} (hB : 1 ≤ B) (hb : 3 * B + a ≤
@@ -171,17 +109,8 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
   ext i; revert i; simp [mul_apply, m, (eq_add_of_sub_eq hk : k.1 = _), reindex_equiv τ,
     fun x j ↦ by simpa [mul_apply, m, splitGram, middleGram, signMatrix, diagonal,
     H.sign_inl] using congrFun₂ hq (e (.inl x)) j]
-
 open ContinuousLinearMap ENNReal HCParam InnerProductSpace
-
-lemma isProperMap_fst_besselPairHom {𝔰 ε} [Frame 𝔰 ε] (x : 𝔰.G₁) : IsProperMap
-  ((MonoidHom.fst ..).comp (besselPairHom x)) := ((Homeomorph.smul (x⁻¹ : ConjAct _)).trans
-  frameEquiv.toHomeomorph).isProperMap.comp (isProperMap_fst_of_compactSpace.restrict inferInstance)
-
-/-- For continuous rep with ⟨v, rep(·)v⟩ = ψ_u, l `HCParam.HasLargeGap`, b ≥ 16, phase σ − σ̄ at x,
-ν right Haar on `Shape.besselGraph`, ν(‖p⁻¹x⁻¹sxp − 1‖ ≤ 1) ≤ bⁿ|∫θ dν|: some Bessel W = W∗(deg·ψ)
-has W(x) ≠ 0, ‖W(y)‖ ≤ ∫|ψ(x⁻¹sy)|dν, ∫(2/‖p⁻¹x⁻¹syp‖)^N dν ≤ b^{N+n}‖W(x)‖ for all y, N =
-8·rank²+1; θ = `HCParam.laplaceIntegrand`, σ = `simpleRootSum`. -/
+lemma isProperMap_fst_besselPairHom {𝔰 ε} [Frame 𝔰 ε] (x : 𝔰.G₁) : IsProperMap ((MonoidHom.fst ..).comp (besselPairHom x)) := ((Homeomorph.smul (x⁻¹ : ConjAct _)).trans frameEquiv.toHomeomorph).isProperMap.comp (isProperMap_fst_of_compactSpace.restrict inferInstance)
 lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l u n} {rep :
   _ →* unitaryGroup I ℂ} (c : Continuous rep) (hc : ∀ k, ⟪v, (besselValueRep rep k).1 v⟫_ℂ =
   u.dsCoeff k) (hG : l.HasLargeGap A) (b0 : 16 ≤ b)

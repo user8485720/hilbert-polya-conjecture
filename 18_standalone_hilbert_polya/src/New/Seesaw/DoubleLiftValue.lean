@@ -1,29 +1,8 @@
 import New.Seesaw.EdgePair
 import New.Seesaw.IntegralAsCosetSum
-
-/-! Part of: Seesaw identity for a chain of theta lifts (see New.Seesaw.SeesawTheorem).
-
-Part of: Theta lift for a definite unitary pair as a class sum on algebraic modular forms (known
-result; see Lib.Weil.CompactLift.RallisFormula).
-
-This file: Two unfolding steps equal a double theta lift of the evaluated datum. -/
-
 open Grading Matrix MeasureTheory Space Subtype Splitting
-
-attribute [local simp] formAdjoint_formAdjoint boxProd_integrated Std.map_integrated
-  Subgroup.mem_prod GradeZeroPart.splitting vecToMat entrywise mul_assoc
-  realMap_flipCoords_polyVector realBoxProd_polyVector matToVec pairChar
-
-variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [WeilData E] [Fintype ι]
-  [Fintype ι'] [Fintype ι''] [Fintype X] [Fintype X'] [Fintype X''] [Fintype X₀] [Fintype q]
-  {ε ε' ε'' N s s' s''} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''}
-  {Y : Grading V N X s} {Y' : Grading V' N X' s'} {Y'' : Grading V'' N X₀ s''}
-
-/-! The value of two unfolding steps is the double lift of the finite evaluation. -/
-
-/-- Let k, k' be families of theta lifts X → X' → X₀. For fixed u and t, some t'' works for all o,
-y, φ, g: integrating coefficient t of φ against the theta kernel of `integrated _ u (arrowTensor y)`
-over [U(X)] × [U(X')] gives coefficient t'' of the double lift. -/
+attribute [local simp] formAdjoint_formAdjoint boxProd_integrated Std.map_integrated Subgroup.mem_prod GradeZeroPart.splitting vecToMat entrywise mul_assoc realMap_flipCoords_polyVector realBoxProd_polyVector matToVec pairChar
+variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [Fintype ι'] [Fintype ι''] [Fintype X] [Fintype X'] [Fintype X''] [Fintype X₀] [Fintype q] {ε ε' ε'' N s s' s''} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''} {Y : Grading V N X s} {Y' : Grading V' N X' s'} {Y'' : Grading V'' N X₀ s''}
 lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
   IsThetaLift κ e e' (rankTwist <| a ·) k) (hk' : IsThetaLift κ _ e'' (rankTwist <| b ·) k') u t :
   let L o := TensorProduct.lift (.flip (.compl₁₂ (.llcomp ..) (k' o) (k o))); ∃ t'', ∀ o y φ g, ∫ x,
@@ -51,10 +30,6 @@ lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
   congr!; rw [mul_rotate', mul_rotate, mul_rotate', mul_assoc, ← hz, arrowProduct_twistedPairWeil]
   simp [← p, ← q, arrowProduct, flipPoly, pairSign, MvPolynomial.rename_eq_aeval,
     MvPolynomial.bind₁_bind₁]; rfl
-
-/-- For a pair D there is one constant z such that, for generic P on U(V), the integral over
-[B] × [B'] of P(gt) times the two constant terms at T, T' equals z∫_{[U(X)]} P(gt) ∫_{[U(X')]}
-θ(Ω(g, r, D.embX k) ev ϱ(T*, T')(f ⊗ f')), ev the zero term along `ArrowPair.splitting`. -/
 lemma ArrowPair.integral_constTermAtT_mul (D : ArrowPair X'' q Y Y' Y'') : ∃ z, ∀ a b f f' k P t,
   Y.IsGeneric P → let F g r := P (g * t) * Y.constTermAtT Y' (rankTwist a) f g r *
     Y'.constTermAtT Y'' (rankTwist b) f' r (Y''.inclX k)

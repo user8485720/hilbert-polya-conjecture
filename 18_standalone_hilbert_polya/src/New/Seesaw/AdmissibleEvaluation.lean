@@ -1,83 +1,26 @@
 import New.Seesaw.MovedVacuumComb
 import New.Seesaw.EdgePair
 import New.Seesaw.NamesAtSplitLevel
-
-/-! Part of: Seesaw identity for a chain of theta lifts (see New.Seesaw.SeesawTheorem).
-
-This file: Denominator control under adjoints and conjugation; membership in the glued lattice.
-Evaluated vacua are admissible translates of the neighbour-lattice vacuum, the sum τ_N. -/
-
 open AddSubgroup Finset Grading Kronecker stdLattice Matrix RingHom Space Valued Weil WeilData
-
 variable {E n n₀ : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n] {q : ℕ}
-
 section
-
 attribute [local simp] mem_intGL weightedTranslations
-
-/-- For an integral finite adele β, the function on ι ⊕ κ equal to β on ι and to its conjugate
-β̄ on κ. -/
 noncomputable def selfOrConj {ι κ} (β : Ô E) (j : ι ⊕ κ) := ite j.isLeft β.1 (star β)
-
-lemma mulVec_mem_weightedTranslations {M : Matrix n n₀ _} (h : IsIntMatrix (Ô E) M) {d d' y} (hy :
-  y ∈ weightedTranslations q d) (h' : ∀ i j u, v (d i u) ≠ v (d' j u) → M i j (star u) = 0) :
-  Mᴴ *ᵥ y ∈ weightedTranslations q d' := mulVec_eq_sum y _ ▸ sum_mem fun i _ j ↦ by
-  simp_all [mem_Ô, IsIntMatrix]
-  grind +splitImp [mul_left_comm, mul_le_one', mul_eq_zero]
-
-lemma star_mem_weightedTranslations {ι X c} (h : c ∈ Ô E) {d x} (hx : x ∈ weightedTranslations q d)
-  (f : X → ι) : (fun i ↦ c * star (x (f i))) ∈ weightedTranslations q (star <| d <|
-  f ·) := by simp_all [mul_left_comm, mul_le_one', mem_Ô]
-
-lemma inv_xFin_mulVec_mem_of_spansLattice {E : Type} [Field E] [CMType E]
-    [Fintype n₀] {s N a π u c} {V :
-  Space E n s} {Y : Grading V N (n₀ ⊕ _) q} (hL : Y.SpansLattice a π u) (x : _ → _) (h₂ :
-  c ∈ Ô E) (hs : Odd q) {v} (h : ∀ i, x (.inl i) ∈ Ô E) (h₁ : star ↑π * x (.inr ()) ∈ Ô E) (hv :
-  ∀ i, v (Y.indexEquiv i) = i.elim x (if 2 * ·.1 + 1 = q then u *
-  (π⁻¹ * x (.inr ()) + c) else 0)) i : (V.xFin⁻¹.1 *ᵥ v) i ∈ Ô E := hL.elim fun k _ ↦ by
-  simp [show v = V.xFin.1 *ᵥ k⁻¹ *ᵥ Subtype.val ∘ (((⟨_, h ·⟩) ⊕ᵥ fun _ ↦
-    ⟨_, h₁⟩) ⊕ᵥ (if 2 * ·.1 + 1 = q then ⟨_, h₂⟩ else 0)) ∘
-    Y.indexEquiv.symm by simp [funext_iff, reindex_equiv Y.indexEquiv, gradedLatticeBasis, *,
-    diagonal, -mul_ite, entrywise, apply_ite Subtype.val]; grind [star_mul, star_one, π.inv_mul]]
-  exact sum_mem (by aesop)
-
+lemma mulVec_mem_weightedTranslations {M : Matrix n n₀ _} (h : IsIntMatrix (Ô E) M) {d d' y} (hy : y ∈ weightedTranslations q d) (h' : ∀ i j u, v (d i u) ≠ v (d' j u) → M i j (star u) = 0) : Mᴴ *ᵥ y ∈ weightedTranslations q d' := mulVec_eq_sum y _ ▸ sum_mem fun i _ j ↦ (by simp_all [mem_Ô, IsIntMatrix]; grind +splitImp [mul_left_comm, mul_le_one', mul_eq_zero])
+lemma star_mem_weightedTranslations {ι X c} (h : c ∈ Ô E) {d x} (hx : x ∈ weightedTranslations q d) (f : X → ι) : (fun i ↦ c * star (x (f i))) ∈ weightedTranslations q (star <| d <| f ·) := by simp_all [mul_left_comm, mul_le_one', mem_Ô]
+lemma inv_xFin_mulVec_mem_of_spansLattice {E : Type} [Field E] [CMType E] [Fintype n₀] {s N a π u c} {V : Space E n s} {Y : Grading V N (n₀ ⊕ _) q} (hL : Y.SpansLattice a π u) (x : _ → _) (h₂ : c ∈ Ô E) (hs : Odd q) {v} (h : ∀ i, x (.inl i) ∈ Ô E) (h₁ : star ↑π * x (.inr ()) ∈ Ô E) (hv : ∀ i, v (Y.indexEquiv i) = i.elim x (if 2 * ·.1 + 1 = q then u * (π⁻¹ * x (.inr ()) + c) else 0)) i : (V.xFin⁻¹.1 *ᵥ v) i ∈ Ô E := hL.elim fun k _ ↦ (by simp [show v = V.xFin.1 *ᵥ k⁻¹ *ᵥ Subtype.val ∘ (((⟨_, h ·⟩) ⊕ᵥ fun _ ↦ ⟨_, h₁⟩) ⊕ᵥ (if 2 * ·.1 + 1 = q then ⟨_, h₂⟩ else 0)) ∘ Y.indexEquiv.symm by simp [funext_iff, reindex_equiv Y.indexEquiv, gradedLatticeBasis, *, diagonal, -mul_ite, entrywise, apply_ite Subtype.val]; grind [star_mul, star_one, π.inv_mul]]; exact sum_mem (by aesop))
 end
-
-
-variable {E ι ι' ι'' X X' X'' μ q : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι']
-  [Fintype ι''] [Fintype X] [Fintype X'] [Fintype X''] [Fintype μ] [Fintype q] {ε : ι → ℤˣ}
-  {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''}
-  [WeilData E] {N : ℕ} [Fact N.Prime] {m : ℕ} {m' : ℕ} {m'' : ℕ} {Y : Grading V N (X ⊕ Unit) m}
-  {Y' : Grading V' N (X' ⊕ _) m'} {Y'' : Grading V'' N μ m''} {a : (𝔸f E)ˣ} {π : (𝔸f E)ˣ}
-  {u : ↥(unitary (𝔸f E))} (κ : (X ⊕ Unit) ⊕ X'' ⊕ Unit → _) (hL' : Y'.SpansLattice a π u)
-  {P : Finset (FinPlace E)} {β : Ô E} (δ : 𝔸f E) (hN : ∀ w, ↑N ∈ w.1 → δ w = 1 ∧ v (β.1 w) = 1)
-  (hP : IsSplitLevel P N) (hq : IsSplitSquarefree P ↑N π) (h1 : δ * star δ = 1)
-  (hG : ∀ b, star β.1 * κ b ∈ Ô E ∧ selfOrConj β b * κ b ∈ Ô E) (hκ : ∀ b, κ b = 1 ∨ κ b = δ)
-  (hδ : (star α * α⁻¹).1 * divStar a = δ)
-
-/-- The condition δc = c, π̄x integral, x integral off the two last indices e, e'', and x_e/π ≡
-c, x_{e''}/π ≡ ε̄c modulo Ô, with ε = `Weil.normNegOne`. -/
-def IsNeighbourVector (π : (𝔸f E)ˣ) (δ : 𝔸f E) c (x : (X ⊕ _) ⊕ q ⊕ _ → _) := δ * c = c ∧
-    (∀ i ≠ .inl (.inr ()), i ≠ .inr (.inr ()) → x i ∈ Ô E) ∧ (∀ i, star ↑π * x i ∈ Ô E) ∧ c - π⁻¹ *
-    x (.inl (.inr ())) ∈ Ô E ∧ star normNegOne.1.1 * c - π⁻¹.1 * x (.inr (.inr ())) ∈ Ô E
-
-/-- For some C, all n prime to N and all y with d_i y_{ij} integral away from n: L(ϱ_f(y)vac) is an
-admissible combination (`IsAdmissibleComb`), of size ≤ 1 and denominator |Ô/β|^{(|X|+|μ|+2)|X'|}, of
-the C·`translateSum`(ϱ_f(t)vac ⊗ ϱ_f(t')vac), β̄t and β̄t' integral away from n. -/
+variable {E ι ι' ι'' X X' X'' μ q : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype ι''] [Fintype X] [Fintype X'] [Fintype X''] [Fintype μ] [Fintype q] {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''} [WeilData E] {N : ℕ} [Fact N.Prime] {m : ℕ} {m' : ℕ} {m'' : ℕ} {Y : Grading V N (X ⊕ Unit) m} {Y' : Grading V' N (X' ⊕ _) m'} {Y'' : Grading V'' N μ m''} {a : (𝔸f E)ˣ} {π : (𝔸f E)ˣ} {u : ↥(unitary (𝔸f E))} (κ : (X ⊕ Unit) ⊕ X'' ⊕ Unit → _) (hL' : Y'.SpansLattice a π u) {P : Finset (FinPlace E)} {β : Ô E} (δ : 𝔸f E) (hN : ∀ w, ↑N ∈ w.1 → δ w = 1 ∧ v (β.1 w) = 1) (hP : IsSplitLevel P N) (hq : IsSplitSquarefree P ↑N π) (h1 : δ * star δ = 1) (hG : ∀ b, star β.1 * κ b ∈ Ô E ∧ selfOrConj β b * κ b ∈ Ô E) (hκ : ∀ b, κ b = 1 ∨ κ b = δ) (hδ : (star α * α⁻¹).1 * divStar a = δ)
+def IsNeighbourVector (π : (𝔸f E)ˣ) (δ : 𝔸f E) c (x : (X ⊕ _) ⊕ q ⊕ _ → _) := δ * c = c ∧ (∀ i ≠ .inl (.inr ()), i ≠ .inr (.inr ()) → x i ∈ Ô E) ∧ (∀ i, star ↑π * x i ∈ Ô E) ∧ c - π⁻¹ * x (.inl (.inr ())) ∈ Ô E ∧ star normNegOne.1.1 * c - π⁻¹.1 * x (.inr (.inr ())) ∈ Ô E
 def IsAdmissibleEval (N : ℕ) [Fact N.Prime] (P : Finset (FinPlace E)) (β : Ô E) (L :
   𝒮 (V'.hom (flipSum V V'')) → _) (d : _ := selfOrConj β) := ∃ C : ℂ, ∀ n q, N.Coprime n →
   ∀ y ∈ weightedTranslations n (d ·.1), IsAdmissibleComb (fun t ↦ C • translateSum X X' P N μ
   (heisFinPart _ t.1 ⟨_, vacElem_mem_finitePart⟩ ⊗ₜ heisFinPart _ t.2 ⟨_, vacElem_mem_finitePart⟩))
   (translations _ n (star β) ×ˢ translations _ n (star β)) n (.card (((X ⊕ Unit) ⊕ μ ⊕ Unit) × X' →
   _ ⧸ Ideal.span {β})) q 1 (L (finHeisOp _ y (vacElem _)))
-
 attribute [local push_cast] Pi.add_apply star_add star_mul' star_natCast star_one star_star
   star_sub in
 include hN hP hq h1 hG hκ in
-/-- Let N = ππ̄ along P, δδ̄ = 1, δ = 1 and β a unit above N, κ_b ∈ {1, δ} with βκ, β̄κ integral
-as in hG. Some unitary k = diag(κ)γ ⊗ 1 has γ = 1, b = 0 off P ∪ P̄, each (b_j, column j of
-γ) in `IsNeighbourVector`, and ω(1,k) followed by the left inverse of `arrowTensor`
-satisfies `IsAdmissibleEval` for β, κ. -/
 lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ → _, k.1.1 =
   (diagonal κ * γ) ⊗ₖ 1 ∧ (∀ w, ¬(w ∈ P ∨ star w ∈ P) → ∀ j, evalAt w (b j) = 0 ∧ ∀ i,
   evalAt w (γ i j) = ite (i = j) 1 0) ∧ (∀ j, IsNeighbourVector π δ (b j) (γ · j)) ∧
@@ -158,12 +101,7 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
     (fun i w ↦ hp i w ∘ w.2.notMem_of_isCoprime_of_mem o.cast))] using H (Z.finHeisOp p Z.vacElem)]
   simp [← arrowProduct_vacElem, finHeisOp_arrowProduct, s, Z, smul_smul, mul_comm (_ * C)]; congr! 7
   all_goals simp +zetaDelta [apply_ite star]; clear * - a; grind [star_mul', idem_mul_residueOverN]
-
 include hL' hN hP hq h1 hG hκ hδ in
-/-- In the setting of `exists_isAdmissibleEval_std`, with Y' of lattice `Grading.SpansLattice` a π u
-and δ = (ᾱ/α)(a/ā): if the embedding of X⁻ ⊕ X'' respects the weights (hA) and maps scaled
-`IsNeighbourVector` vectors into the lattices of V, V'' (hM), then `ArrowPair.finEval` satisfies
-`IsAdmissibleEval` for β and κ = 1. -/
 lemma isAdmissibleEval_finEval (D : ArrowPair _ q Y Y' Y'') (hA : ∀ i b, D.zeroPart.incl i
   (.inr b) = 0 ∨ ∀ w, v (selfOrConj β i w) = v ((selfOrConj β b * κ b) w)) (hM : ∀ s t,
   s * (divStar a).1 = star normNegOne.1.1 * δ ∧ t * s = 1 → ∀ x c, IsNeighbourVector π δ c x → ∀ v,

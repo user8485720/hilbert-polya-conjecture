@@ -1,31 +1,9 @@
 import Lib.Shimura.ThetaGroup.ComplexComparison
-
-/-! Part of: Eichler–Shimura congruence relation for GU(1,n−1) at a split place: the pointwise step
-(known result; see Lib.Shimura.CongruenceRelation.CongruenceStep).
-
-Part of: Abelian schemes: isogenies finite flat, [m]*L = L^{m²}, Cartier, unramified torsion (known
-result; see Lib.Shimura.AbelianScheme.ThetaFamily).
-
-This file: Cartier's theorem; finite flat kernel is closure of its generic points. Arithmetic
-consequences of a good prime: characteristic, uniformiser, coprimality. Reduced isogeny kernels on
-one-dimensional torsion are cut by powers of one parameter. -/
-
-open CategoryTheory AlgebraicGeometry TrivSqZeroExt DualNumber Algebra TensorProduct specOver Over
-  Module
-
+open CategoryTheory AlgebraicGeometry TrivSqZeroExt DualNumber Algebra TensorProduct specOver Over Module
 attribute [-simp] TensorProduct.algebraMap_apply
-
 attribute [local simp] lift_apply_apply algebraMap_eq_inl' map_comp_assoc Commute.all
-
 variable {V} [CommRing V] {A B : Over (Spec ⟨V⟩)} [AddObj A] [AddObj B]
-
-/-- Cartier's theorem: let V embed in an algebraically closed field K of characteristic 0, and
-Spec S, finite flat over V, be a subobject of a commutative group V-scheme stable under x −
-y + z. Then V-algebra maps S → K detect non-zero elements. -/
-lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [FaithfulSMul V K] {S}
-  [CommRing S] [Algebra V S] [Module.Finite V S] [Flat V S] {ι : specOver V S ⟶ A} (_ : Mono ι)
-  (h : ∀ {T} (x y z : T ⟶ _), ∃ w, w ≫ ι = x ≫ ι - y ≫ ι + z ≫ ι) {s} (n : s ≠ 0) :
-  ∃ o : S →ₐ[V] K, o s ≠ 0 := (nullstellensatz_exists_le_ker ((Ideal.torsionOf_eq_top_iff ..).not.2
+lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [FaithfulSMul V K] {S} [CommRing S] [Algebra V S] [Module.Finite V S] [Flat V S] {ι : specOver V S ⟶ A} (_ : Mono ι) (h : ∀ {T} (x y z : T ⟶ _), ∃ w, w ≫ ι = x ≫ ι - y ≫ ι + z ≫ ι) {s} (n : s ≠ 0) : ∃ o : S →ₐ[V] K, o s ≠ 0 := (nullstellensatz_exists_le_ker ((Ideal.torsionOf_eq_top_iff ..).not.2
   ((map_ne_zero_iff _ (Flat.tensorProduct_mk_injective ..)).2 n))).imp'
   (liftEquivRight ..).symm fun c j z ↦ (exists_mem_colon_of_tangent rfl bot_le fun v l _ f ↦ by
   let t := (liftEquivRight V K S (K ⊗[V] S)[ε]).symm.trans (.ofBijective _ map_bijective)
@@ -40,75 +18,23 @@ lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [Faithf
     s * s * (ρ g).snd) (by grind [by simpa [by simpa using AlgHom.congr_fun (by aesop
     : (fstHom ..).comp ρ = 1)] using congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) =
     0) (1 - g * y) (by grind)).choose_spec.elim (absurd <| j <| · ⟨_, z, rfl⟩)
-
-/-- Let V be a valuation ring with fraction field ℂ, ψ: A → B a finite flat homomorphism over V,
-B separated. If r: A → Y maps every torsion ℂ-point of ker ψ into a closed subscheme Z, it
-maps every T-point of ker ψ into Z. -/
-lemma ker_factors_of_points [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) [IsAdditive ψ]
-  [IsFinite ψ.1] [Flat ψ.1] {Y Z j} [@IsClosedImmersion Z Y j] r (hr : ∀ s : specOver V ℂ ⟶ A,
-  IsOfFinAddOrder s → s ≫ ψ = 0 → ∃ l, l ≫ j = s.1 ≫ r) ⦃T⦄ (z : T ⟶ A) (o : z ≫ ψ = 0) : ∃ l,
-  l ≫ j = z.1 ≫ r := (exists_finite_kernel_ring ‹_›).elim fun _ ⟨ι, _, _, _, _, h⟩ ↦
-  (h z o).elim fun z _ ↦ (exists_ideal_le_ker_iff_factors j (ι.1 ≫ r)).elim fun _ ⟨_, H⟩ ↦
-  ((H (.id _)).1 fun _ s ↦ by_contra (cartier ℂ (mono_of_mono_left ι) (by aesop) · |>.choose_spec
-  ((H _).2 (hr (specOver.map _ ≫ ι) (finite_multiples.1 ((Set.finite_range _).subset fun _
-  ⟨_, e⟩ ↦ map_bijective.2.exists.1 (h _ (by aesop)))) (by simp [*])) s))).imp' (z.1 ≫ ·) (by aesop)
-
-open Ideal CharP RingHom Pointwise CartesianMonoidalCategory NumberField Category Submodule
-  CommRingCat Finset AddMonObj Fint Matrix
-
-lemma isGoodAt_ker_spec {E} [Field E] [CMBase E] {D : PEL E} {k} [Field k] {ρ : _ →+* k} (h :
-  D.IsGoodAt (ker ρ)) : Fact (ringChar k).Prime ∧ (ker ρ ≠ ⊥ ∧ ∃ c, ρ c = 0 ∧ c ≠ 0 ∧ ∃ t,
-  t - 1 ∈ ker ρ ∧ t • ker ρ ≤ Ideal.span {c}) ∧ ∃ b : ℤ, ρ (D.β - b) = 0 ∧
-  IsCoprime (D.β - b) (Star.star D.β - b) ∧ Ideal.span {D.𝔑} ⊔ ker ρ * Ideal.span {↑(ringChar k),
-  Star.star D.β - b} = ⊤ := .imp_right (.imp_left fun h ↦ ⟨h, (IsDedekindDomain.exists_sup_span_eq
-  (ker ρ).smul_le_right (mul_ne_zero h h)).imp fun _ e ↦ ⟨e.le (Ideal.mem_sup_right (by simp)),
-  fun _ ↦ by simp_all [ker_ne_top], Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup
-  .of_finite le_rfl (by order)⟩⟩) (by grind [PEL.IsGoodAt, Fact, ringChar_of_prime_eq_zero,
-  mem_ker, map_natCast, Ideal.mem_bot, Nat.cast_eq_zero, Nat.not_prime_zero])
-
-variable {E} [Field E] [CMBase E] {D : PEL E} {V : ValuationSubring ℂ} {k} [Field k] {φ : V →+* k}
-  {Z τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (hw : D.IsGoodAt (ker x.baseHom)) {y :
-  ThetaObject X _} (e : y.FullStructure) (ho : x.IsPullbackAlong (specMap φ) y) {C C'} [CommRing C]
-  [Algebra k C] [CommRing C'] [Algebra k C'] (G : C →ₐ[k] C')
-
-variable (x C) in
-/-- For an object x over a field k and a k-algebra C, the O_E-module of C-points of its abelian
-scheme killed by the kernel of O_E → k. -/
-noncomputable abbrev placeTorsion :=
-  torsionBySet (𝓞 E) (specOver k C ⟶ x.groupScheme) (ker x.baseHom)
-
-/-- For a k-algebra map G: C → C', the induced O_E-linear map from C-points to C'-points of the
-abelian scheme killed by the kernel of O_E → k. -/
+lemma ker_factors_of_points [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) [IsAdditive ψ] [IsFinite ψ.1] [Flat ψ.1] {Y Z j} [@IsClosedImmersion Z Y j] r (hr : ∀ s : specOver V ℂ ⟶ A, IsOfFinAddOrder s → s ≫ ψ = 0 → ∃ l, l ≫ j = s.1 ≫ r) ⦃T⦄ (z : T ⟶ A) (o : z ≫ ψ = 0) : ∃ l, l ≫ j = z.1 ≫ r := (exists_finite_kernel_ring ‹_›).elim fun _ ⟨ι, _, _, _, _, h⟩ ↦ (h z o).elim fun z _ ↦ (exists_ideal_le_ker_iff_factors j (ι.1 ≫ r)).elim fun _ ⟨_, H⟩ ↦ ((H (.id _)).1 fun _ s ↦ by_contra (cartier ℂ (mono_of_mono_left ι) (by aesop) · |>.choose_spec ((H _).2 (hr (specOver.map _ ≫ ι) (finite_multiples.1 ((Set.finite_range _).subset fun _ ⟨_, e⟩ ↦ map_bijective.2.exists.1 (h _ (by aesop)))) (by simp [*])) s))).imp' (z.1 ≫ ·) (by aesop)
+open Ideal CharP RingHom Pointwise CartesianMonoidalCategory NumberField Category Submodule CommRingCat Finset AddMonObj Fint Matrix
+lemma isGoodAt_ker_spec {E} [Field E] [CMBase E] {D : PEL E} {k} [Field k] {ρ : _ →+* k} (h : D.IsGoodAt (ker ρ)) : Fact (ringChar k).Prime ∧ (ker ρ ≠ ⊥ ∧ ∃ c, ρ c = 0 ∧ c ≠ 0 ∧ ∃ t, t - 1 ∈ ker ρ ∧ t • ker ρ ≤ Ideal.span {c}) ∧ ∃ b : ℤ, ρ (D.β - b) = 0 ∧ IsCoprime (D.β - b) (Star.star D.β - b) ∧ Ideal.span {D.𝔑} ⊔ ker ρ * Ideal.span {↑(ringChar k), Star.star D.β - b} = ⊤ := .imp_right (.imp_left fun h ↦ ⟨h, (IsDedekindDomain.exists_sup_span_eq (ker ρ).smul_le_right (mul_ne_zero h h)).imp fun _ e ↦ ⟨e.le (Ideal.mem_sup_right (by simp)), fun _ ↦ by simp_all [ker_ne_top], Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup .of_finite le_rfl (by order)⟩⟩) (by grind [PEL.IsGoodAt, Fact, ringChar_of_prime_eq_zero, mem_ker, map_natCast, Ideal.mem_bot, Nat.cast_eq_zero, Nat.not_prime_zero])
+variable {E} [Field E] [CMBase E] {D : PEL E} {V : ValuationSubring ℂ} {k} [Field k] {φ : V →+* k} {Z τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (hw : D.IsGoodAt (ker x.baseHom)) {y : ThetaObject X _} (e : y.FullStructure) (ho : x.IsPullbackAlong (specMap φ) y) {C C'} [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] (G : C →ₐ[k] C')
+variable (x C) in noncomputable abbrev placeTorsion := torsionBySet (𝓞 E) (specOver k C ⟶ x.groupScheme) (ker x.baseHom)
 noncomputable def placeTorsionMap : placeTorsion x C →ₗ[𝓞 E] placeTorsion x C' :=
   ⟨⟨fun ⟨y, _⟩ ↦ ⟨specOver.map G ≫ y, by simp_all [← ModuleObj.comp_smul]⟩, by simp⟩, by simp⟩
-
-@[simp] lemma placeTorsionMap_comp {C''} [CommRing C''] [Algebra k C''] ψ (y : placeTorsion x C'') :
-    placeTorsionMap (G.comp ψ) y = placeTorsionMap G (placeTorsionMap ψ y) :=
-  Subtype.ext (map_comp_assoc ..).symm
-
-/-- Let y be a full object over a valuation subring V of ℂ and ψ an isogeny from A_y to an
-abelian scheme. If r: A_y → Y maps every torsion section of the full structure killed by ψ
-into a closed subscheme Z, then it maps every point of ker ψ into Z. -/
-lemma ker_factors_of_torsionPoint {B} [IsAbelianScheme B] (ψ : y.groupScheme ⟶ B) [IsIsogeny ψ]
-  {Y Z j} (r : y.groupScheme ⟶ Y) [@IsClosedImmersion Z _ j] (hr : ∀ s, e.torsionPoint s ≫ ψ = 0 →
-  ∃ l, l ≫ j = (e.torsionPoint s ≫ r).left) : ∀ ⦃T⦄ (z : T ⟶ y.groupScheme), z ≫ ψ = 0 → ∃ l,
-  l ≫ j = (z ≫ r).left := have ⟨x, H⟩ := y.exists_isPullbackAlong ValuativeArc.genericPt
+@[simp] lemma placeTorsionMap_comp {C''} [CommRing C''] [Algebra k C''] ψ (y : placeTorsion x C'') : placeTorsionMap (G.comp ψ) y = placeTorsionMap G (placeTorsionMap ψ y) := Subtype.ext (map_comp_assoc ..).symm
+lemma ker_factors_of_torsionPoint {B} [IsAbelianScheme B] (ψ : y.groupScheme ⟶ B) [IsIsogeny ψ] {Y Z j} (r : y.groupScheme ⟶ Y) [@IsClosedImmersion Z _ j] (hr : ∀ s, e.torsionPoint s ≫ ψ = 0 → ∃ l, l ≫ j = (e.torsionPoint s ≫ r).left) : ∀ ⦃T⦄ (z : T ⟶ y.groupScheme), z ≫ ψ = 0 → ∃ l, l ≫ j = (z ≫ r).left := have ⟨x, H⟩ := y.exists_isPullbackAlong ValuativeArc.genericPt
   let p := H.isGroupBaseChange.pointEquiv.symm
   ker_factors_of_points ψ r.1 fun s f ↦
     (x.exists_apply_eq_of_torsion (f := H.isGroupBaseChange.pullSection ∘ₗ e.torsionPoint)
     (p.injective.comp (bijective_restrict_genericPt.1.comp e.injective)) (p s)
     (f.exists_nsmul_eq_zero.imp fun _ ↦ by erw [← map_nsmul]; aesop)).rec fun t ↦ (p.injective · ▸
     fun h ↦ (hr t (bijective_restrict_genericPt.1 h)).imp' (ValuativeArc.genericPt ≫ ·) (by aesop))
-
 attribute [local simp ←] Spec.map_comp Spec.map_comp_assoc map_smul Algebra.smul_def
-
-attribute [local simp] algebraMap_eq_inl' cancel_mono Spec.map_inj CommRingCat.hom_ext_iff
-  RingHom.ext_iff TrivSqZeroExt.ext_iff entrywise fst_sum snd_sum sub_eq_zero_of_eq vecMulVec
-  Function.Embedding.punit specMap
-
-/-- Let x be an object over a local ring R, and ρ: O_E → R → k kill β − b. The tangent vectors
-at 0 of A_x over k contain a line on which O_E acts through ρ, and β̄ − b maps all tangent
-vectors into it. -/
+attribute [local simp] algebraMap_eq_inl' cancel_mono Spec.map_inj CommRingCat.hom_ext_iff RingHom.ext_iff TrivSqZeroExt.ext_iff entrywise fst_sum snd_sum sub_eq_zero_of_eq vecMulVec Function.Embedding.punit specMap
 lemma exists_lie_line {R} [CommRing R] [IsLocalRing R] [Algebra R k] (x : ThetaObject X _) {ρ} (hρ :
     ρ = (algebraMap R k).comp x.baseHom) {b : ℤ} (hb :
   ρ (D.β - b) = 0) : let r := specOver.map (fstHom R k k)
@@ -134,16 +60,8 @@ lemma exists_lie_line {R} [CommRing R] [IsLocalRing R] [Algebra R k] (x : ThetaO
     fun v h ↦ ⟨∑ j, ξ j • snd (tangentCoords z (p v) j), by apply Q <;> simp [M, h, ↓T, map_smul,
     apply_ite, smul_sum, by simpa using J.map_tangentCoords_eq_zero i (T.2 h),
     eq_add_of_sub_eq E₂, by simpa [hρ, ThetaObject.baseHom] using hb]⟩
-
 include ho
-
 attribute [local simp] OverMorphism.ext_iff sub_smul pow_succ' specOver.map in
-/-- Let y be full over V, reducing along V → k above a prime w ∋ β − b with β − b coprime to β̄
-− b, and z a (β − b)^M-torsion point over a local k-algebra B with k-point π. One τ in ker π
-serves all isogenies ψ from A_y to abelian schemes, injective families c of w-torsion
-sections and ring maps G: B → B', with e the number of c_i through π(z): if υu = z, υ times
-each torsion section in ker ψ is a c_i, and ψ(u) vanishes along G, then G(τ)^e = 0; if all
-c_i lie in ker ψ and G(τ)^e = 0, then ψ(z) vanishes along G. -/
 lemma exists_ker_parameter {b : ℤ} (hb : x.baseHom (D.β - b) = 0) (co : IsCoprime (D.β - b) (star
   D.β - b)) M {B} [CommRing B] [IsLocalRing B] [Algebra k B] (z : _ ⟶ y.groupScheme) (hz : (D.β -
   b) ^ M • z = 0) (π : B →ₐ[k] k) : ∃ τ, π τ = 0 ∧ ∀ ⦃A⦄ [IsAbelianScheme A] (ψ : y.groupScheme ⟶ A)
@@ -198,12 +116,7 @@ lemma exists_ker_parameter {b : ℤ} (hb : x.baseHom (D.β - b) = 0) (co : IsCop
   simpa [n] using mul_dvd_mul (by simp +zetaDelta [j.2, W]) (ih b fun i f ↦ by_contra
     fun hc ↦ n (j.ext (hi (by ext c; simpa [ϖ, h, f, hc, ne_zero_of_map (i.2 _ ▸ u)]
     using (map_dvd (x i) (e ▸ mul_dvd_mul_right (H (ϖ j c) (by simp [ϖ])) b)))) ▸ f :))
-
 include hw
-
-/-- Let x over k reduce a full y, w = ker(O_E → k) good, T = (E/O_E)ⁿ[w]. Some non-zero t in T
-reduces to 0. For some additive ν: T → A_x[w](k), each z in A_x[w](B), B local, π: B → k,
-has τ in ker π with τ^{#ν⁻¹(πz)} = 0 and, if πz = 0, z ≡ 0 mod τ. -/
 lemma exists_param_pow_card_eq_zero : let T := torsionBySet (𝓞 E) _ (ker x.baseHom); ∃ ν :
     T →+ placeTorsion x k, (∃ t ∈ T, t ≠ 0 ∧ toUnit (Over.map (specMap φ) (specOver k k)) ≫
     e.torsionPoint t = 0) ∧ ∀ B [CommRing B] [IsLocalRing B] [Algebra k B] z (π : B →ₐ[k] k), ∃ τ,

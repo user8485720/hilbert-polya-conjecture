@@ -1,23 +1,8 @@
 import Lib.GaloisRep.Main.AvatarCompatibility
 import Lib.GaloisRep.EvenRank.ThetaLift
-
-/-! Part of: Galois representations attached to forms on definite unitary groups (known result; see
-Lib.GaloisRep.Main.AvatarCompatibility).
-
-This file: Galois representations for eigenforms of any rank, compatible at spherical places. -/
-
 open NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric Classical Units
-
-/-- For E with Weil data, every eigenform f on the definite U(n) has an attached ℓ-adic
-representation. If K_w fixes f, each attached one is unramified or crystalline at w, with
-the jumps of f's weight, and any Hecke polynomial there kills geometric Frobenius.
-
-Known result: Galois representations attached to forms on definite unitary groups. -/
-lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [EmbeddedNumberField E]
-  [CMType E]
-  [Fintype n] [Nonempty n] [WeilData E] w : SphericalCompat E n (card n) w := fun P κ f hf h ↦ by
+lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [EmbeddedNumberField E] [CMType E] [Fintype n] [Nonempty n] [WeilData E] w : SphericalCompat E n (card n) w := fun P κ f hf h ↦ by
   let t := card n + 1
-  -- two unramified characters of U(1) with different values at every split place (Kronecker)
   let c (i : Fin 2) u : ℤ := -torsionOrder E * ((-κ.2 u).toNat + ite (u = ofNonempty) i.1 0)
   choose μ hμ using (exists_hasWeight_of_prod_eq_one (S := ∅) (e := c ·) (by tauto)
     (by simp_all [c, _root_.zpow_mul, ← map_pow, _root_.pow_torsionOrder_eq_one]))

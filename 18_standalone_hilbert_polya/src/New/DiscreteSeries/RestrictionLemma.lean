@@ -1,27 +1,6 @@
 import New.DiscreteSeries.TwoFactorSetup
 import Lib.Weil.DualPair.ModularDataDecay
-
-/-! Discrete series coefficients near 1 and explicitly large Bessel functions. Near 1 a discrete
-series coefficient of U(p,q) is an explicit phase times a real factor in [0,1], with uniform error,
-and Laplace's method then gives Bessel functions and restriction periods that are explicitly large
-at points of controlled size. The integral formula for coefficients, non-vanishing of periods and
-fixed-rank asymptotics for coherent states are known. Related work: Nelson–Venkatesh, The orbit
-method and analysis of automorphic forms, 2021; H. He, On the Gan–Gross–Prasad conjecture for
-U(p,q), 2017; B. Sun, Matrix coefficients of cohomologically induced representations, 2007.
-
-Part of: Every row pairs with a restriction of explicit level (see New.Exchange.RowsReached).
-
-This file: Period of deep-level Poincaré series equals main term up to explicit error. Explicit
-lower bound for oscillating integral of two coefficients over a subgroup. Cauchy matrix of
-controlled size at which the phases of a restriction period cancel. -/
-
-open MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
-  ComplexConjugate
-
-/-- For F automorphic of level K(a), |F| ≤ S, |a| ≥ R at infinity, max(f, 10) ≤ d, d² ≤ Rλ(x),
-gap bounds, φ = conj ψ_l(α⁻¹·ω): φ is integrable on U(V)_∞, and the period of F against ∑_γ
-(φ ⊗ 1_{K(a)})(x⁻¹γh), γ rational on V ⊕ ⟨1⟩, is vR(φ)F(x) up to 10vLS/d, v = vol K(a);
-λ(x) = `firstMinimum` of V moved by x, and L is the product named in the statement. -/
+open MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator ComplexConjugate
 lemma norm_poincare_period_sub_le {E n s} [Field E] [CMType E] [Fintype n] {V : Space E n s}
   [StablyUnram E] {F S a R A d} (hF : V.IsAutomorphic F) (hS : ∀ g, ‖F g‖ ≤ S) (ha : a ≠ 0) {l : _ →
     @HCParam (n ⊕ Unit) (s ⊕ᵥ 1)} (hl : HasLevel F (principalLevel n a)) (hR : ∀ w,
@@ -122,15 +101,7 @@ lemma norm_poincare_period_sub_le {E n s} [Field E] [CMType E] [Fintype n] {V : 
   simp [key, indicator, X, o]; congr! 3
   simp [← hl _ ‹_› (x * (_, 1)), mul_assoc]
   grw [mul_assoc, T.2, ← mul_pow, pow_le_of_le_one _ _ (by omega)] <;> field_simp <;> linarith
-
 open Complex Real HCParam
-
-/-- Laplace's method. Assume `IsTwoFactor`, large gaps h and the stated bounds on B, L, β, h; let
-j = (j₁, j₂) have j₁ proper, j₂ continuous, ‖j₂(s)‖ ≤ β+1 if ‖j₁(s)−1‖ ≤ 1, and ν be right
-invariant, finite on compacts. Then ν{‖j₁(s)−1‖ ≤ 1} ≤ β^{20(n+m)²}|∫ θ dν|,
-θ = `HCParam.laplaceIntegrand`.
-
-Discrete series coefficients near 1 and explicitly large Bessel functions. -/
 lemma IsTwoFactor.laplace_method {n m X S} [Fintype n] [Fintype m] [Fintype X] [Group S]
   [TopologicalSpace S] [MeasurableSpace S] [MeasurableMul S] [BorelSpace S] (ν : Measure S)
   [ν.IsMulRightInvariant] [IsFiniteMeasureOnCompacts ν] {ε l η k τ} {B β : ℝ} {L M h : ℕ} [Nonempty
@@ -151,8 +122,6 @@ lemma IsTwoFactor.laplace_method {n m X S} [Fintype n] [Fintype m] [Fintype X] [
     simp [g, HCParam.laplaceIntegrand, H.re_phase]; grw [norm_dsCoeff_le_one hg', mul_one,
       norm_dsCoeff_le_pow hg]
     grw [gapThreshold, ← hh, ← a]; norm_cast; grind [Nat.le_self_pow]
-  -- The cone: near `U(X)` both factors are Gaussians with one phase; far from it `laplaceIntegrand`
-  -- is tiny.
   have A s : 4 * ‖l.laplaceIntegrand k j φ s‖ ≤ 8 *
     ((l.laplaceIntegrand k j φ s).re + 16 * β⁻¹ ^ (50 * N) * g s ^ (8 * N)) := by
     obtain e | e := le_total _ (β⁻¹ ^ _) <;> grw [mul_assoc, ← e, ← pow_add]
@@ -190,13 +159,7 @@ lemma IsTwoFactor.laplace_method {n m X S} [Fintype n] [Fintype m] [Fintype X] [
   field_simp at this; linarith!
   all_goals (repeat grw [b]); simp [field, ← pow_add, ← pow_mul, ← pow_succ, ← pow_succ']
     <;> bound [N.pos_of_neZero]
-
 open Finset Lagrange
-
-/-- Let l, l' satisfy `IsSteep` for X, B ≥ 1 and M, M+1, with M even and l' of some gap. Some
-ω in U(diag(ε) ⊕ 1) has ‖ω‖ ≤ (n+1)²(6B)^{2M+1}, and j(r) = (r, ω⁻¹(r ⊕ 1)ω) satisfies
-`IsTwoFactor` for l, −l', with phase `HCParam.phase` zero and second component of j(r) − 1 equal
-to ω⁻¹((r−1) ⊕ 0)ω. -/
 lemma IsSteep.exists_isTwoFactor_restriction {n X} [Fintype n] [Fintype X] {ε B h l l' M} {e :
   X ⊕ Fin M ≃ n} {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M) (H : IsSteep l B e) (H' :
   IsSteep l' B e') (hg : l'.HasGap h) (hB : 1 ≤ B) : ∃ ω : USign (ε ⊕ᵥ 1),

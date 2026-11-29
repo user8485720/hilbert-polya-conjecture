@@ -1,62 +1,23 @@
 import Lib.Shimura.Uniformisation.LiftedIsogenies
-
-/-! Known result: Deformations of the PEL object have at most n-1 parameters. Only the upper bound
-for first-order deformations is proved here, at every good place. The proof works on the finite
-group scheme of w-torsion with Drinfeld's lifting lemma, without p-divisible groups or crystals.
-Source: N. Katz, Serre–Tate local moduli, LNM 868 (1981), §1 (Drinfeld's lemma); J. Lubin, J. Tate,
-Formal moduli for one-parameter formal Lie groups, Bull. SMF 94 (1966); M. Harris, R. Taylor, The
-Geometry and Cohomology of Some Simple Shimura Varieties (2001), III.4.1. -/
-
 noncomputable section
-
-
-open CategoryTheory AlgebraicGeometry TrivSqZeroExt ThetaObject Obj IsGroupBaseChange CommRingCat
-  DualNumber Module Dual Spec Over OverMorphism RingHom Algebra
-variable {E k M} [Field E] [CMBase E] {D : PEL E} [Field k] {Z σ} [AddCommGroup M] [Module k M] {X :
-  ThetaFamily D Z σ} {x₀ : ThetaObject X _} {x} (hp : IsPullbackAlong (sqZeroReduction k (M →ₗ[k]
-  k)) x₀ x) ⦃C : Type⦄ {C'} [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] (φ : C →ₐ[k] C')
-
+open CategoryTheory AlgebraicGeometry TrivSqZeroExt ThetaObject Obj IsGroupBaseChange CommRingCat DualNumber Module Dual Spec Over OverMorphism RingHom Algebra
+variable {E k M} [Field E] [CMBase E] {D : PEL E} [Field k] {Z σ} [AddCommGroup M] [Module k M] {X : ThetaFamily D Z σ} {x₀ : ThetaObject X _} {x} (hp : IsPullbackAlong (sqZeroReduction k (M →ₗ[k] k)) x₀ x) ⦃C : Type⦄ {C'} [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] (φ : C →ₐ[k] C')
 instance : CommRing (TrivSqZeroExt C (M →ₗ[k] C)) := inferInstance
-
 instance : IsLocalRing (TrivSqZeroExt k (M →ₗ[k] k)) :=
   .of_nonunits_add (by simp_all [isUnit_iff_isUnit_fst])
-
 attribute [-simp] smul_eq_zero
-attribute [local simp ←] Spec.map_comp map_comp_assoc ofHom_comp AlgHom.comp_toRingHom smul_smul
-  map_smul
+attribute [local simp ←] Spec.map_comp map_comp_assoc ofHom_comp AlgHom.comp_toRingHom smul_smul map_smul
 attribute [local simp↓] map_inj lift_def algebraMap_eq_inl'
-
-/-- For a k-algebra map φ: C → C', the ring homomorphism C ⊕ Hom_k(M,C) → C' ⊕ Hom_k(M,C') of
-trivial square-zero extensions given by φ and composition with φ. -/
-@[simps] def sqZeroMap : TrivSqZeroExt C (M →ₗ[k] C) →+* TrivSqZeroExt C' (M →ₗ[k] C') := by
-  refine' {toFun x := inl (φ x.fst) + inr (φ ∘ₗ x.snd), ..} <;> aesop
-
-variable (C) in
-def toSqZeroSpec : map (sqZeroReduction k (M →ₗ[k] k)) (specOver k C) ⟶ .mk (specMap
-  (sqZeroMap (ofId k C))) := homMk (sqZeroReduction ..)
-
-lemma exists_point_lift [IsLocalRing C] y : ∃ Z, toSqZeroSpec C ≫ Z =
-  hp.isGroupBaseChange.pointEquiv y :=
+@[simps] def sqZeroMap : TrivSqZeroExt C (M →ₗ[k] C) →+* TrivSqZeroExt C' (M →ₗ[k] C') := by refine' {toFun x := inl (φ x.fst) + inr (φ ∘ₗ x.snd), ..} <;> aesop
+variable (C) in def toSqZeroSpec : map (sqZeroReduction k (M →ₗ[k] k)) (specOver k C) ⟶ .mk (specMap (sqZeroMap (ofId k C))) := homMk (sqZeroReduction ..)
+lemma exists_point_lift [IsLocalRing C] y : ∃ Z, toSqZeroSpec C ≫ Z = hp.isGroupBaseChange.pointEquiv y :=
   let ⟨_, _, i, L⟩ := exists_isEtaleChart _ x.smoothOfRelativeDimension
   (L _ (inl ∘ _) (landsIn_iff_mem.2 i) ((Over.w _).trans (toSqZeroSpec C).w.symm) rfl).imp fun _ ↦
     (ext ·.1.1)
-
-/-- For a k-algebra map φ: C → C', the induced morphism Spec(C' ⊕ Hom_k(M,C')) → Spec(C ⊕
-Hom_k(M,C)) over Spec(k ⊕ M*), M* the dual of M. -/
-def sqZeroSpecMap : Over.mk (specMap (sqZeroMap (ofId k C'))) ⟶ .mk
-  (specMap (sqZeroMap (M := M) (ofId k C))) := homMk (specMap (sqZeroMap φ))
-
-lemma sqZeroSpecMap_point_lift {y Z} (e : toSqZeroSpec C ≫ Z = hp.isGroupBaseChange.pointEquiv y) :
-  toSqZeroSpec _ ≫ sqZeroSpecMap φ ≫ Z = hp.isGroupBaseChange.pointEquiv (specOver.map φ ≫ y) := by
-  simp [pointEquiv_apply] at *; ext; simp [← e, toSqZeroSpec, sqZeroSpecMap,
-    specOver.map]; congr 2; aesop
-
-lemma isInfinitesimal_of_comp_eq_zero (Z : _ ⟶ x.groupScheme) : toSqZeroSpec C ≫ Z = 0 →
-  IsInfinitesimal (ofHom (fstHom C ..).1) Z := by
-  simp [IsInfinitesimal, ↓eq_zero_iff_factors_zero_section]; tauto
-
+def sqZeroSpecMap : Over.mk (specMap (sqZeroMap (ofId k C'))) ⟶ .mk (specMap (sqZeroMap (M := M) (ofId k C))) := homMk (specMap (sqZeroMap φ))
+lemma sqZeroSpecMap_point_lift {y Z} (e : toSqZeroSpec C ≫ Z = hp.isGroupBaseChange.pointEquiv y) : toSqZeroSpec _ ≫ sqZeroSpecMap φ ≫ Z = hp.isGroupBaseChange.pointEquiv (specOver.map φ ≫ y) := by simp [pointEquiv_apply] at *; ext; simp [← e, toSqZeroSpec, sqZeroSpecMap, specOver.map]; congr 2; aesop
+lemma isInfinitesimal_of_comp_eq_zero (Z : _ ⟶ x.groupScheme) : toSqZeroSpec C ≫ Z = 0 → IsInfinitesimal (ofHom (fstHom C ..).1) Z := by simp [IsInfinitesimal, ↓eq_zero_iff_factors_zero_section]; tauto
 include hp in
-/-- Known result: Deformations of the PEL object have at most n-1 parameters. -/
 lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : ValuationSubring ℂ} {w}
   (e : FullStructure w) (hr : x₀.IsRigid) {χ : V →+* k} (h₀ : x₀.IsPullbackAlong (specMap χ) w)
   (hρ : x.baseHom = (algebraMap ..).comp x₀.baseHom) (h : ∀ l, specMap (map (eval k M l)).1 ≫ x =

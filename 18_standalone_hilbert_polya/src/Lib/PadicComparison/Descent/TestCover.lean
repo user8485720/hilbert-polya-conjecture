@@ -1,28 +1,9 @@
 import Lib.General.Geometry.OpenSubfunctors
 import Lib.Cohomology.ProperBaseChange.ValuativeDensity
-
-/-! Part of: Almost acyclicity of the structure sheaf for the v-topology (known result; see
-Lib.PadicComparison.Descent.AlmostAcyclic).
-
-Part of: Descent of torsion étale cohomology along v-covers; excision, transfer, limits (known
-result; see Lib.Cohomology.Etale.ContinuityAtlas).
-
-This file: One test covers all points; dévissage from representables to affinely covered
-functors. -/
-
-open Function Pi CategoryTheory CommAlgCat Envelope Filter Ideal IsLocalization Quot Ten PadicTest
-  ValuationRing Limits ShortComplex Subfunctor Ideal.Quotient
-
+open Function Pi CategoryTheory CommAlgCat Envelope Filter Ideal IsLocalization Quot Ten PadicTest ValuationRing Limits ShortComplex Subfunctor Ideal.Quotient
 attribute [-simp] Nat.cast_eq_zero isUnit_map_iff
-
 variable {p} [ThePrime p] {C} [Category C] {A} [CommRing A] {ι : C ⥤ CommAlg A} [ι.Full]
-
-omit [ThePrime p] in
-/-- If B is p-torsion-free and m is a prime ideal of B containing p, there are a cell W
-(`IsCell`) and a ring map B → W sending every element of m to a non-unit. -/
-lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegular B p)
-    (hp : ↑p ∈ m) : ∃ W, ∃ (_ : CommRing W) (_ : IsCell p W) (y : B →+* W),
-  ∀ z ∈ m, ¬IsUnit (y z) := let L := Localization.AtPrime m
+omit [ThePrime p] in lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegular B p) (hp : ↑p ∈ m) : ∃ W, ∃ (_ : CommRing W) (_ : IsCell p W) (y : B →+* W), ∀ z ∈ m, ¬IsUnit (y z) := let L := Localization.AtPrime m
   have ⟨U, g, l⟩ := IsLocalRing.exists_factor_valuationRing (algebraMap L (AlgebraicClosure
     (Classical.arbitrary (PrimeSpectrum (FractionRing L))).1.ResidueField))
   let G := (hyperfilter ℕ).Germ U
@@ -48,10 +29,7 @@ lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegul
   ⟨_, _, @.mk _ _ _ _ ⟨⟩ isAdicComplete (((IsTest.pi).of_surjective Q).of_surjective S)
     (r.ne one_ne_zero ∘ by simp), π.comp (γ.comp
     (.pi fun _ ↦ .comp (.codRestrict _ _ g) _)), (N · · <| S.isLocalHom.1 _ · |>.dvd)⟩
-
 attribute [local simp↓] smodEq_span_pow_iff_dvd
-
-/-- an algebra with a point in some test has a point through which every point factors -/
 instance exists_padicTest_cover : HasCoveringPoints algFunctor := .mk fun B c z ↦ by
   choose φ hφ k using fun d (z : B →+* ProdRing d) j ↦
     exists_isSolutionClosed ((evalRingHom _ j).comp z)
@@ -65,29 +43,11 @@ instance exists_padicTest_cover : HasCoveringPoints algFunctor := .mk fun B c z 
     fun d
     ⟨z⟩ ↦ have e x := funext (congr($(hφ d z.1.1 ·) x)); ⟨⟨.pi fun j ↦ (φ d z.1.1 j).kerLift.comp
     (evalRingHom (_ ⧸ ·.1) (i ..)), (z.1.2 · ▸ e _)⟩, congr(⟨$(ConcreteCategory.ext_apply e)⟩)⟩⟩
-
 instance : algFunctor.Full := ⟨by tauto⟩
-
-/-- Flat base change (`FP`) defines a closed class of functors from C to abelian
-groups: it holds 0 and, for M' ⊂ M with M' in it, holds M exactly if it holds M/M'. -/
-lemma FP.isClosedClass : @IsClosedClass C _ FP := by simp_all [IsClosedClass, FP, AllBijective,
-  devissage.isClosedClass.1, devissage.isClosedClass.2]
-
-omit [ι.Full] in
-/-- For a functor ι from C to commutative A-algebras and any A-algebra B, the functor
-Hom(B, −) is affinely covered along ι (`IsAffinelyCovered`). -/
-lemma isAffinelyCovered_reprBy B : IsAffinelyCovered ι (reprBy B) :=
-  ⟨⟨fun _ x y ↦ ⟨⨆ a, Ideal.span {x.1.hom a - y.1.hom a}, fun _ _ ↦
-  ULift.up_inj.trans (by simp [ConcreteCategory.hom_ext_iff])⟩⟩, B, ⟨𝟙 _⟩, by tauto⟩
-
+lemma FP.isClosedClass : @IsClosedClass C _ FP := by simp_all [IsClosedClass, FP, AllBijective, devissage.isClosedClass.1, devissage.isClosedClass.2]
+omit [ι.Full] in lemma isAffinelyCovered_reprBy B : IsAffinelyCovered ι (reprBy B) := ⟨⟨fun _ x y ↦ ⟨⨆ a, Ideal.span {x.1.hom a - y.1.hom a}, fun _ _ ↦ ULift.up_inj.trans (by simp [ConcreteCategory.hom_ext_iff])⟩⟩, B, ⟨𝟙 _⟩, by tauto⟩
 variable [ι.Faithful] [HasCoveringPoints ι] {Y}
-
-/-- Let ι be full and faithful with `HasCoveringPoints`, let f satisfy `Devissage`. If f is
-bijective in all degrees on Z[h_c] for every object c, it is so on Z[Y] for every Y satisfying
-`IsAffinelyCovered`. -/
-lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (rp : ∀ c,
-  AllBijective (f (freeAb.obj (reprBy c)))) (k : IsAffinelyCovered ι Y) :
-  AllBijective (f (freeAb.obj (ι ⋙ Y))) :=
+lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (rp : ∀ c, AllBijective (f (freeAb.obj (reprBy c)))) (k : IsAffinelyCovered ι Y) : AllBijective (f (freeAb.obj (ι ⋙ Y))) :=
   forall_bijective_iff_bijectiveUpTo.2 (·.rec (by tauto) (fun _ i X ⟨⟨s⟩, B, y, hp⟩ ↦ by_contra
   fun n ↦ n (forall_bijective_iff_bijectiveUpTo.1 (h.isClosedClass.1 _ (freeAb.hom_ext fun d
   w ↦ have ⟨c, ⟨η⟩, u⟩ := HasCoveringPoints.exists_surjective_point B (hp d w).choose
@@ -106,12 +66,5 @@ lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (
     <;> solve_by_elim [forall_bijective_iff_bijectiveUpTo.1, h.isClosedClass.1,
     (isZero_kernel_of_mono _).eq_of_src, h.isClosedClass.of_bijective,
     pointMap_id_bijective_of_fullyFaithful])) _)) Y k)
-
-/-- Let ι from C to A-algebras be fully faithful, and suppose each A-algebra B with a point in
-some ι(c) has one point through which all its points factor. If Y is affinely covered
-(`IsAffinelyCovered`), then ℤ[Y] has flat base change. -/
-lemma IsAffinelyCovered.hasFlatBaseChange (k : IsAffinelyCovered ι Y) :
-  FP (freeAb (ι ⋙ Y)) := by simp_all [FP, devissage_bijective devissage freeAb_reprBy]
-
-lemma hasFlatBaseChange_of_iso_reprBy {B Y} (e : algFunctor ⋙ reprBy B ≅ Y) : FP (freeAb Y) :=
-  (FP.isClosedClass.iff_of_isIso (freeAb.map e.1)).1 (isAffinelyCovered_reprBy B).hasFlatBaseChange
+lemma IsAffinelyCovered.hasFlatBaseChange (k : IsAffinelyCovered ι Y) : FP (freeAb (ι ⋙ Y)) := by simp_all [FP, devissage_bijective devissage freeAb_reprBy]
+lemma hasFlatBaseChange_of_iso_reprBy {B Y} (e : algFunctor ⋙ reprBy B ≅ Y) : FP (freeAb Y) := (FP.isClosedClass.iff_of_isIso (freeAb.map e.1)).1 (isAffinelyCovered_reprBy B).hasFlatBaseChange

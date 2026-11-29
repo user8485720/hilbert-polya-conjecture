@@ -1,21 +1,8 @@
 import Lib.General.Geometry.ConstantFunctions
 import Lib.Cohomology.ProperBaseChange.ProperBaseChange
-
-/-! General lemmas of algebraic geometry (textbook or folklore).
-
-Part of: Descent of torsion étale cohomology along v-covers; excision, transfer, limits (known
-result; see Lib.Cohomology.Etale.ContinuityAtlas).
-
-This file: A proper scheme has closed diagonal and valuative lifting from one affine atlas. -/
-
-open CategoryTheory Limits AlgebraicGeometry CommRingCat Scheme Spec terminal Ideal TopologicalSpace
-  PrimeSpectrum Set Cofan.IsColimit IsOpenImmersion Fintype prod
+open CategoryTheory Limits AlgebraicGeometry CommRingCat Scheme Spec terminal Ideal TopologicalSpace PrimeSpectrum Set Cofan.IsColimit IsOpenImmersion Fintype prod
 variable {X R} (s : X ⟶ Spec R)
-
-/-- For X proper over Spec R there is a morphism a: Spec T → X, locally of finite type, through
-which every morphism Spec O → X factors, for all rings O satisfying `IsComparableRing`. -/
-lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a ∧ ∀ O,
-    IsComparableRing (@id (carrier O)) → ∀ z, ∃ u, @map T O u ≫ a = z :=
+lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a ∧ ∀ O, IsComparableRing (@id (carrier O)) → ∀ z, ∃ u, @map T O u ≫ a = z :=
   let U := X.affineCover.finiteSubcover (H := QuasiCompact.compactSpace_of_compactSpace s)
   ⟨_, inv (toSpecΓ _) ≫ Sigma.desc U.f, locallyOfFiniteType_comp (hg :=
     HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc inferInstance) .., fun O h z ↦ by
@@ -30,11 +17,7 @@ lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a
     (by simp_all [Clopens.ext_iff, iUnion_subtype]) (D.mono (by simp [← Opens.coe_disjoint]))
   use preimage (desc c (fun x ↦ lift _ (Opens.ι _ ≫ z) (range_subset_iff.2 (k _ <| l x ·.2 ∘
     mem_of_dvd _ (d x))) ≫ Sigma.ι ..) ≫ toSpecΓ _), hom_ext c _ _ (by simp [-cofan_mk_inj]; simp)⟩
-
-/-- If s: X → Spec R is a proper morphism of schemes, then the functor of points of X over R is
-proper in the sense of `IsProperOver`. -/
-lemma isProperOver_pointsToBase [IsProper s] :
-  IsProperOver (pointsToBase s) := have := X.isSeparated_iff.2 (comp_from s ▸ {})
+lemma isProperOver_pointsToBase [IsProper s] : IsProperOver (pointsToBase s) := have := X.isSeparated_iff.2 (comp_from s ▸ {})
   ⟨fun C ⟨x⟩ ⟨y⟩ ↦ (exists_ideal_le_ker_iff_factors (diag X) (lift ..)).imp (by
     intros; simp_all [prod.hom_ext_iff, lift_fst, lift_snd]; exact ULift.up_inj),
                                     (exists_finiteType_atlas s).imp fun _ ⟨a, _, H⟩ ↦

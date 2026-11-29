@@ -1,24 +1,6 @@
 import Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology
-
-/-! Known result: The Hodge–Tate map from Hodge cohomology to p-adic étale cohomology. Only the
-natural multiplicative map into the part of weight h is built here, from the torsor of lifts modulo
-the square of the kernel of Fontaine's map. Bijectivity is not proved. Source: Scholze, p-adic Hodge
-theory for rigid-analytic varieties, Forum Math. Pi 1 (2013), Cor. 1.8; construction as in Bhatt,
-The Hodge–Tate decomposition via perfectoid spaces, Arizona Winter School 2017, §3.4.
-
-This file: Hodge classes map naturally to vectors of Hodge–Tate weight h in étale cohomology. -/
-seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
-  CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
-  CategoryTheory.Abelian.Ext.mapExactFunctor
-
+seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
 open AlgebraicGeometry CategoryTheory PairRestrictBijective H freeAb ModuleCat.Algebra
-
-/-- Let Y (smooth, charted over Ω) and W be proper over R, A a place of Ω above p containing R,
-k ≅ Q̄_p compatibly over E. For x ∈ Hdg^q(Y_E), some v ∈ ℂ_p ⊗ V^{q+h}(Y) of Hodge–Tate
-weight h for the decomposition group of A over E and semilinear Θ satisfy λ_h(u^*x) =
-Θ(u^*v) for all u: W → Y.
-
-Known result: Hodge–Tate map from Hodge cohomology to p-adic étale cohomology. -/
 lemma exists_hasHodgeTateWeight {p h : ℕ} {R :
   CommRingCat} {E k : Type} [Field k] [Field E] [EmbeddedInQpBar p k] [Algebra R Ω] [Algebra R E]
   [Algebra E k] [Algebra E Ω] [IsScalarTower R E Ω] {Y} [IsCharted Y Ω] [IsProper Y.hom] {A} [I :

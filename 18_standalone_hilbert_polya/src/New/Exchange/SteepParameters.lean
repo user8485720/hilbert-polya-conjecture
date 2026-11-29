@@ -1,15 +1,6 @@
 import New.DiscreteSeries.RestrictionLemma
 import New.Trace.GoodIdempotent
-
-/-! Set-up for this proof: records of the data and parameters of this proof, names for its objects.
-
-This file: The chosen parameters satisfy the steepness hypothesis of the Laplace-method lemma. -/
-
 local grind_pattern Data.w_add_gap_le => D.w a τ, D.w b τ
-
-/-- For either grid z, one ordering e of the indices gives the signs and parameter of the node
-(0, 0), offset 0, the shape `IsSteep` with bound w₀(τ) = `Data.w` 0 τ at every
-infinite place τ. -/
 lemma Data.exists_isSteep {P} (D : Data P) z : ∃ e : D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃
   _, ∀ τ, IsSteep (D.gridParam z 0 0 0 τ) (D.w 0 τ) e := by
   let ν : D.GridIndex z 0 0 ≃ _ := D.gridNumber z

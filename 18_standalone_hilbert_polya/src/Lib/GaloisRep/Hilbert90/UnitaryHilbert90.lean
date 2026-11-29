@@ -1,30 +1,10 @@
 import Lib.GaloisRep.Hilbert90.TameDescent
-
-/-! Part of: Hilbert 90 for GL_n and norm surjectivity on units, cyclic action, congruence level
-(known result; see Lib.GaloisRep.Hilbert90.TameDescent).
-
-This file: Unitary Hilbert 90 at level m and orthonormal frames over profinite rings. -/
-
 open Polynomial AdjoinRoot Ideal Matrix U
-
 attribute [-simp] smul_X
-
 attribute [local simp ←] mk_C mk_X Algebra.smul_def
-
-attribute [local simp] Finset.prod_range_succ Matrix.map_add Matrix.map_sub star Subtype.ext_iff
-  add_assoc mul_assoc starRingEnd_apply sub_eq_iff_eq_add'
-
-variable {O n : Type*} [CommRing O] [Fintype n] [StarRing O] {τ p} (hO : IsProfiniteRing O) {m c :
-  O} (he : IsTameAtLevel τ p 0) (hc : τ c = c) (uc : IsUnit (c - star c)) (hτ : ∀ x, τ (star x) =
-  star (τ x)) {Y : Matrix n n O}
-
+attribute [local simp] Finset.prod_range_succ Matrix.map_add Matrix.map_sub star Subtype.ext_iff add_assoc mul_assoc starRingEnd_apply sub_eq_iff_eq_add'
+variable {O n : Type*} [CommRing O] [Fintype n] [StarRing O] {τ p} (hO : IsProfiniteRing O) {m c : O} (he : IsTameAtLevel τ p 0) (hc : τ c = c) (uc : IsUnit (c - star c)) (hτ : ∀ x, τ (star x) = star (τ x)) {Y : Matrix n n O}
 include hO he hc uc hτ
-
-/-- Let O be profinite, τ^p = 1 commute with star, e have τ-trace 1, c be τ-fixed with c − c* a
-unit, m be fixed by τ and star, 1 + mY invertible, Yᴴ(1 + mY)^k = (−1)^k Y (k = 0 or 1), and
-Q = charpoly Y τ-fixed. There are polynomials y, z such that at each root B of Q: y^τ(B) =
-y(B); T = 1 + mB^{1−k}y(B) satisfies (1 + mB)T*T^{1−k} = T^k if B obeys the relation of Y;
-for tame τ, (1 + mz)(B) is invertible and T = ∏_{i<p} (1 + mz)^{τ^i}(B). -/
 lemma exists_twisted_root (sM : star m = m) (t : τ m = m) {Q} (hQ : Y.charpoly = Q) (h : Q.map τ =
   Q) {k} (hk : k ≤ 1) (hr : Yᴴ * (1 + m • Y) ^ k = (-1) ^ k * Y) (hY : IsUnit (1 + m • Y)) :
   ∃ y z z', ∀ ⦃A : Type max u_1 u_2⦄ [Ring A] [StarRing A] [Algebra O A] [StarModule O A] ⦃B : A⦄,
@@ -72,25 +52,9 @@ lemma exists_twisted_root (sM : star m = m) (t : τ m = m) {Q} (hQ : Y.charpoly 
     ⟨congr(f $((h₁ y).symm.trans hy)), fun t ↦ by simp [← hf, ← d ▸ e', twistedNorm_map_eq_prod, *,
       c t ▸ c' t ▸
       z.inv_mul], fun _ ↦ by simpa [*, N, aeval_comp, ↓K hB ‹_›, ↓star_aeval] using congr(f $e)⟩
-
-/-- Over profinite O with τ^p = 1 commuting with star, an element of τ-trace 1 and a τ-fixed c with
-c − c* a unit, every invertible τ-fixed hermitian matrix Y has a τ-fixed g = 1 + W(Y − 1) with
-gᴴYg = 1. -/
 lemma exists_fixed_orthonormal_frame (u : IsUnit Y) (h₁ : Yᴴ = Y) (h₂ : Y.map τ = Y) :
     ∃ g W, g = 1 + W * (Y - 1) ∧ g.map τ = g ∧ gᴴ * Y * g = 1 := (exists_twisted_root hO he hc uc hτ
     (by simp) τ.map_one rfl (by simp_all [← charpoly_map]) bot_le (by simpa)
   (by simpa)).elim fun y ⟨_, _, c⟩ ↦ have := c (Y - 1).aeval_self_charpoly
   ⟨_, (y.aeval (Y - 1))ᴴ, rfl, by simp_all [conjTranspose_map _ hτ, map_aeval_matrix]⟩
-
-/-- Hilbert 90 for the unitary group at level m: under the hypotheses on O and τ of
-`exists_fixed_orthonormal_frame`, with m* = m and τ tame at level m, a unitary s ≡ 1 mod m of
-twisted norm 1 is g · τ(g)⁻¹ with g unitary, g ≡ 1 mod m. -/
-lemma unitary_hilbert90_at_level (s : U 1) (sM : star m = m) (t : IsTameAtLevel τ p m) (hs :
-  s.1.1 = 1 + m • Y) (hN : (twistedNorm (mapEnd hτ) p s).1.1 = 1) : ∃ g W, s * mapEnd hτ g = g ∧
-  g.1.1 = 1 + m • W := by
-  choose k _ H _ using
-    t.hilbert90_gl (.inr hO) _ hs (by ext1; erw [← map_twistedNorm (U 1).subtype] <;> tauto)
-  choose g _ _ a b using exists_fixed_orthonormal_frame hO he hc uc hτ (star k * k).isUnit (by simp)
-    (by simpa [conjTranspose_map _ hτ, ← inv_val_eq_conjTranspose] using congr($Hᴴ * $H))
-  use of isUnit_one (k * g) (by simpa using b)
-  simp [Units.ext_iff, U.map, ← mul_assoc, H, a]; simp [*, mul_add, ← smul_add]
+lemma unitary_hilbert90_at_level (s : U 1) (sM : star m = m) (t : IsTameAtLevel τ p m) (hs : s.1.1 = 1 + m • Y) (hN : (twistedNorm (mapEnd hτ) p s).1.1 = 1) : ∃ g W, s * mapEnd hτ g = g ∧ g.1.1 = 1 + m • W := by choose k _ H _ using t.hilbert90_gl (.inr hO) _ hs (by ext1; erw [← map_twistedNorm (U 1).subtype] <;> tauto); choose g _ _ a b using exists_fixed_orthonormal_frame hO he hc uc hτ (star k * k).isUnit (by simp) (by simpa [conjTranspose_map _ hτ, ← inv_val_eq_conjTranspose] using congr($Hᴴ * $H)); use of isUnit_one (k * g) (by simpa using b); simp [Units.ext_iff, U.map, ← mul_assoc, H, a]; simp [*, mul_add, ← smul_add]

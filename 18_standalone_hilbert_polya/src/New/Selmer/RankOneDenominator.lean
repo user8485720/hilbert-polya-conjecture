@@ -1,45 +1,15 @@
 import New.Selmer.LevelPlacesChosen
-
-/-! Set-up for this proof: general results applied to the objects of this proof.
-
-Part of: A twist with few congruences for each prime (see New.Selmer.FitTwistsExist).
-
-This file: Rank-one denominator bound for test forms by averaging over classes of U(1). -/
-
 variable {P} {D : Data P} {n} [Fintype n] (Y : LValueData D.E n) (z)
-
-/-- The representation of the finite adelic group U(1) on the forms on V of the auxiliary pair
-`LValueData.auxPair`, with z acting by right translation by the central scalar `scalarFin` z. -/
 noncomputable def LValueData.centralRep : Representation ℂ (Gf D.E Unit) Y.auxPair.FormV :=
   algFormCentralRep.comp (U.det (by simp))
-
-/-- The operator on forms on V equal to `LValueData.centralRep` z multiplied by the value of the
-character `AuxPair.b` at det(1, z), for z in the finite adelic U(1). -/
 noncomputable def LValueData.twistedCentralOp := (Y.auxPair.b.1 (detFin 1 z)).1 • Y.centralRep z
-
-lemma LValueData.inner_twistedCentralOp x y : inner ℂ x (Y.twistedCentralOp z y) =
-  inner ℂ (Y.twistedCentralOp z⁻¹ x) y := by with_unfolding_all simpa [twistedCentralOp,
-  ← Circle.coe_inv_eq_conj, ← MonoidHom.inr_apply, field] using!
-  (congr(_ * $(smoothPairing_formTranslation _ _ (Y.centralRep z⁻¹ x).toSmoothForm
-  y.toSmoothForm)) : (Y.centralRep z (Y.centralRep z⁻¹ x)).innerAt 1 (Y.centralRep z y) = _)
-
-/-- For a lift datum Y and z in U(1)(𝔸_f), the operator `LValueData.twistedCentralOp` at z⁻¹ carries
-the kernel form `LValueData.kernelForm` at g to the kernel form at gz. -/
-lemma LValueData.twistedCentralOp_kernelForm g : Y.twistedCentralOp z⁻¹ (Y.kernelForm g) =
-  Y.kernelForm (g * z) := Subtype.ext
+lemma LValueData.inner_twistedCentralOp x y : inner ℂ x (Y.twistedCentralOp z y) = inner ℂ (Y.twistedCentralOp z⁻¹ x) y := by with_unfolding_all simpa [twistedCentralOp, ← Circle.coe_inv_eq_conj, ← MonoidHom.inr_apply, field] using! (congr(_ * $(smoothPairing_formTranslation _ _ (Y.centralRep z⁻¹ x).toSmoothForm y.toSmoothForm)) : (Y.centralRep z (Y.centralRep z⁻¹ x)).innerAt 1 (Y.centralRep z y) = _)
+lemma LValueData.twistedCentralOp_kernelForm g : Y.twistedCentralOp z⁻¹ (Y.kernelForm g) = Y.kernelForm (g * z) := Subtype.ext
   (by ext k : 2; let ν := U.det (by simp) z⁻¹; simpa [kernelValue, ← mul_apply_eq_comp, ← map_mul,
   eq_inv_smul_iff₀, show scalarFin _ ν = z⁻¹ by ext; simp [ν, Gf.atPlace, scalarFin, U.det]] using!
   congr(Y.kernelValue 1 ($(pairWeilFinite_scalarFin Y.auxPair.a Y.auxPair.b ν ν) _).1 (g * z) k))
-
-lemma LValueData.twistedCentralOp_trivialLift : Y.twistedCentralOp z Y.trivialLift =
-  Y.trivialLift := (map_classSum ..).trans (by simp [Y.trivialLift_eq_stdClassSum_translate z⁻¹,
-  ← twistedCentralOp_kernelForm])
-
+lemma LValueData.twistedCentralOp_trivialLift : Y.twistedCentralOp z Y.trivialLift = Y.trivialLift := (map_classSum ..).trans (by simp [Y.trivialLift_eq_stdClassSum_translate z⁻¹, ← twistedCentralOp_kernelForm])
 open LValueData
-
-/-- Let the line spanned by the lift `Y.trivialLift` from U(1) have denominator ≤ β at ι, and U(1)
-have trivial stabilisers and h' classes at principal level at the chosen places. Then test forms at
-ℓ satisfy ‖ι(h'⟨Ξ, pr Ξ'⟩)‖ ≤ e^β, pr projecting orthogonally onto that line. -/
 lemma DenominatorLe.rank_one_bound {l : PrimePadicIso} {β} (h :
   DenominatorLe l.2 Y.auxPair (tupleIdem _ fun _ ↦ .X - 1) (ℂ ∙ Y.trivialLift) β)
   (hA : ∀ g, classAut stdRatPoints Y.chosenLevel g = ⊥) {Ξ Ξ'} (hΞ :

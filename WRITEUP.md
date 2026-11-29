@@ -184,8 +184,11 @@ Verified by [`18_standalone_hilbert_polya/verify_standalone.py`](18_standalone_h
 | `src/Main.lean` | 1 | 20 | 12 | Unconditional composition of `New.Main` (`New.grh`, `New.zeta_zeros_on_line`, `New.zeros_on_line`) with `HilbertPolya` |
 | **Minimal 3-file HP bridge** | **3** | **118** | **102** | **60.0×** total / **57.9×** code reduction vs. `17_lean4_formalization/` |
 | `src/SatisfyingHilbertPolya.lean` | 1 | 200 | 200 | Entire $\xi$, Kreĭn-ghost cap-to-RH, concrete $\mathrm{SL}_2(\mathbb{R})$/$L^2$ Dirac & Witten SUSY square, scalar multiplicity drop & graded Fock–$\zeta$ trace, Berry–Keating no-go & exact confining WKB action, and 21-conjunct `SatisfyingHP.satisfying_hilbert_polya_master` |
-| **Compact GRH core (`src/Lib/` + `src/New/`)** | **792** | **112,798** | **76,130** | Embedded compact Lean 4 edition of Alpöge's GRH proof (`573` `Lib` + `219` `New`) |
-| **Total `src/`** | **796** | **113,116** | **76,432** | Complete standalone unconditional project (all 796 `.olean`s built cleanly) |
+| **Combined 4-file HP layer** | **4** | **318** | **302** | **22.3×** total / **19.6×** code reduction vs. `17_lean4_formalization/` |
+| `src/Lib/` (golfed GRH library) | 573 | 32,460 | 32,460 | Down **-58.30%** from `77,850` / `51,280` |
+| `src/New/` (golfed GRH engine) | 219 | 16,736 | 16,736 | Down **-52.11%** from `34,948` / `24,850` |
+| **Compact GRH core (`src/Lib/` + `src/New/`)** | **792** | **49,196** | **49,196** | Embedded golfed compact Lean 4 edition of Alpöge's GRH proof (down **-56.39%** from `112,798` / `76,130` — **63,602 lines removed**) |
+| **Total `src/`** | **796** | **49,514** | **49,498** | Complete standalone unconditional project (**-56.28%** total / **-35.32%** code, **63,731 lines removed** from `113,245` / `76,522`; all 796 `.olean`s freshly built) |
 
 - **Transitive Dependency Cone:** Both `hilbertPolya` and `generalizedHilbertPolya` share the exact same **795-module** transitive cone (`Main`, `HilbertPolya`, `Statements`, + all **792** `Lib`/`New` modules; **0** unused GRH core modules, because even $\zeta(s)$ passes through `New.grh` with modulus $N_0 = 18480$ and quadratic twists $\chi_d$).
 - **Kernel Axiom Audit:** **`10/10`** headline declarations (`hilbertPolya`, `generalizedHilbertPolya`, `hilbertPolya_iff_riemannHypothesis`, `generalizedHilbertPolya_iff_dirichletGRH`, `riemannHypothesis`, `riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re`, `LFunction_eq_zero_re_of_isPrimitive`, `SatisfyingHP.satisfying_hilbert_polya_master`) depend strictly on `{propext, Classical.choice, Quot.sound}` (`contains_sorryAx: false`, `forbidden_hits: []`, `stale_or_missing_oleans: []`).

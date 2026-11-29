@@ -1,86 +1,23 @@
 import Lib.General.LinearAlgebra.ValuedMatrix
 import Lib.Adelic.Adeles.AdeleIdempotent
-
-/-! Known result: Hilbert 90 for GL_n and norm surjectivity on units, for a cyclic action at
-congruence level. The results are stated over Artinian, finite or profinite rings, and also for
-finite ideles. The action need only be free away from an invariant element m and have an element of
-trace one modulo m, and the cocycles, coboundaries and units are congruent to 1 modulo m. Source: A.
-Speiser 1919; J.-P. Serre, Corps locaux, 1962, Ch. X §1 Prop. 3 and Ch. V §2; S. Chase, D. Harrison,
-A. Rosenberg, Galois theory and Galois cohomology of commutative rings, Mem. AMS 52, 1965; for the
-norm on O[γ], P. Scholze, The Langlands-Kottwitz approach for some simple Shimura varieties, 2013,
-Lemma 2.2. -/
-
 open Algebra Nat Quotient Filter Finset Function Ideal Matrix MulEquiv Subgroup Ideal.Quotient
-
 attribute [local simp] map_smul' RingHom.ext_iff add_assoc mul_assoc
-
-variable {R n B V} [CommRing R] [CommRing B] [Fintype n] {σ p} {m x : R} (o :
-  IsProfiniteRing R) {θ : B →+* B} (t : IsTameAtLevel σ p m) (h : IsArtinianRing R ∨
-  IsProfiniteRing R) [AddCommGroup V] [Module R V] (τ : V →ₛₗ[σ] V)
-
-@[to_additive fixed_sum] lemma isFixedPt_prod_range {M} [CommMonoid M] (τ : M →* M) (a : ℕ → M)
-  (hp : a p = a 0) (ha : ∀ i, a (i + 1) = τ (a i) := by simp [↓iterate_succ']) : τ ((range p).prod
-  a) = (range p).prod a := by cases p with simp_all [↓map_prod, prod_range_add, prod_range_succ' a]
-
-lemma iterate_mul_apply : ∀ x, (m * σ ·)^[p] x = (range p).prod (σ ^ · <| m) * (σ ^ p) x := by
-  induction p <;> simp [*, prod_range_add]
-
-/-- If Gal(L/K) is finite, every K-automorphism σ of the field L is tame (`IsTameAtLevel`) at level
-1, with exponent the order of σ. -/
-lemma isTameAtLevel_gal {K L} [Field K] [Field L] [Algebra K L] (σ : Gal(L/K)) [Finite Gal(L/K)] :
-    @IsTameAtLevel L _ σ (orderOf σ) 1 := by
-  simp_all [IsTameAtLevel, ← AlgEquiv.coe_pow, ↓orderOf_pos, eq_bot_of_prime]
-  grind +extAll [pow_ne_one_of_lt_orderOf, AlgEquiv.one_apply]
-
+variable {R n B V} [CommRing R] [CommRing B] [Fintype n] {σ p} {m x : R} (o : IsProfiniteRing R) {θ : B →+* B} (t : IsTameAtLevel σ p m) (h : IsArtinianRing R ∨ IsProfiniteRing R) [AddCommGroup V] [Module R V] (τ : V →ₛₗ[σ] V)
+@[to_additive fixed_sum] lemma isFixedPt_prod_range {M} [CommMonoid M] (τ : M →* M) (a : ℕ → M) (hp : a p = a 0) (ha : ∀ i, a (i + 1) = τ (a i) := by simp [↓iterate_succ']) : τ ((range p).prod a) = (range p).prod a := by cases p with simp_all [↓map_prod, prod_range_add, prod_range_succ' a]
+lemma iterate_mul_apply : ∀ x, (m * σ ·)^[p] x = (range p).prod (σ ^ · <| m) * (σ ^ p) x := by induction p <;> simp [*, prod_range_add]
+lemma isTameAtLevel_gal {K L} [Field K] [Field L] [Algebra K L] (σ : Gal(L/K)) [Finite Gal(L/K)] : @IsTameAtLevel L _ σ (orderOf σ) 1 := by simp_all [IsTameAtLevel, ← AlgEquiv.coe_pow, ↓orderOf_pos, eq_bot_of_prime]; grind +extAll [pow_ne_one_of_lt_orderOf, AlgEquiv.one_apply]
 lemma isTameAtLevel_one : IsTameAtLevel 1 1 m := ⟨rfl, ⟨1, by simp⟩, by aesop⟩
-
-/-- If a ring endomorphism σ of a commutative ring R has σ² = 1, some x − σ(x) is a unit, and
-σ(m) = m, then σ acts tamely at level m with p = 2 (`IsTameAtLevel`). -/
-lemma IsTameAtLevel.of_skew (h : σ ^ 2 = 1) (u : IsUnit (x - σ x)) : σ m = m → IsTameAtLevel σ 2
-  m := (⟨·, u.exists_right_inv.imp' (x * ·) fun z e ↦ ⟨0, by simp_all [range]; grind [map_one σ]⟩,
-  h, by simp, fun 1 _ _ _ H ↦ mem_of_dvd _ (neg_sub x _ ▸ u.neg.dvd) (H x)⟩)
-
-lemma isFixedPt_norm (e : σ ^ p = 1) : IsFixedPt σ (∏ i ∈ range p, (σ ^ i) x) :=
-  isFixedPt_prod_range _ _ congr($e x)
-
-/-- The ring of integral finite adeles of a number field E satisfies the profiniteness condition
-`IsProfiniteRing`. -/
-lemma isProfiniteRing_intAdeles {E} [Field E] [NumberField E] : IsProfiniteRing (Ô E) := fun x ↦ by
-  convert @existsUnique_eq' _ ((hyperfilter _).map x).lim
-  erw [@Ultrafilter.lim_eq_iff_le_nhds _ _ _ isCompact_Ô.compactSpace, ← Tendsto,
-    tendsto_subtype_rng, ← tendsto_sub_nhds_zero_iff,
-    (⟨by simp [mem_nhds_zero_finAdele_iff]; tauto⟩ :
-    HasBasis _ (· ≠ 0) fun N ↦ (N • ·) '' Ô E).tendsto_right_iff]
-  simp [dvd_def, Subtype.ext_iff, eq_comm]
-
-lemma IsProfiniteRing.of_retract (o : IsProfiniteRing R) (i : B →+ R) (r : _ →+ B) (e : ∀ x, r (i
-  x) = x) : IsProfiniteRing B := fun x ↦ (o (i ∘ x)).imp' r fun L ⟨a, u⟩ ↦ ⟨(a · · |>.mono fun N ↦
-  .imp' r (by simp +contextual [← nsmul_eq_mul, ← map_nsmul, eq_comm, e])), fun y k ↦ u (i y)
-  (k · · |>.mono (by simp +contextual [dvd_def, ← map_sub, ← nsmul_eq_mul])) ▸ (e y).symm⟩
-
-lemma IsProfiniteRing.of_addEquiv_pi (o : IsProfiniteRing R) (b : B ≃+ (n → R)) :
-  IsProfiniteRing B := of_retract (R := n → R) (fun x ↦ by
-  choose L _ using forall_existsUnique_iff.1 (o <| swap x ·)
-  simp_all [pi_dvd_iff, @forall_comm _ n, ← funext_iff]) b b.symm b.1.3
-
-/-- If σ^p = 1, some element of R has σ-trace 1 and R is profinite (`IsProfiniteRing`), then the
-subring fixed by σ is profinite. -/
-lemma IsProfiniteRing.eqLocus (o : IsProfiniteRing R) : IsTameAtLevel σ p 0 →
-  IsProfiniteRing (σ.eqLocus 1) := fun ⟨_, ⟨e, _⟩, h, _⟩ ↦
-  o.of_retract (.mk' (↑) (by simp)) (.mk' (fun x ↦ ⟨_, fixed_sum σ (σ^[·] (e * x)) congr($h _)⟩)
-  (by simp [mul_add])) (by simp_all [iterate_fixed ·.2, ← sum_mul])
-
+lemma IsTameAtLevel.of_skew (h : σ ^ 2 = 1) (u : IsUnit (x - σ x)) : σ m = m → IsTameAtLevel σ 2 m := (⟨·, u.exists_right_inv.imp' (x * ·) fun z e ↦ ⟨0, by simp_all [range]; grind [map_one σ]⟩, h, by simp, fun 1 _ _ _ H ↦ mem_of_dvd _ (neg_sub x _ ▸ u.neg.dvd) (H x)⟩)
+lemma isFixedPt_norm (e : σ ^ p = 1) : IsFixedPt σ (∏ i ∈ range p, (σ ^ i) x) := isFixedPt_prod_range _ _ congr($e x)
+lemma isProfiniteRing_intAdeles {E} [Field E] [NumberField E] : IsProfiniteRing (Ô E) := fun x ↦ (by convert @existsUnique_eq' _ ((hyperfilter _).map x).lim; erw [@Ultrafilter.lim_eq_iff_le_nhds _ _ _ isCompact_Ô.compactSpace, ← Tendsto, tendsto_subtype_rng, ← tendsto_sub_nhds_zero_iff, (⟨by simp [mem_nhds_zero_finAdele_iff]; tauto⟩ : HasBasis _ (· ≠ 0) fun N ↦ (N • ·) '' Ô E).tendsto_right_iff]; simp [dvd_def, Subtype.ext_iff, eq_comm])
+lemma IsProfiniteRing.of_retract (o : IsProfiniteRing R) (i : B →+ R) (r : _ →+ B) (e : ∀ x, r (i x) = x) : IsProfiniteRing B := fun x ↦ (o (i ∘ x)).imp' r fun L ⟨a, u⟩ ↦ ⟨(a · · |>.mono fun N ↦ .imp' r (by simp +contextual [← nsmul_eq_mul, ← map_nsmul, eq_comm, e])), fun y k ↦ u (i y) (k · · |>.mono (by simp +contextual [dvd_def, ← map_sub, ← nsmul_eq_mul])) ▸ (e y).symm⟩
+lemma IsProfiniteRing.of_addEquiv_pi (o : IsProfiniteRing R) (b : B ≃+ (n → R)) : IsProfiniteRing B := of_retract (R := n → R) (fun x ↦ (by choose L _ using forall_existsUnique_iff.1 (o <| swap x ·); simp_all [pi_dvd_iff, @forall_comm _ n, ← funext_iff])) b b.symm b.1.3
+lemma IsProfiniteRing.eqLocus (o : IsProfiniteRing R) : IsTameAtLevel σ p 0 → IsProfiniteRing (σ.eqLocus 1) := fun ⟨_, ⟨e, _⟩, h, _⟩ ↦ o.of_retract (.mk' (↑) (by simp)) (.mk' (fun x ↦ ⟨_, fixed_sum σ (σ^[·] (e * x)) congr($h _)⟩) (by simp [mul_add])) (by simp_all [iterate_fixed ·.2, ← sum_mul])
 namespace IsTameAtLevel
-
 include t
-
 lemma of_map (f : R →+* B) (hf : Semiconj f σ θ) : θ ^ p = 1 → IsTameAtLevel θ p (f m) :=
     (⟨by rw [← hf, t.1], t.2.1.imp' f fun _ ↦ (by simpa [hf.iterate_right ..] using map_dvd f ·), ·,
     t.2.2.2.imp_right (fun P _ _ ↦ · · · (P.comap f) (by simp_all [hf.iterate_right ..]))⟩)
-
-/-- For R profinite (`IsProfiniteRing`) and σ tame at level m, each R/N! is finite and the
-endomorphism induced by σ is tame there; some R-algebra map ∏_N R/N! → R intertwines the induced
-endomorphisms with σ. -/
 lemma exists_algHom_of_finite_quotients (o : IsProfiniteRing R) : let I N := span {↑N}
   let q N := quotientMap (I N) σ (by aesop)
   ∃ Λ : _ →ₐ[R] R, Semiconj Λ (Pi.map (q · !)) σ ∧ ∀ N, Finite (R ⧸ I N !) ∧
@@ -97,10 +34,6 @@ lemma exists_algHom_of_finite_quotients (o : IsProfiniteRing R) : let I N := spa
      fun N ↦ ⟨.of_not_infinite fun i ↦ ((Set.toFinite {_}).preimage_embedding _).notMem_hyperfilter
      (by simpa using! (o (out ∘ i.natEmbedding _)).choose_spec.1 N ! (by simp)), t.of_map _
      (by tauto) (by ext x; apply IsPeriodicPt.map congr($(t.2.2.1) x); tauto)⟩
-
-/-- Galois descent at a prime: if σ is tame at level m and τ is σ-semilinear on V with τ^p = 1,
-then for each prime P not containing m some r ∉ P multiplies V into the span of the τ-fixed
-vectors. -/
 lemma exists_smul_mem_span_fixedPoints (hτ : ∀ v, τ^[p] v = v) P [i : IsPrime P] (hm : m ∉ P) :
     ∃ r ∉ P, ∀ v, r • v ∈ Submodule.span R (fixedPoints τ) := by
   choose! u w using (not_forall.1 <| hm ∘ t.2.2.2.2 · · P)
@@ -110,13 +43,6 @@ lemma exists_smul_mem_span_fixedPoints (hτ : ∀ v, τ^[p] v = v) P [i : IsPrim
     (by simp_all [prod_eq_zero (i := ·), zero_lt_iff]) ?_)⟩⟩ <;> simp_all [IsTameAtLevel,
     i.prod_mem_iff]
   exact fun _ ↦ Submodule.subset_span (fixed_sum (τ : V →+ V) _ (by aesop))
-
-/-- Hilbert 90 for GL_n at level m: if R is Artinian or profinite, σ^p = 1 with p > 0 and σ is
-tame at m, every invertible c ≡ 1 mod m with cσ(c)⋯σ^{p−1}(c) = 1 is kσ(k)⁻¹ for an
-invertible k ≡ 1 mod m.
-
-Known result: Hilbert 90 for GL_n and norm surjectivity on units, cyclic action, congruence
-level. -/
 lemma hilbert90_gl (h : IsArtinianRing R ∨ IsProfiniteRing R) (c : GL n R) {Y} (hY :
   c.1 = 1 + m • Y)
   (hc : twistedNorm (.map σ) p c = 1) : ∃ k : GL n R, ∃ W, c * k.1.map σ = k ∧ k.1 = 1 + m • W := by
@@ -154,19 +80,10 @@ lemma hilbert90_gl (h : IsArtinianRing R ∨ IsProfiniteRing R) (c : GL n R) {Y}
     simpa [by simpa [pow_succ, mt eq_zero_iff_mem.1 j] using congr(mk m $e)] using map_dvd (mk m)
       D); ?_) ⟨M, i⟩ ?_ H) _ (ext (congrFun₂ (G _).2 · ·))))) <;>
     simpa [← eq_zero_iff_mem, RingHom.map_det, g.map_sub, this] using j
-
 include h in
-/-- Hilbert 90 for units at level m: if R is Artinian or profinite, σ^p = 1 with p > 0 and σ is
-tame at m, every unit x ≡ 1 mod m of norm 1 is g/σ(g) for a unit g ≡ 1 mod m. -/
 lemma hilbert90_unit (u : IsUnit x) (h₁ : m ∣ x - 1) (hc : ∏ i ∈ range p, (σ ^ i) x = 1) : ∃ g :
     Rˣ, m ∣ g - 1 ∧ x * σ g = g := .imp' (·.det) (by simp_all [← ext_iff]) (t.hilbert90_gl h
     (diagGL fun () ↦ u.unit) (by ext; simpa using eq_add_of_sub_eq' h₁.choose_spec) (by aesop))
-
-/-- If R is finite or profinite, σ^p = 1 with p > 0 and σ is tame at m, every σ-fixed unit x ≡ 1
-mod m is the norm zσ(z)⋯σ^{p−1}(z) of a unit z with z, z⁻¹ ≡ 1 mod m.
-
-Known result: Hilbert 90 for GL_n and norm surjectivity on units, cyclic action, congruence
-level. -/
 lemma exists_norm (h : Finite R ∨ IsProfiniteRing R) (hu : IsUnit x) (hf : σ x = x) (h₁ :
   m ∣ x - 1) : ∃ z : Rˣ, m ∣ z - 1 ∧ m ∣ z⁻¹ - 1 ∧ ∏ i ∈ range p, (σ ^ i) z = x := by
   wlog f : Finite R

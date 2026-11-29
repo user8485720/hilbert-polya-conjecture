@@ -1,26 +1,7 @@
 import New.Endgame.OneSidedCriterion
 import New.Seesaw.IndexTypes
-
-/-! Set-up for this proof: records of the data and parameters of this proof, names for its objects.
-
-Known result: Behrend's construction for several equations at once. Here all ratios up to a given
-bound are avoided at once, in a coset of a cyclic group seen through a homomorphism, with the
-explicit count of points on a sphere. Source: Shapira, Behrend-type constructions for sets of linear
-equations, Acta Arith. 2006, Thm 1 (after Behrend, PNAS 32, 1946).
-
-This file: Admissible data exist for large x; Behrend sets and class-group pigeonhole as inputs. -/
-
-
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
-
-/-- Behrend: let φ : G → H map commutative groups, L > 0, (LM)ⁿ ≤ ord φ(g). Some finite T ⊆
-{cgᵉ} has |T| ≥ Mⁿ/(nM²), and σ, σy, σz ∈ T, φ(y)ʲ = φ(z)ⁱ, 0 < i < j ≤ L force φ(y) = 1.
-
-Known result: Behrend's construction for several equations at once. -/
-lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (φ : G →* H) c g (n M L : ℕ)
-    (hL : 0 < L) (h : (L * M) ^ n ≤ orderOf (φ g)) : ∃ T, (∀ σ ∈ T, ∃ e, σ = c * g ^ e) ∧
-    (M ^ n / (n * M ^ 2) : ℝ) ≤ #T ∧ ∀ i j, 0 < i → i < j → j ≤ L → ∀ σ ∈ T, ∀ τ ∈ T, ∀ ρ ∈ T, φ
-    (τ / σ) ^ j = φ (ρ / σ) ^ i → φ (τ / σ) = 1 := (exists_large_sphere n M).elim fun k _ ↦ by
+lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (φ : G →* H) c g (n M L : ℕ) (hL : 0 < L) (h : (L * M) ^ n ≤ orderOf (φ g)) : ∃ T, (∀ σ ∈ T, ∃ e, σ = c * g ^ e) ∧ (M ^ n / (n * M ^ 2) : ℝ) ≤ #T ∧ ∀ i j, 0 < i → i < j → j ≤ L → ∀ σ ∈ T, ∀ τ ∈ T, ∀ ρ ∈ T, φ (τ / σ) ^ j = φ (ρ / σ) ^ i → φ (τ / σ) = 1 := (exists_large_sphere n M).elim fun k _ ↦ by
   have := pow_injOn_Iio_orderOf.comp map_injOn fun _ k ↦ h.trans' (finFunctionFinEquiv (⟨_, k ·⟩)).2
   use image (c * g ^ map (L * M) ·) (sphere n M k)
   rw [card_image_iff.2 fun _ a _ b _ ↦ this.mono (fun v k ↦ show ∀ i, _ from fun i ↦ ?_)
@@ -34,18 +15,10 @@ lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (φ : G →* H) c
   simp [by simpa [← mul_sum, *, ← add_mul, ha.ne', mul_left_comm i] using show
     ∑ l, (i + a) * (a * Int.natAbs (u l - v l) ^ 2 + i * v l ^ 2) =
     ∑ l, i * (i * w l ^ 2 + a * u l ^ 2) by simp [funext_iff] at e; zify at *; grind]
-
-/-- Pigeonhole in the class group: among h + 1 pairs of prime ideals (I_i, J_i) of a number
-field of class number h, with every I_i J_i principal, there are i ≠ j with I_i J_j
-principal. -/
-lemma exists_mul_principal {K} [Field K] [NumberField K] {I J : Fin (classNumber K + 1) → FinPlace
-  K} (H : ∀ i, ((I i).1 * (J i).1).IsPrincipal) : ∃ i j, i ≠ j ∧ ((I i).1 * (J j).1).IsPrincipal :=
+lemma exists_mul_principal {K} [Field K] [NumberField K] {I J : Fin (classNumber K + 1) → FinPlace K} (H : ∀ i, ((I i).1 * (J i).1).IsPrincipal) : ∃ i j, i ≠ j ∧ ((I i).1 * (J j).1).IsPrincipal :=
   let c (v : FinPlace K) := mk0 ⟨_, mem_nonZeroDivisors_of_ne_zero v.3⟩
   have e v w : _ ↔ c v * c w = 1 := by rw [← map_mul, mk0_eq_one_iff]
   by simp_all; grind [Fintype.exists_ne_map_eq_of_card_lt (c ∘ I) (card_fin _).ge]
-
-/-- Let 0 < ε < 1/100. For all large x there are admissible data with scale x, log x₁ = x^{ε/6}
-≥ (10⁶ log x)², log log b = ε log x, and at least 3^c 2^s / log b thick places. -/
 lemma exists_data P {ε : ℝ} (e0 : 0 < ε / 6) (e1 : ε < 1 / 100) : ∀ᶠ x in atTop, ∃ D : Data P,
     D.x = x ∧ log D.x₁ = x ^ (ε / 6) ∧ (1e6 * log x) ^ 2 ≤ log D.x₁ ∧
     log (log D.b) = ε * log x ∧ towerDeg D.s / log D.b ≤ #D.thick := by

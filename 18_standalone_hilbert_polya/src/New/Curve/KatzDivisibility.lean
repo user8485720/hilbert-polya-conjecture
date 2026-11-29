@@ -1,20 +1,7 @@
 import Lib.CM.LocalHeight.EulerAdditionFormula
 import New.Curve.FormalParameter
-
-/-! Known results stated on this proof's data: Sharpness of Katz's divisibility for invariant
-derivatives on a CM formal group (known result; see Lib.General.Algebra.DepthBounds).
-
-This file: Sharpness of Katz's divisibility, by a multiplicative inequality between jets. -/
-
 open Nat Finset IsLocalRing PowerSeries Real
-
-/-- A limit to Katz's divisibility of jets (superadditivity). For d a prime ≡ 7 mod 8, every prime
-p, ring map ι : ℂ → ℂ_p and n, some f ∈ 𝔬[[φ]] has |f⁽ⁿ⁾(0)|_p ≥ p^{(ρ_p − 1/(p−1))n}.
-
-Known result: Sharpness of Katz's divisibility for invariant derivatives on a CM formal group. -/
-lemma CMLattice.katz_divisibility_limit {d} [PrimeSevenModEight d] (C :
-  CMLattice d) {p} [Fact p.Prime] [PadicPlace p] n : ∃ f ∈ C.phiSeriesRing,
-  (p ^ (nonsplitWeight d p - 1 / (p - 1))) ^ n ≤ ‖n ! * f.coeff n‖ := by_contra fun _ ↦ by
+lemma CMLattice.katz_divisibility_limit {d} [PrimeSevenModEight d] (C : CMLattice d) {p} [Fact p.Prime] [PadicPlace p] n : ∃ f ∈ C.phiSeriesRing, (p ^ (nonsplitWeight d p - 1 / (p - 1))) ^ n ≤ ‖n ! * f.coeff n‖ := by_contra fun _ ↦ by
   obtain ⟨⟨⟩, m, e, ϖ, θ, S, _, ⟨he, hϖ, -, π2, -, E, _, hT, hS⟩, -⟩ :=
     Prime.one_lt' p, C.phiSeriesRing.pow_mem C.isSeriesGenerator_translatedWpDeriv.generator_mem,
     C.exists_formal_parameter

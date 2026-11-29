@@ -1,69 +1,24 @@
 import Lib.DiscreteSeries.Rigidity.CasimirBound
 import Lib.DiscreteSeries.Holomorphic.MinorEquivariance
-
-/-! Part of: Flensted-Jensen's function: coefficient of the lowest K-type of a discrete series
-(known result; see Lib.DiscreteSeries.FlenstedJensen.KTypeProjection).
-
-This file: Flensted-Jensen integral is analytic and independent of the accretive splitting. -/
-
-
 open Matrix MeasureTheory Finset ComplexConjugate ComplexOrder Norms.L2Operator ContinuousMap
 variable {n} [Fintype n] (ε) {l h} (hg : @HasGap n _ ε l h) {s v : Matrix n n ℂ}
-attribute [local simp] add_mul Fintype.sum_prod_type diagChar twoRho mem_blockDiagAlg le_of_lt
-  conj_weightMinors BlockTriangular
-
-lemma twoRho_lt_twoRho {l} {a b : n} (o : l a < l b) : twoRho l ⊤ a < twoRho l ⊤ b := by
-  simpa [← sum_boole, ← sum_sub_distrib] using sum_lt_sum (by lia) (by grind)
-
-@[fun_prop] lemma analyticAt_matrix_inv (h : s.det ≠ 0) : AnalyticAt ℂ (·⁻¹) s :=
-  by simpa [nonsing_inv_eq_ringInverse] using! analyticAt_inverse (s.nonsingInvUnit h.isUnit)
-
-lemma fderiv_eq_of_borel_equivariant {f o w D i j} (hf : HasFDerivAt (𝕜 := ℂ) f D s) (hY : o j ≤
-  o i) (m : ε i = ε j) (c : _ → _) (h : ∀ᶠ x in nhds s, ∀ b ∈ blockDiagAlg ε, IsBorelMatrix (-o) b →
-  x = c b → f x = diagChar w b * f s)
-  (e : ∀ t : ℂ, s + t • v = c (1 + t • single i j 1) := by simp [mul_add, add_mul, -smul_single])
-  : D v = ite (i = j) (w i : ℂ) 0 * f s := by simpa [single, ite_and, comm] using
-  ((hf.hasLineDerivAt v).unique (((HasDerivAt.fun_finsetProd fun _ _ ↦ (hasDerivAt_zpow _ _ (by
-  simp)).comp 0 ((hasDerivAt_mul_const _).const_add _)).mul_const _).congr_of_eventuallyEq (.mp
-  (ContinuousAt.eventually_ne (by fun_prop) (by simp)) (.mono (Continuous.tendsto' (by fun_prop) _ s
-  (by simp) h) fun t ↦ (· _ (by simp; grind) ⟨by simp; grind, ·⟩ (e t))))))
-
+attribute [local simp] add_mul Fintype.sum_prod_type diagChar twoRho mem_blockDiagAlg le_of_lt conj_weightMinors BlockTriangular
+lemma twoRho_lt_twoRho {l} {a b : n} (o : l a < l b) : twoRho l ⊤ a < twoRho l ⊤ b := by simpa [← sum_boole, ← sum_sub_distrib] using sum_lt_sum (by lia) (by grind)
+@[fun_prop] lemma analyticAt_matrix_inv (h : s.det ≠ 0) : AnalyticAt ℂ (·⁻¹) s := by simpa [nonsing_inv_eq_ringInverse] using! analyticAt_inverse (s.nonsingInvUnit h.isUnit)
+lemma fderiv_eq_of_borel_equivariant {f o w D i j} (hf : HasFDerivAt (𝕜 := ℂ) f D s) (hY : o j ≤ o i) (m : ε i = ε j) (c : _ → _) (h : ∀ᶠ x in nhds s, ∀ b ∈ blockDiagAlg ε, IsBorelMatrix (-o) b → x = c b → f x = diagChar w b * f s) (e : ∀ t : ℂ, s + t • v = c (1 + t • single i j 1) := by simp [mul_add, add_mul, -smul_single]) : D v = ite (i = j) (w i : ℂ) 0 * f s := by simpa [single, ite_and, comm] using ((hf.hasLineDerivAt v).unique (((HasDerivAt.fun_finsetProd fun _ _ ↦ (hasDerivAt_zpow _ _ (by simp)).comp 0 ((hasDerivAt_mul_const _).const_add _)).mul_const _).congr_of_eventuallyEq (.mp (ContinuousAt.eventually_ne (by fun_prop) (by simp)) (.mono (Continuous.tendsto' (by fun_prop) _ s (by simp) h) fun t ↦ (· _ (by simp; grind) ⟨by simp; grind, ·⟩ (e t))))))
 variable {ε} (g : USign ε)
-
-lemma isAnalyticFamily_flenstedJensen (l : HCParam ε) {a} (h : AnalyticAt ℂ a g.1.1) (e : a g =
-  blockDiagPart ε g) : IsAnalyticFamily (fun x (k : maxCompactU
-  ε) ↦ weightMinors l.lowestKType (a x * k) * conj (weightMinors l.lowestKType k) / weightMinors
-  (-paramAddRho l) (k.1.1.1ᴴ * ((a x)⁻¹ * x) * k)) g :=
-  by simp; apply IsAnalyticFamily.of_analyticAt (.prodMk ..) fun (x, y, z) ↦ weightMinors _ (a x *
-  y) * weightMinors _ z / weightMinors _ (z * ((a x)⁻¹ * x) * y) <;> fun_prop (disch := simp_all)
-
-/-- For every integer vector l = 2λ, the function ψ_λ on complex n×n matrices is complex
-analytic at every point g of U(diag ε). -/
-lemma HCParam.analyticAt_dsCoeff : AnalyticAt ℂ l.dsCoeff g :=
-  ((isAnalyticFamily_flenstedJensen g l (by fun_prop) rfl).analyticAt_integral _).div_const
-
+lemma isAnalyticFamily_flenstedJensen (l : HCParam ε) {a} (h : AnalyticAt ℂ a g.1.1) (e : a g = blockDiagPart ε g) : IsAnalyticFamily (fun x (k : maxCompactU ε) ↦ weightMinors l.lowestKType (a x * k) * conj (weightMinors l.lowestKType k) / weightMinors (-paramAddRho l) (k.1.1.1ᴴ * ((a x)⁻¹ * x) * k)) g := by simp; apply IsAnalyticFamily.of_analyticAt (.prodMk ..) fun (x, y, z) ↦ weightMinors _ (a x * y) * weightMinors _ z / weightMinors _ (z * ((a x)⁻¹ * x) * y) <;> fun_prop (disch := simp_all)
+lemma HCParam.analyticAt_dsCoeff : AnalyticAt ℂ l.dsCoeff g := ((isAnalyticFamily_flenstedJensen g l (by fun_prop) rfl).analyticAt_integral _).div_const
 include hg
-
 grind_pattern twoRho_lt_twoRho => paramAddRho l a, paramAddRho l b
-
-lemma HCParam.HasGap.paramAddRho_lt_iff {i j} : paramAddRho l i < paramAddRho l j ↔
-  l i < l j := by grind [paramAddRho, HasGap]
-
-lemma HCParam.HasGap.isKDominant_neg_paramAddRho :
-  IsKDominant 1 l (-paramAddRho l) := by simp_all [IsKDominant, hg.paramAddRho_lt_iff]
-
-/-- If l = 2λ is a parameter of gap h, then Λ = λ + ρ − 2ρ_c is K-dominant: Λ_j ≤ Λ_i whenever
-ε_i = ε_j and l_i > l_j. -/
+lemma HCParam.HasGap.paramAddRho_lt_iff {i j} : paramAddRho l i < paramAddRho l j ↔ l i < l j := by grind [paramAddRho, HasGap]
+lemma HCParam.HasGap.isKDominant_neg_paramAddRho : IsKDominant 1 l (-paramAddRho l) := by simp_all [IsKDominant, hg.paramAddRho_lt_iff]
 lemma HCParam.HasGap.isKDominant_lowestKType : IsKDominant ε (-l) l.lowestKType := fun i j e o ↦ by
   suffices 2 * l.lowestKType j - l j - (2 * l.lowestKType i - l i) ≤ #(Ico (l j) (l i)) by aesop
   grw [← card_le_card_of_injOn (fun (i, (j : Fin 2)) ↦ l i - j) (mem_filter_univ · |>.1) fun _ ↦ by
     grind [HasGap, Fin.ext_iff]]
   simp_all [-sum_add_distrib, two_mul_lowestKType, ← add_sub, ← sum_boole,
     ← sum_sub_distrib]; gcongr; lia
-
-/-- Let l be a parameter of some gap (hypothesis `hg`), a and b block diagonal for ε with a⁻¹g and
-b⁻¹g of positive definite hermitian part. Then Ξ(b, b⁻¹g) = Ξ(a, a⁻¹g), Ξ = `flenstedJensen` (for
-any matrix g). -/
 lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
   (a⁻¹ * g).IsAccretive) (hb : b ∈ blockDiagAlg ε) (h2 : (b⁻¹ * g).IsAccretive) :
   l.flenstedJensen b (b⁻¹ * g) = l.flenstedJensen a (a⁻¹ * g) := by
@@ -114,10 +69,4 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
       IsBorelMatrix.diag_ne_zero I, *, field, IsKDominant.weightMinors_mul_borel (ε := ε) I])
       (by simp [c, ↓map_add, ↓map_smul]), y, lowestKType, mul_sub]
   nth_rw 3 [sum_comm]; simp [sum_ite, eq_comm, mul_left_comm (Y ..)]
-
-/-- Independence of the splitting: for a parameter l = 2λ of some gap, g in U(diag ε) and a
-block diagonal matrix a such that a⁻¹g has positive definite hermitian part, ψ_λ(g) is the
-normalised integral `HCParam.flenstedJensen` at (a, a⁻¹g). -/
-lemma dsCoeff_eq_flenstedJensen {g : USign ε} {a} (ha : a ∈ blockDiagAlg ε) (h :
-  (a⁻¹ * g).IsAccretive) : l.dsCoeff g = l.flenstedJensen a (a⁻¹ * g) :=
-  flenstedJensen_eq_of_accretive hg ha h (blockDiagPart_mem _) (by simp)
+lemma dsCoeff_eq_flenstedJensen {g : USign ε} {a} (ha : a ∈ blockDiagAlg ε) (h : (a⁻¹ * g).IsAccretive) : l.dsCoeff g = l.flenstedJensen a (a⁻¹ * g) := flenstedJensen_eq_of_accretive hg ha h (blockDiagPart_mem _) (by simp)

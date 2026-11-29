@@ -1,47 +1,10 @@
 import Lib.Cohomology.Hodge.DiagonalClass
-
-/-! Known result: Class of the diagonal and Künneth surjectivity in Hodge cohomology (Grothendieck
-symbols). The setting here is smooth separated varieties with a finite atlas in characteristic 0,
-with cohomology taken as Ext of functors. These files give only surjectivity of the Künneth map for
-X×X, and the pull-back of the diagonal class along reduced coincidences as a weighted sum of point
-classes. Source: Stacks Project, tags 0BEC (Künneth) and 0G82 (Gysin maps); A. Chatzistamatiou, K.
-Rülling, Higher direct images of the structure sheaf in positive characteristic, Algebra & Number
-Theory 5 (2011) 693-775, sections 2-3; V. Srinivas, Gysin maps and cycle classes for Hodge
-cohomology, Proc. Indian Acad. Sci. Math. Sci. 103 (1993) 209-247; Hartshorne, Residues and Duality
-(1966) III.9 for the symbol.
-
-Part of: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles (known
-result; see Lib.Cohomology.PointClass.GaloisRep).
-
-This file: Pull-back of the diagonal class is a weighted sum of point classes. -/
-
-open CategoryTheory CommAlgCat Field H HodgeTest Ideal RingHom CartesianMonoidalCategory
-  MonoidalCategory
-
+open CategoryTheory CommAlgCat Field H HodgeTest Ideal RingHom CartesianMonoidalCategory MonoidalCategory
 variable {k} [Field k] [CharZero k] {d} {W X : CommAlg k ⥤ Type 1} [HasAtlas d X]
-
-/-- For t in k and u, c: W → X, the map W(A ⊕ M) → (X × X)(A ⊕ M), w ↦ (u(s_t w), c(w)), with
-s_t induced by (a,m) ↦ (a,tm). -/
-def scaledGraph t (u c : W ⟶ X) :=
-  lift (scaleModule t _ ≫ sqZeroExt.whiskerLeft u) (sqZeroExt.whiskerLeft c)
-
-/-- For a k-point z of X, the constant map W → X sending every A-point of W to the image of z in
-X(A). -/
+def scaledGraph t (u c : W ⟶ X) := lift (scaleModule t _ ≫ sqZeroExt.whiskerLeft u) (sqZeroExt.whiskerLeft c)
 def constMap (z : X (of k k)) : W ⟶ X where app A := ↾fun _ ↦ X.map structureMap z
-
 seal H.map
-
-/-- Fixed point formula: X with an atlas of dimension d has δ in Hdg^d(X × X) such that for E
-over k, W separated and covered by charts, u, c: W → X_E with finite reduced coincidence set
-s and ratios n_w as in `HasJacobianRatio`, (u s_t, c)^*δ = ∑_{w∈s} n_w cl(w).
-
-Known result: Class of the diagonal and Künneth surjectivity in Hodge cohomology (Grothendieck
-symbols). -/
-lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (freeAb.obj (X ⊗ X)) d,
-  ∀ {E} [Field E] [CharZero E] [Algebra k E] {W} [IsSepFunctor W] [IsChartCovered d W] (u c :
-  W ⟶ _) s t (n : _ → E), IsCoincidenceSet u c s → (∀ w ∈ s, HasJacobianRatio u c d t (n w) w) →
-  (∃ ξ : HodgeH (_root_.relFreeAb (offPoints s)) d, IsPointSum s n ξ) ∧ H.map _ (freeAb.map
-  (scaledGraph t u c)) d δ.baseChange = ∑ w ∈ s, n w • pointClass d w := (exists_diagonal_class
+lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (freeAb.obj (X ⊗ X)) d, ∀ {E} [Field E] [CharZero E] [Algebra k E] {W} [IsSepFunctor W] [IsChartCovered d W] (u c : W ⟶ _) s t (n : _ → E), IsCoincidenceSet u c s → (∀ w ∈ s, HasJacobianRatio u c d t (n w) w) → (∃ ξ : HodgeH (_root_.relFreeAb (offPoints s)) d, IsPointSum s n ξ) ∧ H.map _ (freeAb.map (scaledGraph t u c)) d δ.baseChange = ∑ w ∈ s, n w • pointClass d w := (exists_diagonal_class
   hX).imp' (.map (relFreeAb.π _)) fun δ hδ E _ _ _ W _ _ u c s t n ⟨hr, h, hs⟩ hJ ↦ by
   have N {U} (h : IsOpenSub U) : (U.preimage (lift u c)).whisker _ ≤
     (U.whisker _).preimage (scaledGraph t u c) := fun C _ m ↦ h.mem_of_isSquareZero C.baseProj
@@ -92,11 +55,7 @@ lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (fre
   have S y : (μ y).2 = ζ _ := zero_add _
   simpa [← S, f] using! congr($(hT _ _ _ (W.map_comp_apply .. ▸
     by congr with _; exact (add_zero _).trans congr(ζ $(F _))) (by tauto) (M hψ (ν ≫ μ))) i)
-
-lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.relFreeAb (offPoints {z})) d,
-  IsPointSum {z} 1 ξ) ∧ .map (freeAb.map (lift (constMap z) (𝟙 X))) δ = pointClass d z ∧
-  ∀ {W} [IsSepFunctor W] [IsChartCovered d W] (u : W ⟶ X) s, IsCoincidenceSet (constMap z) u
-  s → .map (freeAb.map u) (pointClass d z) = ∑ w ∈ s, pointClass d w :=
+lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.relFreeAb (offPoints {z})) d, IsPointSum {z} 1 ξ) ∧ .map (freeAb.map (lift (constMap z) (𝟙 X))) δ = pointClass d z ∧ ∀ {W} [IsSepFunctor W] [IsChartCovered d W] (u : W ⟶ X) s, IsCoincidenceSet (constMap z) u s → .map (freeAb.map u) (pointClass d z) = ∑ w ∈ s, pointClass d w :=
   (exists_diagonal_local_terms ‹_›).imp' _ fun δ h z ↦ by
   have h W [IsSepFunctor W] [IsChartCovered d W] :=
     (h (W := W) (constMap z) · · 1 1 · fun _ _ _ _ ↦ ⟨1, by simp⟩)
@@ -105,22 +64,4 @@ lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.relFr
   simp at *
   use Finset.coe_singleton z ▸ e.1, e.2; peel h; erw [← this.2, ← e.2, ← map_comp]
   congr; exact freeAb.hom_ext (Y := _ ⋙ _)
-
-/-- If X has an atlas of dimension d and the k-points z, z' take the same value under every map
-from X to the affine line, then cl(z) = cl(z') in Hdg^d(X). -/
-lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (g _ z).1 0 =
-  (g _ z').1 0) : pointClass d z = pointClass d z' := by
-  repeat rw [← (exists_diagonal_pointClass.choose_spec _).2.1]
-  apply AddMonoidHom.eqOn_closureM _ (kunneth _)
-  rintro _ ⟨a, n, h, x, y, rfl⟩
-  have ⟨_, r⟩ := @projective_and_eval_bijective _ _ (@sqZeroExt k _ ⋙ 𝟙_ _) hodgeCoeff ⟨_, Empty⟩ ⟨⟩
-    fun _ ↦ ⟨fun ⟨_⟩ ⟨_⟩ _ ↦ congrArg _ (hom_ext (by ext) nofun), fun _ ↦ ⟨⟨structureMap, 0⟩, rfl⟩⟩
-  repeat erw [← map_comp, cup_map _ x y h (freeAb.map (sqZeroExt.whiskerLeft (constMap _))) (𝟙 _)
-    (γ' := freeAb.map (λ_ _).inv ≫ freeAb.prod (_ ⋙ 𝟙_ _) (_ ⋙ X)) freeAb.hom_ext]
-  congr 2; cases a <;> [rw [← x.mk₀_homEquiv₀_apply]; subsingleton]
-  repeat erw [H.map, Abelian.Ext.bilinearComp_apply_apply, Abelian.Ext.mk₀_comp_mk₀]
-  exact congrArg _ (r.1 (ULift.down_injective (formBasis.ext_elem fun i ↦
-    e (freeAb.homEquiv X _ ((𝟭 _).whiskerRight (H := _ ⋙ sqZeroExt) ⟨fun _ ↦
-    ofHom (TrivSqZeroExt.inlAlgHom ..), by intros; ext; exact TrivSqZeroExt.ext rfl (by ext ⟨⟩)⟩
-    (freeAb X) ≫ (withIndex _).whiskerLeft (Abelian.Ext.homEquiv₀ x)) ≫ ⟨fun A ↦ ↾(⟨fun _ ↦
-    formBasis.repr ·.1 i⟩), by intros; ext; congrm ⟨fun _ ↦ $(repr_withIndex_map ..)⟩⟩))))
+lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (g _ z).1 0 = (g _ z').1 0) : pointClass d z = pointClass d z' := by (repeat rw [← (exists_diagonal_pointClass.choose_spec _).2.1]); apply AddMonoidHom.eqOn_closureM _ (kunneth _); rintro _ ⟨a, n, h, x, y, rfl⟩; have ⟨_, r⟩ := @projective_and_eval_bijective _ _ (@sqZeroExt k _ ⋙ 𝟙_ _) hodgeCoeff ⟨_, Empty⟩ ⟨⟩ fun _ ↦ ⟨fun ⟨_⟩ ⟨_⟩ _ ↦ congrArg _ (hom_ext (by ext) nofun), fun _ ↦ ⟨⟨structureMap, 0⟩, rfl⟩⟩; (repeat erw [← map_comp, cup_map _ x y h (freeAb.map (sqZeroExt.whiskerLeft (constMap _))) (𝟙 _) (γ' := freeAb.map (λ_ _).inv ≫ freeAb.prod (_ ⋙ 𝟙_ _) (_ ⋙ X)) freeAb.hom_ext]); (congr 2; cases a <;> [rw [← x.mk₀_homEquiv₀_apply]; subsingleton]); (repeat erw [H.map, Abelian.Ext.bilinearComp_apply_apply, Abelian.Ext.mk₀_comp_mk₀]); exact congrArg _ (r.1 (ULift.down_injective (formBasis.ext_elem fun i ↦ e (freeAb.homEquiv X _ ((𝟭 _).whiskerRight (H := _ ⋙ sqZeroExt) ⟨fun _ ↦ ofHom (TrivSqZeroExt.inlAlgHom ..), by intros; ext; exact TrivSqZeroExt.ext rfl (by ext ⟨⟩)⟩ (freeAb X) ≫ (withIndex _).whiskerLeft (Abelian.Ext.homEquiv₀ x)) ≫ ⟨fun A ↦ ↾(⟨fun _ ↦ formBasis.repr ·.1 i⟩), by intros; ext; congrm ⟨fun _ ↦ $(repr_withIndex_map ..)⟩⟩))))

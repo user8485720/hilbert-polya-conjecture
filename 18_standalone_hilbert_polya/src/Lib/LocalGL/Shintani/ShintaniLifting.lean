@@ -1,59 +1,17 @@
 import Lib.LocalGL.Green.LabelIdempotents
-
-/-! Known result: Shintani descent for GL_n(F_q), with the lift named. This file treats only prime
-degree, Green's characters with squarefree labels and characters of the determinant, and it gives no
-bijection. One character of the semidirect product with the Galois group restricts to the lift and
-is the character at the norm off it. Source: T. Shintani, J. Math. Soc. Japan 28 (1976) 396-414; A.
-Silberger and E.-W. Zink, J. Algebra 319 (2008) 4147-4176, Thm 5.1; for tensor induction,
-Gluck-Isaacs, Illinois J. Math. 27 (1983).
-
-This file: Occurrence of a parabolically induced character detected on the parabolic (Frobenius
-reciprocity). Lifted Green character times Steinberg is induced from the base-changed torus.
-Shintani lifting in prime degree of Green's characters with squarefree labels. -/
-
-open Algebra Algebra.TensorProduct IntermediateField _root_.Subalgebra _root_.TensorProduct
-  ComplexConjugate Fin FiniteField Finset Fint Function Hall IsGalois Module Polynomial Units
-  minpoly
-
+open Algebra Algebra.TensorProduct IntermediateField _root_.Subalgebra _root_.TensorProduct ComplexConjugate Fin FiniteField Finset Fint Function Hall IsGalois Module Polynomial Units minpoly
 variable {k n V ι} [Field k] [Finite k] [Fintype n] [AddCommGroup V] [Module ℂ V]
-
-/-- Let F_a be characters concentrated in the size of block a, and A_gA_x v = A_{gx}v. Then Σ_g
-conj((∏F_a)(g))A_g v = 0 on GL_n(k) iff Σ_p conj(∏F_a(p_a))A_{py}v = 0 for all y, p running
-over the parabolic subgroup with diagonal blocks p_a. -/
-lemma sum_evalGL_prod_eq_zero_iff [LinearOrder ι] (b : n → ι) [Fintype ι] {F : ι → _} (hF : ∀ a,
-  Lift ℕ (F a) (F a)) (A : GL n k → End ℂ V) {v} (h : ∀ g x, A g (A x v) = A (g * x) v) : ∑ᶠ g,
-  star ((∏ a, (F a).rankPart (Fintype.card {i // b i = a})).evalGL g) • A g v = 0 ↔ ∀ y, ∑ᶠ p, star
-  (∏ a, (F a).evalGL (blockHom b a p)) • A (p * y) v = 0 := by
-  let L := Finsupp.lift _ ℂ _ (A · v) ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).1
-  let ρ := (Representation.leftRegular ..).quotient L.ker
-    (A · |> L.ker_le_ker_comp |>.trans_eq (congrArg _ (by aesop) : _ = (L ∘ₗ _).ker))
-  have := (isChar_of_mem_virtualChars (prod_mem fun a _ ↦ comp_mem_virtualChars (hF
-    a).evalGL_mem_virtualChars (blockHom ..))).groupAlgElem_eq_zero_iff (ρ := ρ.domRestrict _).trans
-    (classInner_evalGL_prod b F (mem_univ <| b ·) _ ρ.char_conj ▸ (isChar_of_mem_virtualChars
-    (Lift.evalGL_mem_virtualChars (prod_hom_rel .one fun _ _ _ ↦
-    .mul (.rankPart_of_descendsTo (hF ..))))).groupAlgElem_eq_zero_iff.symm)
-  simp_all +zetaDelta [Submodule.linearMap_qext_iff, MonoidAlgebra.lhom_ext'_iff, Subtype.ext_iff,
-    LinearMap.ext_ring_iff, ← L.quotKerEquivRange.map_eq_zero_iff, asAlgebraHom_eq_sum]
-  use fun e y ↦ ((MulAut.conj y).sum_comp _).rec (by simpa [h, evalGL_conj] using congr(A y $e)),
-    (by simpa using · 1)
-
-variable {k : Type*} {k'} {n : Type*} {K r} [Field k] [Field k'] [Algebra k k'] [Finite k]
-  [Finite k'] [Fintype n] [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K] (T)
-  [IsFaithfulMulChar K T] (σ : Gal(k'/k)) {L} [Field L] [Algebra k L] {P : k[X]} {x : K}
-
+lemma sum_evalGL_prod_eq_zero_iff [LinearOrder ι] (b : n → ι) [Fintype ι] {F : ι → _} (hF : ∀ a, Lift ℕ (F a) (F a)) (A : GL n k → End ℂ V) {v} (h : ∀ g x, A g (A x v) = A (g * x) v) : ∑ᶠ g, star ((∏ a, (F a).rankPart (Fintype.card {i // b i = a})).evalGL g) • A g v = 0 ↔ ∀ y, ∑ᶠ p, star (∏ a, (F a).evalGL (blockHom b a p)) • A (p * y) v = 0 := by let L := Finsupp.lift _ ℂ _ (A · v) ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).1; let ρ := (Representation.leftRegular ..).quotient L.ker (A · |> L.ker_le_ker_comp |>.trans_eq (congrArg _ (by aesop) : _ = (L ∘ₗ _).ker)); have := (isChar_of_mem_virtualChars (prod_mem fun a _ ↦ comp_mem_virtualChars (hF a).evalGL_mem_virtualChars (blockHom ..))).groupAlgElem_eq_zero_iff (ρ := ρ.domRestrict _).trans (classInner_evalGL_prod b F (mem_univ <| b ·) _ ρ.char_conj ▸ (isChar_of_mem_virtualChars (Lift.evalGL_mem_virtualChars (prod_hom_rel .one fun _ _ _ ↦ .mul (.rankPart_of_descendsTo (hF ..))))).groupAlgElem_eq_zero_iff.symm); simp_all +zetaDelta [Submodule.linearMap_qext_iff, MonoidAlgebra.lhom_ext'_iff, Subtype.ext_iff, LinearMap.ext_ring_iff, ← L.quotKerEquivRange.map_eq_zero_iff, asAlgebraHom_eq_sum]; use fun e y ↦ ((MulAut.conj y).sum_comp _).rec (by simpa [h, evalGL_conj] using congr(A y $e)), (by simpa using · 1)
+variable {k : Type*} {k'} {n : Type*} {K r} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k'] [Fintype n] [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K] (T) [IsFaithfulMulChar K T] (σ : Gal(k'/k)) {L} [Field L] [Algebra k L] {P : k[X]} {x : K}
 omit [Finite k] in
 @[simp] lemma evalGL_detChar χ (g : GL n k) : (detChar χ).evalGL g = χ g.1.det := by
   simp [Hall.evalGL, detChar, Matrix.det_eq_sign_charpoly_coeff]
-
 attribute [local simp ←] prod_pow_eq_pow_sum card_eq_pow_finrank finMean_const_mul
   trace_eq_sum_automorphisms in
 attribute [local simp] AlgEquiv.eq_symm_apply exists_fin_succ forall_fin_succ
   coe_frobeniusAlgEquivOfAlgebraic coe_frobeniusAlgHom pow_card_pow rankInner mulMu skew funext_iff
   pow_add pow_mul in
 variable (k') in
-/-- Let P over k be an irreducible label of degree r = [L:k] with root x in K. Some character of
-GL_r(k') ⋊ Gal(k'/k) descends (`DescendsTo`) over k to C_θ·μ, θ = θ_x taken for |k|^r, and over
-k' to (−1)^r Ξ_P·μ; here μ is the inverse of 𝟙, products pointwise. -/
 lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hL : IsLabel r P) (hx :
   aeval x P = 0) (hn : finrank k L = r) : ∃ Φ : GalSemidirect k k' (Fin r) → ℂ, IsChar Φ ∧
   DescendsTo Φ (greenCuspidal k (thetaChar T (.card k ^ r) x)).mulMu ∧ DescendsTo
@@ -114,12 +72,7 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hL : I
     (exists_equiv_simClassOf_out _).rec
     fun e _ ↦ simClassOf_eq_of_equiv (f.prodCongr e ≪≫ₗ consLinearEquiv _ fun _ ↦ _)))
   simp [mul_comm (finMean _), greenTau_eq i o s, d]; ac_rfl
-
-omit [IsScalarTower k k' K] in
-/-- Galois equivariance of Green's characters: for σ in Gal(k'/k), a label c over k' and g in
-GL_n(k'), Ξ_c(σ(g)) = Ξ_{σ(c)}(g). -/
-lemma labelChar_gal_map {c : k'[X]} (hc : IsLabel r c) (g : GL n k') : (labelChar T c).evalGL (g.map
-  σ) = (labelChar T (c.map σ)).evalGL g := let τ := σ.toRingEquiv; let := τ.toRingHom.toAlgebra
+omit [IsScalarTower k k' K] in lemma labelChar_gal_map {c : k'[X]} (hc : IsLabel r c) (g : GL n k') : (labelChar T c).evalGL (g.map σ) = (labelChar T (c.map σ)).evalGL g := let τ := σ.toRingEquiv; let := τ.toRingHom.toAlgebra
     have A := aroots_map_frobenius_pow (K :=
       K) (algebraMap ..) (exists_forall_apply_eq_pow _ _ _ σ).choose_spec
     have ⟨_, _, a, b⟩ := ((hc.induction_irreducible_mul K (by simp) fun R _ _ x m p z e h ↦ by
@@ -133,13 +86,7 @@ lemma labelChar_gal_map {c : k'[X]} (hc : IsLabel r c) (g : GL n k') : (labelCha
     Lift ℂ (labelChar T (c.mapEquiv τ)) (labelChar T c)).exists_descendsTo n)
     DescendsTo.iff_comp_inl_eq_evalGL.1 b ▸ a 1 (σ.range_eq_univ.trans (by bound)) _ g rfl
       (by aesop)
-
-/-- Let T be injective and χ, χ' multiplicative characters of k, k' with x_{χ'} = x_χ
-(`charName`). Then χ∘det and χ'∘det form a lift by true characters, in every rank.
-
-Known result: Shintani descent for GL_n(F_q), with the lift named. -/
-lemma lift_detChar {χ χ'} (h : (charName T χ').1 = algebraMap k k' (charName T χ).1) : Lift ℕ
-  (detChar χ) (detChar χ') := fun _ ↦ have ⟨_, a, e, f⟩ := exists_norm_char_semidirect _ ((thetaChar
+lemma lift_detChar {χ χ'} (h : (charName T χ').1 = algebraMap k k' (charName T χ).1) : Lift ℕ (detChar χ) (detChar χ') := fun _ ↦ have ⟨_, a, e, f⟩ := exists_norm_char_semidirect _ ((thetaChar
     T (.card k) (algebraMap k K (charName T χ))).comp (.comp (algebraMap k' K) Matrix.detMonoidHom))
   ⟨_, a.mem_virtualChars, fun σ s ↦ by simp +contextual [DescendsOnCoset, f σ s _, RingHom.map_det,
     ← thetaChar_charName T, IsScalarTower.algebraMap_apply k k' K], .iff_comp_inl_eq_evalGL.2 (by
@@ -148,14 +95,7 @@ lemma lift_detChar {χ χ'} (h : (charName T χ').1 = algebraMap k k' (charName 
       (thetaChar_eq_apply_norm_pow T Finite.one_lt_card
       (algebraMap_pow_card_pred_eq_one (charName T χ)) Finite.one_lt_card
       natCard_eq_pow_finrank (pow_one _) (algebraMap_pow_card_pred_eq_one g.det)).symm)⟩
-
-omit [Finite k] in
-/-- For an extension L/k of fields of prime degree, the elements of L fixed by σ ∈ Gal(L/k) are
-exactly those of k if and only if σ ≠ 1. -/
-lemma fixed_eq_range_iff_ne_one (hp : (finrank k L).Prime) {σ : Gal(L/k)} : HasFixedField k σ ↔ σ ≠
-  1 := by simpa [iff_comm, SetLike.ext_iff, DFunLike.ext_iff, Set.ext_iff, lt_top_iff_ne_top] using!
-  (Subalgebra.isSimpleOrder_of_finrank_prime k _ hp).lt_top_iff_eq_bot (a := σ.toAlgHom.equalizer 1)
-
+omit [Finite k] in lemma fixed_eq_range_iff_ne_one (hp : (finrank k L).Prime) {σ : Gal(L/k)} : HasFixedField k σ ↔ σ ≠ 1 := by simpa [iff_comm, SetLike.ext_iff, DFunLike.ext_iff, Set.ext_iff, lt_top_iff_ne_top] using! (Subalgebra.isSimpleOrder_of_finrank_prime k _ hp).lt_top_iff_eq_bot (a := σ.toAlgHom.equalizer 1)
 lemma DescendsTo.card_mul_classInner (hp : (finrank k k').Prime) {F G : Hall k} {Φ Ψ : GalSemidirect
   k k' n → ℂ} (v : IsClassFunction Φ) (w : IsClassFunction Ψ) (l : DescendsTo Φ F) (m :
   DescendsTo Ψ G) : let N : ℂ := Nat.card Gal(k'/k); N * _root_.classInner Φ Ψ = _root_.classInner
@@ -166,11 +106,6 @@ lemma DescendsTo.card_mul_classInner (hp : (finrank k k').Prime) {F G : Hall k} 
   by simp_all [↓classInner_evalGL, _root_.classInner,
     Subgroup.index_ker, ↓SemidirectProduct.rightHom_surjective, Fintype.card_pos, ← mul_sum,
     ← finMean_sum, sub_eq_iff_eq_add', SemidirectProduct.rightHom_eq_right.trans rfl, field]
-
-/-- Shintani lifting: let k'/k be an extension of finite fields of prime degree, T injective and
-c a label over k. Then Ξ_c lifts by characters (`Lift` ℕ) to Ξ_c formed over k'.
-
-Known result: Shintani descent for GL_n(F_q), with the lift named. -/
 lemma shintani_lift_labelChar (hp : (finrank k k').Prime) T [IsFaithfulMulChar K T] {c} (hc :
   IsLabel r c) : Lift ℕ (labelChar T c) (labelChar T (c.map (algebraMap k k'))) :=
   hc.induction_irreducible_mul K (by simp) fun P _ _ x hm hP h0 hx ↦ by

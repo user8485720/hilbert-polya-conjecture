@@ -1,47 +1,13 @@
 import Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix
-
-/-! Dwork's trick, as an integral crystalline comparison with a uniform denominator. The statement
-here is integral over A_max. It uses one multiplier, invertible in B_max, that depends only on the
-field and the range of weights, and not on the lattice or its rank. Source: M. Kisin, Crystalline
-representations and F-crystals, Progr. Math. 253 (2006), Lemma 1.2.6; M. Kisin, Potentially
-semi-stable deformation rings, JAMS 21 (2008), Lemma 2.2; B. Bhatt, P. Scholze, Prismatic F-crystals
-and crystalline Galois representations (2023), proofs of Prop. 5.3 and Thm 7.9.
-
-Part of: Limits of crystalline representations with bounded weights are crystalline (known result;
-see Lib.PadicHodge.Limit.LocalLimit).
-
-This file: Dwork's trick: after Frobenius the frame is constant basis times unit over A_max. Uniform
-denominator for the integral crystalline comparison over A_max, independent of rank. Limit of
-crystalline representations of bounded weights is crystalline (Liu), group-ring form. -/
-
 namespace Lift.Chart
-
 open BPlus Matrix Algebra PowerSeries WittVector Ideal Function NeZero RingHom Finset Nat
 variable {p} [ThePrime p] {c : Chart} {d : Type} [Fintype d] {t} (hΛ : c.FixesThetaZ t)
-
-attribute [-simp] isUnit_map_iff smul_of algebraMap_smul RingHom.coe_pow map_smul
-  LinearMap.map_smul_of_tower
-
-attribute [local simp] C_eq_algebraMap Subalgebra.algebraMap_def pow_mem extendToBPlus_mul
-  extendedCoord_oneIndex_eq_self ite_mem sub_mul Associated.dvd associated_E_xi
-
-lemma tau_mul_z_pow_dvd {n h a} (H : ainfToBPlus (tau * c.z ^ n) ∣ ainfToBPlus (c.E ^ h * a)) :
-  tau * c.z ^ n ∣ a := by
-  obtain ⟨a, rfl⟩ := @tau_dvd_of_theta_frobEnd _ _ a fun j ↦ by
-    grw [c.associated_E_xi.dvd] at H
-    obtain _ := theta_iterate_frobEnd_xi j, map_dvd thetaBPlus (map_dvd (frobEnd ^ (j + 1)) H)
-    simp_all [coe_pow, ne]
-  grw [pow_dvd_of_map _ _ (@z_dvd_of_dvd_E_pow_mul _ _ c h)] <;> simp_all [mul_left_comm,
-    mul_dvd_mul_iff_left, ne_zero_of_map c.theta_z_ne_zero]
-
-lemma frobEnd_pow_ainfToBPlus l s : (frobEnd ^ l) (ainfToBPlus s.1) = ainfToBPlus ((c.φ ^ l) s).1 :=
-  coe_φ_pow .. ▸ iterate_frobEnd_algebraMap ..
-
-@[simp] lemma frobEnd_pow_ainfToBPlus_z l : (frobEnd ^ l) (ainfToBPlus c.z) =
-  ainfToBPlus c.z ^ p ^ l := by simp [coe_pow, z_eq_teichmuller]
-
+attribute [-simp] isUnit_map_iff smul_of algebraMap_smul RingHom.coe_pow map_smul LinearMap.map_smul_of_tower
+attribute [local simp] C_eq_algebraMap Subalgebra.algebraMap_def pow_mem extendToBPlus_mul extendedCoord_oneIndex_eq_self ite_mem sub_mul Associated.dvd associated_E_xi
+lemma tau_mul_z_pow_dvd {n h a} (H : ainfToBPlus (tau * c.z ^ n) ∣ ainfToBPlus (c.E ^ h * a)) : tau * c.z ^ n ∣ a := by obtain ⟨a, rfl⟩ := @tau_dvd_of_theta_frobEnd _ _ a fun j ↦ (by grw [c.associated_E_xi.dvd] at H; obtain _ := theta_iterate_frobEnd_xi j, map_dvd thetaBPlus (map_dvd (frobEnd ^ (j + 1)) H); simp_all [coe_pow, ne]); grw [pow_dvd_of_map _ _ (@z_dvd_of_dvd_E_pow_mul _ _ c h)] <;> simp_all [mul_left_comm, mul_dvd_mul_iff_left, ne_zero_of_map c.theta_z_ne_zero]
+lemma frobEnd_pow_ainfToBPlus l s : (frobEnd ^ l) (ainfToBPlus s.1) = ainfToBPlus ((c.φ ^ l) s).1 := coe_φ_pow .. ▸ iterate_frobEnd_algebraMap ..
+@[simp] lemma frobEnd_pow_ainfToBPlus_z l : (frobEnd ^ l) (ainfToBPlus c.z) = ainfToBPlus c.z ^ p ^ l := by simp [coe_pow, z_eq_teichmuller]
 include hΛ
-
 lemma tau_mul_z_dvd_smul_sub {y} (hy : y ∈ c.bicommutant) : ainfToBPlus (tau * c.z) ∣ t • y - y :=
   (c.z_dvd_sub hΛ.1 hy).rec fun b
   h ↦ by grw [h, map_mul, mul_comm, ← dvd_of_thetaBPlus_frobEnd_eq_zero b tau_dvd_of_theta_frobEnd
@@ -51,12 +17,6 @@ lemma tau_mul_z_dvd_smul_sub {y} (hy : y ∈ c.bicommutant) : ainfToBPlus (tau *
       mul_add, z_eq_teichmuller, ne, theta_E,
     eq_add_of_sub_eq h, c.z_eq_teichmuller ▸ c.theta_z_ne_zero, -theta_teichmuller, -iterate_succ,
     Commute.iterate_right (smul_frobEnd t) _ _] using congr(thetaBPlus (t • $f - $f))]
-
-/-- Radius lemma. Let t fix Λ, tz = [ε]z, Z'Z = E^h, Z over S_B, tZ = ZG with G over A_inf, 3e ≤
-p^l. Then φ^lZ = φ^l(E)^b·CV, V ∈ GL_d(A), C fixed by the fixer of Λ; if eA ≤ p^lδ, the y ∈
-S^d with Vy ∈ ℕ^d + E^A(B^+)^d span p^{4δ}S^d at least.
-
-Known result: Dwork's trick: integral crystalline comparison with a uniform denominator. -/
 lemma radius_lemma (ht : t • c.z = teichmuller p epsTilt * c.z.1) {Z Z' : Matrix d d BPlus} {h}
   (hZ : ∀ i j, Z i j ∈ c.bicommutant) (e : Z' * Z = c.E ^ h • 1) {G} (hG : t • Z =
   Z * Matrix.map G ainfToBPlus) {l} (hl : 3 * c.e ≤ p ^ l) b : ∃ (V : (Matrix d d Amax)ˣ) (C :
@@ -91,7 +51,6 @@ lemma radius_lemma (ht : t • c.z = teichmuller p epsTilt * c.z.1) {Z Z' : Matr
     (Z' * (t • Z - Z)) i j from dvd_sum fun k _ ↦ (tau_mul_z_dvd_smul_sub hΛ (hZ k j)).mul_left _)
   have := IsHausdorff.mk fun x h ↦ c.eq_zero_of_z_pow_dvd (by grw [(hp 2).dvd_mul_left.1
     ((dvd_pow_self _ out).trans hX.dvd), smodEq_span_pow_iff_dvd.1 <| h ·, sub_zero])
-  -- the entries of `φ ^ l (B Z)` are values of power series, by successive approximation
   choose F hF using fun i j ↦ mem_range_of_approx ev.toAddMonoidHom (ev.toSemilinearMap.2 X)
     (X := {x : ℕ × (d → _) // ∃ q : ℕ, ∃ A : d → _, ∀ j, x.2 j ∈ c.bicommutant ∧ ainfToBPlus (A j) =
     q • (B * Z) i j - ainfToBPlus c.z ^ x.1.succ * x.2 j}) (fun ⟨(n, W), _⟩ ↦
@@ -130,7 +89,6 @@ lemma radius_lemma (ht : t • c.z = teichmuller p epsTilt * c.z.1) {Z Z' : Matr
     simp [frobE, hε, hX, eq_add_of_sub_eq' hr, ← mul_pow, ← mul_assoc, smul_def (A := BPlus),
       Units.smul_def, ← frobEnd_pow_ainfToBPlus]; ring!, fun A δ hA x ↦
     Submodule.mem_span.2 fun T hT ↦ (P hA).rec fun y hy ↦ ?_⟩
-  -- a unit over `S⟦X⟧`, evaluated at `X = z ^ p ^ l / p ^ 2`, is nearly a matrix over `S`
   choose s G' e using fun D G ↦ show ∃ s : c.S, ∃ G', p ^ (2 * D) * ev G =
     ainfToBPlus s + ainfToBPlus c.z ^ (p ^ l
     * D) * ev G' from D.rec ⟨0, by simp⟩ fun D ⟨s, G', e⟩ ↦ ⟨p ^ 2 * (s + constantCoeff G' * c.z ^
@@ -153,23 +111,9 @@ lemma radius_lemma (ht : t • c.z = teichmuller p epsTilt * c.z.1) {Z Z' : Matr
   convert add_mem (K (p ^ (4 * δ) • 1 - N V⁻¹ * N V) 0 ?_ ⟨x, rfl⟩)
     (K (N V⁻¹) (p ^ (2 * δ)) ?_ ⟨N V *ᵥ x, rfl⟩) <;>
     simp [H, ← f.map_mul, -nsmul_eq_mul, ← nsmul_one, smul_smul, ← pow_add, ← add_mul]
-
 end Lift.Chart
-
-open TensorProduct Matrix Module Submodule MulSemiringAction Function algebraMap MonoidAlgebra
-  Finset LinearMap Algebra Lift nsmulRange NeZero ContinuousMap Set Metric IsLocalRing PadicInt
-  WittVector
-
-/-- For toGp : Γ → Gp p (from OverGp) with open image and h ≥ 0, some a in A, invertible in B,
-serves every crystalline Z_p-lattice T with jumps in [0, h]: a⊗T lies in the A-span of (A⊗T)^Γ, and
-UU' = a for matrices over A, U with Γ-invariant columns.
-
-Known result: Dwork's trick: integral crystalline comparison with a uniform denominator. -/
-lemma Lift.uniform_period_bound {p} [ThePrime p] Γ [Group Γ] [OverGp Γ p] h : ∃ a : Amax, IsUnit
-  (a : Bcris) ∧ ∀ {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] (e : Basis ι ℤ_[p] T)
-  {ρ}, IsCrystallineUpTo h ρ → (∀ t, a ⊗ₜ t ∈ span Amax (fixedPeriods ρ _ ⊤)) ∧ ∃ U U', U * U' =
-  a • 1 ∧ ∀ g : Γ, ((ρ g).toMatrix e e).map ((↑) : _ → Amax) * U.map (toGp g • ·) =
-  U := let ⟨k, hf, _⟩ := exists_kummer_chart Γ
+open TensorProduct Matrix Module Submodule MulSemiringAction Function algebraMap MonoidAlgebra Finset LinearMap Algebra Lift nsmulRange NeZero ContinuousMap Set Metric IsLocalRing PadicInt WittVector
+lemma Lift.uniform_period_bound {p} [ThePrime p] Γ [Group Γ] [OverGp Γ p] h : ∃ a : Amax, IsUnit (a : Bcris) ∧ ∀ {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] (e : Basis ι ℤ_[p] T) {ρ}, IsCrystallineUpTo h ρ → (∀ t, a ⊗ₜ t ∈ span Amax (fixedPeriods ρ _ ⊤)) ∧ ∃ U U', U * U' = a • 1 ∧ ∀ g : Γ, ((ρ g).toMatrix e e).map ((↑) : _ → Amax) * U.map (toGp g • ·) = U := let ⟨k, hf, _⟩ := exists_kummer_chart Γ
   let m := (.ofAdd (p.clog (3 * k.e)), 1)
   let α := (algebraMap ..).comp (toRingHom FrobGal _ m)
   ⟨α (k.E * tau) ^ h, by simpa using! (isUnit_smul_of_dvd_mu m k.associated_E_mul_tau_mu.dvd).pow h,
@@ -196,28 +140,12 @@ lemma Lift.uniform_period_bound {p} [ThePrime p] Γ [Group Γ] [OverGp Γ p] h :
         C * i V by simpa [← ext_iff, FrobGal.smul_def] using! eV] using! congr(s m
         ($((Matrix.map_injective injective_BPlus_Bcris (by simpa [← eU, comp_def] using! H g) :
       (repMatrix ρ e g).map (↑) * s (1, _) U = U))) * C) : i _ = i _)⟩)⟩
-
-
 attribute [-simp] map_eq_zero
-
 attribute [-instance] LieRinehartAlgebra.toIsScalarTower
-
-variable {p} [ThePrime p] {G Δ κ I : Type} [Group G] [Group Δ] [OverGp Δ p] [TopologicalSpace G]
-  [IsTopologicalGroup G] [CompactSpace G] {ι : I → Type} [∀ η, Finite (ι η)] (w : Δ →* ℤ_[p][G])
-  (σ : PadicRep G p) {R : PadicRep G p}
-
-/-- For a matrix representation σ: G→GL_m(Q̄_p), the Z_p-algebra homomorphism from the group
-ring Z_p[G] to m×m matrices over Q̄_p extending σ. -/
+variable {p} [ThePrime p] {G Δ κ I : Type} [Group G] [Group Δ] [OverGp Δ p] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {ι : I → Type} [∀ η, Finite (ι η)] (w : Δ →* ℤ_[p][G]) (σ : PadicRep G p) {R : PadicRep G p}
 noncomputable abbrev groupRingHom := lift ℤ_[p] _ _ ((Units.coeHom _).comp σ.rep)
-
-/-- For a multiplicative map w: Δ→Z_p[G] and a matrix representation σ of G over Q̄_p, the matrix
-representation of Δ sending g to σ(w(g)), σ extended linearly. -/
 noncomputable abbrev viaGroupRing := matrixRep ((groupRingHom σ).toMonoidHom.comp w).toHomUnits
-
 variable (Δ) in
-/-- For finitely many continuous representations τ_s of a compact group G over Q̄_p, there is a
-finite free Z_p-algebra T, a quotient of Z_p[G], through which all τ_s factor by jointly
-injective algebra maps. -/
 lemma exists_finite_groupRing_quotient [Finite κ] {τ : κ → PadicRep G p} (hτ : ∀ s, Continuous
   (τ s).rep) : ∃ (T : AlgCat ℤ_[p]) (q : _ →ₐ[ℤ_[p]] T) (u : ∀ _, T →ₐ[ℤ_[p]] _), Free ℤ_[p] T ∧
   Module.Finite ℤ_[p] T ∧ (⇑q).Surjective ∧ (∀ s y, u s (q y) = groupRingHom (τ s) y) ∧ (∀ y,
@@ -237,13 +165,6 @@ lemma exists_finite_groupRing_quotient [Finite κ] {τ : κ → PadicRep G p} (h
     (fun _ ↦ (C _).1.isPotCrys) _ (asSemilinear f) ?_ (linearIndependent_emb_coords f (finBasis ..)
     I) (ext_id _ γ _ ▸ h)).elim (C ·.1.1 |>.2 _ _)⟩⟩ <;> simp [f, u, Φ,
     asSemilinear, -mulVec_single, Subtype.ext_iff, funext_iff]
-
-/-- Limits of crystalline representations. G compact, toGp : Δ → Gp p (from OverGp) of open image,
-w: Δ → Z_p[G] multiplicative, R continuous with `IsTraceNondeg`; X finite families of continuous
-representations, crystalline along w with jumps in [0, h]. If ‖tr R‖ ≤ ε on the kernel in Z_p[G] of
-some family, for each ε > 0, then R∘w is crystalline.
-
-Known result: Limits of crystalline representations with bounded weights are crystalline. -/
 lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNondeg R.rep) {X : ∀ η,
   ι η → _} (hc : ∀ η x, IsCrystallineUpTo h (viaGroupRing w (X η x))) (hX : ∀ η x, Continuous (X η
   x).rep) (H : ∀ ε > 0, ∃ η, ∀ y, (∀ x, groupRingHom (X η x) y = 0) → ‖(groupRingHom R y).trace‖ ≤
@@ -260,7 +181,6 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
   have hΛ {T : AlgCat _} [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] q :
     (⇑(liftBaseChange A (@D T q).subtype)).Injective ∧ Free Λ (D q) ∧ Module.Finite Λ (D q) := ?_
   obtain ⟨⟨c⟩, F, -, ⟨⟩⟩ := Amax.nonempty_adicBasis Λ rfl, (finBasis ℤ_[p] T).equivFun, hΛ q
-  -- traces define the `p`-adic topology on `T`, by compactness
   choose ε K x H using fun k ↦ (nhds_basis_closedBall.mem_iff.1 ((ContinuousMap.curry ⟨_, ((u () ∘ₗ
     F.symm.1).continuous_on_pi.fst'.mul (Units.continuous_val.comp hR.snd')).matrix_trace⟩
     ).2.isClosedMap.eventually_nhds_fiber 0 ((F.surjective.comp hs).forall.2 fun z n ↦
@@ -314,7 +234,6 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
       (hz s k)) (nsmulRange.map_mem (liftBaseChange A (D _).subtype) (hω k))) (sum_mem (t := ⊤)
       fun i _ ↦ nsmulRange.map_mem (toSpanSingleton _ _ (Q (y k i))) (mem_span_pow_smul_top_iff.1 (N
       k (W k) (le_partialSups ..) i))))⟩)
-  -- the fixed periods are finite over the fixed coefficients and stay independent over `A`
   have L {n : Type} [Fintype n] {y : n → D q} (h : LinearIndependent Λ y) : LinearIndependent _ (y ·
     |>.1) := .of_comp (periodTensorMap A Bcris .id) (.restrict_scalars (by
     simpa [Algebra.smul_def] using! injective_BPlus_Bcris.comp injective_Amax_BPlus) (ker_eq_bot.1

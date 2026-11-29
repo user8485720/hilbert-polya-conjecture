@@ -1,60 +1,12 @@
 import Lib.General.NumberTheory.ZeroSymmetry
-
-/-! Known result: Voronoi's congruence for twisted power sums and trivial zeros of Dirichlet
-L-functions. The form here is twisted by a possibly imprimitive character and stated for power sums.
-One non-zero integer with an explicit size bound is divisible by the Stickelberger elements for all
-primes, characters ψ with ψ(−1) = −(−1)^e, and coefficient rings. Source: K. Ireland, M. Rosen, A
-Classical Introduction to Modern Number Theory, 2nd ed. 1990; for the untwisted statement also M.
-Eberl, Kummer's congruence, Archive of Formal Proofs 2024.
-
-This file: Twisted Voronoi congruence, trivial zeros, one bounded integer divisible by all
-Stickelberger elements. -/
-
 open Finset DirichletCharacter Matrix Nat Polynomial Complex NeZero ZMod Real
-
-lemma Nat.ModEq.coprime_of_modEq_one {a b} (h : a ≡ 1 [MOD b]) : a.Coprime b := by simpa using
-  h.gcd_eq
-
-
+lemma Nat.ModEq.coprime_of_modEq_one {a b} (h : a ≡ 1 [MOD b]) : a.Coprime b := by simpa using h.gcd_eq
 variable (N e : ℕ) [NeZero N]
-
-lemma smul_bernoulli_mem_lifts n : ((n + 1)! * N ^ n) • Polynomial.bernoulli n ∈
-  (liftsRing (algebraMap ℤ ℚ)).comap (C N.cast⁻¹ * X).compRingHom := by
-  rw [factorial, mul_assoc, mul_nsmul, bernoulli_eq_sub_sum, smul_sub, sum_range, smul_sum]
-  refine sub_mem ⟨monomial _ (n + 1)!, funext (by simp [factorial, field, mul_pow])⟩ (sum_mem ?_)
-  intros; rw [smul_comm, ← @Nat.div_mul_cancel _ (_ * _), mul_smul]
-  solve_by_elim [nsmul_mem, smul_bernoulli_mem_lifts]; gcongr <;> lia
-
-/-- Each prime l has some c ≡ 1 mod N, l ∤ c, with (c^e − 1)(c^{e+1} − 1) ∣ X; and for every c ≡
-1 mod N and character ψ mod N into a characteristic zero domain O with (−1)^eψ(−1) = −1, one
-w in O has (c^{e+1} − 1)X ≡ 2w∑_{0≤a<Nm} ⌊ca/(Nm)⌋a^eψ(a) mod m for all m ≥ 1 prime to c. -/
-def IsStickelbergerBound X := (∀ l, Nat.Prime l → ∃ c, c ≡ 1 [MOD N] ∧ l.Coprime c ∧ (c ^ e - 1) *
-  (c ^ (e + 1) - 1) ∣ X) ∧ ∀ c, c ≡ 1 [MOD N] → ∀ O [CommRing.{0} O] [IsDomain O] [CharZero O] (ψ :
-  DirichletCharacter O N), ψ (-1) = -(-1) ^ e → ∃ w, ∀ m [NeZero m], m.Coprime c → ↑m ∣
-  (c ^ (e + 1) - 1) * X - 2 * w * ∑ a ∈ range (N * m), ↑(c * a / (N * m)) * (a ^ e * ψ a)
-
+lemma smul_bernoulli_mem_lifts n : ((n + 1)! * N ^ n) • Polynomial.bernoulli n ∈ (liftsRing (algebraMap ℤ ℚ)).comap (C N.cast⁻¹ * X).compRingHom := by rw [factorial, mul_assoc, mul_nsmul, bernoulli_eq_sub_sum, smul_sub, sum_range, smul_sum]; refine sub_mem ⟨monomial _ (n + 1)!, funext (by simp [factorial, field, mul_pow])⟩ (sum_mem ?_); intros; rw [smul_comm, ← @Nat.div_mul_cancel _ (_ * _), mul_smul]; solve_by_elim [nsmul_mem, smul_bernoulli_mem_lifts]; gcongr <;> lia
+def IsStickelbergerBound X := (∀ l, Nat.Prime l → ∃ c, c ≡ 1 [MOD N] ∧ l.Coprime c ∧ (c ^ e - 1) * (c ^ (e + 1) - 1) ∣ X) ∧ ∀ c, c ≡ 1 [MOD N] → ∀ O [CommRing.{0} O] [IsDomain O] [CharZero O] (ψ : DirichletCharacter O N), ψ (-1) = -(-1) ^ e → ∃ w, ∀ m [NeZero m], m.Coprime c → ↑m ∣ (c ^ (e + 1) - 1) * X - 2 * w * ∑ a ∈ range (N * m), ↑(c * a / (N * m)) * (a ^ e * ψ a)
 attribute [local grind =] neg_one_pow_eq_ite Even.eval_neg Odd.eval_neg
-
-/-- Trivial zeros: for a complex Dirichlet character χ mod N, not necessarily primitive, and e ≥
-1, L(χ, −e) = 0 exactly when χ(−1) = (−1)^e.
-
-Known result: Voronoi's congruence for twisted power sums; trivial zeros of Dirichlet
-L-functions. -/
-lemma LFunction_neg_nat_eq_zero_iff (χ : DirichletCharacter ℂ N) (he : e ≠ 0) :
-    χ.LFunction (-e) = 0 ↔ χ (-1) = (-1) ^ e := by
-  have := LFunction_one_sub_eq_zero χ (-e)
-  simp_all [LFunction_ne_zero_of_one_le_re, LFunction_eq_completed_div_gammaFactor,
-    gammaFactor, ite_eq_iff, Gammaℝ_eq_zero_iff]
-  norm_cast at *
-  grind [e.even_or_odd', χ.even_or_odd]
-
+lemma LFunction_neg_nat_eq_zero_iff (χ : DirichletCharacter ℂ N) (he : e ≠ 0) : χ.LFunction (-e) = 0 ↔ χ (-1) = (-1) ^ e := by have := LFunction_one_sub_eq_zero χ (-e); simp_all [LFunction_ne_zero_of_one_le_re, LFunction_eq_completed_div_gammaFactor, gammaFactor, ite_eq_iff, Gammaℝ_eq_zero_iff]; norm_cast at *; grind [e.even_or_odd', χ.even_or_odd]
 omit [NeZero N] in
-/-- Voronoi's congruence, twisted by a Dirichlet character χ mod N: for f = Nm and c ≡ 1 mod N
-prime to m, (c^{e+1} − 1)∑ χ(t)t^{e+1} ≡ (e+1)c^e f ∑ ⌊ct/f⌋t^e χ(t) mod f², both sums over
-0 ≤ t < f.
-
-Known result: Voronoi's congruence for twisted power sums; trivial zeros of Dirichlet
-L-functions. -/
 lemma voronoi_congruence {O} [CommRing O] (χ : DirichletCharacter O N) {f m c} [NeZero f] (h : f = N
   * m) (hc : m.Coprime c) (h₁ : c ≡ 1 [MOD N]) : (f : O) ^ 2 ∣ (c ^ (e + 1) - 1) * ∑ t, χ (@val f t)
   * t.val ^ (e + 1) - (e + 1) * c ^ e * f * ∑ t, ↑(c * @val f t / f) * (χ t.val * t.val ^ e) := by
@@ -64,9 +16,6 @@ lemma voronoi_congruence {O} [CommRing O] (χ : DirichletCharacter O N) {f m c} 
   exact dvd_sum fun t _ ↦ .trans ⟨_, mul_pow _ (-↑(c * t.val / f)) 2⟩
     ((sq_dvd_add_pow_sub_sub _ ↑(c * t.val) (e + 1)).trans ⟨_, by
     simp [val_mul, (c * _).mod_def, mul_div_le, h, (natCast_eq_natCast_iff ..).2 h₁]; ring⟩)
-
-/-- For N, e ≥ 1 there is an integer 1 ≤ X ≤ 2^{(N+e+3)^6} with the property `IsStickelbergerBound`
-N e X. -/
 lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e + 3) ^ 6 ∧
   IsStickelbergerBound N e X := by
   obtain ⟨⟨p, hp⟩, _⟩ := smul_bernoulli_mem_lifts N (e + 2), ne N

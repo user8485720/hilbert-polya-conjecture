@@ -1,23 +1,23 @@
 {
   "suite": "standalone_hilbert_polya_lean4_verification",
-  "timestamp_utc": "2026-11-28T03:00:51Z",
-  "elapsed_seconds": 12.669,
+  "timestamp_utc": "2026-11-29T01:38:36Z",
+  "elapsed_seconds": 5.905,
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "all_passed": true,
   "source_and_build_audit": {
     "passed": true,
     "total_src_files": 796,
-    "total_src_lines": 113245,
-    "total_src_nonblank_code_lines": 76522,
+    "total_src_lines": 49514,
+    "total_src_nonblank_code_lines": 49498,
     "breakdown": {
       "hp_bridge": {
         "files": 3,
-        "total_lines": 132,
-        "nonblank_code_lines": 109,
+        "total_lines": 118,
+        "nonblank_code_lines": 102,
         "per_file": {
           "HilbertPolya.lean": {
-            "total_lines": 67,
-            "nonblank_code_lines": 60,
+            "total_lines": 53,
+            "nonblank_code_lines": 53,
             "olean_bytes": 960472
           },
           "Main.lean": {
@@ -34,25 +34,25 @@
       },
       "hp_satisfying": {
         "files": 1,
-        "total_lines": 315,
-        "nonblank_code_lines": 283,
+        "total_lines": 200,
+        "nonblank_code_lines": 200,
         "per_file": {
           "SatisfyingHilbertPolya.lean": {
-            "total_lines": 315,
-            "nonblank_code_lines": 283,
+            "total_lines": 200,
+            "nonblank_code_lines": 200,
             "olean_bytes": 2828376
           }
         }
       },
       "grh_lib": {
         "files": 573,
-        "total_lines": 77850,
-        "nonblank_code_lines": 51280
+        "total_lines": 32460,
+        "nonblank_code_lines": 32460
       },
       "grh_new": {
         "files": 219,
-        "total_lines": 34948,
-        "nonblank_code_lines": 24850
+        "total_lines": 16736,
+        "nonblank_code_lines": 16736
       },
       "scripts": {
         "files": 1,

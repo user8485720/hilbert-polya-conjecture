@@ -1,29 +1,9 @@
 import Lib.Shimura.IntegralModel.UniversalPoints
 import Lib.Shimura.GoodReduction.ArcReduction
 import Lib.Shimura.Deformation.TangentBound
-
-/-! Known result: Moduli of abelian varieties by theta values (theta-null embedding, universal
-family). Here the base is the closure of theta values at level points of PEL tori rather than being
-cut out by quartic relations, the theta group is odd, and residue characteristic 2 is allowed.
-Flatness comes from constant Hilbert ranks, and the group law and action come from an r-fold Riemann
-theta relation. Source: D. Mumford, On the equations defining abelian varieties II, Invent. Math. 3
-(1967) 75-135, section 6; theta groups in part I, Invent. Math. 1 (1966).
-
-Part of: Integral Kuga–Sato models for GU(1,n−1) with level covers and congruence relation (known
-result; see Lib.Shimura.IntegralModel.ModelExistence).
-
-This file: Analytic families immerse, finitely many meet every point; covers have only the expected
-points. Universal theta family over a smooth projective base, uniformised by balls. -/
 seal Finset.univ Finset.sum Finset.prod
-
-open ThetaObject Set AlgebraicGeometry Cardinal CategoryTheory Classical Filter IsLocalRing
-  NumberField ModuliPoint Submodule LocallyOfFiniteType Over TorusModel
-variable {E} [Field E] [CMBase E] {D : PEL E} {R ν} [NeZero ν] {U :
-  UniversalFamily D R} {J} [Finite J] {γ : J → _} (C : U.GraphClosure γ ν) {f : AnalyticFamily D}
-
-/-- Balls immerse. Let objects x_b of X be modelled with the period maps of the analytic family
-f. If b lies in f.U and the uniformisation (b', z) ↦ ψ(b', z) is holomorphic at every (b,
-z), then b' ↦ x_b' is a holomorphic immersion at b. -/
+open ThetaObject Set AlgebraicGeometry Cardinal CategoryTheory Classical Filter IsLocalRing NumberField ModuliPoint Submodule LocallyOfFiniteType Over TorusModel
+variable {E} [Field E] [CMBase E] {D : PEL E} {R ν} [NeZero ν] {U : UniversalFamily D R} {J} [Finite J] {γ : J → _} (C : U.GraphClosure γ ν) {f : AnalyticFamily D}
 lemma AnalyticFamily.holomorphic_immersive {Z τ} {X : ThetaFamily D Z τ} {x : _ →
   ThetaObject X _} (m : ∀ b, (x b).TorusModel (f.torus b).toPeriodMap) {b}
   (h₀ : b ∈ f.U) : let ψ q := atGeneric (m _).uniformisation.expMap q.2 ≫ (x q.1).toFamily.left
@@ -54,52 +34,19 @@ lemma AnalyticFamily.holomorphic_immersive {Z τ} {X : ThetaFamily D Z τ} {x : 
       (f.torus _).Q.eq_symm_apply, TorusModel.lattice_eq, ψ, mem_classLattice,
       ← (x _).isGroupBaseChange.pullSection_comp]) (hv.comp_hom (X.η 0).1)))) U r u
   simp [*]
-
-/-- For 𝔪 ≠ 0 there are finitely many analytic families f_k of theta tori such that every point
-is isomorphic at level K(𝔪) to a point of some f_k lying over the domain of f_k. -/
-lemma ModuliPoint.exists_finite_reps D ν {𝔪} (h : 𝔪 ≠ 0) : ∃ (κ : Type) (f : κ → AnalyticFamily D),
-  Finite κ ∧ ∀ a : ModuliPoint E _ ν, ∃ k, ∃ p ∈ (f k).U.1 ×ˢ .univ, ∃ z,
-  a.IsLevelIso (levelGU _ 𝔪) z ((f k).ballPoint 0 p) := let φ := _ ∘ x
+lemma ModuliPoint.exists_finite_reps D ν {𝔪} (h : 𝔪 ≠ 0) : ∃ (κ : Type) (f : κ → AnalyticFamily D), Finite κ ∧ ∀ a : ModuliPoint E _ ν, ∃ k, ∃ p ∈ (f k).U.1 ×ˢ .univ, ∃ z, a.IsLevelIso (levelGU _ 𝔪) z ((f k).ballPoint 0 p) := let φ := _ ∘ x
   (axiomOfChoice (exists_ball_family <| rangeSplitting φ ·)).elim fun f H ↦
     ⟨_, f, (finite_isSignedFrame_classes
     (isOpen_congruenceGL_span h)).subset fun _ ⟨a, e⟩ ↦ ⟨_, ⟨_, a.isSignedFrame⟩, e⟩, fun a ↦
     have ⟨_, ⟨z, rfl⟩, _, h, e⟩ := DoubleCoset.eq.1 (apply_rangeSplitting φ ⟨_, a, rfl⟩).symm
     ⟨_, ((H _).2.2.1 ⟨_, _, realVecAction z ∘ a.P, a.isSignedFrame.mul z h.1, a.isReflection.conj _⟩
       e.symm).imp fun _ ↦ .imp_right (⟨z, · ▸ by simpa [isLevelIso_iff, mul_assoc]⟩)⟩⟩
-
 attribute [local simp] act ratConj
-
-/-- For an analytic family f of theta tori, the map sending p = (b, periods) to the complex
-point, with its 𝔪-torsion, of the Kuga–Sato variety (fibre power of the universal abelian
-scheme) is a holomorphic immersion at every p with b in the domain of f. -/
-lemma UniversalFamily.isHolImmersionAt_datumPoint {P : Fin ν → _} {𝔪} p (hp : p.1 ∈ f.U) :
-  IsHolImmersionAt (f.ballPoint P · |> U.datumPoint 𝔪 |>.left) p := by
-  obtain ⟨I, _⟩ := f.holomorphic_immersive (U.model ⟨f, ·⟩) hp (U.holomorphic f _ hp),
-    (f.analyticAt _ hp · |>.contDiffAt.fst'')
-  simp_rw [← IsPt.eq_datumPoint (a := f.ballPoint ..) ⟨U.model (f, _), rfl⟩]
-  refine (fun H ↦ ⟨H, fun (_, _) hv ↦ ?_⟩) (HasGermAt.of_jointly_mono ((Over.map U.base.hom).map <|
-    Limits.Pi.π _ ·) (fun e ↦ OverMorphism.ext
-    (fibrePower_ext_iff.2 ⟨by simpa using congr($(e ofNonempty).1 ≫ U.family.A.hom), (congr($(e
-    ·).1))⟩)) (by rintro ⟨⟩ <;> simp <;> apply (U.holomorphic f _ hp _).comp (g :=
-    (Prod.fst ·, _)) (ContDiffAt.analyticAt _) <;> (try simp) <;> fun_prop) (by simp; rfl))
-  cases I.2 _ ((isJet_comp_iff hasFDerivAt_fst I.1).1
-    (by simpa using hv.comp_hom (U.family.fibrePower _).hom))
-  simpa [funext_iff] using fun i ↦ (Uniformisation.immersive_of_isPullback _
-    (ThetaObject.isGroupBaseChange _).1 _).elim fun h k ↦ k _
-    ((isJet_comp_iff ((hasFDerivAt_apply i p.2).add_const _) h).1 (by simpa [π] using
-    ((isJet_comp_iff (hasFDerivAt_prodMk_right p.1 p.2) H).2 hv).comp_hom (U.family.proj (.inr i))))
-
-/-- For an analytic family f and vectors P, the map sending p to the complex point of the cover
-C attached to the point of f with parameter p relative to P is holomorphic at every p over
-the domain of f. -/
+lemma UniversalFamily.isHolImmersionAt_datumPoint {P : Fin ν → _} {𝔪} p (hp : p.1 ∈ f.U) : IsHolImmersionAt (f.ballPoint P · |> U.datumPoint 𝔪 |>.left) p := by obtain ⟨I, _⟩ := f.holomorphic_immersive (U.model ⟨f, ·⟩) hp (U.holomorphic f _ hp), (f.analyticAt _ hp · |>.contDiffAt.fst''); simp_rw [← IsPt.eq_datumPoint (a := f.ballPoint ..) ⟨U.model (f, _), rfl⟩]; refine (fun H ↦ ⟨H, fun (_, _) hv ↦ ?_⟩) (HasGermAt.of_jointly_mono ((Over.map U.base.hom).map <| Limits.Pi.π _ ·) (fun e ↦ OverMorphism.ext (fibrePower_ext_iff.2 ⟨by simpa using congr($(e ofNonempty).1 ≫ U.family.A.hom), (congr($(e ·).1))⟩)) (by rintro ⟨⟩ <;> simp <;> apply (U.holomorphic f _ hp _).comp (g := (Prod.fst ·, _)) (ContDiffAt.analyticAt _) <;> (try simp) <;> fun_prop) (by simp; rfl)); cases I.2 _ ((isJet_comp_iff hasFDerivAt_fst I.1).1 (by simpa using hv.comp_hom (U.family.fibrePower _).hom)); simpa [funext_iff] using fun i ↦ (Uniformisation.immersive_of_isPullback _ (ThetaObject.isGroupBaseChange _).1 _).elim fun h k ↦ k _ ((isJet_comp_iff ((hasFDerivAt_apply i p.2).add_const _) h).1 (by simpa [π] using ((isJet_comp_iff (hasFDerivAt_prodMk_right p.1 p.2) H).2 hv).comp_hom (U.family.proj (.inr i))))
 lemma UniversalFamily.GraphClosure.holomorphicAt_point P p (hp : p.1 ∈ f.U) :
   HolomorphicAt (f.ballPoint P · |> C.point |>.left) p := .of_jointly_mono _ C.hom_ext
   fun j ↦ by simpa [↓← comp_left, ↓C.point_comp_proj] using!
   (isHolImmersionAt_datumPoint (f := f.heckeTranslate _) p hp).1
-
-/-- Every point z of the cover W is the image of the closed point under some α: Spec V → W, V a
-valuation subring of ℂ, with a point b such that: whenever a morphism u sends the complex
-point of b to that of a with its 𝔪-torsion, u∘α is the V-point of a (`ThetaFamily.IsPointOf`). -/
 lemma UniversalFamily.GraphClosure.exists_arc z : ∃ᵉ (V : ValuationSubring ℂ) (α) (b) (ρ :
   C.W.left.residueField z →+* _), specMap ρ ≫ C.W.left.fromSpecResidueField z =
   specMap (residue V) ≫ α ∧ ∀ {𝔪 u} {a : ModuliPoint E _ ν}, C.point b ≫ u = U.datumPoint 𝔪 a →
@@ -112,12 +59,7 @@ lemma UniversalFamily.GraphClosure.exists_arc z : ∃ᵉ (V : ValuationSubring �
     ▸ (G c q h).mem_closed (by simp) (subset_closure (mem_range_self c)))) z
   exact (comap_closedPoint (residue _)).rec ⟨_, α, _, _, (Scheme.SpecToEquivOfField ..).3 (specMap
     _ ≫ α), fun h ↦ .of_generic (((reassoc_of% l) _).trans congr($h.1) ▸ isPointOf_datumPoint)⟩
-
-/-- Let W be the closure `UniversalFamily.GraphClosure` for a finite family γ, with ν ≥ 1. If a
-morphism c from W sends each point [a] to `UniversalFamily.datumPoint` of a for 𝔪 = 1, every complex
-point of W over R is some [a]. -/
-lemma UniversalFamily.GraphClosure.point_surjective {c} (hc : ∀ a, C.point a ≫ c =
-  U.datumPoint 1 a) : C.point.Surjective := fun t ↦ by
+lemma UniversalFamily.GraphClosure.point_surjective {c} (hc : ∀ a, C.point a ≫ c = U.datumPoint 1 a) : C.point.Surjective := fun t ↦ by
   have ⟨z, φ, hφ, _⟩ := exists_countable_residue_point (hom _) t.1
   have ⟨V, α, b, j, hα, H⟩ := C.exists_arc z
   obtain ⟨⟨φ, rfl⟩, e, ho⟩ := exists_ringHom_complex_extend j.injective φ.injective
@@ -146,15 +88,7 @@ lemma UniversalFamily.GraphClosure.point_surjective {c} (hc : ∀ a, C.point a �
     fun x ↦ by simpa [mul_comm, mul_sub] using torsionClass_eq_iff.1 (m'.fullStructure.injective
     (.trans (by simp [*]) (torsionPoint_comp _ _ F (Pi.single b x))) :
     torsionClass (x • (γ i).2.1.2.col b) = _) a)) : _⁻¹ = _ * g)]; simpa⟩))
-
 open And LineBundle PeriodMap ProjSpace Ideal.IsPrime
-
-/-- Let D be PEL data and R ⊂ E a localisation of O_E whose maximal ideals lie over primes good
-for D (`PEL.IsGoodAt`). Then a universal theta family `UniversalFamily` exists: its base is
-projective and smooth over R, with dense, holomorphically modelled complex objects.
-
-Known result: Moduli of abelian varieties by theta values (theta-null embedding, universal
-family). -/
 lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
   Subalgebra _ E} [IsLocalization M R] (hM : M ≤ nonZeroDivisors (𝓞 E)) (hR : ∀ m, m.IsMaximal →
   D.IsGoodAt (.comap (algebraMap _ R) m)) : Nonempty (UniversalFamily D R) := by
@@ -178,7 +112,6 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       intro (e.symm.subst k.1) (congr(D.IsGoodAt ($(Spec.map_preimage (a ≫ C.W.hom ≫ (specOver (𝓞 E)
       R).hom)) (closedPoint _)).1).mpr (hR _ (by erw [e, k.2]; tauto)))) (exists_arc _ hd w))
       intro H ((forall_and.1 (H · |>.elim fun i ⟨v, α, h, l, d⟩ ↦ by
-    -- the closed point of an arc through the point of x
     let x := (y (j i)).1.torus (y (j i)).2
     obtain ⟨hx, hc, G⟩ := h ▸ A.2 _, ?hc,
       x.hasGoodReduction_and_val_card_eq_one (by simpa [← h] using ?o (j i)) d
@@ -208,7 +141,6 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
                (f.analyticAt _ n (toRealVectors (ratLift f.frame _)))) (k.mono fun _ h ↦ .pi (w :=
       (·)) (hx _ · |>.smul h))
   choose b hb G using fun i ↦ exists_generic_member C.W.hom (f i).U.2 (f i).2 hs
-  -- the generic points of the finitely many balls are dense
   choose A X m hm using K (fun i ↦ (f i,
     b i)) (C.isSeparatingFamily.2.induction_on · isClosed_closure fun x ↦ by
     choose i a ha z r using rep (x.1.ballPoint 0 (x.2, 0))
@@ -220,7 +152,6 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       C.point x = C.point _)] using closure_mono (by simp) (G _ _ ha.1).mem_closure)
   choose i O a ha l gd using A
   refine ⟨‹_›, _, X, ⟨emb⟩, ?_, _, m, ?l, C.isSeparatingFamily.2⟩
-  -- smoothness
   choose U h h' using fun z ↦
     smooth_of_immersion _ ((f _).holomorphic_immersive (m ⟨_, ·⟩) (hb _) (?l _ _ (hb _)))
     (ha z) (fun _ ↦ Over.w _) (FaithfulSMul.algebraMap_injective ..) (((f _).U.2.eventually_mem
@@ -229,7 +160,6 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
     (m.isRigid_pullback (residue _) rfl) rfl (by simp [baseHom, reassoc_of% h₂, RingHom.comp_assoc])
   exact HasRingHomProperty.instIsZariskiLocalAtSource.of_iSup_eq_top U (top_unique fun z _ ↦
     le_iSup U z ((l z).mem_open (U z).2 (h z ⟨⟩))) h'
-  -- the uniformisations are holomorphic in families
   exact fun f b h z ↦ match f.exists_analytic_thetaCoord h, (hs h).exists_isHomogCoords emb.1 with
     | ⟨_, u, v⟩, ⟨_, k, r⟩ => .of_isHomogCoords (X.embeds.mul emb) (hb := by simp; rfl) (fun _ ↦
       (u ..).mul ((k _).comp analyticAt_fst)) (((r.and v).prod_inl_nhds _).mono fun w h ↦ .mul

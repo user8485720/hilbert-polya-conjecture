@@ -1,27 +1,10 @@
 import Lib.Shimura.HeckeTower.WildType
 import Lib.GaloisRep.Main.AttachedDefs
-
-/-! Part of: Galois representations attached to forms on definite unitary groups (known result; see
-Lib.GaloisRep.Main.AvatarCompatibility).
-
-This file: Enough places above a split quadratic place, using roots of unity. -/
-
-
 open NumberField Filter Ideal IsCyclotomicExtension.Rat Set Finset
 variable {E} [Field E] [NumberField E] [IsCMField E] {d} [HasQuadSubfield d E] {w : FinPlace E}
-
-lemma IsSplitPrimeToDisc.star_ne (h : IsSplitPrimeToDisc (w.below (QuadField d))) :
-  w.IsSplit := by grind [below_star, star_ne_and_prime_norm]
-
-lemma eventually_notMem_star_notMem (ℓ : ℕ) [NeZero ℓ] (S : Finset (FinPlace E)) : ∀ᶠ w in cofinite,
-  w ∉ S ∧ star w ∉ S ∧
-  ↑ℓ ∉ w.1 := by simpa [↓eventually_and, finite_natCast_mem] using! S.finite_toSet.star
-
-/-- For E stably unramified containing K = ℚ(√−d), u a split place of K prime to d
-(`IsSplitPrimeToDisc`) and any places a, b of E, some place of E above u differs from a and b. -/
-lemma IsSplitPrimeToDisc.exists_place_above_ne [U : StablyUnram E] {u} (h :
-  IsSplitPrimeToDisc u) (a b : FinPlace E) : ∃ v, .below (QuadField d) v = u ∧
-  v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b := by_contra fun c ↦ by
+lemma IsSplitPrimeToDisc.star_ne (h : IsSplitPrimeToDisc (w.below (QuadField d))) : w.IsSplit := by grind [below_star, star_ne_and_prime_norm]
+lemma eventually_notMem_star_notMem (ℓ : ℕ) [NeZero ℓ] (S : Finset (FinPlace E)) : ∀ᶠ w in cofinite, w ∉ S ∧ star w ∉ S ∧ ↑ℓ ∉ w.1 := by simpa [↓eventually_and, finite_natCast_mem] using! S.finite_toSet.star
+lemma IsSplitPrimeToDisc.exists_place_above_ne [U : StablyUnram E] {u} (h : IsSplitPrimeToDisc u) (a b : FinPlace E) : ∃ v, .below (QuadField d) v = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b := by_contra fun c ↦ by
   obtain ⟨⟨ζ, z⟩, p, o⟩ := U.1, h.star_ne_and_prime_norm.2.imp_left Fact.mk
   have H m e (k : ℕ+) [NeZero m] (t : _ = e * m ∧ ¬m.totient ≤ 4 * k.1 ∧ ∀ x : ZMod m, IsUnit x →
     x ^ k.1 = 1 := by open Calc in decide +kernel) : u.q ∣ m := by_contra fun n ↦ t.2.1 ((fun

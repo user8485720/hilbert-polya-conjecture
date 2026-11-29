@@ -1,39 +1,9 @@
 import Lib.SiegelWeil.StrongApproximation.EqualRankConstant
 import Lib.Weil.DualPair.ThetaIntegralLaws
-
-/-! Part of: Schrödinger and mixed models of the Weil representation; action of parabolic subgroups
-(known result; see Lib.Weil.MixedModel.ZeroTermLaw).
-
-Part of: Tower property: constant term of a theta lift along an isotropic line (known result; see
-Lib.SiegelWeil.Tower.LargeSideConstantTerm).
-
-Part of: Singular forms are governed by their coefficients at unimodular indices (known result; see
-Lib.SiegelWeil.SingularForms.SingularForms).
-
-This file: Archimedean Tate integral of slices of a rapid datum converges and is rapid. Mixed-model
-slice of a Schwartz-Bruhat datum as partial Fourier transform at places S. Finite slices of standard
-framed data along an isotropic subspace. Unit law of a tame character;
-idele of inverse uniformisers and its modulus. Fourier coefficient as functional of local datum,
-laws under shears and centre. -/
-
-open ENNReal Fintype IntegralFrame G stdLattice MatMul Matrix MeasureTheory SemilocalField Space
-  Splitting
-
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
-  [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
-  {V' : Space E r' t'} (A : W'.Splitting W Unit) (X :
-  V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] (μ : NumberField.InfinitePlace E → ℤ)
-
-/-- The integrand of the cone integral at (k, t): ∏(t_x/|t_x|)^(2μ(x)) · (∏|t_x|²)^σ times the
-real slice `lineTermReal` at t of v moved by the real part of k. -/
-noncomputable def coneIntegrand β (σ : ℝ) v (p : maxCompact E t' × (_ → ℂ)ˣ) :=
-    ((∏ x, (p.2.1 x / ‖p.2.1 x‖) ^ (2 * μ x)) * (ideleAbs (p.2.map (.inl ..)) ^ σ :)) • lineTermReal
-  A X β p.2 (realPairWeil ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.1.1) v)
-
+open ENNReal Fintype IntegralFrame G stdLattice MatMul Matrix MeasureTheory SemilocalField Space Splitting
+variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] (μ : NumberField.InfinitePlace E → ℤ)
+noncomputable def coneIntegrand β (σ : ℝ) v (p : maxCompact E t' × (_ → ℂ)ˣ) := ((∏ x, (p.2.1 x / ‖p.2.1 x‖) ^ (2 * μ x)) * (ideleAbs (p.2.map (.inl ..)) ^ σ :)) • lineTermReal A X β p.2 (realPairWeil ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.1.1) v)
 open Real in
-/-- For adapted splittings A, X along isotropic lines, σ ≥ 1 and a rapid real datum v, the
-integrand F of the cone integral is integrable, its integral is rapid, and for each N the
-N-th moments of F are dominated by an integrable function. -/
 lemma integrable_coneIntegrand β {σ} (h : 1 ≤ σ) {v} (hv : IsRapidDatum v) :
     let F := coneIntegrand A X μ β σ v; let ν := Measure.haar.prod .haar; Integrable F ν ∧
                 IsRapidDatum (integral ν F) ∧ ∀ N, ∃ φ : _ → ℝ, Integrable φ ν ∧ ∀ p,
@@ -59,56 +29,16 @@ lemma integrable_coneIntegrand β {σ} (h : 1 ≤ σ) {v} (hv : IsRapidDatum v) 
   obtain := continuous_pi_iff.1 ((@Units.continuous_val (_ → ℂ)).snd' (X := maxCompact E t'))
   unfold coneIntegrand lineTermReal IsAdapted.mixedModel ideleAbs; dsimp; fun_prop
     (disch := simp [h.trans'])
-
-variable {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F} {p : Type} {T :
-  Space E r t}
-
+variable {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F} {p : Type} {T : Space E r t}
 section
-
 attribute [-simp] Prod.smul_snd
-
-/-- The additive character y ↦ ψ_f(ȷαᾱσ(y)) of F, σ a chosen section of π onto the adeles
-supported on S. -/
 noncomputable def ReadsAt.ψ (h : ReadsAt S π) := (psi₀ E).compAddMonoidHom h.3.2.choose
-
-lemma ReadsAt.psi_apply (h : ReadsAt S π) z : h.ψ (π z) =
-  psi₀ E (idem S * z) := congr(psi₀ E $(by grind))
-
-lemma ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) :
-  HasIntegralConductor h.ψ := have ⟨c, e, _⟩ := h.3.2.choose_spec; ⟨continuous_psi₀.comp c, by
+lemma ReadsAt.psi_apply (h : ReadsAt S π) z : h.ψ (π z) = psi₀ E (idem S * z) := congr(psi₀ E $(by grind))
+lemma ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) : HasIntegralConductor h.ψ := have ⟨c, e, _⟩ := h.3.2.choose_spec; ⟨continuous_psi₀.comp c, by
     simp [Function.Surjective.forall (⟨_, e ·⟩), ← map_mul, psi_apply, h.2]
     use fun x ↦ .trans ⟨by simp_all [mul_assoc, mul_mem], by grind [idem_mul_self]⟩
       (forall_psi₀_mul_eq_one_iff _)⟩
-
-/-- Let 1 be adapted to u, Φ Schwartz–Bruhat with Φ(lu*⁻¹x + kuz + ιy) = ∏1_O f_i(z_i)·Ψ(y). The
-slice of v ⊗ Φ at u*⁻¹κx is 0 unless x is integral off S ∪ S̄; then it is
-c∏∫_O ψ(x̄_i t)f_i(t)dt·(real slice) ⊗ Ψ, with c = `vacuumFactor`. -/
-lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Splitting _ p} {u} (hu :
-  D.IsAdapted 1 u) {Φ U} (k : Φ ∈ schwartzBruhat U) x v {Ψ} (f : _ → _ → _) (H : ∀ y z, Φ (vecToMat
-  ((D.frameAt 1 u).map (π ·.2) *ᵥ ((π ·.2) ∘ x ⊕ᵥ z ⊕ᵥ matToVec y))) = (∏ i, ite (z i ∈ O) (f i
-  (z i)) 0) * Ψ y) : D.mixedTerm (u⁻¹.1ᴴ *ᵥ WeilData.scaleIdele E • x) (localDatum _ _ v Φ h) = (ite
-  (∀ i, idem S.conjClosureᶜ * (x i).2 ∈ Ô E) (vacuumFactor hu).1 0 * ∏ i, ∫ t in V.O, h.ψ (π (star
-  (x i).2) * t) * f i t) • localDatum W T (hu.mixedModel.slice (fun p ↦ (x p.2).1 p.1) v) Ψ h := by
-  rw [mixedTerm_integrated hu, projReal_of_mem_finitePart (name_mem_finitePart ..), ← map_smul,
-    mul_smul, smul_name]
-  congr!; simp [realCoord, Units.smul_def]
-  refine .trans (by aesop)
-    ((hu.omega_name_of_isMixedLaw isMixedLaw_mixedTerm _ _ h.1 (h.isSchwartzBruhat k)).trans ?_)
-  rw [projOn_vacElem, hu.mixedTerm_omega_vacElem.choose_spec.2, map_smul]; rcongr
-  split <;> simp_all [vacuumFn, finVec, ← conjTranspose_mul, vacuumFactor]
-  simp [← integral_indicator isCompact_O.measurableSet, Set.indicator, ← mul_ite_zero, -mul_ite,
-    ← H, ← integral_mul_const, ← integral_fintype_prod_volume_eq_prod, sliceDatum, finFrameVector,
-    mul_assoc, ← h.psi_apply, ↓dotProduct_smul, vecToMat, Matrix.map, entrywise]
-  obtain ⟨⟨_, σ, _, e, f⟩, _⟩ := h.3, k.1.continuous, h.hasIntegralConductor_psi.1; refine .trans
-    (by rcongr; erw [← map_prod h.ψ.toMonoidHom]; rfl') ((MeasurePreserving.mk ?z (by
-    simpa [volume_O, volume_pi] using! (map_restrict_addHaar_eq (latticeMeasure ..) volume
-      (.compLeft π p) ?z isOpen_integralBox.measurableSet
-      (⟨σ ∘ ·, by simp [mem_integralBox, idem_compl, sub_mul, ← f, e, funext_iff]⟩)
-    (.univ_pi fun _ ↦ isCompact_O.measurableSet) (.trans (by simp [Set.ext_iff, h.2]; tauto)
-    integralBox_compl_inter)).1)).hasLaw.integral_comp ?_) <;> fun_prop
-
-/-- For an adapted splitting A, the images under π of the finite parts of the adelic frame (k,
-ι, l) and its dual frame, as mutually inverse integral matrices over F. -/
+lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Splitting _ p} {u} (hu : D.IsAdapted 1 u) {Φ U} (k : Φ ∈ schwartzBruhat U) x v {Ψ} (f : _ → _ → _) (H : ∀ y z, Φ (vecToMat ((D.frameAt 1 u).map (π ·.2) *ᵥ ((π ·.2) ∘ x ⊕ᵥ z ⊕ᵥ matToVec y))) = (∏ i, ite (z i ∈ O) (f i (z i)) 0) * Ψ y) : D.mixedTerm (u⁻¹.1ᴴ *ᵥ WeilData.scaleIdele E • x) (localDatum _ _ v Φ h) = (ite (∀ i, idem S.conjClosureᶜ * (x i).2 ∈ Ô E) (vacuumFactor hu).1 0 * ∏ i, ∫ t in V.O, h.ψ (π (star (x i).2) * t) * f i t) • localDatum W T (hu.mixedModel.slice (fun p ↦ (x p.2).1 p.1) v) Ψ h := by rw [mixedTerm_integrated hu, projReal_of_mem_finitePart (name_mem_finitePart ..), ← map_smul, mul_smul, smul_name]; congr!; simp [realCoord, Units.smul_def]; refine .trans (by aesop) ((hu.omega_name_of_isMixedLaw isMixedLaw_mixedTerm _ _ h.1 (h.isSchwartzBruhat k)).trans ?_); rw [projOn_vacElem, hu.mixedTerm_omega_vacElem.choose_spec.2, map_smul]; rcongr; (split <;> simp_all [vacuumFn, finVec, ← conjTranspose_mul, vacuumFactor]); simp [← integral_indicator isCompact_O.measurableSet, Set.indicator, ← mul_ite_zero, -mul_ite, ← H, ← integral_mul_const, ← integral_fintype_prod_volume_eq_prod, sliceDatum, finFrameVector, mul_assoc, ← h.psi_apply, ↓dotProduct_smul, vecToMat, Matrix.map, entrywise]; obtain ⟨⟨_, σ, _, e, f⟩, _⟩ := h.3, k.1.continuous, h.hasIntegralConductor_psi.1; refine .trans (by rcongr; erw [← map_prod h.ψ.toMonoidHom]; rfl') ((MeasurePreserving.mk ?z (by simpa [volume_O, volume_pi] using! (map_restrict_addHaar_eq (latticeMeasure ..) volume (.compLeft π p) ?z isOpen_integralBox.measurableSet (⟨σ ∘ ·, by simp [mem_integralBox, idem_compl, sub_mul, ← f, e, funext_iff]⟩) (.univ_pi fun _ ↦ isCompact_O.measurableSet) (.trans (by simp [Set.ext_iff, h.2]; tauto) integralBox_compl_inter)).1)).hasLaw.integral_comp ?_) <;> fun_prop
 noncomputable def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W r') [k : IsBaseAdapted A] :
   IntegralFrame F n' n r' := by
   constructor
@@ -117,13 +47,7 @@ noncomputable def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W r') [k : I
     congr((π.comp (.snd ..)).mapMatrix $A.sum_frame_mul_coord_eq_one)
   repeat cases k; simp_all [IsOrthoIntegral, IsIntMatrix, h.2, mul_mem, kCoord, iCoord, lCoord,
     star_mem_Ô, stdForm]
-
 end
-
-/-- Let D be adapted, y = x_f, Φ Schwartz–Bruhat, Φ(w) = 1_O(w)G(wk | wι) whenever wk = πy. The
-slice of v ⊗ Φ at κx vanishes unless y is integral; then, with c = `vacuumFactor`,
-it is c·(real slice of v) ⊗ (z ↦
-1_O(z)G(πy | z)). -/
 lemma ReadsAt.sourceTerm_localDatum {E} [Field E] [CMType E] [WeilData E] {n a b m} [Fintype n]
   [Fintype a] [Fintype b] [Fintype m] {s t r} {X : Space E m r} {W₁ : Space E n s} (D :
   X.Splitting W₁ b) (V : Space E a t) {F} [SemilocalField F] {S} {π : 𝔸f E →+* F} (h : ReadsAt S π)
@@ -147,30 +71,11 @@ lemma ReadsAt.sourceTerm_localDatum {E} [Field E] [CMType E] [WeilData E] {n a b
     (⟨(·.mul A.spec.1), (by simpa [-mul_fromCols, A.spec] using IsIntMatrix.mul · A.spec.2.1)⟩ :
     IsIntMatrix O z ↔ ∀ i : a, _)]
   split_ifs <;> tauto
-
-variable {E : Type} [Field E] [CMType E] {μ : NumberField.InfinitePlace E → ℤ} (𝔠 :
-  SplitTameChar E μ)
-
-lemma SplitTameChar.invOnUnits_mul_div_star {u} (hu : u ∈ idelesUnitOff ∅) : invOnUnits 𝔠.χ
-  (evalPlaces _ u) * 𝔠.ν.baseChange.finPart u / invOnUnits 𝔠.χ (evalPlaces _ (star u)) = 1 :=
-  congr(_ * $(𝔠.nu_apply_of_integral _ ((coe_idelesUnitOff_empty.le hu).elim (mul_mem · <|
-  star_mem_Ô ·))) / _).trans (by simp [coe_divStar, invOnUnits, isIntegralUnit_iff_v_eq_one,
-  mem_idelesUnitOff.1 hu, mul_assoc, ← map_mul, ← star_mul, 𝔠.χ.apply_eq_zero_iff, IsUnit.map])
-
-lemma exists_idele_star_eq_unif : ∃ c, (∀ v, star v ∉ 𝔠.S → c.1 v = 1) ∧ evalPlaces 𝔠.S (star c.1) =
-  ϖ.1 ∧ finIdeleAbs c⁻¹ = ∏ i : 𝔠.S, ↑i.1.q := by
-  use star (∏ i : 𝔠.S, locIdele _ (uniformizer i)), ?_,
-    funext (by simp_all [evalPlaces, Finset.prod_eq_single ·,
-    eq_comm, ϖ]) <;> simp [← _root_.evalAt_apply, star_locIdele, norm_locField_eq_q_zpow]
-  simp +contextual (disch := aesop)
-
-variable {E n₀ a b m p : Type} [Field E] [CMType E] [WeilData E] [Fintype a] [Fintype m] {μ :
-  NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ} {r : m → ℤˣ} {X : Space E m r} {ρ M 𝒟}
-  (h : IsEquivariantLift (b := b) 𝔠 X ρ M 𝒟) [Fintype p] [Fintype n₀] {s₀} {X₀ : Space E n₀ s₀}
-  (H : X.Splitting X₀ p) (T : Matrix p p E)
-
+variable {E : Type} [Field E] [CMType E] {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
+lemma SplitTameChar.invOnUnits_mul_div_star {u} (hu : u ∈ idelesUnitOff ∅) : invOnUnits 𝔠.χ (evalPlaces _ u) * 𝔠.ν.baseChange.finPart u / invOnUnits 𝔠.χ (evalPlaces _ (star u)) = 1 := congr(_ * $(𝔠.nu_apply_of_integral _ ((coe_idelesUnitOff_empty.le hu).elim (mul_mem · <| star_mem_Ô ·))) / _).trans (by simp [coe_divStar, invOnUnits, isIntegralUnit_iff_v_eq_one, mem_idelesUnitOff.1 hu, mul_assoc, ← map_mul, ← star_mul, 𝔠.χ.apply_eq_zero_iff, IsUnit.map])
+lemma exists_idele_star_eq_unif : ∃ c, (∀ v, star v ∉ 𝔠.S → c.1 v = 1) ∧ evalPlaces 𝔠.S (star c.1) = ϖ.1 ∧ finIdeleAbs c⁻¹ = ∏ i : 𝔠.S, ↑i.1.q := by (use star (∏ i : 𝔠.S, locIdele _ (uniformizer i)), ?_, funext (by simp_all [evalPlaces, Finset.prod_eq_single ·, eq_comm, ϖ]) <;> simp [← _root_.evalAt_apply, star_locIdele, norm_locField_eq_q_zpow]); simp +contextual (disch := aesop)
+variable {E n₀ a b m p : Type} [Field E] [CMType E] [WeilData E] [Fintype a] [Fintype m] {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ} {r : m → ℤˣ} {X : Space E m r} {ρ M 𝒟} (h : IsEquivariantLift (b := b) 𝔠 X ρ M 𝒟) [Fintype p] [Fintype n₀] {s₀} {X₀ : Space E n₀ s₀} (H : X.Splitting X₀ p) (T : Matrix p p E)
 include h
-
 lemma IsEquivariantLift.centreCoeff_shear {Ψ} (hΨ : Ψ ∈ M) {ν} {c : Matrix m a (𝔸 E)} {k :
   Matrix a m (𝔸 E)} {B}
   (hν : let e : 𝔸 E := idemAdele 𝔠.S; mat ν = 1 + (e • (c * k) - star e • B)) (hc : k * c = 0) x :
@@ -184,10 +89,6 @@ lemma IsEquivariantLift.centreCoeff_shear {Ψ} (hΨ : Ψ ∈ M) {ν} {c : Matrix
   have := (h.law_on hΨ _ i).imp_right (· <| · * ν⁻¹ * x)
   erw [o, ← RingHom.map_det, det_one_add_mul_comm] at this
   simp_all [Matrix.map_add, centreCoeff, ← Matrix.mul_assoc, k.mul_assoc, ← mat_mul, ← mul_assoc]
-
-/-- At each point x, Ψ ↦ (T-th Fourier coefficient of 𝒟Ψ) is a linear functional L on M. The shear
-of Ψ by z along the frame k at x stays in M and multiplies LΨ by ψ(tr(T_S z)), T_S = T divided by
-the idele `invDifferentIdele`, read at the ramified places S of 𝔠. -/
 lemma IsEquivariantLift.exists_linear_centreCoeff x : ∃ L : _ →ₗ[ℂ] ℂ, ∀ Ψ ∈ M, L Ψ =
   H.centreCoeff T (𝒟 Ψ) x ∧ ∀ z, let Ψ' y := Ψ (y + (x⁻¹.mat * H.kAdelic).map (componentsAt 𝔠) * z *
     ((H.lCoord * x.mat).map (componentsAt 𝔠) * y))
@@ -203,8 +104,4 @@ lemma IsEquivariantLift.exists_linear_centreCoeff x : ∃ L : _ →ₗ[ℂ] ℂ,
   erw [← Matrix.map_mul, ← AddMonoidHom.map_trace, ReadsAt.psi_apply, psi₀_apply,
     mul_left_comm (invDifferentIdele E).1.2, ← Prod.snd_mul]; simp_all [stdAddChar, -map_smul,
     ← H.centreCoeff_radicalCentre_mul (h.isAutFunction hΨ) (@idemAdele E _ _ 𝔠.S • N) (_ * _)])
-
-omit [WeilData E] in
-lemma IsEquivariantLift.comp_mul_mem_ker (g : GL m _) Ψ (a : Ψ ∈ M ⊓ 𝒟.ker) :
-    (Ψ <| g.1 * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦
-  e ▸ (h.law_on a.1 _ i).imp_right (funext fun x ↦ by convert · (x / k) <;> aesop)
+omit [WeilData E] in lemma IsEquivariantLift.comp_mul_mem_ker (g : GL m _) Ψ (a : Ψ ∈ M ⊓ 𝒟.ker) : (Ψ <| g.1 * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦ e ▸ (h.law_on a.1 _ i).imp_right (funext fun x ↦ by convert · (x / k) <;> aesop)

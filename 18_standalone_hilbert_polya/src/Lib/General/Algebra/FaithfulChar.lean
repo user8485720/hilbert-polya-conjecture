@@ -1,11 +1,5 @@
 import Lib.LocalGL.Green.GreenTau
-
-/-! General lemmas of commutative and general algebra (textbook or folklore).
-
-This file: A faithful complex character of the units of the algebraic closure of F_q exists. -/
-
 open WittVector Algebra IsIntegral Function RingHom
-
 instance faithfulChar_injective {k} [Field k] [Finite k] : IsFaithfulMulChar _ (faithfulChar k) :=
   ⟨by
   have := (charZero_iff (map_injective _

@@ -1,95 +1,26 @@
 import Lib.Shimura.GoodReduction.GaussUnfolding
-
-/-! Part of: Good reduction of unitary PEL abelian varieties, in analytic form (no toric
-degeneration) (known result; see Lib.Shimura.GoodReduction.ArcReduction).
-
-This file: Theta identity by Schur, kernel of c keeps peaks, descent and contraction of defects. -/
-
 namespace IsHermitianAction
-
 open MeasureTheory Complex NNReal Function Finset LinearMap Ideal Filter FiniteDimensional
-variable {V R} [FinComplexSpace V] [CommRing R] [StarRing R] {L :
-  Submodule ℤ V} {B F f} {β c d : R} (h :
-  IsHermitianAction L B F β) {v} [NeZero c] [NeZero d] {A : LatticeForm L}
-
-/-- For a in R and x torsion modulo L, the vector ax (the action F a applied to x), again
-torsion modulo L because F a preserves L. -/
+variable {V R} [FinComplexSpace V] [CommRing R] [StarRing R] {L : Submodule ℤ V} {B F f} {β c d : R} (h : IsHermitianAction L B F β) {v} [NeZero c] [NeZero d] {A : LatticeForm L}
 abbrev torsionAction (a : R) (x : torsionPoints L) : torsionPoints L :=
   ⟨F a x, x.2.imp (by grind [IsHermitianAction])⟩
-
 include h
-
-lemma normShift_comm x y : h.normShift x (h.normShift y f) = B.riemannPhase x y • h.normShift y
-  (h.normShift x f) := by simp [normalizedShift, h.isAppellHumbert.thetaShift_comm x]; module
-
-lemma multiplier_sq l (k : l ∈ L) : h.multiplier l ^ 2 = 1 :=
-  h.isAppellHumbert.exp_riemannForm_pow_eq_one (nsmul_mem (h.1 _ l k) 1) (nsmul_mem k 1)
-
-lemma isAmpleType : IsAmpleType B h.multiplier :=
-  ⟨h.isAppellHumbert, isPosRiemann_of_re_pos h.3, 2, nofun, h.multiplier_sq⟩
-
-attribute [local simp] funLeft canonicalMultiplier out_mem_iff_eq_zero thetaShift_apply mul_smul
-  add_mem
-
-lemma sizeAt_add x w : B.sizeAt v f (x + w) = v (h.normShift x (h.normShift w f) 0) := by
-  simp [↓← h.isAppellHumbert.sizeAt_thetaShift, normalizedShift, LatticeForm.sizeAt,
-    h.isAppellHumbert.valuation_exp_riemannForm (h.torsionAction ..)]
-
-lemma sizeAt_eq_normShift x : B.sizeAt v f x =
-  v (h.normShift x f 0) := by simpa [normalizedShift] using h.sizeAt_add x 0
-
+lemma normShift_comm x y : h.normShift x (h.normShift y f) = B.riemannPhase x y • h.normShift y (h.normShift x f) := by simp [normalizedShift, h.isAppellHumbert.thetaShift_comm x]; module
+lemma multiplier_sq l (k : l ∈ L) : h.multiplier l ^ 2 = 1 := h.isAppellHumbert.exp_riemannForm_pow_eq_one (nsmul_mem (h.1 _ l k) 1) (nsmul_mem k 1)
+lemma isAmpleType : IsAmpleType B h.multiplier := ⟨h.isAppellHumbert, isPosRiemann_of_re_pos h.3, 2, nofun, h.multiplier_sq⟩
+attribute [local simp] funLeft canonicalMultiplier out_mem_iff_eq_zero thetaShift_apply mul_smul add_mem
+lemma sizeAt_add x w : B.sizeAt v f (x + w) = v (h.normShift x (h.normShift w f) 0) := by simp [↓← h.isAppellHumbert.sizeAt_thetaShift, normalizedShift, LatticeForm.sizeAt, h.isAppellHumbert.valuation_exp_riemannForm (h.torsionAction ..)]
+lemma sizeAt_eq_normShift x : B.sizeAt v f x = v (h.normShift x f 0) := by simpa [normalizedShift] using h.sizeAt_add x 0
 variable [IsDomain R] [IsFullRankLattice L] [Module.Finite ℤ R]
-
-lemma mem_torsionPoints (a : h.divLattice c) : ↑a ∈ torsionPoints L :=
-  ⟨_, Nat.card_pos.ne', L.toAddSubgroup.nsmul_relIndex_mem a.2⟩
-
+lemma mem_torsionPoints (a : h.divLattice c) : ↑a ∈ torsionPoints L := ⟨_, Nat.card_pos.ne', L.toAddSubgroup.nsmul_relIndex_mem a.2⟩
 lemma torsionAction_surjective c [NeZero c] :
   Surjective (h.torsionAction c) | ⟨y, n, _⟩ => ⟨⟨(F c).inverse y, (h.mem_torsionPoints (c :=
   c) ⟨n • (F c).inverse y, by simp_all [divLattice]⟩).imp' (· * n) (by aesop)⟩, by aesop⟩
-
-variable {w : torsionPoints L} (hd : star c = d) (h1 : ∀ a ∈ B.dualLattice, F c a - a ∈ L ∧
-  F d a - a ∈ L)
-
-omit [NeZero d] [IsFullRankLattice L] in
-include hd in lemma normShift_map_eq_map_star w f : h.normShift (F d w) (f ∘ F c ∘ (F d).inverse) =
-    h.normShift (F c w) f ∘ F c ∘ (F d).inverse := by ext; simp [normalizedShift, riemannForm, h.4,
-  action_comm, ← hd]
-
+variable {w : torsionPoints L} (hd : star c = d) (h1 : ∀ a ∈ B.dualLattice, F c a - a ∈ L ∧ F d a - a ∈ L)
+omit [NeZero d] [IsFullRankLattice L] in include hd in lemma normShift_map_eq_map_star w f : h.normShift (F d w) (f ∘ F c ∘ (F d).inverse) = h.normShift (F c w) f ∘ F c ∘ (F d).inverse := by ext; simp [normalizedShift, riemannForm, h.4, action_comm, ← hd]
 include hd h1
-
-/-- Let c, d = c̄ be non-zero and the identity on L^∨/L. Every theta function t with canonical
-multiplier χ has ∑_{z ∈ (V/L)[d]} χ(cz)⁻¹(U_{cz}t)(cx) = μ·t(dx), U the twisted translation,
-μ = #(V/L)[d] times the mean of `IsAppellHumbert.poincareSeries`(dx, cx). -/
-lemma exists_sum_normShift_eq_smul : ∃ μ, ∑ _ : h.MulKernel d, quotMean L.toAddSubgroup (fun x ↦
-  h.isAppellHumbert.poincareSeries (F d x) (F c x)) = μ ∧ ∀ t ∈ B.thetaSpace h.multiplier,
-  (∑ z : h.MulKernel d, h.normShift (F d z.out)) (t ∘ F c ∘ (F d).inverse) = μ • t := by
-  let Q := (∑ z : h.MulKernel d, h.normShift (F d z.out)) ∘ₗ funLeft ℂ ℂ (F c ∘ (F d).inverse)
-  obtain ⟨rfl, _, _, μ, H⟩ := hd, h.isAppellHumbert.poincareSeries_spec h.3,
-    quotMean_comp L.toAddSubgroup (F d) (h.isContPeriodic_poincareSeries 1 0) (h.1 d)
-    (action_isInvertible d).surjective, h.isAppellHumbert.schur_lemma (hp := h.isAmpleType.2) (Q :=
-    Q.restrict fun t ⟨_, _⟩ ↦ mem_thetaSpace_iff_normalizedShift.2
-    ⟨by simp [Q, normalizedShift]; fun_prop, (action_isInvertible d).surjective.forall.2 (by
-    simpa [Q] using h.normShift_sum_eq_char_smul d (by grind [mem_thetaSpace_iff_normalizedShift,
-      map_mem, normShift_map_eq_map_star]) 1 ⟨·, ·⟩ rfl)⟩) fun ⟨a, ha⟩ ↦ by
-    have o y (e : y - a ∈ L) (f : B.thetaSpace h.multiplier) := by
-      simpa [h.isAppellHumbert.normalizedShift_normalizedShift h.riemannForm_beta,
-        h.riemannPhase_eq_one, h.1, *, -map_sub] using
-        congr(h.normShift a $((mem_thetaSpace_iff_normalizedShift.1 f.2).2 _ e))
-    exact ext fun f ↦ Subtype.ext (smul_right_injective _ (by simp) (map_smul Q .. ▸ (by simp [Q,
-      normShift_comm, h.normShift_map_eq_map_star hd a, h.riemannPhase_eq_one, h.1, *] :
-      Q (h.normShift a f) = _).trans (o _ (h1 a ha).2 _))).symm
-  have K t ht x := by simpa [Q] using congr(($H ⟨t, ht⟩).1 (F (star c) x))
-  exact ⟨_, ((integral_finsetSum _ fun z _ ↦ (h.isContPeriodic_poincareSeries c
-    z.out).integrable_out).trans (sum_congr rfl fun _ _ ↦ quotMean_translate (by
-    simpa using h.isContPeriodic_poincareSeries c 0) _)).symm.trans (by simp_all [normalizedShift,
-    poincareSeries_add, mul_assoc, quotMean]), fun t ht ↦ congr(($H ⟨t, ht⟩))⟩
-
-/-- For B, L as in `IsHermitianAction`, let c, c̄ be non-zero, distinct, coprime, identity on L^∨/L;
-p prime, v(p) < 1, v(det c̄) = 1, B − A Riemann-positive. If cw, pⁿw ∈ L, every φ in
-`LatticeForm.sizes` for A has φ(y)² ≤ sup_x φ(x)φ(x + w). -/
-lemma hasShiftBound_one_of_ker [NeZero (c - d)] {p n : ℕ} (pp : p.Prime) (hv : v p < 1) (N :
-  v (F d).1.det = 1) (o : IsPosRiemann (B + -A)) (b : F c w ∈ L) : IsCoprime c d → p ^ n • w.1 ∈ L →
-  A.HasShiftBound v w 1 := fun ⟨_, γ, s⟩ T ↦ .of_isPosRiemann_sub h.isAmpleType o fun f hf _ ↦ by
+lemma exists_sum_normShift_eq_smul : ∃ μ, ∑ _ : h.MulKernel d, quotMean L.toAddSubgroup (fun x ↦ h.isAppellHumbert.poincareSeries (F d x) (F c x)) = μ ∧ ∀ t ∈ B.thetaSpace h.multiplier, (∑ z : h.MulKernel d, h.normShift (F d z.out)) (t ∘ F c ∘ (F d).inverse) = μ • t := by let Q := (∑ z : h.MulKernel d, h.normShift (F d z.out)) ∘ₗ funLeft ℂ ℂ (F c ∘ (F d).inverse); obtain ⟨rfl, _, _, μ, H⟩ := hd, h.isAppellHumbert.poincareSeries_spec h.3, quotMean_comp L.toAddSubgroup (F d) (h.isContPeriodic_poincareSeries 1 0) (h.1 d) (action_isInvertible d).surjective, h.isAppellHumbert.schur_lemma (hp := h.isAmpleType.2) (Q := Q.restrict fun t ⟨_, _⟩ ↦ mem_thetaSpace_iff_normalizedShift.2 ⟨by simp [Q, normalizedShift]; fun_prop, (action_isInvertible d).surjective.forall.2 (by simpa [Q] using h.normShift_sum_eq_char_smul d (by grind [mem_thetaSpace_iff_normalizedShift, map_mem, normShift_map_eq_map_star]) 1 ⟨·, ·⟩ rfl)⟩) fun ⟨a, ha⟩ ↦ (by have o y (e : y - a ∈ L) (f : B.thetaSpace h.multiplier) := (by simpa [h.isAppellHumbert.normalizedShift_normalizedShift h.riemannForm_beta, h.riemannPhase_eq_one, h.1, *, -map_sub] using congr(h.normShift a $((mem_thetaSpace_iff_normalizedShift.1 f.2).2 _ e))); exact ext fun f ↦ Subtype.ext (smul_right_injective _ (by simp) (map_smul Q .. ▸ (by simp [Q, normShift_comm, h.normShift_map_eq_map_star hd a, h.riemannPhase_eq_one, h.1, *] : Q (h.normShift a f) = _).trans (o _ (h1 a ha).2 _))).symm); have K t ht x := (by simpa [Q] using congr(($H ⟨t, ht⟩).1 (F (star c) x))); exact ⟨_, ((integral_finsetSum _ fun z _ ↦ (h.isContPeriodic_poincareSeries c z.out).integrable_out).trans (sum_congr rfl fun _ _ ↦ quotMean_translate (by simpa using h.isContPeriodic_poincareSeries c 0) _)).symm.trans (by simp_all [normalizedShift, poincareSeries_add, mul_assoc, quotMean]), fun t ht ↦ congr(($H ⟨t, ht⟩))⟩
+lemma hasShiftBound_one_of_ker [NeZero (c - d)] {p n : ℕ} (pp : p.Prime) (hv : v p < 1) (N : v (F d).1.det = 1) (o : IsPosRiemann (B + -A)) (b : F c w ∈ L) : IsCoprime c d → p ^ n • w.1 ∈ L → A.HasShiftBound v w 1 := fun ⟨_, γ, s⟩ T ↦ .of_isPosRiemann_sub h.isAmpleType o fun f hf _ ↦ by
   obtain ⟨rfl, ⟨μ, M, H⟩, ⟨_, rfl, G⟩, ⟨t, ht, x, X⟩, R, D, P, a, hφ⟩ := hd,
     h.exists_sum_normShift_eq_smul hd h1, h.exists_sum_normShift_eq_smul (hd ▸ star_star c)
     (by aesop), by simpa [funext_iff] using h.isAppellHumbert.exists_theta_ne_zero (hp :=
@@ -125,7 +56,6 @@ lemma hasShiftBound_one_of_ker [NeZero (c - d)] {p n : ℕ} (pp : p.Prime) (hv :
     h.mem_torsionPoints ⟨_, a⟩⟩ ▸ size_le_iSup hφ _)))
   simp [IsAppellHumbert.poincareTerm, ↓h.multiplier_eq_exp, ← exp_sub,
     ← exp_conj]; grind [h.exp_eq_of_mem_lattice l.2 (h.1 β _ l.2), action_comm, adjoint, conj_symm]
-  -- the pairing of the two kernels is nondegenerate
   simpa [h.1, (L.sub_mem_iff_right a).1 (h1 (F c z.out) fun l hl ↦ by
     have := h.normShift_sum_eq_char_smul c (fun l k ↦ by rw [normShift_comm,
       h.riemannPhase_eq_one (h.5 l k) (@a z), one_smul, (mem_thetaSpace_iff_normalizedShift.1 ht).2
@@ -133,15 +63,8 @@ lemma hasShiftBound_one_of_ker [NeZero (c - d)] {p n : ℕ} (pp : p.Prime) (hv :
     simp [← sum_mul, funext_iff, h.normShift_comm, mem_thetaSpace_iff_normalizedShift.1 ht, *] at *
     simpa [k, riemannForm_swap l, exp_neg, ← fourierChar_eq_one, Circle.ext_iff] using this x).2]
     using congr(F $s z.out ∈ L)
-
 omit hd h1
-
-/-- Descent along c ≠ 0: assume `LatticeForm.HasShiftBound` with constant 1 in all degrees at all y
-with cy ∈ L, and c^*B − A Riemann-positive. Then constant D for B at cw gives constant
-D·v(#(c⁻¹L/L))⁻² for A at w. -/
-lemma hasShiftBound_descent (G : ∀ (A : LatticeForm L) y, F c y.1 ∈ L → A.HasShiftBound v y 1) (p :
-  IsPosRiemann (pullForm (F c) B + -A)) {D} : B.HasShiftBound v (h.torsionAction c w) D →
-  A.HasShiftBound v w (D * (v (Nat.card (h.MulKernel c)))⁻¹ ^ 2) :=
+lemma hasShiftBound_descent (G : ∀ (A : LatticeForm L) y, F c y.1 ∈ L → A.HasShiftBound v y 1) (p : IsPosRiemann (pullForm (F c) B + -A)) {D} : B.HasShiftBound v (h.torsionAction c w) D → A.HasShiftBound v w (D * (v (Nat.card (h.MulKernel c)))⁻¹ ^ 2) :=
   have H : IsHermitianAction L _ F β := by grind [IsHermitianAction, pullForm_apply_apply,
     action_comm, riemannForm_def, (action_injective c).ne]
   fun I ↦ .of_isPosRiemann_sub H.isAmpleType p fun t ht@⟨_, _⟩ x ↦ by
@@ -168,14 +91,8 @@ lemma hasShiftBound_descent (G : ∀ (A : LatticeForm L) y, F c y.1 ∈ L → A.
     h.mem_torsionPoints i.out⟩) (y := x + w + ⟨_, h.mem_torsionPoints j.out⟩)
     (G _ _ (by simp [sub_sub, add_right_comm, sub_mem]))).trans_eq' (by simp [← map_add, T,
     H.sizeAt_add, valuation_eq_one_of_pow_eq_one (orderOf_pos ξ).ne', ← ξ.pow_apply])
-
-variable (G : ∃ᶠ d : V →L[ℂ] V in nhds 0, ∃ c, ∃ _ : NeZero c, (∀ x, F c (d x) = x) ∧
-  ∀ (A : LatticeForm L) y, F c y.1 ∈ L → A.HasShiftBound v y 1)
+variable (G : ∃ᶠ d : V →L[ℂ] V in nhds 0, ∃ c, ∃ _ : NeZero c, (∀ x, F c (d x) = x) ∧ ∀ (A : LatticeForm L) y, F c y.1 ∈ L → A.HasShiftBound v y 1)
 include G
-
-/-- Suppose there are non-zero c with c⁻¹ arbitrarily small on V such that
-`LatticeForm.HasShiftBound` holds with C = 1 in every degree for all y with cy ∈ L. Then each
-torsion point w satisfies `LatticeForm.HasShiftBound` in degree B for all large C. -/
 lemma eventually_hasShiftBound : ∀ᶠ C in atTop, B.HasShiftBound v w C :=
   h.isAmpleType.rec fun A _ _ ↦ by
   have := of_finrank_pos (A.nsmul 2).finrank_sq_eq_relIndex.2.2
@@ -195,10 +112,6 @@ lemma eventually_hasShiftBound : ∀ᶠ C in atTop, B.HasShiftBound v w C :=
   simpa [sq] using (E 0).ge.trans (D ▸ congr(v $(LinearMap.sum_apply ..)).trans_le (v.map_sum_le fun
     y h ↦ map_mul v .. ▸ mul_le_mul' ((le_sup h).trans o) (E _ ▸ mul_le_iSup_of_hasShiftBound ⟨H,
     k⟩ ⟨H, k⟩ (by aesop))))
-
-/-- Contraction: under `IsHermitianAction`, if there are nonzero c in R with arbitrarily small
-inverse on V such that all y with cy in L satisfy `LatticeForm.HasShiftBound` with C = 1 in every
-degree, then sup norms of sizes are multiplicative. -/
 lemma hasMultiplicativeNorm_of_frequently : HasMultiplicativeNorm v L := fun _ _ _ _ s t ↦
   (G.and_eventually ((by simp [continuous_clm_apply]; fun_prop : Continuous
   (pullForm · (B + B))).tendsto' 0 _ (by aesop) h.isAmpleType.eventually_add_neg)).exists.elim fun _
@@ -215,19 +128,8 @@ lemma hasMultiplicativeNorm_of_frequently : HasMultiplicativeNorm v L := fun _ _
     ·⟩)) (fun D I w ↦ k.hasShiftBound_descent K ⟨(by simpa [riemannForm, action_injective c (e _),
     map_eq_zero_iff, action_injective] using (P.nsmul m).1 <| F c ·)⟩ (I
   ⟨_, by simpa using h.1 c _ w.2⟩)) ⟨_, o.2⟩ _ ⟨k.isAmpleType, q⟩⟩ (by aesop) _)).trans (by simp))
-
 omit G
-
-/-- Good reduction: on a polarised torus V/L with adjoint action of an order, β + β̄ = 1, nL^∨ ⊆ L,
-p ∤ n, v(p) < 1, sup norms of sizes multiply if non-units c ∣ p^k coprime to c̄ with v(det c̄) = 1
-have arbitrarily small inverses on V.
-
-Known result: Good reduction of unitary PEL abelian varieties, in analytic form (no toric
-degeneration). -/
-lemma _root_.hasMultiplicativeNorm_of_expanding [CharZero R] {n p : ℕ} (hn : ¬p ∣ n) (tor :
-  ∀ a ∈ B.dualLattice, n • a ∈ L) (pp : p.Prime) (hv : v p < 1) (hc : ∃ᶠ d : V →L[ℂ] V in nhds 0,
-  ∃ c k, (∀ x, F c (d x) = x) ∧ ¬IsUnit c ∧ IsCoprime c (star c) ∧ c ∣ p ^ k ∧
-  v (F (star c)).det = 1) : HasMultiplicativeNorm v L := h.hasMultiplicativeNorm_of_frequently
+lemma _root_.hasMultiplicativeNorm_of_expanding [CharZero R] {n p : ℕ} (hn : ¬p ∣ n) (tor : ∀ a ∈ B.dualLattice, n • a ∈ L) (pp : p.Prime) (hv : v p < 1) (hc : ∃ᶠ d : V →L[ℂ] V in nhds 0, ∃ c k, (∀ x, F c (d x) = x) ∧ ¬IsUnit c ∧ IsCoprime c (star c) ∧ c ∣ p ^ k ∧ v (F (star c)).det = 1) : HasMultiplicativeNorm v L := h.hasMultiplicativeNorm_of_frequently
   (hc.mono fun _ ⟨c, k, e, _, co, cp@⟨_, _⟩, _⟩ ↦ have : NeZero c := ⟨by aesop⟩
   ⟨c, ‹_›, e, fun A y _ ↦ by
   have ⟨i, hi, i0, P⟩ := ((Nat.frequently_modEq pp.ne_zero n).and_eventually

@@ -1,39 +1,13 @@
 import Lib.Weil.Lift.Staircase
-
-/-! Known result: the Galois action on CM theta functions and on the finite Weil representation. It
-is stated here for Taylor series on a power of one CM curve, and Galois conjugation is a semilinear
-map on the finite Weil representation with an explicit factor. Size bounds are added. Source: G.
-Shimura, Theta functions with complex multiplication, Duke Math. J. 43 (1976) 673-696.
-
-This file: Semilinear map intertwining Heisenberg translations intertwines the finite Weil
-representation. -/
-
-
 open Matrix ComplexConjugate WeilData stdLattice Submodule Unitary Complex Space
 unseal finitePart
-variable {E} [Field.{0} E] [CMType E] [WeilData E] {n} [Fintype.{0} n] {s} {V : Space E n s}
-  (σ : ℂ →+* ℂ) (g : Gf E n)
-
-/-- The ratio σ(Δ(g))/Δ(g) for a finite unitary point g, with Δ = `finMultiplier`. -/
+variable {E} [Field.{0} E] [CMType E] [WeilData E] {n} [Fintype.{0} n] {s} {V : Space E n s} (σ : ℂ →+* ℂ) (g : Gf E n)
 noncomputable def multiplierRatio := σ (finMultiplier g) / finMultiplier g
-
-lemma map_finMultiplier_mul_conj : σ (finMultiplier g) * σ (conj (finMultiplier g)) = finMultiplier
-  g * conj (finMultiplier g) := by simp [← map_mul, mul_conj', ← ofReal_pow, norm_finMultiplier_sq]
-
-attribute [local simp] smul_mem_stdLattice omega_mem_finitePart smul_smul rep_apply_apply
-  realMultiplier weilMultiplier integralBox projOn_finHeisOp
-
-/-- For an embedding σ of ℂ into itself and a finite point g of the unitary group, the square of
-the factor σΔ(g)/Δ(g) (`multiplierRatio`) equals υ(det g)/σ(υ(det g)). -/
+lemma map_finMultiplier_mul_conj : σ (finMultiplier g) * σ (conj (finMultiplier g)) = finMultiplier g * conj (finMultiplier g) := by simp [← map_mul, mul_conj', ← ofReal_pow, norm_finMultiplier_sq]
+attribute [local simp] smul_mem_stdLattice omega_mem_finitePart smul_smul rep_apply_apply realMultiplier weilMultiplier integralBox projOn_finHeisOp
 lemma multiplierRatio_sq : multiplierRatio σ g ^ 2 = upsilonU1.1 (detFin 1 g) / σ (upsilonU1.1
   (detFin 1 g)) := by grind [multiplierRatio, finMultiplier_ne_zero, map_finMultiplier_mul_conj,
   map_eq_zero, by simpa using weilMultiplier_neg (g := (1, g)) rfl (G.mat_neg (s := 1) (1, g))]
-
-/-- Let L be σ-semilinear with values in 𝒲_f, Lϱ(x) = ϱ(bx)L on 𝒲_f, σψ₀(z) = ψ₀(bb̄z), R ∩ R̄ =
-∅. Then b is a unit, Lω(g) = (σΔ(g)/Δ(g))ω(g)L on 𝒲_f, and some c and unitary adele z have L
-vac = cω(z)vac, L(Ψ⊗vac) = cω(z)(σΨ⊗vac), Ψ Schwartz–Bruhat above R.
-
-Known result: Galois action on CM theta functions and on the finite Weil representation. -/
 lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} b {R} (hR :
   R.IsConjDisjoint) (hψ : ∀ z, σ (psi₀ E z) = psi₀ E (b * star b * z)) (hL : ∀ᵉ (f ∈ V.finitePart)
   (x), L (V.ϱ (finVec x) f) = V.ϱ (finVec (b • x)) (L f)) : IsUnit b ∧ ∃ c z, L V.vacElem =

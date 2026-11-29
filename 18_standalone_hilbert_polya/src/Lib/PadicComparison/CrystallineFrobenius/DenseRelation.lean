@@ -1,21 +1,7 @@
 import Lib.Shimura.AbelianScheme.Specialisation
 import Lib.Cohomology.Etale.EllAdicCohomology
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback
-
-/-! Part of: Congruence relation for the crystalline Frobenius (known result; see
-Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology).
-
-Part of: Descent of torsion étale cohomology along v-covers; excision, transfer, limits (known
-result; see Lib.Cohomology.Etale.ContinuityAtlas).
-
-This file: Transfer: rational cohomology of the base is the invariants of a Galois cover. Relation
-among field points of special fibre holds locally modulo z on tests. -/
-
 open CategoryTheory AlgebraicGeometry Fintype Set Fint
-
-/-- Transfer: for W, Y proper over R, Ω the algebraic closure of ℚ as an R-algebra and c: W → Y
-a covering with finite group Δ (`IsGaloisCovering`), c^*: V^n(Y) → V^n(W) is injective and
-its image contains every Δ-invariant class. -/
 lemma ellAdicCohom.transfer {R} [Algebra R.1 Ω] {W Y c Δ a} [IsProper W.hom] [IsProper Y.hom]
     (h : @IsGaloisCovering R Y W c Δ a) ℓ [ThePrime ℓ] n : let V := ellAdicCohom R Ω n
   (⇑(V.map c.op)).Injective ∧
@@ -35,19 +21,8 @@ lemma ellAdicCohom.transfer {R} [Algebra R.1 Ω] {W Y c Δ a} [IsProper W.hom] [
     _⟩)).symm)).bijective_ellAdicPull.imp (.of_comp (f := N) ∘ (funext ?_).subst) fun C y _ ↦
     (C (N y)).imp fun _ _ ↦ (e ▸ ellAdicPull.comp
     ..).symm.trans ?_ <;> simp [N, ellAdicPull.comp, ← Nat.cast_smul_eq_nsmul ℚ, *]
-
 open Ideal CommRingCat Finset Quotient Spec ULift Fact Pi
-
-/-- Let R be noetherian, W, Y proper, p ∈ 𝔴, ∑ n_i[Frob^{a_i}u_i(x)] = 0 at field points killing 𝔴.
-For some M: if z in O_C has p ∣ z^j and z^{M+1} dividing 𝔴O_C, the relation modulo (p, z) holds
-locally everywhere on p-adic points of W. -/
-lemma exists_cancels_frobPow_locally {p} [ThePrime p] {R} [CommRing R] [Algebra R OC] {W Y : Over
-  (Spec ⟨R⟩)} {I} [Fintype I] n a (u : I → (W ⟶ Y)) [IsNoetherianRing R] [IsProper Y.hom] [IsProper
-  W.hom] (𝔴 : Ideal R) (hp : ↑p ∈ 𝔴) (h : CongruenceRelation n 𝔴 p a u) : ∃ M, ∀ z j,
-  (p : OC) ∣ z ^ j → (∀ c ∈ 𝔴, z ^ (M + 1) ∣ algebraMap R _ c) →
-  ∀ c (x : (testPoints.obj W).obj c) m, IsMaximal m → ∃ b ∉ m, ∀ D [CommRing D] e ρ, IsUnit (ρ b) →
-  ρ (c.structureMap z) = 0 → Cancels n fun i ↦ map (ofHom ((@frobPow p D _ _ e
-  (a i)).comp ρ)) ≫ x.1.left ≫ (u i).left := have ⟨T, t, _, ht⟩ := exists_finiteType_atlas W.hom
+lemma exists_cancels_frobPow_locally {p} [ThePrime p] {R} [CommRing R] [Algebra R OC] {W Y : Over (Spec ⟨R⟩)} {I} [Fintype I] n a (u : I → (W ⟶ Y)) [IsNoetherianRing R] [IsProper Y.hom] [IsProper W.hom] (𝔴 : Ideal R) (hp : ↑p ∈ 𝔴) (h : CongruenceRelation n 𝔴 p a u) : ∃ M, ∀ z j, (p : OC) ∣ z ^ j → (∀ c ∈ 𝔴, z ^ (M + 1) ∣ algebraMap R _ c) → ∀ c (x : (testPoints.obj W).obj c) m, IsMaximal m → ∃ b ∉ m, ∀ D [CommRing D] e ρ, IsUnit (ρ b) → ρ (c.structureMap z) = 0 → Cancels n fun i ↦ map (ofHom ((@frobPow p D _ _ e (a i)).comp ρ)) ≫ x.1.left ≫ (u i).left := have ⟨T, t, _, ht⟩ := exists_finiteType_atlas W.hom
   have := isLocallyNoetherian_Spec.1 (LocallyOfFiniteType.isLocallyNoetherian (t ≫ W.hom))
   let α := 𝔴.map (Spec.preimage (t ≫ W.hom)).1
   have ⟨Z, hZ⟩ := PrimeSpectrum.exists_primeSpectrum_prod_le (T ⧸ α) ⊥

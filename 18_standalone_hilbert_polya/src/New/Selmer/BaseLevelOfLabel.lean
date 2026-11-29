@@ -1,25 +1,10 @@
 import Lib.LocalGL.TaylorWiles.HeckeAlgebra
 import New.Trace.LabelRigidity
 import New.Selmer.LabelledColumns
-
-/-! Set-up for this proof: records of the data and parameters of this proof, names for its objects.
-
-This file: An auxiliary pair with apt labels c gives a `BaseLevel` of forms containing the image of
-the idempotent of c. -/
 seal Finset.univ Finset.sum Finset.prod
-
 open Space
-
 attribute [-simp] Set.Sum.elim_range
-
-attribute [local simp] Finsupp.sum MonoidAlgebra.lift_apply Representation.asAlgebraHom_def
-  twistedLabel
-
-/-- For apt c and auxiliary Q, some `BaseLevel` over the integers of ℚ̄_ℓ contains im e_c, with
-Mk·e_c preserving integrality (Mk = `Data.chosenGroupOrder`, e_c = `tupleProj`);
-its eigensystems at finite levels u off `badPlaces` D ℓ give
-normalised representations R that are `IsLabelledColumn` of one jump type, with (R − a)(R − 1) = 0
-on inertia above Q ∪ Q̄, a the avatar of ϑ⁻¹. -/
+attribute [local simp] Finsupp.sum MonoidAlgebra.lift_apply Representation.asAlgebraHom_def twistedLabel
 lemma exists_baseLevel {ℓ} [ThePrime ℓ] [PadicIso ℓ] {P} {D : Data P} {r n} [Fintype r] [Fintype n]
   {O : AuxPair _ r n} [Nonempty n] {ϑ c} (h : IsApt O c ϑ) (hQ : IsAuxiliary (badPlaces D ℓ) ϑ.Q) :
   ∃ J, ∃ B : BaseLevel _ _ D.chosenGroupOrder, (∀ y ∈ (tupleProj O c).range, y.toSmoothForm ∈

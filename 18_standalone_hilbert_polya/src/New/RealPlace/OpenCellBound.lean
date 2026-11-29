@@ -1,18 +1,7 @@
 import New.Filling.StableCells
 import New.RealPlace.SobolevCell
-
-/-! Part of: Real-place Bessel integrals: band limits, energy and open-cell bound (see
-New.Filling.FillingData).
-
-This file: Mean-square bound for Bessel integrals on the open cell. -/
-
-open Finset Fintype Subgroup Matrix MeasureTheory Norms.L2Operator ProbabilityTheory
-  ENNReal Metric IdemSemiring Measure ComplexConjugate Fin
+open Finset Fintype Subgroup Matrix MeasureTheory Norms.L2Operator ProbabilityTheory ENNReal Metric IdemSemiring Measure ComplexConjugate Fin
 attribute [-instance] toMulLeftMono toCanonicallyOrderedAdd
-
-/-- Open-cell bound. For ρ ≥ B, 𝗀(Z(γ)) > 0, Box(ρ) meeting γBox(ρ): there are compact A, random
-t ∈ 𝖴⁰H and n of mass ≤ `cellMass` with 𝔼‖∫_A φ(y) W(γty)W(ty)* dy‖² ≤ ∫|φ|² dn; almost
-surely A contains the y ∈ Box(ρ) with R(γty) ≤ ρ. -/
 lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ : 0 < gramDiscReal
   (realFrameGram γ)) (hy : y ∈ frameBox ρ) (hz : γ⁻¹ * y ∈ frameBox ρ) (hρ : B ≤ ρ) : ∃ A n m, ∃ t :
   U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0 → _, IsCompact A ∧ Measurable t ∧
@@ -74,8 +63,6 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
   iterate 4 simp [*, mul_eq_top, real_def, not_le_of_gt, half_pos hγ]
   grw [V]; simp (disch := positivity) [field]; ring; gcongr <;> simp; finiteness
   simp [e, frameBox, mul_assoc, frameVector_mul, mem_sup_left, mem_sup_right]
-  -- two frames: a point with bounded frame whose image under `gramSection Z` has bounded size is
-  -- bounded
   grw [r, ← mul_assoc, besselSize_besselS_mul n]; refine' fun h hy ↦ hβ3 _ hx.2 _ _
   choose w hw f using exists_norm_le_of_besselSize_le hy
   obtain ⟨b, K, this⟩ := (norm_frameVector_le · |>.trans f), congr($(submatrix_mul_besselFrame hw

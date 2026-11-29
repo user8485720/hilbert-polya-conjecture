@@ -1,26 +1,12 @@
 import Lib.General.NumberTheory.FundamentalDomains
 import New.RealPlace.BesselOrthonormal
 import New.Filling.BoxPartition
-
-/-! Set-up for this proof: size bookkeeping for the data of this proof.
-
-This file: Explicit covolume of the level-g arithmetic unipotent group in scaled real
-coordinates. -/
-
 open Classical ENNReal Finset Fintype Function Matrix MeasureTheory NumberField Sum
-
 attribute [-instance] Pi.instMeasurableConstSMul Pi.measurableSMul
-
 attribute [-simp] Complex.ofReal_div Nat.cast_mul
-
 attribute [local grind] IsFreeEntry
-
 attribute [local simp] FI.level Filling.frameScaleSq prod_eq_zero_iff prod_pow Matrix.mul_apply
   vecMul_fromBlocks div_pow funext_iff mul_assoc mul_sub pow_mul' sub_mul tsub_add_eq_tsub_tsub_swap
-
-/-- Under the standing hypotheses, for every class c and archimedean point y, the integral of
-the cutoff β_c(uy) over u in 𝖴_∞, for the product Haar measure, equals the covolume ν, which
-does not depend on c. -/
 lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [StablyUnram E] {𝔰}
   (S : Filling E 𝔰) c [S.IsAdmissible] (y : _ → _) :
   ∫⁻ u, S.classCutoff c fun v ↦ u v * y v ∂(.pi fun _ ↦ 𝔰.besselHaar) = .ofReal S.unipCovolume := by

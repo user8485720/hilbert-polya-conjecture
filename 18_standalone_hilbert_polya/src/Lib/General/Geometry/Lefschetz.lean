@@ -1,25 +1,9 @@
 import Lib.Shimura.Deformation.DrinfeldLifting
 import Lib.General.Geometry.SmoothnessCriterion
 import Lib.Shimura.TraceFormula.MarkedEqDefinite
-
-/-! General lemmas of algebraic geometry (textbook or folklore).
-
-Part of: Transfer of eigensystems between inner forms of a unitary group differing at a real place
-(known result; see Lib.Shimura.Transfer.PELDataExistence).
-
-This file: Reduced closures of points; free finite group actions are étale; Galois covers
-generically smooth. Lefschetz local terms of Hecke correspondences rewritten as a sum over marked
-pairs. -/
-
 noncomputable section
-
-open CategoryTheory AlgebraicGeometry Limits RingHom Over Set Scheme IsArtinianRing Pi pullback
-  CommRingCat Ideal Quotient Algebra TensorProduct Function Finset Module Spec OverMorphism
-  FormallyUnramified LocallyQuasiFinite IsOpenImmersion IsLocalization IsIntegralClosure Fint
+open CategoryTheory AlgebraicGeometry Limits RingHom Over Set Scheme IsArtinianRing Pi pullback CommRingCat Ideal Quotient Algebra TensorProduct Function Finset Module Spec OverMorphism FormallyUnramified LocallyQuasiFinite IsOpenImmersion IsLocalization IsIntegralClosure Fint
 variable {S} {b : Spec ⟨ℂ⟩ ⟶ S} {J A : Type} [Finite J] {Z : J → _} (F : ∀ j, A → (Over.mk b ⟶ Z j))
-
-/-- A reduced closed subscheme W of the product over S of the Z_j, with complex points over b
-lifting the tuples (F j a)_j and dense in W: their reduced closure. -/
 structure ReducedClosure where
   W : _
   incl : W ⟶ ∏ᶜ Z
@@ -27,66 +11,22 @@ structure ReducedClosure where
   point_incl a : point a ≫ incl = lift (F · a)
   isClosedImmersion : IsClosedImmersion incl.left
   isSeparatingFamily : IsSeparatingFamily (point · |>.left)
-
 attribute [instance] ReducedClosure.isClosedImmersion
-
 variable {F} (C : ReducedClosure F) {J' Z' F'} [Finite J'] {C' : @ReducedClosure S b J' A _ Z' F'}
-
 instance : IsReduced C.W.left := C.isSeparatingFamily.1
-
-/-- The morphism from the closed subscheme W to the factor Z_j: the inclusion into the product
-followed by the j-th projection. -/
 def ReducedClosure.proj j := C.incl ≫ Pi.π Z j
-
-@[simp] lemma ReducedClosure.point_comp_proj a j : C.point a ≫ C.proj j =
-  F j a := by simp [proj, reassoc_of% point_incl]
-
+@[simp] lemma ReducedClosure.point_comp_proj a j : C.point a ≫ C.proj j = F j a := by simp [proj, reassoc_of% point_incl]
 instance : Nonempty (ReducedClosure F) := (exists_reduced_closure _).elim fun _ ⟨i, _, c, h, r⟩ ↦
   ⟨.mk (i ≫ _), homMk i, fun a ↦ homMk _ (by simp [reassoc_of% h]), (ext <| h ·), c, r⟩
-
-lemma ReducedClosure.hom_ext {T} {f g : T ⟶ _} (h : ∀ j, f ≫ C.proj j = g ≫ C.proj j) : f = g :=
-  (mono_of_mono_left _).1 _ _ (Pi.hom_ext _ _ h)
-
-lemma ReducedClosure.exists_lift (σ : A → _) (f : ∀ _, _ ⟶ _) (h : ∀ a j, C'.point a ≫ f j =
-  F j (σ a)) : ∃ g, (∀ j, g ≫ C.proj j = f j) ∧ ∀ a, C'.point a ≫ g = C.point (σ a) :=
+lemma ReducedClosure.hom_ext {T} {f g : T ⟶ _} (h : ∀ j, f ≫ C.proj j = g ≫ C.proj j) : f = g := (mono_of_mono_left _).1 _ _ (Pi.hom_ext _ _ h)
+lemma ReducedClosure.exists_lift (σ : A → _) (f : ∀ _, _ ⟶ _) (h : ∀ a j, C'.point a ≫ f j = F j (σ a)) : ∃ g, (∀ j, g ≫ C.proj j = f j) ∧ ∀ a, C'.point a ≫ g = C.point (σ a) :=
   have ⟨g, e⟩ := exists_lift_of_dense_preimage _ (lift f).1 (C'.isSeparatingFamily.2.mono
     (forall_mem_range.2 fun a ↦ ⟨_, congr($((C.4 (σ a)).trans (by aesop : _ = _ ≫ _)).1 _)⟩))
   have G j : homMk g (by simpa using e =≫ hom _) ≫ _ = _ := lift_comp_π f _ ▸ ext (e =≫ _)
   ⟨_, G, fun _ ↦ C.hom_ext (by simp [*])⟩
-
-variable {R : CommRingCat} {W Z : Over (Spec R)} [IsProper W.hom] [IsSeparated Z.hom]
-  {c : W ⟶ Z} {Δ : FiniteGrp} {s : Δ →* End W}
-
-attribute [local instance 10] Quotient.field rightAlgebra finitePresentation_of_projective
-  IsFinite.of_isProper_of_locallyQuasiFinite finite_of_free
-
-/-- Chase–Harrison–Rosenberg. Let B be a finite A-algebra containing A, and G a finite group
-acting on B with ring of invariants A and simply transitively on the A-algebra maps B → k,
-for every field k over A. Then B is étale over A. -/
-lemma etale_of_simply_transitive {A B G} [CommRing A] [CommRing.{0} B] [Algebra A B] [Module.Finite
-  A B] [Group G] [Finite G] (I : Injective (algebraMap A B)) (σ : G →* (B →ₐ[A] B)ᵐᵒᵖ) (H :
-  ∀ k [Field.{0} k] [Algebra A k] (x y : B →ₐ[A] k), ∃! g, ∀ b, x ((σ g).unop b) = y b)
-  (V : ∀ s, (∀ g, (σ g).unop s = s) → ∃ a, algebraMap A B a = s) : Etale A B := by
-  let t := (∑ g, (σ g).unop.toLinearMap).codRestrictOfInjective (Algebra.linearMap ..) (id I)
-    fun s ↦ id (V _ fun g ↦ by simpa using Equiv.sum_comp (.mulRight g) (σ · |>.unop s))
-  choose u E using exists_forall_sub_mem_ideal (I := fun g ↦ ker (productMap (σ g).unop (.id ..)))
-    (fun _ _ ↦ isCoprime_iff_sup_eq.2 ∘ Not.imp_symm (exists_le_maximal _ · |>.elim fun m ⟨_, _⟩ ↦
-    by apply (H _ (.comp (mkₐ _ m) includeRight) (.comp (mkₐ ..) includeLeft)).unique <;>
-      simp_all [Ideal.Quotient.eq, ↓sup_le_iff, IsConcreteLE.le_iff])) (Pi.single 1 1)
-  obtain ⟨_, y, x, ⟨⟩⟩ := exists_sum_tmul_eq u
-  have K z : ∑ i, t (z * y i) • x i = z := by simp_all [Algebra.smul_def, t, sum_mul, sum_comm,
-    ← linearMap_apply, mul_assoc, ← mul_sum]
-  have J s := congr(∑ i, x i ⊗ₜ[A] $(K (s * y i)))
-  simp [↓tmul_sum, ↓← smul_tmul, sum_comm, ← sum_tmul, mul_right_comm, K] at J
-  rcases iff_exists_tensorProduct.2 ⟨_, fun s ↦ (sub_mul ..).trans (congr(_ * $(J 1) -
-    _).trans (by simp [mul_sum, J])), by simpa using E 1⟩, Projective.of_split
-    (.pi (t.comp ∘ .mulRight A ∘ y)) (Fintype.linearCombination _ x) (by bound)
-  exact .of_formallyUnramified_of_flat
-
-/-- Let R be a countable domain, with a map to ℂ, whose maps to fields of characteristic 0 are
-injective; W proper, Z separated over R; c: W → Z onto and Δ-invariant, Δ finite. If Δ is
-simply transitive on the non-empty fibres of c on complex points, then also on k-points for
-every field k of characteristic 0 (`IsGaloisCovering`). -/
+variable {R : CommRingCat} {W Z : Over (Spec R)} [IsProper W.hom] [IsSeparated Z.hom] {c : W ⟶ Z} {Δ : FiniteGrp} {s : Δ →* End W}
+attribute [local instance 10] Quotient.field rightAlgebra finitePresentation_of_projective IsFinite.of_isProper_of_locallyQuasiFinite finite_of_free
+lemma etale_of_simply_transitive {A B G} [CommRing A] [CommRing.{0} B] [Algebra A B] [Module.Finite A B] [Group G] [Finite G] (I : Injective (algebraMap A B)) (σ : G →* (B →ₐ[A] B)ᵐᵒᵖ) (H : ∀ k [Field.{0} k] [Algebra A k] (x y : B →ₐ[A] k), ∃! g, ∀ b, x ((σ g).unop b) = y b) (V : ∀ s, (∀ g, (σ g).unop s = s) → ∃ a, algebraMap A B a = s) : Etale A B := by let t := (∑ g, (σ g).unop.toLinearMap).codRestrictOfInjective (Algebra.linearMap ..) (id I) fun s ↦ id (V _ fun g ↦ by simpa using Equiv.sum_comp (.mulRight g) (σ · |>.unop s)); choose u E using exists_forall_sub_mem_ideal (I := fun g ↦ ker (productMap (σ g).unop (.id ..))) (fun _ _ ↦ isCoprime_iff_sup_eq.2 ∘ Not.imp_symm (exists_le_maximal _ · |>.elim fun m ⟨_, _⟩ ↦ by apply (H _ (.comp (mkₐ _ m) includeRight) (.comp (mkₐ ..) includeLeft)).unique <;> simp_all [Ideal.Quotient.eq, ↓sup_le_iff, IsConcreteLE.le_iff])) (Pi.single 1 1); obtain ⟨_, y, x, ⟨⟩⟩ := exists_sum_tmul_eq u; have K z : ∑ i, t (z * y i) • x i = z := (by simp_all [Algebra.smul_def, t, sum_mul, sum_comm, ← linearMap_apply, mul_assoc, ← mul_sum]); have J s := congr(∑ i, x i ⊗ₜ[A] $(K (s * y i))); simp [↓tmul_sum, ↓← smul_tmul, sum_comm, ← sum_tmul, mul_right_comm, K] at J; rcases iff_exists_tensorProduct.2 ⟨_, fun s ↦ (sub_mul ..).trans (congr(_ * $(J 1) - _).trans (by simp [mul_sum, J])), by simpa using E 1⟩, Projective.of_split (.pi (t.comp ∘ .mulRight A ∘ y)) (Fintype.linearCombination _ x) (by bound); exact .of_formallyUnramified_of_flat
 lemma isGaloisCovering_of_complex_points [Countable R] [Algebra R ℂ] (hR :
   ∀ k [Field.{0} k] [CharZero k] (f : R →+* k),
   Injective f) (b : ∀ g, (s g).asHom ≫ c = c) (hc : AlgebraicGeometry.Surjective c.left)
@@ -100,10 +40,6 @@ lemma isGaloisCovering_of_complex_points [Countable R] [Algebra R ℂ] (hR :
       hom W)).hom) (hR _ (algebraMap ..)) (by simp [Cardinal.aleph0_le_continuum.trans'])
     specialize o (homMk (specMap ψ ≫ j ≫ fst ..) ?_) (homMk (specMap ψ ≫ j ≫ snd ..) ?_) <;>
     simp_all [OverMorphism.ext_iff, cancel_epi, ← f, ← c.w, condition_assoc, -w]⟩
-
-/-- Let W → Z be a Galois cover (`IsGaloisCovering`) over a domain R, W proper and reduced, Z
-separated and smooth of relative dimension d. Then W ×_R k is smooth of relative dimension d
-for every field k ⊇ R of characteristic 0. -/
 lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
     (G : IsGaloisCovering c s) d
   [IsReduced W.left] [SmoothOfRelativeDimension d Z.hom] k [Field k] [CharZero k] [Algebra R k]
@@ -164,32 +100,13 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
     (q.under A) (ker χ) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦ (O (_ ≫ u) hp.w
     ⟨Q, j⟩ ⟨q, i⟩ congr(u ⟨$e.symm, _⟩)).elim fun g e ↦ congr($(p.injective (congr($(h0 g) _
     ).trans e)).1).le (hQ (by erw [map_sub, hb]; simpa))).eq_zero
-
 open NumberField Matrix Polynomial LinearMap Nat ModuliPoint QuotientAddGroup
-variable {E} [Field E] [CMBase E] {d₀ n} [Fintype n] [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν} {R :
-  _} (X : Model n d₀ 𝔑 ν R) [Nonempty n]
-
-/-- If b is supported on regular elements, finitely many marked pairs contribute and, for all
-α ∈ O_E^ν, the b-weighted z^h-coefficients of the local terms `localTerm` at 2α sum to 0. -/
+variable {E} [Field E] [CMBase E] {d₀ n} [Fintype n] [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν} {R : _} (X : Model n d₀ 𝔑 ν R) [Nonempty n]
 def IsNullHecke ν h (b : heckeAlgebra n ℂ 𝔑) := IsRegularHecke b → ∀ α : Fin ν → _, (countTerm True
   b 1).support.Finite ∧ ∑ᶠ x, countTerm True b (localTerm (2 * α) · · |>.coeff h) x = 0
-
-/-- θ occurs in weight h: for every linear combination p of words with p(θ) = 1,
-`IsNullHecke` fails in weight h for some b·p(τ), b in the Hecke algebra. -/
-def OccursInWeight a ν (θ : SafePlace 𝔑 → ℕ → ℂ) h := ∀ s (c : List _ → ℂ), ∑ L ∈ s,
-  c L * (L.map ↿θ).prod = 1 →
-  ¬∀ b : heckeAlgebra (Fin a) .., IsNullHecke ν h (b * ∑ L ∈ s, c L • (L.map tauHecke).prod)
-
-attribute [local simp] mul_assoc ratConj_eigenReflection isLevelIso_iff map_smul'
-  Matrix.map_sub prod_ne_zero_iff
-  eval_prod eval_multiset_prod charpoly_map det_one_sub_smul_eq_prod_roots Nat.card_pi
-
-/-- Let 𝔑 be neat and b in the Hecke algebra, with function f on cosets. If on all deep levels i
-of the model the combinations ∑ f(q)[m_α ∘ u_{i,q}] satisfy `IsNullFamily` in weight h
-for all α, then `IsNullHecke` holds for b in weight h. -/
-lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _ ℂ 𝔑} {h}
-  (hF : ∀ᶠ i in .atTop, ∀ α, IsNullFamily (X.leg i ⟦·.out⟧ ≫ X.m α) (heckeCosetFn b) X.d h) :
-  IsNullHecke ν h b := fun hr α ↦ let f := heckeCosetFn b
+def OccursInWeight a ν (θ : SafePlace 𝔑 → ℕ → ℂ) h := ∀ s (c : List _ → ℂ), ∑ L ∈ s, c L * (L.map ↿θ).prod = 1 → ¬∀ b : heckeAlgebra (Fin a) .., IsNullHecke ν h (b * ∑ L ∈ s, c L • (L.map tauHecke).prod)
+attribute [local simp] mul_assoc ratConj_eigenReflection isLevelIso_iff map_smul' Matrix.map_sub prod_ne_zero_iff eval_prod eval_multiset_prod charpoly_map det_one_sub_smul_eq_prod_roots Nat.card_pi
+lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _ ℂ 𝔑} {h} (hF : ∀ᶠ i in .atTop, ∀ α, IsNullFamily (X.leg i ⟦·.out⟧ ≫ X.m α) (heckeCosetFn b) X.d h) : IsNullHecke ν h b := fun hr α ↦ let f := heckeCosetFn b
   have o (c : f.support) := heckeAlgebra.mem_GUPlus_of_ne_zero (by aesop : f c.1.out ≠ 0)
   (hF.and (.all (X.eventually_translate ∅ <| o ·))).exists.elim fun i ⟨hF, ok⟩ ↦ by
   let B (z : GL n E) j := 1 - (2 * α j).val • z.1

@@ -1,32 +1,9 @@
 import New.Columns.SizeEstimates
 import New.Selmer.FitTwists
 import New.Rows.LineCoordinates
-
-/-! Twisted theta forms lie on one line. Explicit theta forms on U(W_j), whose coefficient vectors
-are integral off the conductor and small when untwisted, are for every twist multiples of one
-twist-free form, with squared ratio a product of Hecke L-value ratios and a power of the conductor's
-norm, and this gives the number carrying the twist. The rank one case (the lift is a scalar of
-square modulus an L-value), twisting on a square block and integral theta data are known. Related
-work: T. Yang, Theta liftings and Hecke L-functions, 1997; Böcherer–Schmidt, p-adic measures
-attached to Siegel modular forms, 2000; Harris–Li–Skinner, The Rallis inner product formula and
-p-adic L-functions, 2005.
-
-This file: Coefficient vectors are integral off the conductor and small when untwisted. -/
-
 open RingHom ComplexConjugate Finset Fintype Ideal Matrix MvPolynomial NeZero Real Sum
-
 variable {P} {D : Data P} (j : D.LiftIndex)
-
-lemma Data.norm_mul_gProd_pow_mem_modulus {ϑ c} : ↑(ϑ.levelNorm * D.gProd ^ c) ∈ (D.𝔪 ϑ
-  c).ideal := by with_unfolding_all simpa [← ϑ.Q.prod_coe_sort] using! mul_mem_mul_rev (pow_mem_pow
-  (span_piGBar D ▸ mem_span_singleton.2 ⟨_, D.piGBar_mul_star.symm⟩) c) (prod_mem_prod fun _ _ ↦
-  absNorm_mem _)
-
-/-- One c ≠ 0, depending on j, makes every y = conj(c·`Data.lineMultiplier` ϑ j i h) integral at h
-(`weylGauge` ≤ 1) for all ι: ℂ → ℂ_p, p prime to N(Q); if Q = ∅, all Aut(ℂ)-conjugates have squared
-norm ≤ exp(rB₀).
-
-Twisted theta forms lie on one line. -/
+lemma Data.norm_mul_gProd_pow_mem_modulus {ϑ c} : ↑(ϑ.levelNorm * D.gProd ^ c) ∈ (D.𝔪 ϑ c).ideal := by with_unfolding_all simpa [← ϑ.Q.prod_coe_sort] using! mul_mem_mul_rev (pow_mem_pow (span_piGBar D ▸ mem_span_singleton.2 ⟨_, D.piGBar_mul_star.symm⟩) c) (prod_mem_prod fun _ _ ↦ absNorm_mem _)
 lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, let y := star (c •
     lineMultiplier ϑ j i h); (∀ p [Fact p.Prime] [PadicPlace p], p.Coprime ϑ.levelNorm →
     weylGauge _ 0 h y ≤ 1) ∧ (ϑ.Q = ∅ → ∀ φ : ℂ ≃+* ℂ, weylNormSq (φ ∘ y) ≤ .exp (D.r * D.B₀)) := by

@@ -1,28 +1,11 @@
 import New.Curve.ThetaProducts
 import New.Curve.FrameSections
-
-/-! Known results stated on this proof's data: Galois action on CM theta functions and on the finite
-Weil representation (known result; see Lib.CM.Reciprocity.SemilinearWeilLaw).
-
-This file: Galois action on translates of a theta product; integral bounded scaled vacuum values. -/
-
 namespace Parameters
-
 open Real NeZero Space CMLattice Finset Submodule MvPowerSeries Fintype Set Notation
-
-/-- The real number Ω = `Parameters.bigOmega` attached to the parameters P and the exponent s is
-positive. -/
 lemma bigOmega_pos {P s} : 0 < bigOmega P s := by simp [bigOmega, rootDiscr_pos, pi_pos, exp_pos]
-
-/-- The scale per of the derivatives is non-zero, for all parameters and every s. -/
 @[simp] lemma jetScale_ne_zero {P s} :
   jetScale P s ≠ 0 := by simpa [jetScale, periodFactor, ne_of_gt, rootDiscr_pos, ne] using
   (congr($(P.norm_gal_vacuumRoot s 1) / $(P.cmCurve.chowla_selberg.choose_spec.2 1) ≠ 0)).mpr
-
-/-- Some C and, for each s, adeles b_σ serve all standard V of rank n: some c ≠ 0 makes the
-values of c·vac integral, with K-conjugates ≤ e^{CN₁²n}; translates of some F ∈ 𝒲_f, θF = 1,
-span 𝒲_f; and σT_per ϱ(x)F = T_t ϱ(b_σx)F′ (places permuted), some F′ ∈ 𝒲_f, |t|² = 1/Ω.
-Here T_a = `Space.jetSeries` a, per = `Parameters.jetScale`, 𝒲_f = `Space.finitePart`. -/
 lemma exists_isJetConjugate_generator P : ∃ C : ℕ, ∀ s, ∃ B : _ → 𝔸f (P.E s), ∀ {n} [Fintype n] {ε}
   (V : Space _ n ε) [V.IsStd], (∃ c ≠ 0, (∀ p [Fact p.Prime] [PadicPlace p] x, ‖ιₚ (c * V.vacElem
   (finVec x))‖ ≤ 1) ∧ ∀ (σ : Gal(ℂ/K P)) x, ‖σ (c * V.vacElem (finVec x))‖ ≤ rexp (C * P.N₁ s ^ 2) ^

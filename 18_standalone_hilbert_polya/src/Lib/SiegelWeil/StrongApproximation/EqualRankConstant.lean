@@ -1,31 +1,10 @@
 import Lib.SiegelWeil.SingularForms.SingularForms
-
-/-! Known result: Strong approximation for isotropic unitary groups. It is stated here for functions
-on the full unitary group, where invariance under rational points, a split place, the compact group
-and the torus of a hyperbolic plane forces constancy. The proof uses unipotent radicals and rational
-quasi-reflections. Source: M. Kneser, Starke Approximation in algebraischen Gruppen I, J. reine
-angew. Math. 218 (1965); G. Shimura, Arithmetic of unitary groups, Ann. of Math. 79 (1964); survey
-A. Rapinchuk, MSRI Publ. 61 (2013).
-
-This file: Automorphic function invariant at a split place, compact group and torus is constant. -/
-
 open Matrix WeilData Space Splitting G Gf MulAction MatMul Set
 attribute [local simp] smul_smul Prod.map
 attribute [-simp] Algebra.smul_mul_assoc
-
-/-- Let D be continuous on [U(W)], W split along a line, right invariant under points supported
-on S ∪ S̄ (S nonempty) and integral points off S. If invariance under the radical makes D on
-the Levi independent of the torus, then D is constant.
-
-Known result: Strong approximation for isotropic unitary groups. -/
-lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
-  [Fintype m] {s s₀} {W : Space E n s} {W₀ : Space E m s₀} (H : W.Splitting W₀ Unit) {S D} (hD :
-  IsAutFunction W D) (hS : S.Nonempty) (on : HasLevel D (supportedOn n S)) (hK :
-  HasLevel D (Kf E n ⊓ Gf.trivialOn n S)) (h : (∀ c z g,
-  D (H.radicalElt c z * g) = D g) → ∃ F : _ → ℂ, ∀ t g, D (H.levi (t, g)) = F g) : ∀ g, D g = D 1 :=
+lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] {s s₀} {W : Space E n s} {W₀ : Space E m s₀} (H : W.Splitting W₀ Unit) {S D} (hD : IsAutFunction W D) (hS : S.Nonempty) (on : HasLevel D (supportedOn n S)) (hK : HasLevel D (Kf E n ⊓ Gf.trivialOn n S)) (h : (∀ c z g, D (H.radicalElt c z * g) = D g) → ∃ F : _ → ℂ, ∀ t g, D (H.levi (t, g)) = F g) : ∀ g, D g = D 1 :=
   have o a b e := (congrArg D (ext_mat (by simpa [-map_mul, ← mul_assoc, ← mat_mul b]) :
     a = b * closurePart S (b⁻¹ * a))).trans (on _ componentOn_mem_supportedOn b)
-  -- strong approximation in the radical
   have N (H : W.Splitting W₀ Unit) c z g : D (H.radicalElt c z * g) = D g :=
     ((denseRange_rat_matrix_add hS.inl W₀.x).prodMap (denseRange_rat_matrix_add hS.inl 1)).eq (f :=
     fun q ↦ D (H.radicalElt q.1 q.2 * g)) (fun ⟨⟨Y, _⟩, A, _⟩ ↦ (o _ _ (by
@@ -44,7 +23,6 @@ lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [Weil
     (witt_of_quasiReflection_mem exists_isUnit_sub_star W₀.conjTranspose_J (by simp) ⟨_, one_mul _⟩
     ⟨_, γ.1.4⟩ (by simp [mem_U.1]) (((((stabilizer _ᵈᵐᵃ D).unop.comap (closurePart Tᶜ)).comap
     H.levi).map (.snd ..)).comap W₀.ratEmbed) fun v σ e ↦ ?_).rec fun g ⟨⟨a, e, i⟩, l⟩ ↦ ?_
-  -- the radicals reach the quasi-reflections in the Levi factor, up to the torus
   let c := W₀.x⁻¹.1 * (replicateCol Unit v).map toAdele
   let M x := H.symm.radicalElt (toAdele x • c) (toAdele (-j * x * (j * σ + 1) : E) • 1)
   refine (H.exists_eq_radicalElt_mul_levi (g := M σ⁻¹ * H.radicalElt 0 1 * M j) (a := toAdele

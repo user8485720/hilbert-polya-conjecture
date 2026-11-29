@@ -1,43 +1,10 @@
 import Lib.Analytic.Landau.PolarLandau
 import Lib.SiegelWeil.Formula.SiegelWeilFormula
-
-/-! Known result: Siegel's formula for representing a number by a hermitian form, and local density
-bounds. The form here is a sum of at least three norms over a CM field with enough roots of unity, a
-splitting character and a self-dual lattice, and any level and test function are allowed. The
-singular series is left as one adelic Fourier integral, read off the Siegel-Weil formula, and local
-densities are only bounded above, by a zeta value. Source: A. Weil, Acta Math. 113 (1965), Thm 5 for
-one vector; for the classical case, C. L. Siegel, Ann. of Math. 36 (1935); H. Braun, Zur Theorie der
-hermitischen Formen, Abh. Math. Sem. Hamburg 14 (1941).
-
-This file: Siegel's mean value formula for representing one number by a sum of norms. -/
 seal Finset.univ Finset.sum Finset.prod
-
-open NumberField Real Matrix MeasureTheory Complex Finset Function WeilData Space Int AddChar
-  GaussianFourier FractionalIdeal CompleteSplitting Splitting Prod Fintype Lagrangian Nat
-  FourierTransform MatMul
+open NumberField Real Matrix MeasureTheory Complex Finset Function WeilData Space Int AddChar GaussianFourier FractionalIdeal CompleteSplitting Splitting Prod Fintype Lagrangian Nat FourierTransform MatMul
 attribute [-simp] map_vadd vadd_fst vadd_snd setIntegral_measure_zero measure_univ
-attribute [local simp] Set.indicator Splitting.symm map_add_eq_mul prod_pow conj_mul'
-  snd_sum fst_sum
-  pi_pos im_pos differentIdeal_ne_bot map_sub_eq_div Space.vecAtPoint Circle.smul_def Units.smul_def
-  funext_iff le_of_lt mul_add mul_sum hyperbolicSplitting trace Complex.exp_neg mixedValue add_mul
-
-/-- Laplace's integral for 1/Γ: for an integer k ≥ 1 and real x ≥ 0, the integral over real z of
-e^{2πixz} (1 + 2πiz)^{−(k+1)} equals x^k e^{−x} / k!. -/
-lemma integral_fourierChar_mul_inv_pow {k} (hk : 1 ≤ k) {x} (hx : 0 ≤ x) : ∫ z,
-    𝐞 (x * z) * ((1 + 2 * π * .I * z : ℂ) ^ (k + 1))⁻¹ = x ^ k * cexp (-x) / k ! := by
-  have hg : ?g = 𝓕 fun t ↦ toNNReal t ^ k * cexp (-t) / k ! := ?_
-  show ∫ z, _ * ?g z = _
-  simpa [fourierInv_eq, hx] using congr(𝓕⁻ $hg x).trans
-    (Integrable.fourierInv_fourier_eq (.of_integral_ne_zero (by simpa [fourier_eq] using congr($hg 0
-    = 0))) (hg ▸ (integrable_inv_one_add_sq.comp_mul_left' two_pi_pos.ne').mono' (by fun_prop)
-    (by simp [norm_eq_sqrt_sq_add_sq]; grw [← hk] <;> simp [sq_nonneg, add_nonneg])) (by fun_prop))
-  ext; rw [← div_div_cancel_left', ← laplace_pow] <;> simp [fourier_eq', Complex.exp_add,
-    ← integral_indicator, ← integral_div]; grind [ofReal_zero, zero_pow]
-
-/-- Siegel's formula. Let n = |κ| ≥ 3, K ⊂ K₀ open, Φ₀ ≥ 0 K-invariant Schwartz–Bruhat, α = ᾱ
-totally positive. Then ∑_{x∈E^n, x*x=α} Φ₀(h⁻¹x) converges, and its K-class sum is (class sum of
-1)·|D_E|^{1/4}·∏_v π^n α_v^{n−1}/(n−1)!·∫∫Φ₀(x)ψ_f(z(x*x−α)/2) dx dz, z = z̄ a finite adele,
-measures `volÔ`, `volume_codifferent`. -/
+attribute [local simp] Set.indicator Splitting.symm map_add_eq_mul prod_pow conj_mul' snd_sum fst_sum pi_pos im_pos differentIdeal_ne_bot map_sub_eq_div Space.vecAtPoint Circle.smul_def Units.smul_def funext_iff le_of_lt mul_add mul_sum hyperbolicSplitting trace Complex.exp_neg mixedValue add_mul
+lemma integral_fourierChar_mul_inv_pow {k} (hk : 1 ≤ k) {x} (hx : 0 ≤ x) : ∫ z, 𝐞 (x * z) * ((1 + 2 * π * .I * z : ℂ) ^ (k + 1))⁻¹ = x ^ k * cexp (-x) / k ! := by have hg : ?g = 𝓕 fun t ↦ toNNReal t ^ k * cexp (-t) / k ! := ?_; show ∫ z, _ * ?g z = _; simpa [fourierInv_eq, hx] using congr(𝓕⁻ $hg x).trans (Integrable.fourierInv_fourier_eq (.of_integral_ne_zero (by simpa [fourier_eq] using congr($hg 0 = 0))) (hg ▸ (integrable_inv_one_add_sq.comp_mul_left' two_pi_pos.ne').mono' (by fun_prop) (by simp [norm_eq_sqrt_sq_add_sq]; grw [← hk] <;> simp [sq_nonneg, add_nonneg])) (by fun_prop)); ext; rw [← div_div_cancel_left', ← laplace_pow] <;> simp [fourier_eq', Complex.exp_add, ← integral_indicator, ← integral_div]; grind [ofReal_zero, zero_pow]
 lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype κ]
   (hk : 3 ≤ card κ) (K : Subgroup (Gf E κ)) [ho : IsLevel K] (Φ₀ : LocallyConstant _ NNReal)
   (hi : ∀ k ∈ K, ∀ x, Φ₀ (↑k *ᵥ x) = Φ₀ x) (b : HasCompactSupport Φ₀) {α : E} (hα : star α = α)

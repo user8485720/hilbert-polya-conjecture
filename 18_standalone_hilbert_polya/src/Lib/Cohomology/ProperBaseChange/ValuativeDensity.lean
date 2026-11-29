@@ -1,198 +1,91 @@
 import Lib.Cohomology.Etale.ConnectedComponents
-
-/-! General lemmas of commutative and general algebra (textbook or folklore).
-
-Known result: Tilting and untilting for products of perfectoid valuation rings over O_C. Only
-products of p-complete absolutely integrally closed valuation rings over O_C are treated here. Such
-a ring is recovered from the Witt vectors of its tilt, tilting is fully faithful, and maps from a
-perfect algebra to the tilt are maps from its untilt. Source: B. Bhatt, M. Morrow, P. Scholze,
-Integral p-adic Hodge theory, Publ. Math. IHES 128 (2018), Lemma 3.10; P. Scholze, Perfectoid
-spaces, Publ. Math. IHES 116 (2012), Theorem 5.2.
-
-Part of: Proper base change; invariance under extension of algebraically closed fields (known
-result; see Lib.Cohomology.ProperBaseChange.ProperBaseChange).
-
-Part of: Almost acyclicity of the structure sheaf for the v-topology (known result; see
-Lib.PadicComparison.Descent.AlmostAcyclic).
-
-Part of: Faltings' toric towers and their Koszul complexes (known result; see
-Lib.PadicComparison.ToricTower.CrystallineLines).
-
-Part of: Descent of torsion étale cohomology along v-covers; excision, transfer, limits (known
-result; see Lib.Cohomology.Etale.ContinuityAtlas).
-
-This file: Proper functors and the Riemann-Zariski type space of places covering them. Homotopy
-quotient by one endomorphism: Wang sequence and criterion via gamma minus one. Maps from perfect b
-to the tilt equal maps from O_C tensor W(b). Perfect algebras, perfection, and the two-chart exact
-sequence forcing f|g or g|f. A_inf-structures on tilted algebras; tensor with W(b) has no p-torsion.
-Coefficients tensored with the maximal ideal of the tilt; the ideal is idempotent. Affine maps
-surjective on valuation-ring points are covers: descent along v-covers. -/
-
 noncomputable section
-
 section
-
 attribute [-simp] RingHomCompTriple.comp_apply
-
 open Pi CategoryTheory CommRingCat IsLocalRing RingHom Ideal ResidueField Set algebraMap
 variable {Z} {D P C C' : CommRingCat} (α : D ⟶ P) {s : Z ⟶ reprBy D} {F} [Field.{0} F]
-
-/-- Z is proper over D: coincidence of two points is cut out by an ideal, and for one a ∈ Z(T)
-each geometric point sending D into a valuation ring O comes from a through some T → O. -/
 structure IsProperOver (s : Z ⟶ reprBy D) where
   diagonal_closed C x y : ∃ I, ∀ C' f, @Z.map C C' f x = Z.map f y ↔ I ≤ ker f.hom
   valuative_cover : ∃ T a, ∀ {K} [Field K] [IsAlgClosed K] (O : ValuationSubring K) z,
     (∀ d, baseRingMap (B := of K) s z d ∈ O) → ∃ u, @Z.map T _ (u ≫ ofHom O.subtype) a = z
-
-lemma IsProperOver.ext_of_jointly_injective (h : IsProperOver s) {J} {K : J → _} (π : ∀ j, C ⟶ K j)
-  (hπ : ∀ c, (∀ j, π j c = 0) → c = 0) {x y} (e : ∀ j, Z.map (π j) x = Z.map (π j) y) : x = y :=
-  (h.1 ..).rec fun _ h ↦ by simpa using (h _ (𝟙 _)).2 (by simp_all +singlePass [LE.le])
-
-lemma IsProperOver.injective_map_valuationSubring (h : IsProperOver s) (U : ValuationSubring F) :
-  (Z.map (ofHom U.subtype) ·).Injective :=
-  fun _ _ e ↦ h.ext_of_jointly_injective _ (by simp) fun _ : ℕ ↦ e
-
-/-- For α: D → P, a place: a prime q of P with a valuation ring O of the residue field κ(q) that
-contains the image of D. -/
+lemma IsProperOver.ext_of_jointly_injective (h : IsProperOver s) {J} {K : J → _} (π : ∀ j, C ⟶ K j) (hπ : ∀ c, (∀ j, π j c = 0) → c = 0) {x y} (e : ∀ j, Z.map (π j) x = Z.map (π j) y) : x = y := (h.1 ..).rec fun _ h ↦ by simpa using (h _ (𝟙 _)).2 (by simp_all +singlePass [LE.le])
+lemma IsProperOver.injective_map_valuationSubring (h : IsProperOver s) (U : ValuationSubring F) : (Z.map (ofHom U.subtype) ·).Injective := fun _ _ e ↦ h.ext_of_jointly_injective _ (by simp) fun _ : ℕ ↦ e
 structure ResiduePlace where
   prime : PrimeSpectrum P
   valSubring : ValuationSubring prime.1.ResidueField
   base_mem d : ↑(α d) ∈ valSubring
-
 namespace ResiduePlace
-
-/-- For α: D → P, the product of the valuation rings O over all places (q, O) of
-`ResiduePlace`. -/
 abbrev prodValRing := of (∀ j : ResiduePlace α, j.valSubring)
-
 variable {α} (s) (f : prodValRing α ⟶ C) (t : P) (j : ResiduePlace α)
-
-/-- For a place j, the projection ring homomorphism from the product of all the valuation rings
-to the valuation ring of j. -/
 abbrev projRing : prodValRing α ⟶ of j.valSubring := ofHom (evalRingHom ..)
-
-/-- For a place j=(q,O), the residue field κ(q) of the prime q of P. -/
 abbrev PlaceField := j.prime.1.ResidueField
-
-/-- The componentwise inclusion ∏ O → ∏ κ(q), both products over all places (q, O). -/
 abbrev toFieldProd : prodValRing α ⟶ ⟨∀ j : ResiduePlace α, j.PlaceField⟩ := ofHom (algebraMap ..)
-
-/-- For t∈P and a place (q,O), the element of O equal to 1 if the image of t in κ(q) lies in O,
-and its inverse otherwise. -/
-def denominator : j.valSubring := if h :
-  ↑t ∈ j.valSubring then 1 else ⟨_, (j.valSubring.2 _).resolve_left h⟩
-
-/-- For t∈P and a place (q,O), the element of O given by the image of t in κ(q) times the
-denominator b(t). -/
+def denominator : j.valSubring := if h : ↑t ∈ j.valSubring then 1 else ⟨_, (j.valSubring.2 _).resolve_left h⟩
 def numerator : j.valSubring :=
   ⟨t * j.denominator t, by simp [denominator, apply_dite]; grind [zero_mem, one_mem]⟩
-
 lemma isCoprime_denominator_numerator : IsCoprime (f (denominator t)) (f (numerator t)) :=
   .map ⟨1 - numerator t, 1, by ext; simp [numerator, denominator, apply_dite]; grind [zero_mem]⟩ _
-
-/-- For f: ∏O_j → C, the subring of (t, c) in P × C with a = bt in ∏κ_j and f(a) = f(b)c for
-some a, b in ∏O_j, f(b) a unit. -/
 def fractionGraph := letI := f.hom.toAlgebra
   ((⊥ : Subalgebra (prodValRing α) _).saturation (_ ⊓ (IsUnit.submonoid C).comap (snd ..))
               inf_le_left).toSubring.comap
     ((algebraMap P (∀ j : ResiduePlace α, j.PlaceField)).prodMap (.id C))
-
-/-- For Z proper over D, P absolutely flat with algebraically closed residue fields and ξ ∈
-Z(P): a point z of Z over the product of the valuation rings of all places, agreeing with ξ
-in the residue fields of P. -/
 structure ValuativeLift (ξ : Z P) where
   point : Z (prodValRing (baseRingMap s ξ))
   map_point_eq : Z.map toFieldProd point = Z.map (ofHom (algebraMap ..)) ξ
   isProperOver : IsProperOver s
   absolutely_flat (a : P) : ∃ y, y * a * a = a
   isAlgClosed_residueField (q : Ideal P) [q.IsPrime] : IsAlgClosed q.ResidueField
-
 variable {f t s} {ξ : Z P} (z : ValuativeLift s ξ)
-
 lemma mem_fractionGraph {c} : (t, c) ∈ fractionGraph f ↔ f (numerator t) = f (denominator t) * c :=
   ⟨fun ⟨_, ⟨⟨_, rfl⟩, u⟩, _, h⟩ ↦ by
   erw [← u.mul_right_inj, mul_left_comm, ← congr(_ * $h.2), ← map_mul, ← map_mul f.hom]
   congr 1 with; exact (congr(_ * $h.1 _).trans (mul_rotate' ..)).symm, fun h ↦ ⟨_, ⟨⟨_, rfl⟩,
   (isCoprime_denominator_numerator ..).isUnit_of_dvd ⟨c, h⟩⟩, _, Prod.ext (.symm (mul_comm ..)) h⟩⟩
-
-/-- The space of places of z ∈ Z(∏O_j): maps f: ∏O_j → C, identified when they give the same point
-f(z) and the same values (f a(t) : f b(t)), t ∈ P. -/
 def placeSpace : PointFunctor := by use fun C ↦ ULift (Quotient ⟨fun f g : _ ⟶ C ↦ Z.map f z.1 =
   Z.map g z.1 ∧ ∀ t, f (numerator t) * g (denominator t) = g (numerator t) * f (denominator
   t), by constructor <;> intros <;> grind [!isCoprime_denominator_numerator, IsCoprime]⟩), fun k ↦
   ↾(⟨·.1.map' (· ≫ k) (by simp_all [← map_mul])⟩) <;> (repeat intro) <;> ext ⟨⟨⟩⟩ <;> rfl
-
-/-- For z ∈ Z(∏O_j), the map from the place space W to Z sending the class of f: ∏O_j → C to
-f(z) ∈ Z(C). -/
 def placeSpaceMap : placeSpace z ⟶ Z := ⟨fun _ ↦ ↾(·.1.lift _ fun _ _ ↦ And.left), by
   intros; ext ⟨⟨⟩⟩; apply Z.map_comp_apply⟩
-
 variable {z} {R} [CommRing R] [IsLocalRing R] {q : Ideal P} [M : q.IsMaximal] (x : placeSpace z C)
-
 lemma exists_factor_residueField (g : P ⟶ of F) : ∃ᵉ (q : PrimeSpectrum P) (l),
   ofHom (algebraMap P q.1.ResidueField) ≫ l = g := have := ker_isPrime _
   ⟨⟨_, this⟩, ofHom (lift _ _ le_rfl (id fun _ ↦ .mk0 _)), by aesop⟩
-
-/-- The graph of a place x in `ResiduePlace.placeSpace` over C: the subring of pairs (t, c) in P × C
-with f(a_t) = f(b_t)·c for any map f representing x. -/
 def placeGraph := x.1.lift fractionGraph (by rintro _ _ ⟨⟩; grind +extAll [mem_fractionGraph,
   isCoprime_denominator_numerator, IsCoprime])
-
 lemma placeGraph_map {k : C ⟶ C'} {c} : ∀ {x}, (t, c) ∈ placeGraph x → (t, k c) ∈ placeGraph
   ((placeSpace z).map k x) := by rintro ⟨⟨⟩⟩; erw [mem_fractionGraph, mem_fractionGraph]; aesop
-
 variable (z) (J : Ideal D) (B : Subring q.ResidueField)
-
-/-- For an ideal I of P, the subfunctor of the space of places W of points that give every t ∈ I
-the value 0. -/
 def killingPlaces (I : Ideal P) : Subfunctor (placeSpace z) :=
   ⟨fun _ ↦ {x | ∀ t ∈ I, (t, 0) ∈ placeGraph x}, fun _ _ ↦ (by simpa using placeGraph_map <| · · ·)⟩
-
-/-- For a maximal ideal q of P and a place y killing q, the subring of κ(q) = P/q formed by the
-images of the t ∈ P finite at y. -/
 def finiteSubring (y : killingPlaces z q C) :=
   (domRestrict (.comp (algebraMap P q.ResidueField) (fst ..)) (placeGraph y.1)).range
-
-/-- For an ideal J of D and a subring B of κ(q), the subfunctor of places vanishing on q that
-are finite on B and whose structure map from D kills J. -/
 def placesFiniteOn := zeroPoints ((killingPlaces ..).ι ≫ placeSpaceMap z ≫ s) J ⊓ ⟨fun _ ↦
   {y | B ≤ finiteSubring z y}, fun k _ h _ i ↦ (h i).imp' (⟨_, placeGraph_map ·.2⟩) (by simp)⟩
-
 variable {z J B x}
-
 lemma placeGraph_unique {c d} : (t, c) ∈ placeGraph x → (t, d) ∈ placeGraph x → c = d :=
   x.rec (Quot.ind (by grind [placeGraph, mem_fractionGraph, isCoprime_denominator_numerator · t,
   IsCoprime]))
-
 lemma isRelAffine_killingPlaces I : IsRelAffine (killingPlaces z I).ι :=
   isRelAffine_of_zero_unit_locus (by rintro _ ⟨⟨f⟩⟩; use f '' numerator '' I, ∅, fun _ _ ↦
   (forall₂_congr fun _ _ ↦ mem_fractionGraph).trans (by simp))
-
 lemma mem_finiteSubring_iff {f} h : ↑t ∈ finiteSubring z (⟨⟨⟦f⟧⟩, h⟩ : killingPlaces z q C) ↔ IsUnit
   (f (denominator t)) := ⟨fun ⟨⟨⟨u, c⟩, v⟩, _⟩ ↦ (isCoprime_denominator_numerator ..).isUnit_of_dvd
   ⟨_, mem_fractionGraph.1 (by simpa using! add_mem v (h (t - u) (by simp_all
   [← algebraMap_residueField_eq_zero])))⟩, (·.dvd.rec fun _ ↦ (⟨⟨_, mem_fractionGraph.2 ·⟩, rfl⟩))⟩
-
 lemma mem_fractionGraph_projRing {φ : _ ⟶ C} (t : P) h : (t, φ ⟨t, h⟩) ∈ fractionGraph
   (j.projRing ≫ φ) := by simp [mem_fractionGraph, numerator, denominator, h]
-
 lemma projRing_mem_killingPlaces j φ : ⟨⟦projRing j ≫ φ⟧⟩ ∈ killingPlaces z j.prime.1 C := fun _ _ ↦
   mem_fractionGraph.2 (by simp_all [numerator, ← algebraMap_residueField_eq_zero,
   ← ZeroMemClass.zero_def])
-
 lemma isRelAffine_placesFiniteOn : IsRelAffine (placesFiniteOn z J B).ι :=
   isRelAffine_of_zero_unit_locus (by rintro _ ⟨⟨⟨⟩⟩⟩; exact ⟨_, _, fun _ _ ↦ .trans (.and (by
   simp [zeroPoints]; erw [baseRingMap_map]; rfl) (q.algebraMap_residueField_surjective.forall.trans
   (forall₂_congr fun _ _ ↦ by apply mem_finiteSubring_iff)))
   (forall_mem_image.and forall_mem_image).symm⟩)
-
 lemma baseRingMap_mem_placeGraph d : (baseRingMap s ξ d, baseRingMap (placeSpaceMap z ≫ s) x d) ∈
   placeGraph x := x.rec (Quot.ind fun _ ↦ ⟨1, one_mem _, baseRingMap s z.1 d,
   Prod.ext (by simpa using congr(baseRingMap s $z.map_point_eq d)) (baseRingMap_map .. ▸ by aesop)⟩)
-
-/-- Let Z be proper over D, z ∈ Z(∏O_j) agree with ξ ∈ Z(P) over ∏ κ(q), R a local ring. Each
-x ∈ W(R) has a place (q, O') and a local map O' → R with x the class of ∏O_j → O ⊂ O' → R for every
-place (q, O), O ⊂ O'. -/
 lemma exists_place_of_isLocalRing : ∀ x : placeSpace z _,
   ∃ (j : ResiduePlace (baseRingMap s ξ)) (φ : j.valSubring →+* R), IsLocalHom φ ∧ ∀ O k i, x =
   ⟨⟦projRing ⟨j.prime, O, k⟩ ≫ ofHom (φ.comp (O.inclusion _ i))⟧⟩ := by
@@ -215,7 +108,6 @@ lemma exists_place_of_isLocalRing : ∀ x : placeSpace z _,
     simp_rw [← Z.map_comp_apply, e, ← o] at *
     tauto), fun t ↦ Subtype.ext (congr($(congr($e _).symm.trans ((map_mul G.hom ..).trans
     congr($o.symm t * $e _))) * _ = $(map_mul l.hom ..) * _).mpr (mul_right_comm ..))⟩)⟩)
-
 lemma isProperOver_placeSpace : IsProperOver (placeSpaceMap z ≫ s) :=
   ⟨by rintro _ ⟨⟨f⟩⟩ ⟨⟨g⟩⟩; exact ((z.isProperOver.1 _ (Z.map f z.1) (Z.map g z.1)).imp' (· ⊔ ⨆ t,
   span {f (numerator t) * g (denominator t) - g (numerator t) * f (denominator t)}) (by
@@ -227,7 +119,6 @@ lemma isProperOver_placeSpace : IsProperOver (placeSpaceMap z ≫ s) :=
     u) <;> aesop⟩⟩, fun d ↦ ⟨⟨_, j.base_mem d⟩, (placeGraph_unique (baseRingMap_mem_placeGraph d)
   (e _ _ le_rfl ▸ j.mem_fractionGraph_projRing ..)).subst (H d), rfl⟩⟩ ≫ ofHom
   ((φ.comp _).codRestrict O (by rintro ⟨_, _, _, ⟨⟩⟩; tauto)), (e _ _ image_val_subset).symm⟩⟩
-
 lemma finiteSubring_total_and_exists_place {x : placeSpace z ⟨R⟩} m :
   (∀ t, t ∈ finiteSubring z ⟨x, m⟩ ∨ t⁻¹ ∈ finiteSubring z ⟨x, m⟩) ∧ ∀ O h,
   O.1 ≤ finiteSubring z ⟨x, m⟩ → ∃ φ, x = ⟨⟦projRing ⟨⟨q, M.isPrime⟩, O, h⟩ ≫ φ⟧⟩ := by
@@ -238,51 +129,22 @@ lemma finiteSubring_total_and_exists_place {x : placeSpace z ⟨R⟩} m :
   refine (Subring.ext ?_ : finiteSubring .. = V.1) ▸ ⟨V.2, by tauto⟩
   simp [q.algebraMap_residueField_surjective.forall, mem_finiteSubring_iff, denominator]; intro
   split <;> simp_all [Submonoid.isUnit_iff_and]; erw [inv_inv]; tauto
-
 end ResiduePlace
-
 end
-
 section
-
 open CategoryTheory Function FreeAbelianGroup AddCommGrpCat
 variable (C) {C'} [Category C] [Category C'] {F : AbFunctor C} {F' : AbFunctor C'} {U}
-
-/-- For a category C, the product category C × Bℕ, where Bℕ is the one-object category whose
-endomorphism monoid is the additive natural numbers. -/
 abbrev TimesBNat := C × SingleObj (Multiplicative ℕ)
-
-/-- The projection functor from the product category C × Bℕ to its first factor C. -/
 abbrev TimesBNat.fst : TimesBNat C ⥤ C := .mk (·.1) (·.1)
-
-/-- The functor C → C × Bℕ sending an object A to (A, ∗) and a morphism f to (f, identity). -/
 abbrev TimesBNat.incl : C ⥤ TimesBNat C := .mk (·, ⟨⟩) (·, 𝟙 _)
-
-open TimesBNat Abelian.Ext Comparison freeAb ShortComplex LongExactSeq MonoidalCategory
-  CartesianMonoidalCategory AddChar
+open TimesBNat Abelian.Ext Comparison freeAb ShortComplex LongExactSeq MonoidalCategory CartesianMonoidalCategory AddChar
 variable {C} (Y : TimesBNat C ⥤ Type 1)
-
-/-- The functor on C × Bℕ represented in the factor Bℕ: the set ℕ, constant on C, with the
-generator acting by the shift. -/
 abbrev TimesBNat.natWithShift : TimesBNat C ⥤ Type 1 := .mk (·.2) (·.2) ⋙ uliftCoyoneda ⟨⟨⟩⟩
-
-/-- For a set-valued functor Y on C × Bℕ and a natural number k, the endomorphism of the
-restriction of Y to C given at A by Y(id_A, k). -/
-def TimesBNat.shiftEnd : AddChar ℕ (End (incl C ⋙ Y)) :=
-  toMonoidHomEquiv.2 ((Y.curryObj.flip.mapEnd _).comp (SingleObj.toEnd _).toMonoidHom)
-
-variable {Y} (F) in /-- the cohomology of U is that of the homotopy quotient Y -/
-
-abbrev IsLine (a : Y ⟶ TimesBNat.fst C ⋙ U) := IsBijective (.restrict _ F) (freeAbMap a)
-
-/-- For a set-valued functor X on C, the projection X(A) × ℕ → X(A) induces bijections from
-Hⁿ(X, F) to the cohomology of X × ℕ on C × Bℕ, ℕ acting by translation, with coefficients F
-pulled back. -/
+def TimesBNat.shiftEnd : AddChar ℕ (End (incl C ⋙ Y)) := toMonoidHomEquiv.2 ((Y.curryObj.flip.mapEnd _).comp (SingleObj.toEnd _).toMonoidHom)
+variable {Y} (F) in abbrev IsLine (a : Y ⟶ TimesBNat.fst C ⋙ U) := IsBijective (.restrict _ F) (freeAbMap a)
 lemma TimesBNat.isBijective_induced {X} : IsLine F (SemiCartesianMonoidalCategory.fst (fst C ⋙ X)
   natWithShift) := HasUnivPoints.isBijective (⟨⟨·, ⟨⟩⟩, ⟨·, ⟨.zero⟩⟩, 𝟙 _, by aesop,
   fun _ _ f e ↦ ⟨(f, _), ⟨congr(($e.symm, _)), by simp⟩, by bound⟩, by simpa using! bijective_id⟩)
-
-/-- Known result: Faltings' toric towers and their Koszul complexes. -/
 lemma TimesBNat.shortExact_induced : ∃ w, ShortExact ⟨Sub.sub (freeAb.map
   ((fst C).whiskerLeft (shiftEnd Y 1).asHom ▷ natWithShift))
     (freeAb.map (_ ◁ {app _ := ↾.map .succ})),
@@ -297,19 +159,8 @@ lemma TimesBNat.shortExact_induced : ∃ w, ShortExact ⟨Sub.sub (freeAb.map
     shortExact_of_app (h ·.1 |>.ab_injective_f) (exact_of_shortComplex_exact <|
       h ·.1 |>.1) (h ·.1 |>.ab_surjective_g) <;> ext ⟨x, ⟨k⟩⟩ <;> revert x <;> induction k <;>
     simp_all [map_add_eq_mul, sub_add, sub_eq_iff_comm]
-
-/-- The map i is injective, every fixed point of g lies in its image, and z ↦ g(z) − z is onto. -/
-abbrev KoszulExact {A B} [Sub B] (i : A → B) g :=
-  Injective i ∧ fixedPoints g ⊆ .range i ∧ Surjective (g - id)
-
-/-- Let Y restricted to C be Hom(E, ψ−), with q: Y → h_A induced by i: ψA → E and the generator
-of ℕ acting by g. If restriction along ψ preserves H(h_E, F') and F'(i), F'(g) satisfy
-`KoszulExact`, then q^* is bijective for F'∘ψ. -/
-lemma IsLine.of_acyclic {Y ψ A E} {q : Y ⟶ TimesBNat.fst C ⋙ reprBy A} (e : ψ ⋙ reprBy E ≅ incl C ⋙
-  Y) (a : IsAcyclicAt ψ F' E) i g (hi : ∀ D f, ψ.map (q _ (e.1 D f)).1 = i ≫ f.1) (hg : CommSq
-  (ψ.whiskerLeft (reprMap g)) e.1 e.1 (shiftEnd Y 1).asHom)
-    (h : KoszulExact (F'.map i) (F'.map g)) :
-  IsLine (ψ ⋙ F') q := let r := homOfValue (.restrict (_ ⋙ ψ) F') (SemiCartesianMonoidalCategory.fst
+abbrev KoszulExact {A B} [Sub B] (i : A → B) g := Injective i ∧ fixedPoints g ⊆ .range i ∧ Surjective (g - id)
+lemma IsLine.of_acyclic {Y ψ A E} {q : Y ⟶ TimesBNat.fst C ⋙ reprBy A} (e : ψ ⋙ reprBy E ≅ incl C ⋙ Y) (a : IsAcyclicAt ψ F' E) i g (hi : ∀ D f, ψ.map (q _ (e.1 D f)).1 = i ≫ f.1) (hg : CommSq (ψ.whiskerLeft (reprMap g)) e.1 e.1 (shiftEnd Y 1).asHom) (h : KoszulExact (F'.map i) (F'.map g)) : IsLine (ψ ⋙ F') q := let r := homOfValue (.restrict (_ ⋙ ψ) F') (SemiCartesianMonoidalCategory.fst
     _ natWithShift ≫ (TimesBNat.fst C).whiskerLeft e.2)
   have ⟨(b : Bijective r), o⟩ := isBijective_reprBy_iff.1 ((a.precomp_of_bijective _ rfl (e.app ·
     |>.toEquiv.symm.bijective)).trans isBijective_induced)
@@ -325,16 +176,10 @@ lemma IsLine.of_acyclic {Y ψ A E} {q : Y ⟶ TimesBNat.fst C ⋙ reprBy A} (e :
     Y).2.3.1 _ _ (by aesop))⟩, (o · |> @Injective.subsingleton _ _ _ ((contravariant
     (shortExact_induced Y).2 _).f_injective_of_g_surjective fun m _ ↦ m.casesOn ((((mk₀_bijective
     ..).2.comp b.2).comp h.2.2).forall.2 (⟨_, E · ▸ mk₀_comp_mk₀ ..⟩)) (⟨0, o · |>.1 _ ·⟩)))⟩
-
 end
-
 section
-
 open NeZero CategoryTheory Functor Function ConcreteCategory WittVector Perfection PadicTest CharP
 variable {p} [ThePrime p]
-
-/-- For a perfect O^♭-algebra b, the natural isomorphism Hom(b, S^♭) ≅ Hom(O_C ⊗_{A_inf} W(b),
-S) of functors on p-adic tests S, sending f to θ∘W(f). -/
 def homTiltIso {b : CommAlg _} [PerfectRing b p] : tilt ⋙ reprBy b ≅ algFunctor ⋙ reprBy
   ((wittFunctor ⋙ algBaseChange _) b) := isoOfAppBijective (whiskerLeft _ (pointMap (Y :=
   _ ⋙ algBaseChange _ ⋙ reprBy _) ⟨𝟙 _⟩) ≫ whiskerRight thetaIso.1 (reprBy _)) fun c ↦ by
@@ -352,78 +197,27 @@ def homTiltIso {b : CommAlg _} [PerfectRing b p] : tilt ⋙ reprBy b ≅ algFunc
     exact teichmuller_spec fun _ ↦ ⟨_, rfl, by simp [← map_pow]⟩)), fun ⟨_⟩ h ↦ congr(⟨$(ext_apply
     (RingHom.congr_fun (hom_ext p fun x ↦ (@mk_fontaineTheta c.ProdRing ..).symm.trans
     (c.thetaIso_hom_one_tmul _ ▸ congr(⟦$h.1 (teichmuller p x)⟧)))))⟩)
-
-/-- Known result: Tilting and untilting for products of perfectoid valuation rings over O_C. -/
-instance : tilt.Full := ⟨fun _ ↦ ⟨_, congr($((homTiltIso (b := .of ..).app
-  _).toEquiv.injective congr(⟨$((thetaIso.1.2 _).trans (IsIso.hom_inv_id_assoc ..))⟩)).1)⟩⟩
-
+instance : tilt.Full := ⟨fun _ ↦ ⟨_, congr($((homTiltIso (b := .of ..).app _).toEquiv.injective congr(⟨$((thetaIso.1.2 _).trans (IsIso.hom_inv_id_assoc ..))⟩)).1)⟩⟩
 instance : algFunctor.Faithful := ⟨congrArg hom⟩
-
 instance : tilt.Faithful := .of_comp_iso thetaIso
-
 end
-
 section
-
-open Algebra.TensorProduct AddMonoidAlgebra CategoryTheory CharP Fact Function Ideal PerfectClosure
-  Polynomial TensorProduct Limits Ideal.Quotient
-
+open Algebra.TensorProduct AddMonoidAlgebra CategoryTheory CharP Fact Function Ideal PerfectClosure Polynomial TensorProduct Limits Ideal.Quotient
 attribute [-instance] instCharZeroOfIsSemireal instCoeTCOfCoe
-
 variable {p} (S) [CommRing.{0} S]
-
-/-- The full subcategory of commutative S-algebras on which x ↦ x^p is bijective. -/
 abbrev PerfectAlg [ThePrime p] := @ObjectProperty.FullSubcategory (CommAlg S) _ (PerfectRing · p)
-
 variable {S} [ThePrime p] (b : PerfectAlg S) (h : (p : S) = 0) (B) [CommRing.{0} B] [Algebra S B]
-
 instance : PerfectRing b.1 p := b.2
-
-/-- The maximal ideal 𝔪 of the local ring O^♭. -/
 abbrev MaxIdealFlat := ↥(IsLocalRing.maximalIdeal OFlat)
-
-/-- The functor from p-adic tests to perfect O^♭-algebras sending S to its tilt S^♭. -/
-def PadicTest.perfectTilt : PadicTest ⥤ PerfectAlg OFlat :=
-  ObjectProperty.lift _ _ (·.isPerfectTorsionFree_tilt.1)
-
-lemma p_eq_zero_of_algebra_oFlat [Algebra OFlat S] :
-  (p : S) = 0 := by simp [← map_natCast (algebraMap OFlat S), cast_eq_zero]
-
-/-- For a commutative additive monoid G that is a module over the non-negative rationals, the
-monoid algebra O^♭[G] is perfect: x ↦ x^p is bijective on it. -/
-lemma perfectRing_monoidAlgebra G [AddCommMonoid.{0} G] [Module ℚ≥0 G] : PerfectRing OFlat[G] p :=
-  ⟨(congr(⇑$(show (mapDomainRingEquiv _ (DistribMulAction.toAddEquiv₀ G (p : ℚ≥0) (NeZero.ne _)) *
-  mapRingEquiv G (frobeniusEquiv OFlat p)).toRingHom = frobPow p_eq_zero_of_algebra_oFlat 1 by ext
-  <;> simp [← Nat.cast_smul_eq_nsmul ℚ≥0] <;> rfl)).trans (by aesop)).subst (RingEquiv.bijective _)⟩
-
-lemma isReduced_of_perfectRing : PerfectRing S p → IsReduced S :=
-    ((isReduced_iff_pow_one_lt p out).2 fun _ _ ↦ ·.1.1 (by simpa [NeZero.ne]))
-
-/-- Every Laurent polynomial over S is a polynomial in T plus a polynomial in T⁻¹ without
-constant term: S[T, T⁻¹] = S[T] + T⁻¹ S[T⁻¹], that is, H¹(ℙ¹, 𝒪) = 0. -/
-lemma laurent_split : Surjective fun (P, Q) ↦ @toLaurent S _ P + LaurentPolynomial.invert
-    (X * Q).toLaurent := (·.induction_on' (fun _ _ ⟨x, a⟩ ⟨y, b⟩ ↦ ⟨x + y, by grind⟩)
-    (·.rec (⟨⟨monomial · ·, 0⟩, by simp⟩) (⟨⟨0, monomial · ·⟩, by simp [Int.negSucc_eq]⟩)))
-
+def PadicTest.perfectTilt : PadicTest ⥤ PerfectAlg OFlat := ObjectProperty.lift _ _ (·.isPerfectTorsionFree_tilt.1)
+lemma p_eq_zero_of_algebra_oFlat [Algebra OFlat S] : (p : S) = 0 := by simp [← map_natCast (algebraMap OFlat S), cast_eq_zero]
+lemma perfectRing_monoidAlgebra G [AddCommMonoid.{0} G] [Module ℚ≥0 G] : PerfectRing OFlat[G] p := ⟨(congr(⇑$(show (mapDomainRingEquiv _ (DistribMulAction.toAddEquiv₀ G (p : ℚ≥0) (NeZero.ne _)) * mapRingEquiv G (frobeniusEquiv OFlat p)).toRingHom = frobPow p_eq_zero_of_algebra_oFlat 1 by ext <;> simp [← Nat.cast_smul_eq_nsmul ℚ≥0] <;> rfl)).trans (by aesop)).subst (RingEquiv.bijective _)⟩
+lemma isReduced_of_perfectRing : PerfectRing S p → IsReduced S := ((isReduced_iff_pow_one_lt p out).2 fun _ _ ↦ ·.1.1 (by simpa [NeZero.ne]))
+lemma laurent_split : Surjective fun (P, Q) ↦ @toLaurent S _ P + LaurentPolynomial.invert (X * Q).toLaurent := (·.induction_on' (fun _ _ ⟨x, a⟩ ⟨y, b⟩ ↦ ⟨x + y, by grind⟩) (·.rec (⟨⟨monomial · ·, 0⟩, by simp⟩) (⟨⟨0, monomial · ·⟩, by simp [Int.negSucc_eq]⟩)))
 include h
-
-omit [ThePrime p] in
-lemma natCast_eq_zero_of_algebra : (p : B) = 0 := by grind [map_natCast (algebraMap S B) p]
-
-lemma PerfectAlg.closed_under_widePushoutShape J : ObjectProperty.IsClosedUnderColimitsOfShape (C :=
-  CommAlg S) (PerfectRing · p) (WidePushoutShape J) := pow_one p ▸ ⟨fun _ ⟨c⟩ ↦
-  ⟨(ConcreteCategory.isIso_iff_bijective _).1 <| @isIso_app_coconePt_of_preservesColimit _ _ _ _ _ _
-  _ _ _ (⟨fun B ↦ CommRingCat.ofHom (frobPow (natCast_eq_zero_of_algebra h B) 1), by
-  aesop (add simp commAlgCatEquivUnder)⟩ : (commAlgCatEquivUnder ⟨S⟩).1 ⋙ Under.forget _ ⟶
-      (commAlgCatEquivUnder (.of S)).1 ⋙ Under.forget _ )
-  (isoOfAppBijective _ (c.2 · |>.1)).isIso_hom _ c.1.3 _ _⟩⟩
-
-/-- The perfection of B/t, for p = 0 in S: a map e from B to a perfect S-algebra with e(t) = 0,
-through which every such map factors; e(r) = e(s) implies t ∣ r^{p^n} − s^{p^n} for some n,
-and every element has a p^n-th power in the image. -/
-lemma exists_perfection_quotient t : ∃ (c : PerfectAlg S) (e : B →ₐ[S] c.1),
-  (∀ {d : PerfectAlg S} (φ : B →ₐ[S] d.1), φ t = 0 → ∃ ψ, .comp ψ e = φ) ∧ (∀ r s, e r = e s → ∃ n,
-  t ∣ r ^ p ^ n - s ^ p ^ n) ∧ e t = 0 ∧ ∀ y, ∃ n r, e r = y ^ p ^ n := let Q := B ⧸ span {t}; by
+omit [ThePrime p] in lemma natCast_eq_zero_of_algebra : (p : B) = 0 := by grind [map_natCast (algebraMap S B) p]
+lemma PerfectAlg.closed_under_widePushoutShape J : ObjectProperty.IsClosedUnderColimitsOfShape (C := CommAlg S) (PerfectRing · p) (WidePushoutShape J) := pow_one p ▸ ⟨fun _ ⟨c⟩ ↦ ⟨(ConcreteCategory.isIso_iff_bijective _).1 <| @isIso_app_coconePt_of_preservesColimit _ _ _ _ _ _ _ _ _ (⟨fun B ↦ CommRingCat.ofHom (frobPow (natCast_eq_zero_of_algebra h B) 1), (by aesop (add simp commAlgCatEquivUnder))⟩ : (commAlgCatEquivUnder ⟨S⟩).1 ⋙ Under.forget _ ⟶ (commAlgCatEquivUnder (.of S)).1 ⋙ Under.forget _ ) (isoOfAppBijective _ (c.2 · |>.1)).isIso_hom _ c.1.3 _ _⟩⟩
+lemma exists_perfection_quotient t : ∃ (c : PerfectAlg S) (e : B →ₐ[S] c.1), (∀ {d : PerfectAlg S} (φ : B →ₐ[S] d.1), φ t = 0 → ∃ ψ, .comp ψ e = φ) ∧ (∀ r s, e r = e s → ∃ n, t ∣ r ^ p ^ n - s ^ p ^ n) ∧ e t = 0 ∧ ∀ y, ∃ n r, e r = y ^ p ^ n := let Q := B ⧸ span {t}; by
   by_cases! Subsingleton Q
   exact ⟨⟨.of S Q, ⟨bijective_of_subsingleton _⟩⟩, mkₐ .., fun φ _ ↦ ⟨liftₐ _ φ
     (by grind [mem_span_singleton']), rfl⟩, by simp [← eq_zero_iff_dvd, nontriviality]⟩
@@ -435,19 +229,10 @@ lemma exists_perfection_quotient t : ∃ (c : PerfectAlg S) (e : B →ₐ[S] c.1
     (Ideal.Quotient.lift _ φ (by simp_all [mem_span_singleton'])), φ.2⟩
   simpa [Q, PerfectClosure.of_apply, mk_eq_iff, iterate_frobenius, ← eq_zero_iff_dvd,
     (mkₐ_surjective S _).exists] using (isPRadical Q p).1
-
-/-- A reduced ring S with p = 0 in which every element is a p-th power is perfect: x ↦ x^p is
-bijective. -/
-lemma perfectRing_of_pow_surjective [IsReduced S] (s : Surjective (· ^ p : S → S)) :
-    PerfectRing S p := ⟨pow_one p ▸ .of_ker (frobPow h 1) (by simp [NeZero.ne]), s⟩
-
+lemma perfectRing_of_pow_surjective [IsReduced S] (s : Surjective (· ^ p : S → S)) : PerfectRing S p := ⟨pow_one p ▸ .of_ker (frobPow h 1) (by simp [NeZero.ne]), s⟩
 lemma perfectRing_tensor [PerfectRing S p] (B D : PerfectAlg S) : PerfectRing (B.1 ⊗[S] D.1) p :=
   (PerfectAlg.closed_under_widePushoutShape h _).1 _ ⟨⟨_, _, (IsPushout.of_is_coproduct
   (B.1.binaryCofanIsColimit _) CommAlgCat.isInitialSelf).isColimit⟩, (·.rec ‹_› (·.rec B.2 D.2))⟩
-
-/-- For S perfect with p = 0 and f, g in a perfect S-algebra B, there are perfect S-algebras B₁,
-B₂ under B and B₀ with g ∣ f in B₁, f ∣ g in B₂ and B → B₁ × B₂ → B₀ → 0 exact as S-modules,
-the first map injective after tensoring with any perfect S-algebra. -/
 lemma exists_perfect_blowup_charts [PerfectRing S p] (B : PerfectAlg S) f g :
   ∃ (B₁ B₂ B₀ : PerfectAlg S) (i₁ : B.1 →ₐ[S] B₁.1)
   (i₂ : _ →ₐ[S] B₂.1) (j : _ →ₗ[S] B₀.1), i₁ g ∣ i₁ f ∧ i₂ f ∣ i₂ g ∧ Surjective j ∧ Exact
@@ -477,51 +262,22 @@ lemma exists_perfect_blowup_charts [PerfectRing S p] (B : PerfectAlg S) f g :
     l₁ (η.comp (aevalTower (φ.comp includeLeft) w)) (by simp [← e]) <;> simpa [φ, NeZero.ne] using
     k (φ x) 0 (by convert congrArg (productMap (ψ.comp (by apply_rules [AlgHom.fst, AlgHom.snd]))
     (η.comp (φ.comp includeRight))) hx <;> clear hx <;> induction x <;> simp [*, ← map_mul])
-
 end
-
 open TensorProduct WittVector CategoryTheory CommRingCat Ideal Subfunctor Function Pi RingHom
 variable {p} [ThePrime p] (b : CommAlg OFlat)
-
 instance : Algebra Ainf b := .compHom _ constantCoeff
-
 instance : IsScalarTower Ainf OFlat b := .of_compHom ..
-
-/-- For an O^♭-algebra b, the A_inf-linear map W(b) → b sending a Witt vector to its zeroth
-coefficient. -/
 def wittConstCoeff := (⟨constantCoeff, by tauto⟩ : wittFunctor.obj b →ₐ[Ainf] b).toLinearMap
-
 lemma isSMulRegular_tensor_witt {𝒜} [AddCommGroup.{0} 𝒜] [Module Ainf 𝒜] (h :
   IsSMulRegular 𝒜 p) {b} : IsPerfectTorsionFree b → IsSMulRegular (𝒜 ⊗[Ainf] wittFunctor.obj b) p
   | ⟨_, hb⟩ => have := isTorsionFree_of_dvd_pow hb (OFlat.exists_dvd_pow not_isUnit_pFlat)
     isSMulRegular_tensor_of_flat_mod (wittConstCoeff b) (witt_reduction_spec OFlat _).1
       (witt_reduction_spec OFlat _).1 (witt_reduction_spec OFlat _).2.1.1 h
-
 variable {p : _} [ThePrime p]
-
-/-- For an O^♭-module M, the functor b ↦ b ⊗ M, tensor product over O^♭, from commutative
-O^♭-algebras to O^♭-modules. -/
 abbrev tensorCoeff (M : ModuleCat OFlat) := asModules (𝟭 _) ⋙ MonoidalCategory.tensorRight M
-
-/-- For an O^♭-module N, the functor b ↦ b ⊗ N ⊗ 𝔪 from commutative O^♭-algebras to O^♭-modules,
-𝔪 the maximal ideal of O^♭ and tensor products over O^♭. -/
-abbrev almostCoeff N [AddCommGroup N] [Module OFlat N] :=
-  tensorCoeff (.of _ (N ⊗[OFlat] MaxIdealFlat))
-
-/-- For m in the maximal ideal 𝔪 of O^♭ and t ≠ 0 in O^♭, one can write m = s·k with k in 𝔪 and
-s in O^♭ such that t divides a power of s. -/
-lemma MaxIdealFlat.exists_smul_eq (m : MaxIdealFlat) {t : OFlat} (h : t ≠ 0) : ∃ s k, s • k = m ∧
-  ∃ n, t ∣ s ^ n :=
-  (OFlat.isAIC.exists_pow_eq 2 m).imp (by aesop (add simp [sq, OFlat.exists_dvd_pow]))
-
-/-- If p: X → Y is relatively representable and surjective on O-points for every valuation
-subring O of every algebraically closed field, then the image of p on test rings is dense in
-Y for coefficients the locally constant Λ-valued functions.
-
-Known result: Descent of torsion étale cohomology along v-covers; excision, transfer, limits. -/
-lemma IsRelAffine.hasCohomDenseImage_of_lifts {X Y p Λ} (hp : @IsRelAffine X Y p) (h :
-  ∀ {K} [Field K] [IsAlgClosed K] (O : ValuationSubring K), Surjective (p ⟨O⟩)) : HasCohomDenseImage
-  Λ p := fun A y ↦ let U := (range p).preimage (pointMap y); (hp _).elim fun ⟨_⟩ ⟨_, _, g⟩ ↦
+abbrev almostCoeff N [AddCommGroup N] [Module OFlat N] := tensorCoeff (.of _ (N ⊗[OFlat] MaxIdealFlat))
+lemma MaxIdealFlat.exists_smul_eq (m : MaxIdealFlat) {t : OFlat} (h : t ≠ 0) : ∃ s k, s • k = m ∧ ∃ n, t ∣ s ^ n := (OFlat.isAIC.exists_pow_eq 2 m).imp (by aesop (add simp [sq, OFlat.exists_dvd_pow]))
+lemma IsRelAffine.hasCohomDenseImage_of_lifts {X Y p Λ} (hp : @IsRelAffine X Y p) (h : ∀ {K} [Field K] [IsAlgClosed K] (O : ValuationSubring K), Surjective (p ⟨O⟩)) : HasCohomDenseImage Λ p := fun A y ↦ let U := (range p).preimage (pointMap y); (hp _).elim fun ⟨_⟩ ⟨_, _, g⟩ ↦
     ((Comparison.isBijective_congr (p' := fromPreimage (U.whisker _) _) rfl
     (.of_bijective (pointMap_id_bijective_of_fullyFaithful testIncl A))
     (.of_bijective (pointMap_id_bijective_of_fullyFaithful testIncl A · |>.restrictPreimage _))).1
@@ -538,13 +294,7 @@ lemma IsRelAffine.hasCohomDenseImage_of_lifts {X Y p Λ} (hp : @IsRelAffine X Y 
     fun b i ↦ (exists_idempotent_dvd_of_notMem A.2.2 M i).elim fun _
     ⟨n, j, d⟩ ↦ isUnit_of_dvd_unit (map_dvd _ d) ((sub_mem_ker_iff _).1 ((g _ j).elim (by tauto)
     (z _)) ▸ by simp)⟩, z⟩, by tauto⟩).bij).eqv
-
-/-- Let V_i ⊂ Y be finitely many relatively representable subfunctors. A subfunctor U of Y on
-test rings is dense for Λ if every point of Y in a valuation ring of an algebraically closed
-field lies in some V_i contained in U on test rings. -/
-lemma IsCohomDense.of_affine_cover {Y Λ U J} [Finite.{1} J] {V : J → _} (r : ∀ i,
-  IsRelAffine (ι (V i))) (h : ∀ {K} [Field K] [IsAlgClosed K] (O : ValuationSubring K) y, ∃ i,
-  (V i).whisker _ ≤ U ∧ y ∈ V i ⟨O⟩) : IsCohomDense (Y := testIncl ⋙ Y) (locConstCoeff Λ) U :=
+lemma IsCohomDense.of_affine_cover {Y Λ U J} [Finite.{1} J] {V : J → _} (r : ∀ i, IsRelAffine (ι (V i))) (h : ∀ {K} [Field K] [IsAlgClosed K] (O : ValuationSubring K) y, ∃ i, (V i).whisker _ ≤ U ∧ y ∈ V i ⟨O⟩) : IsCohomDense (Y := testIncl ⋙ Y) (locConstCoeff Λ) U :=
   fun A y ↦ let G i := isPullback_iff.1 ((r i).isPullback (pointMap y))
   (IsRelAffine.hasCohomDenseImage_of_lifts (p := reprMap (ofHom (.pi fun i : {i // (V i).whisker _ ≤
     U} ↦ ((r i).snd _).1.1))) (.map uliftCoyoneda _) fun _ f ↦ (h ..).elim fun i ⟨a, b⟩ ↦

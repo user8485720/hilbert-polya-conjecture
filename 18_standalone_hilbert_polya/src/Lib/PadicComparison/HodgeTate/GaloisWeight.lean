@@ -1,18 +1,6 @@
 import Lib.PadicComparison.HodgeTate.GaloisTwist
-
-/-! Part of: Hodge–Tate map from Hodge cohomology to p-adic étale cohomology (known result; see
-Lib.PadicComparison.HodgeTate.HodgeTateVectors).
-
-This file: Galois acts on Hodge–Tate images of degree h through a cyclotomic power. -/
-
-
 open CategoryTheory Functor TotalH HodgeTatePair
-variable {p k E} [Field k] [EmbeddedInQpBar p k] {g : Gp p} [Field E] [Algebra E k]
-  (hg : ∀ z : E, g (algebraMap k _ (algebraMap E k z)) = algebraMap k _ (algebraMap E k z))
-
-/-- Let g ∈ G_p fix E, let t ∈ k equal χ(g⁻¹), and let x be a Hodge class over E with λ_h(x_k) =
-`restrictToPairs` ξ. Then t^h ξ and the pull-back of ξ along the g-twist of tests have the
-same image under `restrictToPairs`. -/
+variable {p k E} [Field k] [EmbeddedInQpBar p k] {g : Gp p} [Field E] [Algebra E k] (hg : ∀ z : E, g (algebraMap k _ (algebraMap E k z)) = algebraMap k _ (algebraMap E k z))
 theorem hodgeTateMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : HodgeH N q} {t ξ} (hξ :
   hodgeTateMap h x.baseChange = restrictToPairs ξ)
   (ht : algebraMap k (PadicAlgCl p) t = algebraMap _ _ (cyclotomicGp g⁻¹).1) :

@@ -1,72 +1,14 @@
 import Lib.ClassField.Places.LocalBasics
-
-/-! Known result: Stickelberger's factorisation of Gauss sums and the Davenport–Hasse product
-relation. Only prime fields are treated, and characters are named by the valuation of their Gauss
-sum. The product relation is proved for Jacobi-type quotients of Gauss sums and only up to a root of
-unity. Source: L. Washington, Introduction to Cyclotomic Fields, 2nd ed. 1997, 6.2 and Thm 15.1; for
-the product relation, H. Davenport, H. Hasse, J. reine angew. Math. 172 (1935).
-
-This file: Valuations of Gauss sums, Jacobi-type quotients, distribution relation up to roots of
-unity. -/
-
-open AddChar Int MulChar NeZero NumberField QZ QuotientAddGroup ValuationSubring ZMod
-  ComplexEmbedding Embeddings
-
-attribute [local simp ←] map_nsmul_eq_pow Finset.mul_sum cast_sum self_sub_fract pow_apply_coe
-  QZ.fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul
-  mul_assoc
-
+open AddChar Int MulChar NeZero NumberField QZ QuotientAddGroup ValuationSubring ZMod ComplexEmbedding Embeddings
+attribute [local simp ←] map_nsmul_eq_pow Finset.mul_sum cast_sum self_sub_fract pow_apply_coe QZ.fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul mul_assoc
 attribute [local simp] map_add_eq_mul ne add_div div_sub_one map_eq_zero_iff
-
-variable {r m p : ℕ} [NeZero r] [hp : Fact p.Prime] {B : ClosurePlace} (hB :
-  B.valuation p < 1) {v} (c : ℕ) {ψ : AddChar (ZMod p) (𝓞 Ω)} {χ :
-  AddChar (ZMod r) (MulChar (ZMod p) (𝓞 Ω))} (g : ZMod r → DiscreteUnits Ω)
-
-/-- For c in ℕ and x in ℚ/ℤ, the integer ⌊c⟨x⟩⌋ − ⌊c⟨−x⟩⌋, where ⟨·⟩ is the representative in
-[0,1). -/
+variable {r m p : ℕ} [NeZero r] [hp : Fact p.Prime] {B : ClosurePlace} (hB : B.valuation p < 1) {v} (c : ℕ) {ψ : AddChar (ZMod p) (𝓞 Ω)} {χ : AddChar (ZMod r) (MulChar (ZMod p) (𝓞 Ω))} (g : ZMod r → DiscreteUnits Ω)
 noncomputable def floorDiff x := ⌊c * QZ.fracRep x⌋ - ⌊c * (-x).fracRep⌋
-
-lemma sum_floorDiff : m.Coprime r → ∀ x, IsUnit v → ∑ b, floorDiff m (x + ofZMod r (v * b)) =
-  floorDiff m (r • x) := by
-  have (x) v (h : IsUnit v) := Fintype.sum_equiv (h.unit.mulLeft.trans (.addLeft ↑⌊r * QZ.fracRep
-    x⌋)) (fun b ↦ (x + ofZMod r (v * b)).fracRep) (fun b ↦ (b.val + fract (r * x.fracRep)) / r)
-    fun _ ↦ .trans (by simp [← ofZMod_apply, -natCast_val, ofZMod, ← map_zsmul, add_assoc,
-    ← division_def, sub_div, ↓floor_div_natCast, ↓floor_natCast_add, ↓floor_fract,
-    ediv_eq_zero_of_lt, val_lt]) (floor_add_fract _)
-  qify; simp [floorDiff, map_nsmul, ← nsmul_eq_mul, ← isUnit_iff_coprime] at *
-  simp_all [smul_comm r, ← map_neg, ← neg_mul, add_comm, mul_div_cancel₀]; grind
-
-/-- Kronecker's theorem in an algebraic extension of `ℚ`: an element that lies in every
-valuation ring and has absolute value one in every complex embedding is a root of unity. -/
-lemma isOfFinOrder_of_norm_eq_one {x} (h : ∀ A : ClosurePlace, x ∈ A) (N : ∀ τ : Ω →+* ℂ, ‖τ
-  x‖ = 1) : IsOfFinOrder x := by simpa [isOfFinOrder_iff_pow_eq_one, Subtype.ext_iff] using (
-  pow_eq_one_of_norm_eq_one (fixedFieldOf (id (OpenSubgroup.mk _ (stabilizer_isOpen_of_isIntegral
-  (K := ℚ) x))).1) ℂ (x := ⟨x, (·.2)⟩) (IntermediateField.coe_isIntegral_iff.1 ((integralClosure ..
-  ).toSubring.eq_iInf_of_isIntegrallyClosedIn.ge (by aesop))) (lift_algebraMap_apply Ω · _ ▸ N _))
-
-/-- Galois action on non-zero Gauss sums g(t) of χ_t and ψ over 𝔽_p, with t ↦ χ_t a homomorphism
-on ℤ/r: there are homomorphisms K_σ from ℤ/r to Ω^× with σg(t) = K_σ(at)·g(at), where a is
-the cyclotomic character of σ modulo r. -/
-lemma smul_gaussSum (hg : ∀ t, (g t).toMul.1 = gaussSum (χ t) ψ) : ∃ K :
-    _ → ZMod r →+ DiscreteUnits Ω, ∀ σ t, galUnitsRep σ (g t) = (K σ + g) (cycCharMod Ω r σ * t) :=
-    ⟨fun σ ↦ AddMonoidHom.mk' (fun t ↦ .ofNeZero ((χ t)⁻¹ (cycCharMod Ω p σ))
-  (by simp [apply_eq_zero_iff])) (by simp [DiscreteUnits.ext_iff, field]), fun σ t ↦
-  DiscreteUnits.ext (by simpa [cycCharMod_spec (N := p), cycCharMod_spec (N := r), *, gaussSum,
-  sum_eq_add_sum_units, Finset.smul_sum] using congr($(gaussSum_mulShift_eq _ ψ _).val))⟩
-
+lemma sum_floorDiff : m.Coprime r → ∀ x, IsUnit v → ∑ b, floorDiff m (x + ofZMod r (v * b)) = floorDiff m (r • x) := by have (x) v (h : IsUnit v) := Fintype.sum_equiv (h.unit.mulLeft.trans (.addLeft ↑⌊r * QZ.fracRep x⌋)) (fun b ↦ (x + ofZMod r (v * b)).fracRep) (fun b ↦ (b.val + fract (r * x.fracRep)) / r) fun _ ↦ .trans (by simp [← ofZMod_apply, -natCast_val, ofZMod, ← map_zsmul, add_assoc, ← division_def, sub_div, ↓floor_div_natCast, ↓floor_natCast_add, ↓floor_fract, ediv_eq_zero_of_lt, val_lt]) (floor_add_fract _); qify; simp [floorDiff, map_nsmul, ← nsmul_eq_mul, ← isUnit_iff_coprime] at *; simp_all [smul_comm r, ← map_neg, ← neg_mul, add_comm, mul_div_cancel₀]; grind
+lemma isOfFinOrder_of_norm_eq_one {x} (h : ∀ A : ClosurePlace, x ∈ A) (N : ∀ τ : Ω →+* ℂ, ‖τ x‖ = 1) : IsOfFinOrder x := by simpa [isOfFinOrder_iff_pow_eq_one, Subtype.ext_iff] using ( pow_eq_one_of_norm_eq_one (fixedFieldOf (id (OpenSubgroup.mk _ (stabilizer_isOpen_of_isIntegral (K := ℚ) x))).1) ℂ (x := ⟨x, (·.2)⟩) (IntermediateField.coe_isIntegral_iff.1 ((integralClosure .. ).toSubring.eq_iInf_of_isIntegrallyClosedIn.ge (by aesop))) (lift_algebraMap_apply Ω · _ ▸ N _))
+lemma smul_gaussSum (hg : ∀ t, (g t).toMul.1 = gaussSum (χ t) ψ) : ∃ K : _ → ZMod r →+ DiscreteUnits Ω, ∀ σ t, galUnitsRep σ (g t) = (K σ + g) (cycCharMod Ω r σ * t) := ⟨fun σ ↦ AddMonoidHom.mk' (fun t ↦ .ofNeZero ((χ t)⁻¹ (cycCharMod Ω p σ)) (by simp [apply_eq_zero_iff])) (by simp [DiscreteUnits.ext_iff, field]), fun σ t ↦ DiscreteUnits.ext (by simpa [cycCharMod_spec (N := p), cycCharMod_spec (N := r), *, gaussSum, sum_eq_add_sum_units, Finset.smul_sum] using congr($(gaussSum_mulShift_eq _ ψ _).val))⟩
 include hB
-
-/-- Let B be a place of Ω above the prime p. An algebraic integer x with x^p = 1 is congruent to
-1 modulo the prime ideal that B defines. -/
-lemma residue_eq_one_of_pow_prime_eq_one {x : 𝓞 Ω} (e : x ^ p = 1) : ↑x =
-  (1 : _ ⧸ centrePrime Ω B) := by_contra (orderOf_eq_prime (congrArg _ e) · ▸
-  IsPrimitiveRoot.orderOf _ |>.neZero'.1 (Ideal.mk_ker.ge (mem_centrePrime.2 hB)))
-
-/-- Weak form of Stickelberger's theorem: for the Gauss sums g(t) of χ^t over 𝔽_p (χ of order r
-prime to p, ψ non-trivial) and B above p with ord p = 1, 0 ≤ ord g(t) < 1, and t ↦ ord g(t)
-is an injective homomorphism ℤ/r → ℚ/ℤ.
-
-Known result: Stickelberger's factorisation of Gauss sums; Davenport–Hasse product relation. -/
+lemma residue_eq_one_of_pow_prime_eq_one {x : 𝓞 Ω} (e : x ^ p = 1) : ↑x = (1 : _ ⧸ centrePrime Ω B) := by_contra (orderOf_eq_prime (congrArg _ e) · ▸ IsPrimitiveRoot.orderOf _ |>.neZero'.1 (Ideal.mk_ker.ge (mem_centrePrime.2 hB)))
 lemma stickelberger (hg : ∀ t, (g t).toMul.1 = gaussSum (χ t) ψ) (hψ : ψ.IsPrimitive)
     (w : χ.IsPrimitive) (cp : p.Coprime r) : ∃ S :
     _ →+ QZ, (⇑S).Injective ∧ ∀ t, (S t).fracRep = ordRat ℚ B (g t) := by
@@ -86,13 +28,6 @@ lemma stickelberger (hg : ∀ t, (g t).toMul.1 = gaussSum (χ t) ψ) (hψ : ψ.I
     simpa [field, ← hg] using congr($((gaussSum_mul_gaussSum_eq_card h hψ).symm).val)) (by simpa)⟩)
   use S, .of_ker S fun t e ↦ by
     simpa [w.zmod_char_eq_one_iff, ← L, e, QZ.mk.map_zero ▸ QZ.fracRep_mk 0] using lt _ (hg t)
-
-/-- Stickelberger: for B above p, some J : ℚ/ℤ → ℚ̄^× satisfies, if M ∣ p−1 and Mx = 0: σJ(x) =
-J(cyc_M(σ)x); J(x) is a unit off p, of order `floorDiff` c x at B, of absolute value 1 in
-all complex embeddings; J(x+b)/J(x) ≡ 1 above primes q ∣ p−1 if qb = 0; ∏_{b mod r}
-J(x+b/r)/J(rx) is a root of unity for r ∣ M prime to c.
-
-Known result: Stickelberger's factorisation of Gauss sums; Davenport–Hasse product relation. -/
 lemma exists_jacobi_family : ∃ J : _ → _, ∀ {M} [NeZero M], p ≡ 1 [MOD M] → ∀ ⦃x⦄, M • x = 0 →
   (∀ r [NeZero r], r ∣ M → c.Coprime r → IsOfFinAddOrder (∑ b, J (x + ofZMod r b) - J (r • x))) ∧
   (∀ σ (a : ℕ), (cycCharMod Ω M σ).1 = a → galUnitsRep σ (J x) = J (a • x)) ∧ (∀ A : ClosurePlace,

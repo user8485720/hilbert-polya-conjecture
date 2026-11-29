@@ -1,18 +1,6 @@
 import Lib.General.Geometry.SeparatingPoints
-
-/-! General lemmas of algebraic geometry (textbook or folklore).
-
-This file: Smoothness from a tangent bound and an immersed generic holomorphic family. -/
-
-open CategoryTheory AlgebraicGeometry Spec Set IsLocalRing CommRingCat TrivSqZeroExt Algebra Module
-  TensorProduct MvPolynomial KaehlerDifferential IsLocalization.Away Localization LinearMap RingHom
-  Cardinal PointFn HasRingHomProperty IsStandardSmoothOfRelativeDimension
+open CategoryTheory AlgebraicGeometry Spec Set IsLocalRing CommRingCat TrivSqZeroExt Algebra Module TensorProduct MvPolynomial KaehlerDifferential IsLocalization.Away Localization LinearMap RingHom Cardinal PointFn HasRingHomProperty IsStandardSmoothOfRelativeDimension
 attribute [local simp] map_inj ConcreteCategory.hom_ext_iff
-
-/-- Let X be locally of finite type over a normal domain R ⊂ ℂ, φ a d-parameter family of
-complex points over R, immersive at b, with φ(b) specialising to nearby members, and a: Spec
-V → X extend φ(b). If the relative tangent space at the closed point of a has dimension ≤ d,
-X is smooth of relative dimension d on an open set containing a. -/
 lemma smooth_of_immersion {d X R b u k} {φ : (Fin d → ℂ) → _} {V : ValuationSubring ℂ}
   {a} [Field k] {ϑ : V →+* k} [IsLocalHom ϑ] (s : X ⟶ Spec R) [LocallyOfFiniteType s] [IsDomain R]
   [IsIntegrallyClosed R] (h : IsHolImmersionAt φ b) (ha : specMap V.subtype ≫ a = φ b) (hs : ∀ w,

@@ -1,21 +1,9 @@
 import Lib.CM.LocalHeight.IsogenyIntegrality
-
-/-! Part of: Main theorem of complex multiplication for elliptic curves, soft form (known result;
-see Lib.CM.FormalGroup.FormalHeight).
-
-This file: Conjugate CM curve, conjugation of isogenies, theta function and its torsion
-translates. -/
-
-
 open CMLattice PowerSeries
 variable {d d'} {C D : CMLattice d} {a : ℂ} [PrimeSevenModEight d] (σ : Gal(ℂ/QuadField d))
 attribute [local simp, local grind] map_ofNat quadGen_mem_quadInt θ_eq_zero_iff pow_eq_zero_iff'
   monomialSection sigma_eq_zero_iff map_ne_zero two_t_mem t_notMem add_mem_cancel_left sigmaSign
   a₁_sq g₂_eq ne_of_gt
-
-/-- For an isogeny a: C → D of degree N, σ ∈ Aut(ℂ/K), a₁(C′) = σa₁(C), a₁(D′) = σa₁(D):
-σ(a)Λ_{C′} ⊂ Λ_{D′}; σ(a)t_{C′} ∈ Λ_{D′} implies at_C ∈ Λ_D; if `PrimeSevenModEight` d′, a ≠ 0 and
-σ(a): C′ → D′ has degree N, then (θ_{D′}/σθ_D)(σ(a)z) = (θ_{C′}/σθ_C)(z)^N as series. -/
 lemma conj_isogeny_mem_lattice {C' D' : CMLattice d'} {N} (h : C'.a₁ = σ C.a₁) (k : D'.a₁ = σ D.a₁)
   (ha : C.IsIsogeny D.1 a N) : (∀ l ∈ C'.Λ, σ a * l ∈ D'.Λ) ∧ (σ a * C'.t ∈ D'.Λ → a * C.t ∈ D.Λ) ∧
     ∀ [PrimeSevenModEight d'], a ≠ 0 → C'.IsIsogeny D'.1 (σ a) N →
@@ -34,15 +22,8 @@ lemma conj_isogeny_mem_lattice {C' D' : CMLattice d'} {N} (h : C'.a₁ = σ C.a�
     (by simpa : σ a ≠ 0) (by simp) (by grind)).elim fun | _, ⟨⟨c, rfl⟩, E⟩ => ?_
   simpa [taylorVia, ← rescale_map, ne_of_apply_ne (coeff 0), ← E,
     by simpa [Z] using congr(($E 0, $(taylorAtZero_monomialSection σ k (1, 0))))] using e (1, 0)
-
-omit [PrimeSevenModEight d] in
-@[simp, grind] lemma map_eq_self_of_mem_quadInt : a ∈ quadInt d → σ a = a :=
-  (·.choose_spec ▸ σ.commutes _)
-
+omit [PrimeSevenModEight d] in @[simp, grind] lemma map_eq_self_of_mem_quadInt : a ∈ quadInt d → σ a = a := (·.choose_spec ▸ σ.commutes _)
 namespace CMLattice
-
-/-- Let d be a prime ≡ 7 mod 8, C, D CM data for d and σ ∈ Aut(ℂ/K) with a₁(D) = σ(a₁(C)). Then
-θ_D/σθ_C = 1: the Taylor series of θ_D is the σ-conjugate of that of θ_C. -/
 lemma thetaQuotient_eq_one (h : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 := by_contra fun H ↦ by
   let ⟨n, W, e⟩ := WfDvdMonoid.max_power_factor (sub_ne_zero.2 H) X_irreducible
   have K {a} m a0 : a ^ n = a * star a := have ⟨N, k⟩ := exists_isIsogeny_of_mul_mem_lattice (C.5 m)
@@ -52,28 +33,9 @@ lemma thetaQuotient_eq_one (h : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 :
       X_dvd_iff, field]
   simpa [by simpa [← sq] using congrArg norm ∘ @K 2 (by simp), quadGen, sq, NeZero.ne, field,
     Complex.ext_iff] using K quadGen_mem_quadInt
-
 variable (C D)
-
-/-- For d a prime ≡ 7 mod 8, a CM datum C and an automorphism σ of ℂ over K = ℚ(√−d), there is a
-CM datum C' for the same d with a₁(C') = σ(a₁(C)). -/
-lemma exists_galConjugate : ∃ C', @a₁ d C' = σ C.a₁ := by
-  cases' exists_lattice_of_g₂_g₃
-    (by simpa using σ.injective.ne (weierstrass_disc_ne_zero C.1)) with L
-  cases' L.exists_weierstrassP_eq_of_cubic (σ (C.weierstrassP C.t)) 0 (by grind [g₃_eq]) with t
-  let D :
-    CMLattice 0 := by use L, t, σ C.a₁ <;> simp_all [← map_pow, ← derivWeierstrassP_eq_zero_iff]
-  have I {a} m := @conj_isogeny_mem_lattice _ _ _ _ a _ σ D D _ rfl rfl
-    (exists_isIsogeny_of_mul_mem_lattice (C.5 m)).choose_spec
-  refine' ⟨mk L t .., rfl⟩ <;> grind [CMLattice, → conj_mem_quadInt, I quadGen_mem_quadInt]
-
-/-- The conjugate curve: a chosen CM datum for d whose invariant a₁ is σ(a₁(C)). -/
+lemma exists_galConjugate : ∃ C', @a₁ d C' = σ C.a₁ := by cases' exists_lattice_of_g₂_g₃ (by simpa using σ.injective.ne (weierstrass_disc_ne_zero C.1)) with L; cases' L.exists_weierstrassP_eq_of_cubic (σ (C.weierstrassP C.t)) 0 (by grind [g₃_eq]) with t; let D : CMLattice 0 := (by use L, t, σ C.a₁ <;> simp_all [← map_pow, ← derivWeierstrassP_eq_zero_iff]); have I {a} m := @conj_isogeny_mem_lattice _ _ _ _ a _ σ D D _ rfl rfl (exists_isIsogeny_of_mul_mem_lattice (C.5 m)).choose_spec; refine' ⟨mk L t .., rfl⟩ <;> grind [CMLattice, → conj_mem_quadInt, I quadGen_mem_quadInt]
 noncomputable def galConjugate := (C.exists_galConjugate σ).choose
-
-/-- Let d be a prime ≡ 7 mod 8, σ ∈ Aut(ℂ/K), a₁(D) = σa₁(C), Λ_C = Ω𝒪_K, S ⊂ K finite. Some v ∈
-Λ_D has: for all x ∈ S, σ maps the Taylor series at 0 of U_{xΩ}θ_C to that of U_{xv}θ_D.
-
-Known result: Main theorem of complex multiplication for elliptic curves, soft form. -/
 lemma exists_taylorVia_twistedTranslate_theta (e : D.a₁ = σ C.a₁) Ω (H : ∀ {z},
   z ∈ C.latticeModule ↔ ∃ a ∈ quadInt d, Ω * a = z) (S :
   Finset (QuadField d)) : ∃ v ∈ D.latticeModule, ∀ x ∈ S, taylorVia σ

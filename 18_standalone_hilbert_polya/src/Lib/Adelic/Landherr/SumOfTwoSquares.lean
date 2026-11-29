@@ -1,16 +1,5 @@
 import Lib.ClassField.Global.CMNorms
-
-/-! Part of: Landherr's Hasse principle for hermitian forms; weak approximation for unitary groups
-(known result; see Lib.Adelic.Landherr.Landherr).
-
-This file: A totally positive element is a sum of two squares in a quadratic algebra, via
-Hasse's norm theorem. -/
-
 open Algebra QuadraticAlgebra Set NumberField
-
-/-- Let E satisfy `StablyUnram`, S be a set of finite places of E, and p, q, B ∈ E⁺, p ≠ 0 totally
-positive, p a unit outside S, q a unit on S ∪ S̄. Then p = x² + y² is solvable in E⁺[X]/(X²
-− (qp − B²)). -/
 lemma exists_sq_add_sq_quadraticAlgebra {E} [Field.{0} E] [CMType E] [StablyUnram E] (p q B :
   maximalRealSubfield E) {S : Set (FinPlace E)} (t : IsTotallyPositive p) (a : ∀ w ∉ S,
   w.valuation E p = 1) (c : ∀ w ∈ S.conjClosure, w.valuation E q =

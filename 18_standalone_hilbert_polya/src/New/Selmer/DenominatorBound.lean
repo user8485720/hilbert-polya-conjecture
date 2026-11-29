@@ -3,26 +3,8 @@ import New.Patching.OnePrimeTie
 import New.Selmer.HeckeString
 import New.Selmer.RibetElement
 import New.Selmer.BaseLevelOfLabel
-
-/-! Denominator of projection to lifts, without the even part. For a twist with short Selmer groups,
-the ℓ-adic denominator of the projection to theta lifts, read by pairing integral forms with ones
-orthogonal to non-lifts resembling lifts, is bounded by local losses, class number, level and odd
-classes, while the even classes, where Vandiver's conjecture lives, cost nothing. Ribet-type bounds,
-Taylor–Wiles primes in the residually reducible case and the mass formula case are known. Related
-work: Dasgupta–Kakde–Silliman–Wang, The residually indistinguishable case of Ribet's method for GL2,
-2023; Dotto–Thorne, Modularity of residually reducible representations of rank 2, 2026;
-Martin–Wakatsuki, Mass formulas and Eisenstein congruences in higher rank, 2024.
-
-This file: Denominator of projection to theta lifts bounded without the even classes. -/
-
-
-open Polynomial Fintype Module Filter Isotypic Real LinearMap LevelPlaces.LevelForm Submodule IsApt
-  NeZero PadicInt Units
+open Polynomial Fintype Module Filter Isotypic Real LinearMap LevelPlaces.LevelForm Submodule IsApt NeZero PadicInt Units
 attribute [-simp] map_eq_zero nsmul_eq_mul Pi.smul_apply
-
-/-- There are h ≤ v_ℓ(`Data.chosenGroupOrder`), with h = 0 unless ℓ ≤ h₂², and γ in the Galois group
-of E such that
-cyc(γ)^a − 1 divides ℓ^h in ℤ_ℓ for all 0 < a < t. -/
 lemma exists_cycChar_pow_sub_one_dvd {P} (D : Data P) ℓ [ThePrime ℓ] : ∃ h ≤ padicValNat ℓ
   D.chosenGroupOrder, (ℓ ≤ D.h₂ ^ 2 ∨ h = 0) ∧ ∃ γ : AbsGal D, ∀ a ∈ Set.Ioo 0 D.t, (cycChar Ω ℓ γ ^
   a).1 - 1 ∣ ℓ ^ h := if l : D.h₂ ^ 2 < ℓ then IsCyclic.exists_ofOrder_eq_natCard.elim fun b hb ↦
@@ -38,12 +20,6 @@ lemma exists_cycChar_pow_sub_one_dvd {P} (D : Data P) ℓ [ThePrime ℓ] : ∃ h
   fun φ hφ a ha ↦ by simpa [hφ.cycChar_eq ℓ (v.isPlaceOver_placeOver.valuation_natCast_eq_one_iff.2
   hw.2), hi, pos, valuation] using (g_pow_sub_one_dvd_chosenGroupOrder D ⟨ha.1,
   ha.2.le.trans D.nat_le_of_hasLogBound⟩).natCast.trans (unitCoeff_spec (p := ℓ) out).dvd⟩
-
-/-- Let Q be auxiliary, the avatar ψ of ϑ⁻¹ anticyclotomic, Σ_Q v(ψ(γ) − 1) ≤ cr for tame generators
-γ, β = `rowBudget`. A cut spanned by lifts whose rows T have Sel_M(Tψ) of length ≤ (10fr + 1)cr,
-M = ⌊D.r·β⌋ + 1, has denominator ≤ rβ log ℓ.
-
-Denominator of projection to lifts, without the even part. -/
 theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso ℓ) (ϑ :
   D.Twist) (hq : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (crudeUnit ℓ D)) {r n} [Fintype r]
   [Fintype n] {O : AuxPair _ r n} {E Z} (hw : Z ≤ span ℂ {y ∈ Z | (∃ c, y ∈ (tupleProj O c).range ∧
@@ -60,7 +36,6 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
   let N (x : Isotypic (stdSpace _ n) (O.κ, O.detExp)) := normalisedRep O x.galRep
   let 𝓧 (x : Isotypic ..) := ∃ v ∈ A, v.toSmoothForm ∈ x.1 ∧ v.toSmoothForm ≠ 0
   choose c m₁ hc le using m₀.2.1
-  -- a lift has another label, or it has the label `c` and lies in an isotypic space
   have z {v} (m : v ∈ A) : tupleProj O c v = 0 ∨ v ∈ (tupleProj O c).range ∧ ∃ x : Isotypic ..,
     v.toSmoothForm ∈ x.1 ∧ _ := or_iff_not_imp_left.2 fun h ↦ ⟨m.2.1.elim fun b k ↦
     (by_contra (h <| tupleProj_eq_self_of_mem_range k.1 ▸ by simp [← End.mul_apply, ← map_mul,
@@ -79,7 +54,6 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     i‖ ≤ 1 := by simp [(eventually_exists_isLatticeIn (r :=
     N x) (co _ _ (by simp) _ x.2).1.continuous).exists.choose_spec.choose_spec.charpoly_eq_map]
   choose h hh hℓ g₁ hC using exists_cycChar_pow_sub_one_dvd D ℓ
-  -- a generic normaliser is regular on the finitely many `N x` that have a regular `N x g - 1`
   let s := {x : B.Eigensystem ![] | ∀ g, (N x g).1.charpoly.IsRoot 1}
   have W (j : ℕ) (t : Set ↥sᶜ) : ∃ θ, ∀ x ∈ t, ((ribetNormaliser (@γ₀ x₀) g₁⁻¹ (@y₀ x₀) (ℓ ^ j)
       θ).linearCombination (intQpBar ℓ) fun g ↦ (N x g).1 - 1).det ≠ 0 := t.toFinite.induction_on _
@@ -106,7 +80,6 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     (B.eventually_isOffLevel (L := ![])))).and <| .all fun x : {x : B.Eigensystem _ // (∀ g k, ‖((N
     x g).1.charpoly.coeff - (N x₀ g).1.charpoly.coeff) k‖ < 1) ∧ x ∈ s} ↦ x.1.2.elim fun f m ↦
     eventually_heckePoly_eq_string_mul (x := x.1.1) m.1.1 m.2 x.2.2 (cp _)) (preimage_mem_comap hσ)⟩
-  -- `ν` beats the constant that `exists_diagOp_mem_ellIntegralForms` names below
   choose! ν hν using @ENNReal.exists_nat_gt _
   have w (a : EllAdicIntegers) : a.1 = algebraMap _ _ a := rfl
   choose Q tri q s₅ using hP _ ν.succ_pos
@@ -141,7 +114,6 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     (fun s k ↦ (hw.trans (sInf_le fun v m ↦ (z m).elim (by simp [·]) fun r ↦ r.2.elim fun _ a ↦ by
     simpa [k (ξ r.1 a) ⟨v, m, a⟩] using key s r.1 a) : _ ≤ (E s ∘ₗ _).ker) (by simp))
     fun s k ↦ (E s ∘ₗ _).sub_mem_ker_iff.1 (show tupleProj O c (Ξ' b - _) ∈ (E s).ker by
-    -- a weak lift that is orthogonal to the cut and to the impostors at `w` is an impostor
     choose w ok hv hS using ((B.eventually_isOffLevel (L := ![])).and_frequently
       (frequently_isSplit_notMem_places O)).exists
     refine le_of_isotypic_mem (Z :=

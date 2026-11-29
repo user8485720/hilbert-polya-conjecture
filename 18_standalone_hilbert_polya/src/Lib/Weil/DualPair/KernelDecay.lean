@@ -1,65 +1,22 @@
 import Lib.Weil.DualPair.DescentsVanishDef
-
-/-! Known result: Functoriality, seesaw, growth and rapid decay for theta kernels of unitary dual
-pairs. Here both spaces are hermitian and act on the maps between them. Decay is proved for data
-supported on maps of full rank at split places, by small shifts along a short isotropic vector
-instead of Siegel sets. Source: S. Kudla, Seesaw dual reductive pairs, Progr. Math. 46 (1984);
-Harris, Kudla, Sweet, Theta dichotomy for unitary groups, J. Amer. Math. Soc. 9 (1996), section 1
-(local splittings and their seesaw compatibility); decay: Kudla, Rallis, A regularized Siegel-Weil
-formula: the first term identity, Ann. Math. 140 (1994).
-
-This file: Rapid decay of theta kernels for data supported on full-rank maps at split places. -/
-
-
 open MeasureTheory Matrix Kronecker WeilData Space Prod G IsDualFamily Heisenberg ENNReal MatMul
-variable {E : Type} [Field E] [CMType E] {n n' p q : Type} [Fintype n] [Fintype n'] {s s'}
-  (S : Space E n s) (T : Space E n' s') (a b) (g : G E s) (c : Matrix n q E)
-
-/-- For a matrix c over E and an adelic point g, the adelic matrix g⁻¹x⁻¹c, where x carries the
-form of S to the standard form. -/
+variable {E : Type} [Field E] [CMType E] {n n' p q : Type} [Fintype n] [Fintype n'] {s s'} (S : Space E n s) (T : Space E n' s') (a b) (g : G E s) (c : Matrix n q E)
 noncomputable def Space.coordMatrix := g⁻¹.mat * (S.x⁻¹.1 * c.map toAdele)
-
 variable {g c R} [CommRing R] [Nontrivial R] {φ : 𝔸f E →+* R} [Fintype p]
-
-/-- Let c ≠ 0 be an n×q matrix over E, X in GL_p(𝔸), M a p×n finite adelic matrix, left
-invertible after a ring map φ: 𝔸_f → R ≠ 0. Then X_f* M (g⁻¹x⁻¹c)_f ≠ 0 for g in G, x the
-point of S. -/
-lemma Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix p n _} :
-  HasLeftInv (M.map φ) →
-  (X.1.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := fun ⟨_, h⟩ e ↦ let ψ := φ.comp (.snd ..)
+lemma Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix p n _} : HasLeftInv (M.map φ) → (X.1.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := fun ⟨_, h⟩ e ↦ let ψ := φ.comp (.snd ..)
   hc (map_injective (ψ.comp _).injective (mul_right_injective_of_inv _ _ ((S.x * g.toUnitary).map
     ψ).3 (mul_right_injective_of_inv _ _ h (mul_right_injective_of_inv _ _ ((star X).map ψ).4 (by
          simpa [coordMatrix, ← RingHom.coe_snd, -coe_units_inv] using! congr(($e).map φ))))))
-
-lemma Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix n p _} (h :
-  HasLeftInv (M.map φ)ᵀ) :
-  ((S.coordMatrix g c).map snd)ᴴ * (M * X.1.map snd) ≠ 0 := fun e ↦ S.mul_coordMatrix_ne_zero (φ :=
-  φ.comp starRingAut.toRingHom) hc X (M := Mᴴ) (by convert h; aesop) (by simpa using congr($eᴴ))
-
-/-- If ht(g) > 2, the lattice L_g of S contains a nonzero isotropic vector x (x*Jx = 0) whose
-real coordinates at g have Euclidean norm at most 2/ht(g). -/
-lemma Space.exists_short_isotropic (h : 2 < S.height g) : ∃ x ≠ 0, xᴴ * S.J * x = 0 ∧ ∀ j : Unit,
-  x.col j ∈ (S.move g).latticeBall (2 / S.height g) := by
+lemma Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix n p _} (h : HasLeftInv (M.map φ)ᵀ) : ((S.coordMatrix g c).map snd)ᴴ * (M * X.1.map snd) ≠ 0 := fun e ↦ S.mul_coordMatrix_ne_zero (φ := φ.comp starRingAut.toRingHom) hc X (M := Mᴴ) (by convert h; aesop) (by simpa using congr($eᴴ))
+lemma Space.exists_short_isotropic (h : 2 < S.height g) : ∃ x ≠ 0, xᴴ * S.J * x = 0 ∧ ∀ j : Unit, x.col j ∈ (S.move g).latticeBall (2 / S.height g) := by
   have := (S.move g).firstMinimum_pos; simp [height, field] at *
-  obtain ⟨x, hx, _,
-    e⟩ := by simpa [h.le] using le_firstMinimum_iff.2.mt (lt_two_mul_self this).not_ge
+  obtain ⟨x, hx, _, e⟩ := by simpa [h.le] using le_firstMinimum_iff.2.mt (lt_two_mul_self this).not_ge
   use replicateCol _ x, by simpa, funext₂ fun _ _ ↦ (form_eq_zero_of_norm_mul_lt_one hx hx (by
     simp [← sq, e.trans h]) :), by bound
-
-variable [WeilData E] [Fintype q] {P} (hP' : Set.IsConjDisjoint P) {Ψ} [hΨ :
-  IsSchwartzBruhat (E := E) (n := n' × n) P Ψ] {S T}
-
-@[simp] lemma apply_vecAtPoint (f : 𝒮 S) γ : f (S.vecAtPoint γ) =
-  f 0 := by simp [← S.apply_vecAtPoint_add f γ 0]
-
+variable [WeilData E] [Fintype q] {P} (hP' : Set.IsConjDisjoint P) {Ψ} [hΨ : IsSchwartzBruhat (E := E) (n := n' × n) P Ψ] {S T}
+@[simp] lemma apply_vecAtPoint (f : 𝒮 S) γ : f (S.vecAtPoint γ) = f 0 := by simp [← S.apply_vecAtPoint_add f γ 0]
 include hP' hΨ
-
-/-- Let P ∩ P̄ = ∅, Ψ Schwartz–Bruhat above P on Hom(S,T), X, Y adelic matrices, ℓ a bounded
-functional invariant under ϱ(XzY*ε) for all adelic z, ε the standard form. If X_f* y Y_f ≠ 0
-whenever Ψ(y) ≠ 0, then ℓ(Ψ⊗f) = 0. -/
-lemma name_eq_zero_of_invariant (X : Matrix _ p (𝔸 E)) (Y : Matrix n q (𝔸 E)) {ℓ : _ →L[ℂ] ℂ} (h :
-  ∀ z f, ℓ ((S.hom T).ϱ (X ⊗ₖ (Yᴴ * stdForm E s)ᵀ *ᵥ z) f) = ℓ f) (hK : ∀ y, Ψ y ≠ 0 → (X.map snd)ᴴ
-  * (vecToMat y * Y.map snd) ≠ 0) f : ℓ (name _ P Ψ f) = 0 := hΨ.mem_of_cosets ((ℓ ∘L .apply ℂ _
+lemma name_eq_zero_of_invariant (X : Matrix _ p (𝔸 E)) (Y : Matrix n q (𝔸 E)) {ℓ : _ →L[ℂ] ℂ} (h : ∀ z f, ℓ ((S.hom T).ϱ (X ⊗ₖ (Yᴴ * stdForm E s)ᵀ *ᵥ z) f) = ℓ f) (hK : ∀ y, Ψ y ≠ 0 → (X.map snd)ᴴ * (vecToMat y * Y.map snd) ≠ 0) f : ℓ (name _ P Ψ f) = 0 := hΨ.mem_of_cosets ((ℓ ∘L .apply ℂ _
   f).ker.comap _) fun y hy ↦ (hK y hy).imp_symm fun N ↦ ext fun i j ↦ let K x := (X x.1 i *
   star (Y x.2 j)).2; .trans (by
     simp [K, entrywise, Fintype.sum_prod_type, vecToMat, Finset.mul_sum]; ac_rfl)
@@ -70,13 +27,6 @@ lemma name_eq_zero_of_invariant (X : Matrix _ p (𝔸 E)) (Y : Matrix n q (𝔸 
     (or_not.imp (e x) (ite_eq_right ·)), LinearMap.map_smul]; simp; rfl) (congr(ℓ (ϱ _ $(by
     ext <;> simp [finVec, stdForm]; ring) _)).trans (h (Pi.single (i, j) (0, α.1 * idem _ * star
     (_ * u * v))) _))), (isLocallyConstant_psi₀.comp_continuous (by fun_prop)).eventually_eq _⟩⟩))
-
-/-- Decay estimate. For P ∩ P̄ = ∅, Ψ Schwartz–Bruhat above P, f₀ in 𝒲_f, some C gives
-|L(v⊗Ψ⊗f₀)|·H^N ≤ C·mom_{N+A}(v)·ρ^{N+2A}, L = ℓ∘ω_{a,b}(g,h), whenever the moment is
-finite, ρ ≥ 1, H > 0, ‖L‖ ≤ Y(ρH)^A and, if H > 2, there are matrices d, c with columns in
-L_h, L_g, one of them isotropic, |d_i||c_j|H ≤ 2Zρ, ℓ invariant under the rational maps z
-c*J_S, and, for d′ = h⁻¹x_T⁻¹d, c′ = g⁻¹x_S⁻¹c, either d′_f* y c′_f ≠ 0 whenever Ψ(y) ≠ 0,
-or |Lf| ≤ sup_z |L(f − ϱ(d′zc′*ε)f)| (z adelic, ε the standard form) for all f. -/
 lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, ∀ v g h (ℓ : _ →L[ℂ] ℂ) ρ H,
   let L := ℓ ∘L pairWeil S T a b (g, h); weightedNorm (N + A) v ≠ ⊤ → 1 ≤ ρ → 0 < H → (∀ f, ‖L f‖ ≤
     Y * ‖f‖ * (ρ * H) ^ A) → (2 < H → ∃ d c x y, (∀ i : p, d.col i ∈ (T.move h).latticeBall x) ∧
@@ -130,19 +80,5 @@ lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, �
   exact .trans (b := (M * ∑ _ : p × q, Z * 2 * R) * ‖(scaleIdele E).1.1⁻¹‖ * ρ / t)
     (le_of_eq (by simp; ring)) (by gcongr; exact le_max_right ..)
   intro; apply sum_mem; intros; apply_rules [mul_mem, star_mem_Ô, b.2, h₀.1, h₁.1]
-
 variable (S T φ hΨ)
-
-/-- Let P ∩ P̄ = ∅, Ψ Schwartz–Bruhat above P, supported on matrices right invertible after a
-ring map φ: 𝔸_f → R ≠ 0. Each N has B, M, C with |θ_{a,b}(v⊗Ψ⊗vac)(g,h)|·ht(h)^N ≤
-C·mom_M(v)·ht(g)^B for all g, h and v with mom_M(v) finite.
-
-Known result: Theta kernels of unitary dual pairs: functoriality, seesaw, growth, rapid decay. -/
-lemma pairTheta_decay_of_onto (h : ∀ y, Ψ y ≠ 0 → HasLeftInv ((vecToMat y).map φ)ᵀ) N : ∃ B M C,
-  ∀ v g h, weightedNorm M v ≠ ⊤ → ‖pairTheta S T a b (integrated _ v (name _ P Ψ (vacElem _))) (g,
-  h)‖ * T.height h ^ N ≤ C * (weightedNorm M v).toReal * S.height g ^
-  B := (pairThetaKer ..).moderate_growth.elim fun _ ⟨_, H⟩ ↦ ⟨_, _,
-  (exists_norm_name_le a b hP' vacElem_mem_finitePart ..).imp fun _ D v g k ↦ (D v g k (θ _) _
-  _ · (one_le_height g) (height_pos k) (H g k) (T.exists_short_isotropic · |>.imp fun x ⟨o, i, e⟩ ↦
-  (S.exists_short_basis_matrix.choose_spec g).rec fun Y u ↦ ⟨_, _, _, e, u, (mul_comm ..).le, .inl
-  i, by simp [← vecAtPoint_hom], .inl (T.coordMatrix_mul_ne_zero o (_ * (_ * Y.map _)) ∘ h · :)⟩))⟩
+lemma pairTheta_decay_of_onto (h : ∀ y, Ψ y ≠ 0 → HasLeftInv ((vecToMat y).map φ)ᵀ) N : ∃ B M C, ∀ v g h, weightedNorm M v ≠ ⊤ → ‖pairTheta S T a b (integrated _ v (name _ P Ψ (vacElem _))) (g, h)‖ * T.height h ^ N ≤ C * (weightedNorm M v).toReal * S.height g ^ B := (pairThetaKer ..).moderate_growth.elim fun _ ⟨_, H⟩ ↦ ⟨_, _, (exists_norm_name_le a b hP' vacElem_mem_finitePart ..).imp fun _ D v g k ↦ (D v g k (θ _) _ _ · (one_le_height g) (height_pos k) (H g k) (T.exists_short_isotropic · |>.imp fun x ⟨o, i, e⟩ ↦ (S.exists_short_basis_matrix.choose_spec g).rec fun Y u ↦ ⟨_, _, _, e, u, (mul_comm ..).le, .inl i, by simp [← vecAtPoint_hom], .inl (T.coordMatrix_mul_ne_zero o (_ * (_ * Y.map _)) ∘ h · :)⟩))⟩

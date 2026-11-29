@@ -1,20 +1,7 @@
 import Lib.Cohomology.Hodge.FixedPointFormula
-
-/-! Part of: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles
-(known result; see Lib.Cohomology.PointClass.GaloisRep).
-
-This file: Hodge class of a point of a product is the product of point classes. -/
-seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
-  CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
-  CategoryTheory.Abelian.Ext.mapExactFunctor
-
+seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor
 open CategoryTheory MonoidalCategory CartesianMonoidalCategory Functor relFreeAb Classical
 set_option backward.isDefEq.respectTransparency false
-
--- `relFreeAb.map` is written in full: a bare `map` is ambiguous
-/-- The product of point classes is a point class: over a field k of characteristic 0, if X and
-Y have atlases of dimensions d and 1, then cl(z) × cl(w) = cl(z, w) in Hdg^{d+1}(X × Y) for
-k-points z, w. -/
 lemma IsPointSum.cup_pointClass {k} [Field k] [CharZero k] {d X Y} [HasAtlas d X] [HasAtlas 1 Y]
   z : .map (freeAb.prod X Y) (cup (@exteriorAlg k _).mulPairing (pointClass d z.1)
   (pointClass 1 z.2) (add_comm ..)) = pointClass _ z := by

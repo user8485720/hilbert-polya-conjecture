@@ -1,54 +1,19 @@
 import Lib.Adelic.CuspForms.ClassReps
 import Lib.GaloisRep.Main.SplitPlaceCount
-
-/-! Known result: Density of algebraic vectors, congruences to supercuspidal types, and limits of
-eigensystems. For definite unitary groups, a form is an l-adic uniform limit of forms with very
-different weight gaps at some embeddings and a prescribed character on the level, such as a wild
-type. There is no completed cohomology here, and there are no congruences modulo powers of l.
-Source: M. Emerton, V. Paškūnas, On the density of supercuspidal points of fixed regular weight, J.
-Éc. polytech. Math. 7 (2020); J. Fintzen, S. W. Shin, Congruences of algebraic automorphic forms and
-supercuspidal representations, Camb. J. Math. 9 (2021); Kaplansky, Proc. AMS 1 (1950).
-
-Known result: Non-archimedean Stone–Weierstrass theorem for modules (localisation form). The form
-here is for scalar-valued functions on a compact space over an ultrametric normed field. A
-continuous function that agrees with some member of a subspace on each level set of the subspace's
-multipliers lies in the closure of the subspace. Source: Dieudonné 1944; Kaplansky, The Weierstrass
-theorem in fields with valuations (1950); module form as in Prolla, Approximation of Vector Valued
-Functions (1977) and Topics in Functional Analysis over Valued Division Rings (1982).
-
-This file: Ultrametric Stone-Weierstrass for modules; density of matrix coefficients of lacunary
-weights. The l-adic model of an algebraic modular form: weight moved to l. Chebotarev uniqueness: a
-Hecke system determines the trace of attached representations. A form is an l-adic uniform limit of
-typed forms with free weights. -/
-
 noncomputable section
-
 attribute [-instance] Finite.of_subsingleton
-
 open Module Finset IsUltrametricDist Matrix MvPolynomial Submodule Fintype ContinuousMap Classical
-variable {X k : Type} [TopologicalSpace X] [CompactSpace X] [Nonempty X] [NormedField k]
-  [IsUltrametricDist k]
-
-attribute [local simp] hom_bind₁ RingHom.map_det Finsupp.weight_eq_sum Finsupp.degree_eq_sum
-  closedBall_openAddSubgroup minor
-
-/-- Ultrametric Stone–Weierstrass for a module (multipliers and patching): X compact; if for every
-point a some element of N agrees with φ wherever all multipliers of N take their values at a, then φ
-lies in the closure of N.
-
-Known result: Non-archimedean Stone–Weierstrass theorem for modules (localisation form). -/
+variable {X k : Type} [TopologicalSpace X] [CompactSpace X] [Nonempty X] [NormedField k] [IsUltrametricDist k]
+attribute [local simp] hom_bind₁ RingHom.map_det Finsupp.weight_eq_sum Finsupp.degree_eq_sum closedBall_openAddSubgroup minor
 lemma stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) φ (h : ∀ a, ∃ d ∈ N, ∀ x,
     (∀ u ∈ N / N, u x = u a) → φ x = d x) : ∀ ε > 0, ∃ g ∈ N, ‖φ - g‖ ≤ ε := by
   by_contra! ⟨ε, o, n⟩
-  -- `B`: the ring of the multipliers of norm `≤ 1`
   let A := (N / N).toSubalgebra (by simp) fun x y a b z h ↦ mul_assoc x y z ▸ a _ (b _ h)
   let B := A.toSubring ⊓ {closedBall_openAddSubgroup _ one_pos, Submonoid.unitClosedBall _ with}
   have b (c : B) := mem_closedBall_zero_iff.1 c.2.2
-  -- `m`: a maximal ideal of `B` that holds all `w` such that `w φ` is near `N`
   have ⟨m, _, I⟩ := Ideal.exists_le_maximal (comap (.toSpanSingleton B _ φ) (⟨N.1, (·.2.1 _)⟩ ⊔
     ⟨(closedBall_openAddSubgroup _ o).1.1, fun c _ ↦ by simpa using! norm_mul_le_of_le (b c)⟩)) (by
     simpa [Ideal.eq_top_iff_one, Submodule.mem_sup, ← eq_sub_iff_add_eq'] using n)
-  -- compactness: some `f ∉ m` makes `g` small off the set `Z` where all `f ∉ m` have size one
   let P := m.primeCompl
   have : Nonempty P := ⟨1⟩
   let Z := {x | 1 ≤ fun f : P ↦ ‖f.1.1 x‖}
@@ -61,7 +26,6 @@ lemma stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) φ (h : ∀ a, ∃ 
   choose d D h using h (epsilon Z)
   refine (S (φ - d) o fun x hx ↦ h x (fun u U ↦ ?_) |> (by simp [·, o.le])).elim fun e c ↦ e.2 (I
     (mem_sup.2 ⟨_, e.1.2.1 _ D, _, by simpa [mul_sub] using! c, add_sub_cancel ..⟩))
-  -- on `Z`, `v` has a zero and is largest at `y`: `f v / v y` and `f` minus it lie in `m`
   let v := u - .const _ (u (epsilon Z))
   have ⟨y, Y, M⟩ := (isClosed_le (by fun_prop) (by fun_prop)).isCompact.exists_isMaxOn ⟨_, hx⟩
     (f := (‖v ·‖)) (by fun_prop)
@@ -69,14 +33,6 @@ lemma stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) φ (h : ∀ a, ∃ 
     (@epsilon_spec _ Z ⟨y, Y⟩ ⟨⟨(v y)⁻¹ • (f * v), A.smul_mem (mul_mem f.1.2.1 (sub_mem U
     (algebraMap_mem ..))) _, by simpa [norm_smul, field]⟩, fun c ↦ (Y ⟨_, f.2 ∘ (
     m.sub_mem_iff_left c).1⟩).not_gt (by simp [mul_comm, norm_pos_iff.1 p])⟩).not_gt (by aesop)))
-
-/-- Let k ⊃ ℚ_l be algebraically closed and ultrametric, X compact, z: X → ∏_τ GL_N(k)
-continuous with entries in one finite extension L of ℚ_l. Every continuous φ factoring
-through z is a uniform limit of combinations of matrix coefficients of `weylRep` at z, for
-weights with λ_{τ,j} + N − j free at each τ.
-
-Known result: Density of algebraic vectors, congruences to supercuspidal types; limits of
-eigensystems. -/
 lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] k] [a : IsAlgClosed k]
     [Fintype Φ] (z : C(X, Φ → GL _ k)) (L : IntermediateField ℚ_[l] k) [Module.Finite ℚ_[l] L] (hL :
   ∀ γ τ i j, z γ τ i j ∈ L) {φ} (hφ : Continuous φ) (hi : φ.FactorsThrough z) :
@@ -120,97 +76,28 @@ lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] 
     simp +contextual (disch := grind) [κ, ite_eq_right, pow_lt_pow_right₀],
     funext (by simp [E, ← h, weylRep,
     mulVec, dotProduct, mul_sum, Units.smul_def, sum_mul, mul_assoc, linearCombination_apply])⟩
-
 open RingHomClass IntermediateField Polynomial Filter Topology Metric Units
-variable {E n : Type} [Field E] [CMType E] [Fintype n] {l} [Fact l.Prime] [PadicIso l] (κ κ' :
-  Weight E)
-
-/-- The homomorphism sending g to the family, over infinite places v, of its component at the
-place induced by x ↦ ιΦ_v(x̄), read in GL_n(Q̄_l). -/
-@[simps! -isSimp toFun] def padicComponents := (⟨.pi fun v ↦ (GeneralLinearGroup.map
-  (exists_placeOfEmb_extension (weightEmbedding (toRingHom ιℓ) v)).choose).comp (Gf.atPlace _),
-  continuous_pi fun _ ↦
-  (continuous_adeleExtension _).generalLinearGroup_map.continuousOn.domRestrict⟩ : Gf E n →ₜ* _)
-
-/-- The ι-semilinear map sending f to the l-adic function g ↦ M ρ_{κ'}(z(g))⁻¹ ι(f(g)), with z =
-`padicComponents`, viewed as a function of g and a coordinate. -/
+variable {E n : Type} [Field E] [CMType E] [Fintype n] {l} [Fact l.Prime] [PadicIso l] (κ κ' : Weight E)
+@[simps! -isSimp toFun] def padicComponents := (⟨.pi fun v ↦ (GeneralLinearGroup.map (exists_placeOfEmb_extension (weightEmbedding (toRingHom ιℓ) v)).choose).comp (Gf.atPlace _), continuous_pi fun _ ↦ (continuous_adeleExtension _).generalLinearGroup_map.continuousOn.domRestrict⟩ : Gf E n →ₜ* _)
 def padicModel M := (⟨⟨fun f x ↦ (M *ᵥ weylRep κ'.1 κ'.2 (padicComponents x.1)⁻¹ *ᵥ ιℓ ∘ f x.1)
   x.2, by aesop⟩, by simp [_root_.funext_iff, entrywise, Finset.mul_sum, mul_left_comm]⟩ :
   (Gf E n → _) →ₛₗ[toRingHom ιℓ] _ × WeylIndex n κ.1 → _)
-
-lemma padicComponents_embFin γ x : ιℓ ∘ (stdSpace E n).weightRep κ.1 κ.2 γ x =
-  weylRep _ κ.2 (padicComponents (stdEmbFin γ)) *ᵥ ιℓ ∘ x := by
-  convert! map_weightRep ιℓ.toRingHom ..
-  ext; simpa [padicComponents_toFun, Gf.atPlace] using! adeleExtension_algebraMap ..
-
-lemma exists_padic_field_of_form_values {κ f} (hf : f ∈ (stdSpace E n).forms κ) : ∃ L :
-  IntermediateField ℚ_[l] _, Module.Finite ℚ_[l] L ∧ ∀ g i, ιℓ (f g i) ∈ L := by
-  have := IsLevel.mk inf_le_left (isOpen_Kf.inter hf.1)
-  use adjoin _ ((⋃ v, .range (weightEmbedding (E := E) ιℓ v)) ∪ ⋃ c : StdClasses (Kf .. ⊓
-    rightStab f), .range (ιℓ ∘ f c.out)), ?_, fun g i ↦ ?_
-  rw [adjoin_union,
-    adjoin_iUnion]; apply +allowSynthFailures IntermediateField.finiteDimensional_sup
-  simp [finiteDimensional_adjoin, IsGalois.integral]
-  obtain ⟨_, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (Kf .. ⊓ rightStab f) (·.out_eq) g
-  rw [k.2.2, hf.2,
-    stdSpace_weightRep_apply]; apply ((adjoin ..).toSubring.comap ιℓ.toRingHom).sum_mem fun _ _ ↦
-    mul_mem (weylRep_entry_mem ..) _ <;> simp [mem_intGL, ← map_inv] <;> bound
-
-variable {ℓ} [ThePrime ℓ] {E n : _} {H} [Field E] [EmbeddedNumberField E] [Fintype n] [Group H]
-  [TopologicalSpace H] {P : FinPlace E → _} {j} {ρ : H →* GL n (PadicAlgCl ℓ)}
-
-lemma norm_eq_one_of_continuous [CompactSpace H] {ψ : H →* (PadicAlgCl ℓ)ˣ} (h : Continuous ψ)
-    g : ‖(ψ g).1‖ = 1 := have ⟨a, b⟩ := (continuous_val.comp h).norm.exists_forall_ge (by simp)
+lemma padicComponents_embFin γ x : ιℓ ∘ (stdSpace E n).weightRep κ.1 κ.2 γ x = weylRep _ κ.2 (padicComponents (stdEmbFin γ)) *ᵥ ιℓ ∘ x := by convert! map_weightRep ιℓ.toRingHom ..; ext; simpa [padicComponents_toFun, Gf.atPlace] using! adeleExtension_algebraMap ..
+lemma exists_padic_field_of_form_values {κ f} (hf : f ∈ (stdSpace E n).forms κ) : ∃ L : IntermediateField ℚ_[l] _, Module.Finite ℚ_[l] L ∧ ∀ g i, ιℓ (f g i) ∈ L := by have := IsLevel.mk inf_le_left (isOpen_Kf.inter hf.1); use adjoin _ ((⋃ v, .range (weightEmbedding (E := E) ιℓ v)) ∪ ⋃ c : StdClasses (Kf .. ⊓ rightStab f), .range (ιℓ ∘ f c.out)), ?_, fun g i ↦ ?_; rw [adjoin_union, adjoin_iUnion]; apply +allowSynthFailures IntermediateField.finiteDimensional_sup; simp [finiteDimensional_adjoin, IsGalois.integral]; obtain ⟨_, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (Kf .. ⊓ rightStab f) (·.out_eq) g; rw [k.2.2, hf.2, stdSpace_weightRep_apply]; apply ((adjoin ..).toSubring.comap ιℓ.toRingHom).sum_mem fun _ _ ↦ mul_mem (weylRep_entry_mem ..) _ <;> simp [mem_intGL, ← map_inv] <;> bound
+variable {ℓ} [ThePrime ℓ] {E n : _} {H} [Field E] [EmbeddedNumberField E] [Fintype n] [Group H] [TopologicalSpace H] {P : FinPlace E → _} {j} {ρ : H →* GL n (PadicAlgCl ℓ)}
+lemma norm_eq_one_of_continuous [CompactSpace H] {ψ : H →* (PadicAlgCl ℓ)ˣ} (h : Continuous ψ) g : ‖(ψ g).1‖ = 1 := have ⟨a, b⟩ := (continuous_val.comp h).norm.exists_forall_ge (by simp)
   by simpa [field, antisymm_iff] using max_le (b (a * g)) (b (a / g))
-
-/-- For polynomials D, R over the algebraic closure of ℚ_ℓ with R monic, if all coefficients of
-DR have absolute value at most η, then so do all coefficients of D. -/
-lemma norm_coeff_le_of_mul_monic {D R : (PadicAlgCl ℓ)[X]} {η} (hR : R.Monic) (h :
-  ∀ i, ‖(D * R).coeff i‖ ≤ η)
-  i : ‖D.coeff i‖ ≤ η := by simpa [hR] using (mul_le_mul (le_supNorm ..) (R.le_supNorm
-  R.natDegree) (by simp) D.supNorm_nonneg).trans (D.gaussNorm_mul (v := NormedField.toAbsoluteValue
-  _) isNonarchimedean_norm one_pos R ▸ (supNorm_eq_iSup _).trans_le (ciSup_le h))
-
-/-- If ρ is attached to the family of polynomials P_w, then for every x, ιP_w converges
-coefficientwise to det(X − ρ(x)) along most Frobenii (w, A, s) with s tending to j(x). -/
-lemma Attached.tendsto_charpoly_coeff [PadicIso ℓ] (h : Attached P ρ j) x i :
-  Tendsto (ιℓ <| P ·.w |>.coeff i) (mostFrobeniiAt E (j x)) (𝓝 ((ρ x).1.charpoly.coeff i)) :=
-  nhds_basis_closedBall.tendsto_right_iff.2 fun η
-  p ↦ mem_inf_of_inter (h.2.2.2 η p) (Filter.map_comap_le
-  (h.2.2.1.image_mem_nhds ((((MvPolynomial.continuous_eval _).comp (h.rec (by fun_prop))).congr fun
-  x ↦ charpoly.univ_coeff_eval₂Hom n _ (ρ x).1.uncurry i).tendsto x (closedBall_mem_nhds _ p))))
-  fun y ⟨b, z, u, v⟩ ↦ closedBall_eq_of_mem u ▸ by simpa [dist_eq_norm'] using! b _ v i
-
-/-- Two representations of the same size attached to the same system P, of groups mapping to the
-Galois group by j and j', have equal traces at x and y whenever j(x) = j'(y). -/
-lemma Attached.trace_eq [PadicIso ℓ] {G} [Group G] [TopologicalSpace G] {j'} {σ : G →* GL n
-    _} (h : Attached P ρ j) (h' : Attached P σ j') x {y} (e : j x = j' y) : (ρ x).1.trace =
-  (σ y).1.trace := by simp [Polynomial.ext (tendsto_nhds_unique (h.tendsto_charpoly_coeff ..) <|
-  e ▸ h'.tendsto_charpoly_coeff y ·), trace_eq_sum_roots_charpoly]
-
+lemma norm_coeff_le_of_mul_monic {D R : (PadicAlgCl ℓ)[X]} {η} (hR : R.Monic) (h : ∀ i, ‖(D * R).coeff i‖ ≤ η) i : ‖D.coeff i‖ ≤ η := by simpa [hR] using (mul_le_mul (le_supNorm ..) (R.le_supNorm R.natDegree) (by simp) D.supNorm_nonneg).trans (D.gaussNorm_mul (v := NormedField.toAbsoluteValue _) isNonarchimedean_norm one_pos R ▸ (supNorm_eq_iSup _).trans_le (ciSup_le h))
+lemma Attached.tendsto_charpoly_coeff [PadicIso ℓ] (h : Attached P ρ j) x i : Tendsto (ιℓ <| P ·.w |>.coeff i) (mostFrobeniiAt E (j x)) (𝓝 ((ρ x).1.charpoly.coeff i)) := nhds_basis_closedBall.tendsto_right_iff.2 fun η p ↦ mem_inf_of_inter (h.2.2.2 η p) (Filter.map_comap_le (h.2.2.1.image_mem_nhds ((((MvPolynomial.continuous_eval _).comp (h.rec (by fun_prop))).congr fun x ↦ charpoly.univ_coeff_eval₂Hom n _ (ρ x).1.uncurry i).tendsto x (closedBall_mem_nhds _ p)))) fun y ⟨b, z, u, v⟩ ↦ closedBall_eq_of_mem u ▸ by simpa [dist_eq_norm'] using! b _ v i
+lemma Attached.trace_eq [PadicIso ℓ] {G} [Group G] [TopologicalSpace G] {j'} {σ : G →* GL n _} (h : Attached P ρ j) (h' : Attached P σ j') x {y} (e : j x = j' y) : (ρ x).1.trace = (σ y).1.trace := by simp [Polynomial.ext (tendsto_nhds_unique (h.tendsto_charpoly_coeff ..) <| e ▸ h'.tendsto_charpoly_coeff y ·), trace_eq_sum_roots_charpoly]
 open NumberField IsCMField Kronecker Set RingHom
-variable {E : Type} [Field E] [CMType E] {N} {l : _} [Fact l.Prime] [PadicIso l] (κ : _) (w :
-  FinPlace E) (hw : _ ≠ w) (g : GL (Fin N) (LocField w))
-
-/-- Says that the place of E induced by the l-adic embedding x ↦ ιΦ_v(x̄) is w or w̄. -/
+variable {E : Type} [Field E] [CMType E] {N} {l : _} [Fact l.Prime] [PadicIso l] (κ : _) (w : FinPlace E) (hw : _ ≠ w) (g : GL (Fin N) (LocField w))
 def InducesPlacePair v := let u := placeOfEmb (weightEmbedding ιℓ.toRingHom v); u = star w ∨ u = w
-
-lemma inducesPlacePair_mk σ (h : inducedPrime σ = w) : InducesPlacePair w (.mk σ) :=
-  h ▸ .imp (by erw [placeOfEmb_comp_star, ·])
-  (by erw [weightEmbedding, RingHom.comp_assoc, ← isConj_complexConj]; aesop) (Φ_eq_or σ)
-
-lemma padicComponents_atSplit {τ} (h : ↑l ∈ w.1 → ¬InducesPlacePair w τ) :
-  padicComponents (atSplit hw g) τ = 1 := by
-  rw [padicComponents_toFun, atPlace_atSplit_of_ne] <;> aesop (add simp InducesPlacePair)
-
-lemma InducesPlacePair.atPlace_eq_one {v g} (h : InducesPlacePair w v) (e :
-  padicComponents (n := Fin N) g v = 1) : g.atPlace w = 1 :=
+lemma inducesPlacePair_mk σ (h : inducedPrime σ = w) : InducesPlacePair w (.mk σ) := h ▸ .imp (by erw [placeOfEmb_comp_star, ·]) (by erw [weightEmbedding, RingHom.comp_assoc, ← isConj_complexConj]; aesop) (Φ_eq_or σ)
+lemma padicComponents_atSplit {τ} (h : ↑l ∈ w.1 → ¬InducesPlacePair w τ) : padicComponents (atSplit hw g) τ = 1 := by rw [padicComponents_toFun, atPlace_atSplit_of_ne] <;> aesop (add simp InducesPlacePair)
+lemma InducesPlacePair.atPlace_eq_one {v g} (h : InducesPlacePair w v) (e : padicComponents (n := Fin N) g v = 1) : g.atPlace w = 1 :=
   have := (map_eq_one_iff _ (Units.map_injective (Matrix.map_injective (RingHom.injective _)))).1 e
   h.rec (Gf.atPlace_star_eq_one_iff.1 <| · ▸ this) (· ▸ this)
-
-/-- For w split there are a ≠ 0 (−1 if w ∤ l) and a linear T not increasing sup norms with
-TF = a·ι(P.coeff j)·F, F = `padicModel` κ κ' M f, whenever f has Hecke polynomial P at w and M
-intertwines the weights on GL_N(E_w). -/
 lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a = -1) ∧ ∃ T :
   _ →ₗ[PadicAlgCl l] _ → _, (∀ φ r, (∀ z, ‖φ z‖ ≤ r) → ∀ z, ‖T φ z‖ ≤ r) ∧
   ∀ {κ' f} M P, let F := padicModel (n := Fin N) κ κ' M f
@@ -230,65 +117,6 @@ lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a =
       (congr(padicModel _ _ M $(e (N - j)) ·))]
     congr!
     simpa [padicModel, ← mulVec_mulVec] using! congr($(hL _).mulVec ..)⟩
-
 attribute [local fun_prop] Continuous.if_const
-
 attribute [local simp] mulIndicator
-
-/-- Let K ≤ K_0 be open, θ a smooth character of K, and let d ∈ K with z_τ(d) = 1 on T fix f,
-θ(d) = 1. Then the l-adic model of f is a uniform limit from any span containing the
-equivariant images of models of θ-eigenforms of weight free on T, κ elsewhere.
-
-Known result: Density of algebraic vectors, congruences to supercuspidal types; limits of
-eigensystems. -/
-lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K →* ℂ} (n : θ =ᶠ[nhds
-    1] 1) (T : Set _) (f : (stdSpace E _).forms κ) (t : ∀ d, (∀ τ ∈ T, padicComponents d.1 τ = 1) →
-  d.1 ∈ rightStab f.1 ∧ θ d = 1) {D} (hD : ∀ ν,
-  ∀ φ ∈ levelSpace ((stdSpace ..).formTranslation ν) K θ, (∀ τ ∉ T, ν.1 τ = κ.1 τ ∧ ν.2 τ =
-  κ.2 τ) → (∀ τ ∈ T, FreeInts fun j : Fin N ↦ -∑ h ∈ .Ioo ↑j N, (ν.1 τ h + 1)) → ∀ M, (∀ z : _ →
-  GL (Fin N) (PadicAlgCl l), (∀ τ ∈ T, z τ = 1) → weylRep κ.1 κ.2 z * M * weylRep ν.1 ν.2 z⁻¹ = M) →
-  padicModel κ ν M φ ∈ span (PadicAlgCl l) D) : padicModel κ κ 1 f.1 ∈ uniformClosure D := by
-  have A := exists_transporter stdRatPoints Fact.out .rfl K
-  let s c g := (A c g).choose
-  let u c k := (ιℓ (θ k), ιℓ (θ k⁻¹) • ιℓ ∘ f.1 (c * k))
-  have hu c : Continuous (u c) := (isLocallyConstant_of_eventually_mul ((n.and (IsOpen.mem_nhds
-    (.preimage_val f.2.1) (by simp))).mono (by simp +contextual [u, ← mul_assoc]))).continuous
-  let R c k := (u c k).1 • weylRep κ.1 κ.2 (Tᶜ.mulIndicator (padicComponents (c * k.1)⁻¹))
-  let q {c g} (γ : s c g) : K := ⟨_, (((A ..).choose_spec.1 _).1 γ.2).2⟩
-  let L c y := LinearMap.pi fun x : _ × _ ↦
-    dotProductEquiv _ _ ((R c · x.2 y) ∘ q) ∘ₗ .funLeft _ _ (@q c x.1)
-  let Φ c k := weylRep _ κ.2 (T.mulIndicator (padicComponents (c * k.1)⁻¹)) *ᵥ (u c k).2
-  have a c g γ : R c (@q c g γ) *ᵥ Φ c (q γ) = (padicModel _ κ 1 f ⟨g, ·⟩) := by
-    simp +contextual [Φ, R, u, q, padicModel, mul_assoc, (f.2.2 · g), padicComponents_embFin,
-      ← (weylRep ..).map_mul, Pi.mul_def, Pi.inv_def, ((Group.isUnit _).map θ).ne_zero]
-  convert sum_mem (t := .univ) fun (c : StdClasses K) _ ↦ (fun c ↦ Submodule.smul_mem _ (s c
-    c).card.cast⁻¹ (sum_mem (t := .univ) fun y _ ↦ (?_ : L c y (Φ c · y) ∈ uniformClosure D))) c.out
-  simp [L, s, ↓(A ..).choose_spec.2, dotProduct, sum_comm, ← mulVec_apply_eq_sum, *, -mem_classAut,
-    -MonoidHom.coe_range, _root_.funext_iff, HasFiniteType.finite_aut, DoubleCoset.out_eq',
-    Nat.card_pos.ne']
-  have : Continuous fun k ↦ ((R c k · y), Φ c k y) := by dsimp [R, Φ, weylRep]; fun_prop
-  have ⟨_, p, H⟩ := (isCompact_range this.fst).isBounded.exists_pos_norm_le
-  refine mem_uniformClosure.2 fun ε o ↦ (mem_uniformClosure.1 (mem_uniformClosure_weylRep_coeff
-    (.mk fun k (τ : T) ↦ padicComponents (c * k.1)⁻¹ τ) _ (fun _ τ _ _ ↦
-    mem_of_le_of_mem (le_iSup _ τ) ((exists_placeOfEmb_extension _).choose_spec.2.2.1 _))
-    this.snd (mul_left_surjective · |>.forall.2 fun d h ↦ by
-    clear * - h t; simp_all +unfoldPartialApp [_root_.funext_iff, Φ, u, ← mul_assoc, (t ..).1 _]))
-    _ (div_pos o p)).imp' _ fun _ ↦ .imp ((map_span_le ..).2 ?_ ⟨_, ·, rfl⟩) fun h x ↦
-    congr(‖$(map_sub (L ..) ..) x‖).ge.trans (norm_sum_le_of_forall_le_of_nonneg o.le fun _ _ ↦
-    (norm_mul_le_of_le ((norm_le_pi_norm ..).trans (H _ ⟨_, rfl⟩)) (h _)).trans_eq (by field))
-  rintro _ ⟨a, b, β, ξ, he, rfl⟩
-  let e {α} := Equiv.piEquivPiSubtypeProd (· ∈ T) α
-  have H μ {p} (h : e μ = p) : ∃ σ : _ ≃ _, ∀ η (z : type_of% (padicComponents c)), weylRep μ η z =
-      (weylRep p.1 (e η).1 (z ·) ⊗ₖ weylRep p.2 (e η).2 (z ·)).submatrix σ σ := h ▸ ⟨e, by
-    simp [← Matrix.ext_iff, weylRep, @schur_apply_eq_prod (Subtype.{1} _), schur_apply_eq_prod (κ :=
-      μ), ← Fintype.prod_subtype_mul_prod_subtype (· ∈ T), mul_smul_mul_comm]; tauto⟩
-  obtain ⟨⟨ρ, G⟩, σ, H⟩ := H _ (e.apply_symm_apply (a, (e κ.1).2)), H κ.1 rfl
-  let M := (vecMulVec (col 1 (σ y).1) β ⊗ₖ 1).submatrix σ ρ
-  convert ← hD (_, e.symm (b, (e κ.2).2)) _ (deltaForm (o := ⟨n⟩) _ _ _ c (ιℓ.symm ∘ ((replicateCol
-    _ ξ ⊗ₖ 1).submatrix ρ σ *ᵥ Pi.single y 1))).2 (by simp +contextual [e]) (by simpa +contextual
-    [e] using he) M fun z h ↦ by simp [M, *, ← Pi.one_def, ← map_mul, Pi.mul_def]
-  ext; refine (map_sum (.proj _ ∘ₛₗ padicModel _ (_, _) M ∘ₛₗ .const ∘ₛₗ .applyₗ _) ..).trans
-    ((sum_coe_sort ..).symm.trans congr(∑ γ, $((dite_eq_left (q γ).2).symm ▸ ?_)))
-  simp [padicModel, Function.comp_def _ (_ ∘ _), padicComponents_embFin (_, _),
-    ← map_mul, -mulVec_single, ← (weylRep _ _ _).mul_assoc, M.mul_assoc]; simp [M, *, ← Pi.one_def,
-    -mulVec_mulVec, mul_assoc, q, R, vecMulVec_mulVec, ← replicateCol_mulVec]; split <;> ring
+lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K →* ℂ} (n : θ =ᶠ[nhds 1] 1) (T : Set _) (f : (stdSpace E _).forms κ) (t : ∀ d, (∀ τ ∈ T, padicComponents d.1 τ = 1) → d.1 ∈ rightStab f.1 ∧ θ d = 1) {D} (hD : ∀ ν, ∀ φ ∈ levelSpace ((stdSpace ..).formTranslation ν) K θ, (∀ τ ∉ T, ν.1 τ = κ.1 τ ∧ ν.2 τ = κ.2 τ) → (∀ τ ∈ T, FreeInts fun j : Fin N ↦ -∑ h ∈ .Ioo ↑j N, (ν.1 τ h + 1)) → ∀ M, (∀ z : _ → GL (Fin N) (PadicAlgCl l), (∀ τ ∈ T, z τ = 1) → weylRep κ.1 κ.2 z * M * weylRep ν.1 ν.2 z⁻¹ = M) → padicModel κ ν M φ ∈ span (PadicAlgCl l) D) : padicModel κ κ 1 f.1 ∈ uniformClosure D := by have A := exists_transporter stdRatPoints Fact.out .rfl K; let s c g := (A c g).choose; let u c k := (ιℓ (θ k), ιℓ (θ k⁻¹) • ιℓ ∘ f.1 (c * k)); have hu c : Continuous (u c) := (isLocallyConstant_of_eventually_mul ((n.and (IsOpen.mem_nhds (.preimage_val f.2.1) (by simp))).mono (by simp +contextual [u, ← mul_assoc]))).continuous; let R c k := (u c k).1 • weylRep κ.1 κ.2 (Tᶜ.mulIndicator (padicComponents (c * k.1)⁻¹)); let q {c g} (γ : s c g) : K := ⟨_, (((A ..).choose_spec.1 _).1 γ.2).2⟩; let L c y := LinearMap.pi fun x : _ × _ ↦ dotProductEquiv _ _ ((R c · x.2 y) ∘ q) ∘ₗ .funLeft _ _ (@q c x.1); let Φ c k := weylRep _ κ.2 (T.mulIndicator (padicComponents (c * k.1)⁻¹)) *ᵥ (u c k).2; have a c g γ : R c (@q c g γ) *ᵥ Φ c (q γ) = (padicModel _ κ 1 f ⟨g, ·⟩) := (by simp +contextual [Φ, R, u, q, padicModel, mul_assoc, (f.2.2 · g), padicComponents_embFin, ← (weylRep ..).map_mul, Pi.mul_def, Pi.inv_def, ((Group.isUnit _).map θ).ne_zero]); convert sum_mem (t := .univ) fun (c : StdClasses K) _ ↦ (fun c ↦ Submodule.smul_mem _ (s c c).card.cast⁻¹ (sum_mem (t := .univ) fun y _ ↦ (?_ : L c y (Φ c · y) ∈ uniformClosure D))) c.out; simp [L, s, ↓(A ..).choose_spec.2, dotProduct, sum_comm, ← mulVec_apply_eq_sum, *, -mem_classAut, -MonoidHom.coe_range, _root_.funext_iff, HasFiniteType.finite_aut, DoubleCoset.out_eq', Nat.card_pos.ne']; have : Continuous fun k ↦ ((R c k · y), Φ c k y) := (by dsimp [R, Φ, weylRep]; fun_prop); have ⟨_, p, H⟩ := (isCompact_range this.fst).isBounded.exists_pos_norm_le; refine mem_uniformClosure.2 fun ε o ↦ (mem_uniformClosure.1 (mem_uniformClosure_weylRep_coeff (.mk fun k (τ : T) ↦ padicComponents (c * k.1)⁻¹ τ) _ (fun _ τ _ _ ↦ mem_of_le_of_mem (le_iSup _ τ) ((exists_placeOfEmb_extension _).choose_spec.2.2.1 _)) this.snd (mul_left_surjective · |>.forall.2 fun d h ↦ (by clear * - h t; simp_all +unfoldPartialApp [_root_.funext_iff, Φ, u, ← mul_assoc, (t ..).1 _]))) _ (div_pos o p)).imp' _ fun _ ↦ .imp ((map_span_le ..).2 ?_ ⟨_, ·, rfl⟩) fun h x ↦ congr(‖$(map_sub (L ..) ..) x‖).ge.trans (norm_sum_le_of_forall_le_of_nonneg o.le fun _ _ ↦ (norm_mul_le_of_le ((norm_le_pi_norm ..).trans (H _ ⟨_, rfl⟩)) (h _)).trans_eq (by field)); rintro _ ⟨a, b, β, ξ, he, rfl⟩; let e {α} := Equiv.piEquivPiSubtypeProd (· ∈ T) α; have H μ {p} (h : e μ = p) : ∃ σ : _ ≃ _, ∀ η (z : type_of% (padicComponents c)), weylRep μ η z = (weylRep p.1 (e η).1 (z ·) ⊗ₖ weylRep p.2 (e η).2 (z ·)).submatrix σ σ := h ▸ ⟨e, (by simp [← Matrix.ext_iff, weylRep, @schur_apply_eq_prod (Subtype.{1} _), schur_apply_eq_prod (κ := μ), ← Fintype.prod_subtype_mul_prod_subtype (· ∈ T), mul_smul_mul_comm]; tauto)⟩; obtain ⟨⟨ρ, G⟩, σ, H⟩ := H _ (e.apply_symm_apply (a, (e κ.1).2)), H κ.1 rfl; let M := (vecMulVec (col 1 (σ y).1) β ⊗ₖ 1).submatrix σ ρ; convert ← hD (_, e.symm (b, (e κ.2).2)) _ (deltaForm (o := ⟨n⟩) _ _ _ c (ιℓ.symm ∘ ((replicateCol _ ξ ⊗ₖ 1).submatrix ρ σ *ᵥ Pi.single y 1))).2 (by simp +contextual [e]) (by simpa +contextual [e] using he) M fun z h ↦ (by simp [M, *, ← Pi.one_def, ← map_mul, Pi.mul_def]); ext; refine (map_sum (.proj _ ∘ₛₗ padicModel _ (_, _) M ∘ₛₗ .const ∘ₛₗ .applyₗ _) ..).trans ((sum_coe_sort ..).symm.trans congr(∑ γ, $((dite_eq_left (q γ).2).symm ▸ ?_))); simp [padicModel, Function.comp_def _ (_ ∘ _), padicComponents_embFin (_, _), ← map_mul, -mulVec_single, ← (weylRep _ _ _).mul_assoc, M.mul_assoc]; simp [M, *, ← Pi.one_def, -mulVec_mulVec, mul_assoc, q, R, vecMulVec_mulVec, ← replicateCol_mulVec]; split <;> ring

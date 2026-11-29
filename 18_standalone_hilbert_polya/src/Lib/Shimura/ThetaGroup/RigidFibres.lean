@@ -1,30 +1,8 @@
 import Lib.Shimura.Uniformisation.LiftedIsogenies
-
-/-! Known result: the theta group of an ample line bundle, with the span of sections, K(L) and
-symmetric theta structures. Here it is stated for a given system of coordinates with a Heisenberg
-law of odd order over a local ring. Spanning of the sections is proved by reduction from the complex
-numbers, not by Riemann–Roch, and only the consequences for K(L) and uniqueness are drawn. Source:
-D. Mumford, On the equations defining abelian varieties I, Invent. Math. 1 (1966), §§1–2; S. W.
-Shin, Abelian varieties and Weil representations, Algebra Number Theory 6 (2012), Prop. 2.12 (over a
-base); M. Bolognesi, A. Massarenti, Comment. Math. Helv. 91 (2016), Lemma 4.1 (odd type).
-
-This file: Theta coordinates span the sections on fibres of a modelled abelian scheme. -/
-
 open CategoryTheory AlgebraicGeometry Submodule LineBundle Set Nat IsLocalRing Spec
 attribute [local simp] H0_smul ValuativeArc.genericPt_eq
 attribute [local simp ←] Over.comp_left map_nsmul
-
-/-- Rigidity of geometric fibres: if an object y over a valuation ring O with fraction field ℂ
-is modelled on a complex torus, every pull-back of y along a homomorphism from O to an
-algebraically closed field satisfies `ThetaObject.IsRigid`.
-
-Known result: Theta group of an ample line bundle: span of sections, K(L), symmetric theta
-structures. -/
-lemma ThetaObject.TorusModel.isRigid_pullback {E O W} [Field E] [CMBase E] [CommRing O]
-    [ValuativeArc O] [FinComplexSpace W] {D : PEL E} {Z τ} {X : ThetaFamily D Z τ} {y :
-  ThetaObject X (Spec ⟨O⟩)} {g ℓ} {Y : PeriodMap D g ℓ W} (a :
-  y.TorusModel Y) {k} [Field k] [IsAlgClosed k] (χ : O →+* k) {x₀ : ThetaObject X _}
-  (h : specMap χ ≫ y = x₀) : x₀.IsRigid := fun B _ _ _ x ↦ map_surjective.forall.2 fun ϕ g ↦ by
+lemma ThetaObject.TorusModel.isRigid_pullback {E O W} [Field E] [CMBase E] [CommRing O] [ValuativeArc O] [FinComplexSpace W] {D : PEL E} {Z τ} {X : ThetaFamily D Z τ} {y : ThetaObject X (Spec ⟨O⟩)} {g ℓ} {Y : PeriodMap D g ℓ W} (a : y.TorusModel Y) {k} [Field k] [IsAlgClosed k] (χ : O →+* k) {x₀ : ThetaObject X _} (h : specMap χ ≫ y = x₀) : x₀.IsRigid := fun B _ _ _ x ↦ map_surjective.forall.2 fun ϕ g ↦ by
   obtain ⟨h : x.IsPullbackAlong _ y, C, m, hN⟩ := (map_comp_assoc ..).trans (h ▸ g),
     hasConstFunctions_of_isPullback g.isGroupBaseChange.1, (eventually_span_coordSection
     x.groupScheme x₀.isProjEmbedding g.isGroupBaseChange.1).exists_forall_of_atTop

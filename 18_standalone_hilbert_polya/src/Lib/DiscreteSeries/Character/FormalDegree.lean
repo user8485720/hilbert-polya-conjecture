@@ -1,38 +1,9 @@
 import Lib.DiscreteSeries.Character.SectorBound
-
-/-! Known result: Discrete series character on the compact Cartan by orbital integrals, and the
-formal degree. The form here is only for U(p,q) and parameters with large gaps, for the explicit
-coefficient of the lowest K-type. It gives the formal degree, and the stable sum of elliptic orbital
-integrals as Weyl's character of the compact form, exact in the compact dual measure. Source:
-Harish-Chandra, Discrete series for semisimple Lie groups II: explicit determination of the
-characters, Acta Math. 116 (1966), Thm 16 (with part I, Acta Math. 113 (1965), Thm 3); Knapp,
-Representation Theory of Semisimple Groups (1986), Thm 12.7.
-
-This file: Orbital integral times denominators is an antisymmetric Laurent polynomial confined by
-K-types. Orbital integral is Weyl's character minus off-orbit part, which lacks low monomials.
-Formal degree equals Weyl's dimension polynomial, and (−1)^{pq} times the sum over permutations of
-elliptic orbital integrals equals p!q! times the conjugate of Weyl's character. -/
-
-open Matrix MeasureTheory Finset AddMonoidAlgebra Equiv ConjAct InnerProductSpace ContinuousMap
-  CStarRing Norms.L2Operator Fintype Metric Int HCParam
-
+open Matrix MeasureTheory Finset AddMonoidAlgebra Equiv ConjAct InnerProductSpace ContinuousMap CStarRing Norms.L2Operator Fintype Metric Int HCParam
 section
-
-attribute [local simp low] Finsupp.sum mul_sum inner_sum inner_smul_left inner_smul_right inner_toLp
-  prod_ite integral_apply lift_apply'
-
+attribute [local simp low] Finsupp.sum mul_sum inner_sum inner_smul_left inner_smul_right inner_toLp prod_ite integral_apply lift_apply'
 variable {n} [Fintype n] {ε} (l : @HCParam n ε)
-
-/-- P is D times a formal series with coefficient 1 at x^a, each of whose exponents occurs in
-the alternant `Orbital.alternant` of some μ in a + `HCParam.rootCone` l. -/
-def Orbital.IsConeSeriesMultiple a (D P : ℂ[_]) := ∃ t : _ → ℂ, (∀ γ, P.1 γ = D.1.sum fun β c ↦
-  c * t (-β + γ)) ∧ t a = 1 ∧ ∀ γ, t γ ≠ 0 → ∃ μ, (alternant ε μ).1 γ ≠ 0 ∧ μ - a ∈ l.rootCone
-
-/-- Let λ have gap 500n³+10n⁵, Θ(x) = deg_λ∫ψ_λ(g⁻¹xg)dg on the torus, V_c = ∏(x_a−x_b) over
-positive compact roots, D the (4n²+1)-th power of that over negative noncompact roots. Then
-V_cDΘ is a W_K-antisymmetric Laurent polynomial with coefficients D convolved with t, t(Λ+δ)
-= 1, t supported on W_K(Λ+δ+`HCParam.rootCone` l), δ_a = #{b : ε_b = ε_a, λ_b < λ_a},
-Λ = `HCParam.lowestKType` l. -/
+def Orbital.IsConeSeriesMultiple a (D P : ℂ[_]) := ∃ t : _ → ℂ, (∀ γ, P.1 γ = D.1.sum fun β c ↦ c * t (-β + γ)) ∧ t a = 1 ∧ ∀ γ, t γ ≠ 0 → ∃ μ, (alternant ε μ).1 γ ≠ 0 ∧ μ - a ∈ l.rootCone
 lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
   l.HasLargeGap (10 * card n ^ 5)) : let δ := l.lowerCount Eq
   let Vc := l.rootProd Eq; let N := 4 * card n ^ 2 + 1; let D := (-l).rootProd Ne ^ N
@@ -133,24 +104,12 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
     e, *], by simp [t, hg.isKDominant_lowestKType, *],
     fun γ ↦ .intro (ν γ + δ) ∘ by simp +contextual [t, ↓ac, *]⟩; trans torusEval x Vc * h (c 1 x)
   simp [e, *]; ac_rfl; simp [h, hI, hd]; simp [c, ψ, field]
-
 open Complex ComplexOrder Filter
-
-attribute [local simp] prod_eq_zero_iff Finsupp.sum IsHermInvolution.det_ne_zero
-  IsAccretive.det_ne_zero integral_div mul_zpow
-  zpow_add₀ _root_.zpow_mul zpow_sub₀ zpow_sum_of_ne_zero
-
+attribute [local simp] prod_eq_zero_iff Finsupp.sum IsHermInvolution.det_ne_zero IsAccretive.det_ne_zero integral_div mul_zpow zpow_add₀ _root_.zpow_mul zpow_sub₀ zpow_sum_of_ne_zero
 variable {n : Type} [Fintype n] {ε : n → _} {l : HCParam ε} {h : ℕ}
-
-/-- For l = 2λ and J = diag ε, the Haar integral of m_{−(λ−ρ)}(k*Jk) / m_{−(λ+ρ)}(k*Ak) over the
-k in U(n) outside the set `openOrbit` ε l; m is `weightMinors`. -/
 noncomputable def Orbital.offOrbitIntegral (l : HCParam ε) A := ∫ k in {k :
   USign 1 | k.1.1 ∈ openOrbit ε l}ᶜ, weightMinors (-l.compactForm.lowestKType)
   (k.1.1ᴴ * signMatrix ε * k) / weightMinors (-paramAddRho l) (k.1.1ᴴ * A * k)
-
-/-- For λ of gap h some σ, |σ| = 1, has σ∫_G ψ_λ(g⁻¹xg)dg = cχ(x) − `Orbital.offOrbitIntegral`(Jx)
-for all torus points x with Jx accretive; J = diag ε, χ = `HCParam.kTypeChar` of λ−ρ for U(n), c =
-∫_{U(n)}|m_{λ−ρ}|². -/
 lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, ‖σ‖ = 1 ∧
   ∀ x, let A := signMatrix ε * diagTorus ε x; A.IsAccretive → σ * ∫ g,
     l.dsCoeff (g⁻¹ * diagTorus ε x * g :) = l.compactForm.lowestKType.kTypeNormSq *
@@ -190,12 +149,7 @@ lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, �
     hg.signs_one] <;> congr 1 <;> simp [A, diagTorus, mul_assoc, mem_maxCompactU,
     maxCompactU.coe_inv]
   simpa [A, diagTorus, mul_assoc, maxCompactU.coe_inv] using hA.conjTranspose_mul_mul (k := y)⟩
-
 attribute [local fun_prop] AnalyticAt.fun_zpow
-
-/-- Let λ have gap h∈ℕ, Laurent polynomials P(x) = Q(x)·`Orbital.offOrbitIntegral`(Jx) at torus
-points with Jx accretive, o_i < o_j whenever λ_j < λ_i. If k < ⟨o,λ+ρ+β⟩+h for all exponents β of Q,
-then P has no exponent γ with ⟨o,γ⟩ ≤ k. -/
 lemma Orbital.coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q} (hP : ∀ x,
     let A := signMatrix ε * diagTorus ε x; A.IsAccretive → torusEval x P =
       torusEval x Q * offOrbitIntegral l A) {o} (ho : ∀ i j, l j < l i → o i
@@ -241,102 +195,47 @@ lemma Orbital.coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q} (hP : ∀ x,
   specialize hP fun i ↦ ⟨ε i * circleMap 0 1 z ^ (s • o + e) i, by simp [Submonoid.unitSphere]⟩
   simp_all [torusEval, signMatrix, diagTorus, ← mul_assoc, ← Int.cast_mul, S, D, dotProduct,
     mul_div, ← sum_div, lift_apply', div_mul_eq_mul_div, field]
-
 end
-
-attribute [-instance] FiniteField.instGrindPowIdentity IsOrderedRing.toIsStrictOrderedRing
-  instIsCharPOfIsLeftCancelAddOfCharP
-
-/-- Rearrangement inequality with a gain: for integer vectors o, b with o_i < o_j whenever b_j <
-b_i, ⟨o,b⟩ + |b_i−b_{w(i)}| ≤ ⟨o,b∘w⟩ for every permutation w and index i. -/
-lemma Orbital.dotProduct_add_gain_le_comp_perm {n} [Fintype n] (o b : n → ℤ) (ho : ∀ i j,
-  b j < b i → o i < o j) (w : Perm n) i : o ⬝ᵥ b + |b i - b (w i)| ≤ o ⬝ᵥ b ∘ w := by
-  have p s : (o + Pi.single i (cond s 1 (-1))) ⬝ᵥ b ≤ _ ⬝ᵥ b ∘ w :=
-    Antivary.sum_mul_le_sum_mul_comp_perm fun x y z ↦ by grind [ho y x z, Pi.add_apply]
-  simp_all; grind
-
-/-- Harish-Chandra: for λ of gap 500n³+10n⁵ and signature (p,q), deg_λ =
-∏_{λ_j<λ_i}(λ_i−λ_j)/∏_{i<n} i!; for x in the torus with distinct entries, (−1)^{pq}
-Σ_{σ∈S_n} ∫_G e_λ(g⁻¹(x∘σ)g) dg = p!q!·conj χ(x), χ the character of U(n) of highest weight
-λ−ρ.
-
-Known result: Discrete series character on the compact Cartan by orbital integrals; formal
-degree. -/
-lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l : HCParam ε} [Nonempty
-  n] (hg : l.HasLargeGap (10 * Fintype.card n ^ 5)) : l.formalDegree = weylDimensionPoly l ∧ ∀ x,
-  x.Injective → (-1) ^ #(oppositePairs ε) * ∑ σ : Perm n, ∫ g, l.dsKernel (g⁻¹ * diagTorus ε (x ∘ σ)
-  * g) = #{σ : Perm n | ε ∘ σ = ε} * star (l.compactForm.lowestKType.kTypeChar (diagTorusK x)) := by
+attribute [-instance] FiniteField.instGrindPowIdentity IsOrderedRing.toIsStrictOrderedRing instIsCharPOfIsLeftCancelAddOfCharP
+lemma Orbital.dotProduct_add_gain_le_comp_perm {n} [Fintype n] (o b : n → ℤ) (ho : ∀ i j, b j < b i → o i < o j) (w : Perm n) i : o ⬝ᵥ b + |b i - b (w i)| ≤ o ⬝ᵥ b ∘ w := by have p s : (o + Pi.single i (cond s 1 (-1))) ⬝ᵥ b ≤ _ ⬝ᵥ b ∘ w := Antivary.sum_mul_le_sum_mul_comp_perm fun x y z ↦ (by grind [ho y x z, Pi.add_apply]); simp_all; grind
+lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l : HCParam ε} [Nonempty n] (hg : l.HasLargeGap (10 * Fintype.card n ^ 5)) : l.formalDegree = weylDimensionPoly l ∧ ∀ x, x.Injective → (-1) ^ #(oppositePairs ε) * ∑ σ : Perm n, ∫ g, l.dsKernel (g⁻¹ * diagTorus ε (x ∘ σ) * g) = #{σ : Perm n | ε ∘ σ = ε} * star (l.compactForm.lowestKType.kTypeChar (diagTorusK x)) := by
   let h := 500 * Fintype.card n ^ 3 + 10 * Fintype.card n ^ 5; have g : l.HasGap h := by lia
   let o := (-l).compactForm.lowerCount Eq; let κ := paramAddRho l + o
   have hκ a : l a + Fintype.card n - 1 = 2 * κ a := by
     simp [κ, o, lowerCount]; grind [two_mul_paramAddRho, twoRho, card_lt_add_card_gt_add_one g.1 a]
-  have k s : (toHCParam s l).lowestKType + (toHCParam s l).lowerCount Eq =
-    κ - (-toHCParam s l).lowerCount Ne := by simp [κ, o, lowestKType, twoRho, lowerCount,
-    filter_and, filter_not, sdiff_inter_right_comm, funext_iff]; grind
-  have vt : l.rootProd Eq * l.rootProd Ne =
-    l.compactForm.rootProd Eq := by simp [rootProd, prod_filter, ← prod_mul_distrib]; grind
-  obtain ⟨W, G, ⟨P, aP, eP, ht⟩, σ, s1, lk⟩ := by simpa [↓k, lowerCount, Pi.sub_def] using
-    (weyl_character_kTypeChar g.signs_one.1
-    g.signs_one.isKDominant_lowestKType).2, by exact_mod_cast g.3, exists_laurent_orbital_integral l
-    hg, orbital_eq_char_sub_offOrbitIntegral g; set N := 4 * Fintype.card n ^ 2
+  have k s : (toHCParam s l).lowestKType + (toHCParam s l).lowerCount Eq = κ - (-toHCParam s l).lowerCount Ne := by simp [κ, o, lowestKType, twoRho, lowerCount, filter_and, filter_not, sdiff_inter_right_comm, funext_iff]; grind
+  have vt : l.rootProd Eq * l.rootProd Ne = l.compactForm.rootProd Eq := by simp [rootProd, prod_filter, ← prod_mul_distrib]; grind
+  obtain ⟨W, G, ⟨P, aP, eP, ht⟩, σ, s1, lk⟩ := by simpa [↓k, lowerCount, Pi.sub_def] using (weyl_character_kTypeChar g.signs_one.1 g.signs_one.isKDominant_lowestKType).2, by exact_mod_cast g.3, exists_laurent_orbital_integral l hg, orbital_eq_char_sub_offOrbitIntegral g; set N := 4 * Fintype.card n ^ 2
   set D := (-l).rootProd Ne; let δ := (-l).lowerCount Ne; let s : ℂ := (-1) ^ #(oppositePairs ε)
   have e : D = s • l.rootProd Ne := eq_of_torusEval_eq fun x ↦ by
-    simp [D, s, torusEval_rootProd_noncompact, g.1, g.neg.1, ← mul_assoc,
-      ← prod_neg]; left; congr! 1; grind [HasGap, oppositePairs]
-  let c := l.formalDegree * l.compactForm.lowestKType.kTypeNormSq * s / σ; let E ε :=
-    D ^ N * alternant ε κ; let b := κ + N • δ
-  have nn r [DecidableRel r] x γ (c : (l.compactForm.rootProd r * D ^ N).1 γ ≠ 0) :
-      o ⬝ᵥ (x + (-l).compactForm.lowerCount r + N • δ) < o ⬝ᵥ x + o ⬝ᵥ γ + h := by
-    simp [add_assoc, ↓dotProduct_add, dotProduct, δ, o,
-      lowerCount]; grw [← ((mul_mem (rootProd_mem_leadingMonomials l.compactForm r l) (pow_mem
-      (rootProd_mem_leadingMonomials l Ne l) N)).2 γ (by simpa [e, smul_pow, s] using c)).1 _]
+    simp [D, s, torusEval_rootProd_noncompact, g.1, g.neg.1, ← mul_assoc, ← prod_neg]; left; congr! 1; grind [HasGap, oppositePairs]
+  let c := l.formalDegree * l.compactForm.lowestKType.kTypeNormSq * s / σ; let E ε := D ^ N * alternant ε κ; let b := κ + N • δ
+  have nn r [DecidableRel r] x γ (c : (l.compactForm.rootProd r * D ^ N).1 γ ≠ 0) : o ⬝ᵥ (x + (-l).compactForm.lowerCount r + N • δ) < o ⬝ᵥ x + o ⬝ᵥ γ + h := by
+    simp [add_assoc, ↓dotProduct_add, dotProduct, δ, o, lowerCount]; grw [← ((mul_mem (rootProd_mem_leadingMonomials l.compactForm r l) (pow_mem (rootProd_mem_leadingMonomials l Ne l) N)).2 γ (by simpa [e, smul_pow, s] using c)).1 _]
     (repeat grw [card_le_univ]); simp [N, h]; rw [← sub_pos]; ring_nf; positivity
-  have m i j (p : l j < l i) : o i < o j ∧ b j < b i :=
-    ⟨by grind [two_mul_paramAddRho g, Pi.add_apply], by
+  have m i j (p : l j < l i) : o i < o j ∧ b j < b i := ⟨by grind [two_mul_paramAddRho g, Pi.add_apply], by
     simp [b, δ, lowerCount]; by_cases N * Fintype.card n < κ i - κ j; grw [card_le_univ]; lia
     apply add_lt_add_of_lt_of_le <;> (try gcongr 3) <;> grind⟩
-  -- levels of `D ^ k` times a function supported in the Weyl translates of the cone
-  have lev {k a} P : IsConeSeriesMultiple l a (D ^ k) P → a + k • δ = b → P.1 b = 1 ∧ ∀ γ,
-    P.1 γ ≠ 0 → ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w ≤ o ⬝ᵥ b := fun ⟨t, hf, ht⟩ d ↦ by
+  have lev {k a} P : IsConeSeriesMultiple l a (D ^ k) P → a + k • δ = b → P.1 b = 1 ∧ ∀ γ, P.1 γ ≠ 0 → ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w ≤ o ⬝ᵥ b := fun ⟨t, hf, ht⟩ d ↦ by
     simp [hf]; clear * - m g ht d
     have := by simpa [leadingMonomials] using pow_mem (rootProd_mem_leadingMonomials (-l) Ne o) k
-    have e γ β (c : (D ^ k).1 β * t (-β + γ) ≠ 0) : ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w +
-        ite (β ∘ w = k • δ) 0 1 ≤ o ⬝ᵥ b := (ht.2 _ (right_ne_zero_of_mul c)).elim fun μ ⟨j, p⟩ ↦ by
-      obtain ⟨w, q, rfl⟩ := by simpa [comp_symm_eq] using inv_surjective.exists.1 (
-        exists_ne_zero_of_sum_ne_zero (j ∘ (alternant_apply _).trans))
+    have e γ β (c : (D ^ k).1 β * t (-β + γ) ≠ 0) : ∃ w : Perm n, ε ∘ w = ε ∧ o ⬝ᵥ γ ∘ w + ite (β ∘ w = k • δ) 0 1 ≤ o ⬝ᵥ b := (ht.2 _ (right_ne_zero_of_mul c)).elim fun μ ⟨j, p⟩ ↦ by
+      obtain ⟨w, q, rfl⟩ := by simpa [comp_symm_eq] using inv_surjective.exists.1 ( exists_ne_zero_of_sum_ne_zero (j ∘ (alternant_apply _).trans))
       simp [rootCone, Pi.add_comp, Pi.neg_comp, ← d] at *
-      grind [(@torusEval_comp_eq_mul_iff _ _ (D ^ k) w 1).1 (by simp [D,
-        torusEval_rootProd_noncompact_comp g.neg.1, ← q])]
-    refine ⟨(Finset.sum_eq_single (k • δ) (fun _ _ n ↦ by_contra (e _ _ · |>.elim fun w _ ↦ ?_))
-      (by grind)).trans (by grind), by grind [exists_ne_zero_of_sum_ne_zero, Finsupp.sum]⟩
-    simp [imp_iff_not_or] at m; simp_all [show ⇑w = id by ext i; grind [m i (w i), m (w i) i,
-      HasGap, dotProduct_add_gain_le_comp_perm o b (fun i j ↦ by grind [m j i, HasGap]) w i]]
-  obtain ⟨⟨p1, p2⟩, q1, q2⟩ := lev _ ht (by grind), lev (E ε) ⟨_,
-    AddMonoidAlgebra.coeff_mul_apply_left _ _, by
+      grind [(@torusEval_comp_eq_mul_iff _ _ (D ^ k) w 1).1 (by simp [D, torusEval_rootProd_noncompact_comp g.neg.1, ← q])]
+    refine ⟨(Finset.sum_eq_single (k • δ) (fun _ _ n ↦ by_contra (e _ _ · |>.elim fun w _ ↦ ?_)) (by grind)).trans (by grind), by grind [exists_ne_zero_of_sum_ne_zero, Finsupp.sum]⟩
+    simp [imp_iff_not_or] at m; simp_all [show ⇑w = id by ext i; grind [m i (w i), m (w i) i, HasGap, dotProduct_add_gain_le_comp_perm o b (fun i j ↦ by grind [m j i, HasGap]) w i]]
+  obtain ⟨⟨p1, p2⟩, q1, q2⟩ := lev _ ht (by grind), lev (E ε) ⟨_, AddMonoidAlgebra.coeff_mul_apply_left _ _, by
     rw [alternant_apply, Fintype.sum_eq_single 1] <;> simp [funext_iff, Perm.ext_iff]
     grind [HasGap], by simp [rootCone]; grind⟩ rfl
   suffices R : P = c • E ε by
     simp [*] at p1
-    refine ⟨by simpa [c, s, abs_of_pos, formalDegree_pos hg, s1,
-      ← weyl_dimension_formula g.signs_one, field, ne_of_gt] using congr(‖$p1‖), fun x u ↦
-      star_injective (mul_left_cancel₀ (torusEval_rootProd_ne_zero l.compactForm Eq u) ?_)⟩
-    have a τ := congr(Perm.sign τ * torusEval (x ∘ τ) $R)
-    have := @torusEval_rootProd_ne_zero
-    simp [↓eP, *, E, pow_succ', ← mul_assoc, ← Int.cast_mul, mul_comm s, field,
-      s, weyl_denominator g.signs_one.1 ▸ (torusEval_comp_eq_mul_iff
-      _).2 (isWeylAntisymm_alternant _ rfl)] at a
-    simp [dsKernel, integral_conj, mul_sum, ← mul_assoc, *, mul_left_comm _ (#_ : ℂ)]
-    simp [alternant, torusEval, mul_sum, ← sum_filter, mul_left_comm, sum_comm,
-      ← by simpa [det_apply', mul_sum] using (fun w ↦
-      (det_transpose _).trans (det_permute' w⁻¹ (Matrix.of fun a b ↦ (x a).1 ^ κ (w b))))]
+    refine ⟨by simpa [c, s, abs_of_pos, formalDegree_pos hg, s1, ← weyl_dimension_formula g.signs_one, field, ne_of_gt] using congr(‖$p1‖), fun x u ↦ star_injective (mul_left_cancel₀ (torusEval_rootProd_ne_zero l.compactForm Eq u) ?_)⟩
+    have a τ := congr(Perm.sign τ * torusEval (x ∘ τ) $R); have := @torusEval_rootProd_ne_zero; simp [↓eP, *, E, pow_succ', ← mul_assoc, ← Int.cast_mul, mul_comm s, field, s, weyl_denominator g.signs_one.1 ▸ (torusEval_comp_eq_mul_iff _).2 (isWeylAntisymm_alternant _ rfl)] at a; simp [dsKernel, integral_conj, mul_sum, ← mul_assoc, *, mul_left_comm _ (#_ : ℂ)]
+    simp [alternant, torusEval, mul_sum, ← sum_filter, mul_left_comm, sum_comm, ← by simpa [det_apply', mul_sum] using (fun w ↦ (det_transpose _).trans (det_permute' w⁻¹ (Matrix.of fun a b ↦ (x a).1 ^ κ (w b))))]
   ext γ; by_contra z; have ⟨w, hw, u⟩ := by_cases (fun _ ↦ q2 γ <| by simp_all) (p2 γ)
-  have y : (E 1).1 (γ ∘ w) = w.sign * (E ε).1 γ := .trans ?_ ((torusEval_comp_eq_mul_iff w).1
-    (by simp [E, *, torusEval_rootProd_noncompact_comp g.1, (torusEval_comp_eq_mul_iff w).2,
-    isWeylAntisymm_alternant w, field]) _)
-  apply z; simpa [aP w, *, field] using coeff_eq_zero_of_low_level g (P :=
-    P - c • E 1) (Q := -(l.formalDegree * s / σ) • _) (by
+  have y : (E 1).1 (γ ∘ w) = w.sign * (E ε).1 γ := .trans ?_ ((torusEval_comp_eq_mul_iff w).1 (by simp [E, *, torusEval_rootProd_noncompact_comp g.1, (torusEval_comp_eq_mul_iff w).2, isWeylAntisymm_alternant w, field]) _)
+  apply z; simpa [aP w, *, field] using coeff_eq_zero_of_low_level g (P := P - c • E 1) (Q := -(l.formalDegree * s / σ) • _) (by
     simp_all [E]; grind [norm_zero]) (m · · · |>.1) _ (u.trans_lt ∘ nn _ _ · ∘ right_ne_zero_of_mul)
-  simp [E, AddMonoidAlgebra.coeff_mul_apply_left, alternant_apply, Finsupp.sum]; congr! with β B v
-  specialize nn Ne κ β; simp [rootProd, lowerCount.eq_unfold] at nn ⊢; intro; funext i
-  grind [dotProduct_add_gain_le_comp_perm o κ (by grind [Pi.add_apply]) v i, dotProduct_add,
-    dotProduct_neg]
+  simp [E, AddMonoidAlgebra.coeff_mul_apply_left, alternant_apply, Finsupp.sum]; congr! with β B v; specialize nn Ne κ β; simp [rootProd, lowerCount.eq_unfold] at nn ⊢; intro; funext i
+  grind [dotProduct_add_gain_le_comp_perm o κ (by grind [Pi.add_apply]) v i, dotProduct_add, dotProduct_neg]

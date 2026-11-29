@@ -1,41 +1,9 @@
 import New.Filling.FillingTheorem
-
-/-! Seesaw identity for a chain of theta lifts. For ramified columns φ and every twist, the
-restricted definite chain of lifts of φ, with data of controlled support and denominators, is a
-non-zero constant, independent of φ and the twist, times the indefinite chain of lifts of the
-Poincaré series of φ, with jets giving size and divisibility and the series giving the filling of
-the rows. Transfer of a Bessel or Fourier–Jacobi period under one theta lift is known, locally and
-globally. Related work: B. Wang, Global theta lifting and periods associated to nilpotent orbits,
-2025; Gomez–Zhu, Local theta lifting of generalized Whittaker models, 2014; Gan–Ichino, The
-Gross–Prasad conjecture and local theta correspondence, 2016.
-
-Unfolded periods as finite sums with controlled denominators. Each period in the seesaw unfolding is
-a constant times a finite sum over cosets of a small level, weighted by reciprocals of stabiliser
-indices that divide powers of the norm of the twist's conductor, so the coefficients of the definite
-chain get no new denominators away from the conductor. Periods on definite groups as finite coset
-sums weighted by inverse stabiliser orders, used for integrality, are standard, and the prime-power
-index is an elementary remark on pro-q groups. Related work: Gross, Algebraic modular forms, 1999;
-Hsieh–Namikawa, Bessel periods and non-vanishing of Yoshida lifts modulo a prime, 2015; X. Zhang,
-Non-vanishing mod p of theta lifts for (O(2n+1), Mp(4n)), 2022.
-
-This file: Seesaw identity for the chain of lifts, by downward induction with finite cuts. -/
 seal Finset.univ Finset.sum Finset.prod
-
 open Finset Function Gf IsTopologicalGroup MeasureTheory MulAction ProbabilityTheory TensorChain
-
 namespace Data
-
 seal SmoothForm chain
-
 variable {P} (D : Data P)
-
-/-- Some compact open A ⊇ K_k gives each ϑ, n = ∏_Q Nv, a finite (A ∩ B_k)-stable set T of cosets of
-𝒥_k = `Data.levelY` ϑ k, integral away from n (in K(g) if k = 0), whose multiplicity
-`coverMultiplicity` divides a power
-of n on T and where a stage-k function of a ramified column, y₀ ∈ K(g), is non-zero.
-Here K_k = `Data.columnLevel` k, B_k = `Grading.besselFin`, K(g) = `Data.chosenLevel`.
-
-Unfolded periods as finite sums with controlled denominators. -/
 lemma exists_stage_cut k hk : let Y := gradingY k hk; ∃ A, IsLevel A ∧ D.columnLevel k ≤ A.comap
     Y.inclXFin ∧ ∀ ϑ, ∃ T : Finset (_ ⧸ levelY ϑ k), (∀ p : Y.besselFin, ↑p ∈ A → ∀ t, t ∈ T ↔ p • t
     ∈ T) ∧ (∀ ⦃x⦄, ⟦x⟧ ∈ T → x ∈ localLevel _ {w | ↑ϑ.levelNorm ∉ w.1} ∧ (k = 0 → x ∈ chosenLevel))
@@ -73,11 +41,6 @@ lemma exists_stage_cut k hk : let Y := gradingY k hk; ∃ A, IsLevel A ∧ D.col
   simp [mem_Kf_iff.1 hz, ← d, mem_supportedOn.1 componentOn_mem_supportedOn w
     (a <| by simpa using H w · u hu) (a <| atPlace_star_mem_iff.1 <| by simpa using H _ · u hu),
     mul_mem, pow_mem (mem_Kf_iff.1 (levelOf_le_Kf hu) _)]
-
-/-- Given a, some κ works for all ϑ, S: an admissible combination w of values of S (denominator 1,
-size cutBound^k), fixed by linear maps inducing the level action on S, has ∫ z·lift^k(𝒫φ) = κL(w)
-for ramified φ and linear L, if the integrable periods of z·`Data.unfoldStage` at (ξ, y), y₀ of
-level g, y_m = 1, equal a(ξ)L(S(y)). -/
 lemma exists_isAdmissibleComb_unfolding k l {X s} [Fintype X] (Y : Grading (D.spaceY k) _ X s) (hs :
   s = 2 * D.ϱ + 1 - k) (a : _ → ℂ) : ∃ κ, ∀ {ϑ} {M : ModuleCat ℂ} (S : (∀ i, _ ⧸ levelY ϑ i) → M),
   ∃ w, IsAdmissibleComb (fun y : ∀ i, localLevel _ {w | ↑ϑ.levelNorm ∉ w.1} ↦ S (⟦y · |>.1⟧)) .univ
@@ -124,31 +87,4 @@ lemma exists_isAdmissibleComb_unfolding k l {X s} [Fintype X] (Y : Grading (D.sp
   refine sum_equiv (toPerm _) (c₁ ϑ ⟨_, Y.snd_mem_besselFin (Y.inclX_mem_besselGroup _)⟩ (hA' (b
     k).2)) fun t _ ↦ congr(($(coverMultiplicity_smul _ _ t) : ℂ)⁻¹ • S $(update_eq_iff.2 ?_)).symm
   simp +contextual [le_iff_lt_or_eq]; rfl
-
-/-- The seesaw identity: there is a non-zero complex number c such that for every twist ϑ some good
-datum Ψ (`Data.IsGoodDatum`) has ι(𝒫(cφ)) = B^Ψ φ for all ramified columns φ; 𝒫 is the Poincaré
-series, ι = `Data.ι` the chain of m theta lifts through the spaces Y_j, and B^Ψ = `Data.Bμ` the
-chain
-through the definite spaces X_j with finite datum Ψ, restricted to Y_m.
-
-Seesaw identity for a chain of theta lifts. -/
-lemma seesaw : ∃ c : ℂˣ, ∀ ϑ, ∃ Ψ, IsGoodDatum ϑ Ψ ∧ ∀ φ,
-  ι ϑ (D.poincare ((c.1 • D.ramifiedColumns.subtype) φ)) = Bμ ϑ Ψ φ := by
-  choose C hC using D.exists_isAdmissibleComb_reducedVacuum
-  choose R B c A using D.exists_last_stage_map D.m_eq_two_mul_varrho_add_two
-  choose T H using (unfoldStage_even · _ .refl _ (by simp [pairEvalY]; rfl) 1)
-  choose a w s₁ s₂ G using D.exists_isAdmissibleComb_unfolding _ le_rfl
-    (D.lastGrading D.m_eq_two_mul_varrho_add_two) (by omega) (c ∘ T)
-  refine ⟨normUnit (a * C / (D.cutBound ^ (2 * D.m))), fun ϑ ↦ (D.exists_isGoodDatum_of_invariant ϑ
-    (.normUnit_smul a NeZero.out ((s₁ fun q ↦ pure (evaluatedDatum ϑ (q · |>.out)) _).bind _ 1 fun
-    y _ ↦ by simpa [evaluatedDatum_out] using hC ϑ _ (y · |>.2))) fun b a ↦ ?_).imp
-    fun Ψ ↦ .imp_right fun e φ ↦ B (.trans (ext_inner_left ℂ fun Ξ ↦ ?_) congr(R $(e _)))⟩
-  · simp; congr; apply s₂ _ b
-    simp only [← Quotient.mk_smul_out, evaluatedDatum_out, twoKernelAction, TensorChain.map_pure]
-    clear * - a
-    exact fun q ↦ (pure_congr fun i hi ↦ by cases hi <;> simp (disch := lia) only [evaluatedDatum,
-      translatedUpsilon, *, smul_eq_mul, ← Prod.mk_mul_mk, map_mul, pairEvalY, Module.End.mul_apply,
-      dite_eq_left, dite_eq_right] <;> apply_rules [ArrowPair.finEval_inclXFin, map_one]).symm
-  simpa [inner_smul_right] using! G _ ⟨_, Ξ.2.conj⟩ φ (innerₛₗ ℂ Ξ ∘ₗ R ∘ₗ lift
-    (TensorChain.liftInPairs (D.liftKernel ϑ · |>.lift)) φ (_ + 1)) fun ξ y a b _ ↦
-    (A _ Ξ (by simpa [a] using! H ξ ϑ φ y b)).trans (by simp [evaluatedDatum_out, chain₂])
+lemma seesaw : ∃ c : ℂˣ, ∀ ϑ, ∃ Ψ, IsGoodDatum ϑ Ψ ∧ ∀ φ, ι ϑ (D.poincare ((c.1 • D.ramifiedColumns.subtype) φ)) = Bμ ϑ Ψ φ := by choose C hC using D.exists_isAdmissibleComb_reducedVacuum; choose R B c A using D.exists_last_stage_map D.m_eq_two_mul_varrho_add_two; choose T H using (unfoldStage_even · _ .refl _ (by simp [pairEvalY]; rfl) 1); choose a w s₁ s₂ G using D.exists_isAdmissibleComb_unfolding _ le_rfl (D.lastGrading D.m_eq_two_mul_varrho_add_two) (by omega) (c ∘ T); refine ⟨normUnit (a * C / (D.cutBound ^ (2 * D.m))), fun ϑ ↦ (D.exists_isGoodDatum_of_invariant ϑ (.normUnit_smul a NeZero.out ((s₁ fun q ↦ pure (evaluatedDatum ϑ (q · |>.out)) _).bind _ 1 fun y _ ↦ by simpa [evaluatedDatum_out] using hC ϑ _ (y · |>.2))) fun b a ↦ ?_).imp fun Ψ ↦ .imp_right fun e φ ↦ B (.trans (ext_inner_left ℂ fun Ξ ↦ ?_) congr(R $(e _)))⟩; { simp; congr; apply s₂ _ b; simp only [← Quotient.mk_smul_out, evaluatedDatum_out, twoKernelAction, TensorChain.map_pure]; clear * - a; exact fun q ↦ (pure_congr fun i hi ↦ by cases hi <;> simp (disch := lia) only [evaluatedDatum, translatedUpsilon, *, smul_eq_mul, ← Prod.mk_mul_mk, map_mul, pairEvalY, Module.End.mul_apply, dite_eq_left, dite_eq_right] <;> apply_rules [ArrowPair.finEval_inclXFin, map_one]).symm }; simpa [inner_smul_right] using! G _ ⟨_, Ξ.2.conj⟩ φ (innerₛₗ ℂ Ξ ∘ₗ R ∘ₗ lift (TensorChain.liftInPairs (D.liftKernel ϑ · |>.lift)) φ (_ + 1)) fun ξ y a b _ ↦ (A _ Ξ (by simpa [a] using! H ξ ϑ φ y b)).trans (by simp [evaluatedDatum_out, chain₂])

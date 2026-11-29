@@ -1,35 +1,15 @@
 import Lib.SiegelWeil.RallisInner.SharpData
 import New.Exchange.ExchangeTheorem
-
-/-! Lift then descent is proportional to descent then lift. Between forms on two unitary groups,
-passing up through a larger group or down through a smaller one by theta lifts agrees on matched
-ramified data, up to the L-value constant of the exchange theorem and a possibly zero factor free of
-the twist, and this moves lifts past each other in chains. The seesaw principle and a rank-one
-exchange of periods are known. Related work: Kudla, Seesaw dual reductive pairs, 1984; Chan, Period
-identities of CM forms on quaternion algebras, 2020; He, Compositions of theta correspondences,
-2005.
-
-This file: Up-then-down and down-then-up theta lifts agree on partner data up to L-values. -/
-
 attribute [-simp] Space.θ_apply
-
-
 open MeasureTheory Matrix Fintype Space WeilData
-variable {E n n' n₁ n₂} [Field E] [CMType E] [Fintype n] [Fintype n'] [Fintype n₁]
-  [Fintype n₂] {s s' s₁ s₂} (A' : Space E n s) {A : Space E n' s'} {U₁ : Space E n₁ s₁}
-  {U₂ : Space E n₂ s₂}
-
+variable {E n n' n₁ n₂} [Field E] [CMType E] [Fintype n] [Fintype n'] [Fintype n₁] [Fintype n₂] {s s' s₁ s₂} (A' : Space E n s) {A : Space E n' s'} {U₁ : Space E n₁ s₁} {U₂ : Space E n₂ s₂}
 lemma integral_integral_sum_eq {c G : n → ℂ} {F : n →
   _} : let μ := U₁.quotMeasure.prod U₂.quotMeasure
   (∀ i, c i ≠ 0 → Integrable (F i) (μ.prod A.quotMeasure) ∧ integral (μ.prod A.quotMeasure) (F i) =
     G i) → ∫ x, ∫ y, ∑ i, c i • F i (x, y) ∂A.quotMeasure ∂μ = ∑ i, c i • G i := fun _ ↦ by
   rw [integral_integral, integral_finsetSum] <;> (try apply integrable_finsetSum) <;>
     congr! <;> by_cases c ‹_› = 0 <;> simp [Integrable.const_mul, *]
-
-lemma apply_eq_mul_of_formRep_one {e e₁ e₂ f w} {y : A.Form e} {c c' C : ℂ} {u d l : _ →ₗ[ℂ] _} (h :
-  y = c • u (U₁.formRep e₁ 1 f)) (h' : U₂.formRep e₂ 1 w = c' • d y) (H : c' * c = C) :
-  l w = C * l (d (u f)) := by simp_all [smul_smul]
-
+lemma apply_eq_mul_of_formRep_one {e e₁ e₂ f w} {y : A.Form e} {c c' C : ℂ} {u d l : _ →ₗ[ℂ] _} (h : y = c • u (U₁.formRep e₁ 1 f)) (h' : U₂.formRep e₂ 1 w = c' • d y) (H : c' * c = C) : l w = C * l (d (u f)) := by simp_all [smul_smul]
 lemma exists_integrable_kernel_bound {y y'} (r : y ∈ U₁.rapidFunctions) (r' :
   y' ∈ U₂.rapidFunctions) {b₁ b₂ : AutChar E} {K : fockSpace s → _ → _ → ℂ} (h : ∃ B N C, ∀ v g z,
   weightedNorm N v ≠ ⊤ → ‖K v g z‖ * A.height z ^ 0 ≤ C * (weightedNorm N v).toReal * (U₁.sum
@@ -42,20 +22,8 @@ lemma exists_integrable_kernel_bound {y y'} (r : y ∈ U₁.rapidFunctions) (r' 
   use N, |C| * |a| * b, fun v hv ↦ (⟨.of_bound (by fun_prop) _ (.of_forall ‹_›), ·⟩) fun _ ↦ ?_
   grw [norm_mul, h, le_abs_self C, height_sum_le, ← r', ← le_abs_self a, ← r] <;>
     simp [le_of_lt, mul_pow, field, *]
-
 variable [WeilData E] (A U₁ U₂)
 attribute [local simp] modKernel pairTheta pairWeil_apply
-
-/-- One square. Let rk A = rk A′ + 2e, q = q(U₁) + q(U₂) = q(A) + q(A′) negative signs,
-2q + 2 ≤ n = rk U₁ + rk U₂ ≤ 2μ + 2q, ν tame of weight μ, and the four products of characters equal
-ν⁻¹υ^⌊n/2⌋ (`rankTwist`).
-Send f from U₁ to U₂ along edges, through A (lift, descent) or A′ (descent, lift), with
-point data at the blocks of x or y. For every functional l the resulting functions of x and y
-satisfy `SquareLaw` with constant κ/c (κ may be 0), c ≠ 0, |c|² = C·`lValueProd`, with C, κ uniform
-in the
-family.
-
-Lift then descent is proportional to descent then lift. -/
 lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ : ∀ _ : I, _} (h₂ : IsEdgeFamily b k₂ k d
   Φ₂) (h₁ : IsEdgeFamily a k₁ k (!d) Φ₁) (h₃ : IsEdgeFamily a k' k₂ (!d) Φ₂') (h₄ : IsEdgeFamily b
   k' k₁ d Φ₁') σ (hs : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s) e (he : card n' =

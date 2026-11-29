@@ -1,73 +1,26 @@
 import Lib.General.LinearAlgebra.CommonEigenvectors
-
-/-! Part of: Moduli of abelian varieties by theta values (theta-null embedding, universal family)
-(known result; see Lib.Shimura.ThetaModuli.UniversalFamily).
-
-This file: Flatness over a local ring from constant Hilbert ranks, by standard monomials and
-determinants. -/
-
 noncomputable section
-
-
 open AddSemigroupIdeal Finsupp Set
-variable {ι κ J A k K : Type} [CommRing A] [Field k] (φ : A →+* k) {d : ℕ}
-  (T : Ideal (MvPolynomial J A)) [Finite J] [IsLocalHom φ]
-
+variable {ι κ J A k K : Type} [CommRing A] [Field k] (φ : A →+* k) {d : ℕ} (T : Ideal (MvPolynomial J A)) [Finite J] [IsLocalHom φ]
 instance : Fintype (@degree J ℕ _ ⁻¹' {d}) := (finite_of_degree_eq d).fintype
-
-/-- Every monomial ideal in variables J that omits at most σ i monomials of degree r^i for all i
-≤ d does so for all i. -/
-def IsCutDegree (J : Type) d r (σ : ℕ → ℕ) := ∀ M : AddSemigroupIdeal (J →₀ ℕ),
-  (∀ i ≤ d, (degree ⁻¹' {r ^ i} \ M.1).ncard ≤ σ i) → ∀ i, (degree ⁻¹' {r ^ i} \ M.1).ncard ≤ σ i
-
-/-- For a subgroup T of an additive group G, the integer part of the square root of the number
-of y in G with r^j y in T. -/
-def thetaRanks {G} [AddGroup G] (T : AddSubgroup G) (r j : ℕ) :=
-  (Nat.card {y // r ^ j • y ∈ T}).sqrt
-
-/-- For finitely many variables J and any r, σ, `IsCutDegree` holds for all large d: any monomial
-ideal omitting at most σ i monomials of degree r^i for each i ≤ d does so for every i. -/
-lemma eventually_isCutDegree J [Finite J] r σ : ∀ᶠ d in .atTop, IsCutDegree J d r σ := .mono (by
-  induction' (⊥ : AddSemigroupIdeal (J →₀ ℕ)) using WellFoundedGT.fix with _ ih
-  obtain h | ⟨i, h⟩ := forall_or_exists_not _
-  · exact .of_forall fun _ _ l _ k ↦ (ncard_le_ncard (sdiff_le_sdiff_left l)).trans (h k)
-  filter_upwards [(finite_of_degree_eq _).sdiff.eventually_all.2 fun m a ↦ ih _ (left_lt_sup.2
-    (a.2 <| closure_le.1 · (mem_singleton m))), Filter.mem_atTop i] with d H l M _ a using
-    (not_subset.1 (h <| ncard_le_ncard · |>.trans (a i l))).elim
-    (H · ·.1 M (by simp_all [closure_le]) a)) fun _ (h : ∀ M ≥ ⊥, _) ↦ (h · bot_le)
-
+def IsCutDegree (J : Type) d r (σ : ℕ → ℕ) := ∀ M : AddSemigroupIdeal (J →₀ ℕ), (∀ i ≤ d, (degree ⁻¹' {r ^ i} \ M.1).ncard ≤ σ i) → ∀ i, (degree ⁻¹' {r ^ i} \ M.1).ncard ≤ σ i
+def thetaRanks {G} [AddGroup G] (T : AddSubgroup G) (r j : ℕ) := (Nat.card {y // r ^ j • y ∈ T}).sqrt
+lemma eventually_isCutDegree J [Finite J] r σ : ∀ᶠ d in .atTop, IsCutDegree J d r σ := .mono (by induction' (⊥ : AddSemigroupIdeal (J →₀ ℕ)) using WellFoundedGT.fix with _ ih; obtain h | ⟨i, h⟩ := forall_or_exists_not _; { exact .of_forall fun _ _ l _ k ↦ (ncard_le_ncard (sdiff_le_sdiff_left l)).trans (h k) }; filter_upwards [(finite_of_degree_eq _).sdiff.eventually_all.2 fun m a ↦ ih _ (left_lt_sup.2 (a.2 <| closure_le.1 · (mem_singleton m))), Filter.mem_atTop i] with d H l M _ a using (not_subset.1 (h <| ncard_le_ncard · |>.trans (a i l))).elim (H · ·.1 M (by simp_all [closure_le]) a)) fun _ (h : ∀ M ≥ ⊥, _) ↦ (h · bot_le)
 open MvPolynomial Module Submodule Ideal.Quotient Classical Matrix LinearMap Finite
-
-/-- The image of the submodule W of the polynomial ring A[X_J] in the quotient by the ideal T. -/
 abbrev imageMod := Submodule.map (mkₐ A T).toLinearMap
-
-/-- The ideal I contains X_c − 1; modulo I, forms of degree r^j span dimension σ j; for j ≤ i,
-those in I are exactly those vanishing at all points p a. -/
 structure IsCutOut r i (σ : ℕ → ℕ) c (p : ι → _) (I : Ideal (MvPolynomial J k)) where
   X_sub_one_mem : X c - 1 ∈ I
   rank j : finrank k (imageMod I (homogeneousSubmodule J k (r ^ j))) = σ j
   mem_iff_vanish : ∀ j ≤ i, ∀ f ∈ homogeneousSubmodule J k (r ^ j), f ∈ I ↔ ∀ a, eval (p a) f = 0
-
-omit [Finite J] in
-lemma restrictSupport_le_homogeneousSubmodule {M} : restrictSupport A (degree ⁻¹' {d} \ M) ≤
-  homogeneousSubmodule J A d :=
-  homogeneousSubmodule_eq_finsupp_supported _ A _ ▸ restrictSupport_mono A sdiff_le
-
-attribute [local simp] map_eval coeff_map eq_zero_iff_mem coeff_sum Matrix.map RingHom.map_det
-  Finset.prod_eq_zero_iff
-
+omit [Finite J] in lemma restrictSupport_le_homogeneousSubmodule {M} : restrictSupport A (degree ⁻¹' {d} \ M) ≤ homogeneousSubmodule J A d := homogeneousSubmodule_eq_finsupp_supported _ A _ ▸ restrictSupport_mono A sdiff_le
+attribute [local simp] map_eval coeff_map eq_zero_iff_mem coeff_sum Matrix.map RingHom.map_det Finset.prod_eq_zero_iff
 instance : Module.Finite A (homogeneousSubmodule J A d) := of_fg (homogeneousSubmodule_fg ..)
-
-/-- Let φ : A → k be local, ψ n : A → K jointly injective, r > 1. Assume `IsCutDegree`, and
-`IsCutOut` for I₀ at φ(P) and I n at ψ n(P). Then T = ⋂ (ψ n)⁻¹(I n) extends along φ to I₀, and
-A[X]/T is A-flat. -/
 lemma map_eq_and_flat_of_isCutOut [Field K] {ψ : κ → A →+* K} {r i σ c I₀} (Z : ∀ c,
   (∀ n, ψ n c = 0) → c = 0) (hr : 1 < r) (hc : IsCutDegree J i r σ) {P : ι → _} {I : κ → _} (h₀ :
   IsCutOut r i σ c (φ ∘ P ·) I₀) (h : ∀ n, IsCutOut
   r i σ c (ψ n ∘ P ·) (I n)) (V : ∀ f, f ∈ T ↔ ∀ n, map (ψ n) f ∈ I n) (o := @MonomialOrder.lex J
   (exists_wellFoundedLT J).choose _) : I₀ = T.map (map φ) ∧ Flat A (_ ⧸ T) := by
   let U := T ⊓ I₀.comap (map φ)
-  -- W: the leading exponents of the reductions of the forms in U; the other monomials span.
   let W := SubAddAction.mk {m | ∃ g ∈ U, m = o.degree (g.map φ) ∧ g.IsHomogeneous m.degree ∧ m ∈
     (g.map φ).support} fun n _ ⟨g, _, _, _⟩ ↦ ⟨monomial n 1 * g, by simp_all [U.mul_mem_left,
     -coeff_map, o.degree_mul, o.degree_monomial, IsHomogeneous.mul, isHomogeneous_monomial]⟩

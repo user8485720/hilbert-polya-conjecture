@@ -2,40 +2,14 @@ import Lib.PadicHodge.Crystalline.RegularityFrobenius
 import Lib.PadicHodge.WachKisin.PeriodMatrixFrame
 import Lib.PadicHodge.PeriodRings.FundamentalKernel
 import Lib.PadicHodge.BlochKato.CocycleContinuity
-
-/-! Part of: Kisin lattice (Breuil–Kisin module) of a crystalline lattice (known result; see
-Lib.PadicHodge.WachKisin.PeriodMatrixFrame).
-
-This file: Period matrix of a crystalline lattice with Frobenius matrix and Hodge basis. -/
-
 open RingHom Algebra BdRPlus Function Matrix algebraMap Module.Basis
-
 seal Module.Basis.baseChange
-
 attribute [local simp ←] IsScalarTower.algebraMap_apply
-
 attribute [local simp] AlgHom.map_smul_of_tower comp_def dotProduct hodgeMatrix mul_assoc smul_smul
-
-variable {p} [ThePrime p] {T Γ ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Group Γ] [Fintype ι]
-  [𝒥 : OverGp Γ p] {ρ : Representation ℤ_[p] Γ T} (a b : ℕ) {c} (hc : Lift.Chart.IsChartOf c 𝒥.toGp)
-
+variable {p} [ThePrime p] {T Γ ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Group Γ] [Fintype ι] [𝒥 : OverGp Γ p] {ρ : Representation ℤ_[p] Γ T} (a b : ℕ) {c} (hc : Lift.Chart.IsChartOf c 𝒥.toGp)
 include hc
-
-lemma Lift.Chart.IsChartOf.exists_mem_bicommutant_of_fixed {b : Bcris} (hb : ∀ g, 𝒥.toGp g • b =
-  b) : ∃ s ∈ c.bicommutant, s = b := by
-  obtain ⟨⟨u, h, f⟩, m, w, e⟩ := c.exists_bicommutant_mul_p_eq_one,
-    exists_witt_coeff_of_isChartOf hc one_ne_zero (by simpa)
-  exact ⟨_, mul_mem (pow_mem h m)
-    (ainfToBPlus_mem_bicommutant w), by simpa [smul_def, mul_pow, e] using congr($f ^ m • b)⟩
-
-/-- Let j(Γ) contain the fixer of Λ and θ(z), T be crystalline with basis e and jumps in [−a,
-b]. There are an invertible M over B with invariant columns and a unit v of A_inf, Eτv = μ,
-with U = (Eτ)^aM a period matrix over B^+ for (a + b, v^a). -/
-lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab : ∀ k,
-  jump ρ (ofId ..) k ≠ 0 → -a ≤ k ∧ k ≤ b) : ∃ M : GL ι Bcris, ∃ U v,
-  (∀ g, (repMatrix ρ e g).map (algebraMap _ _) * M.1.map (toGp g • ·) = M.1) ∧ c.E * tau * v.1 =
-  mu ∧ c.IsPeriodMatrix U (a + b) (v ^ a) ∧ U.map (algebraMap ..) = (c.E * tau) ^
-  a • M.1 := let A m := mapMatrix (MulSemiringAction.toRingHom FrobGal Bcris m)
+lemma Lift.Chart.IsChartOf.exists_mem_bicommutant_of_fixed {b : Bcris} (hb : ∀ g, 𝒥.toGp g • b = b) : ∃ s ∈ c.bicommutant, s = b := by obtain ⟨⟨u, h, f⟩, m, w, e⟩ := c.exists_bicommutant_mul_p_eq_one, exists_witt_coeff_of_isChartOf hc one_ne_zero (by simpa); exact ⟨_, mul_mem (pow_mem h m) (ainfToBPlus_mem_bicommutant w), by simpa [smul_def, mul_pow, e] using congr($f ^ m • b)⟩
+lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab : ∀ k, jump ρ (ofId ..) k ≠ 0 → -a ≤ k ∧ k ≤ b) : ∃ M : GL ι Bcris, ∃ U v, (∀ g, (repMatrix ρ e g).map (algebraMap _ _) * M.1.map (toGp g • ·) = M.1) ∧ c.E * tau * v.1 = mu ∧ c.IsPeriodMatrix U (a + b) (v ^ a) ∧ U.map (algebraMap ..) = (c.E * tau) ^ a • M.1 := let A m := mapMatrix (MulSemiringAction.toRingHom FrobGal Bcris m)
   let P := {N : _ˣ // ∀ g, (repMatrix ρ e g).map (↑) * A (1, toGp g) N = N.1}
   let F := (ofId ..).mapMatrix
   have I : Injective F := map_injective injective_BPlus_Bcris

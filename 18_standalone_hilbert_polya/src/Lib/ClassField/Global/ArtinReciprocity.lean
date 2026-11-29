@@ -1,18 +1,6 @@
 import Lib.ClassField.Global.AlbertBrauerHasseNoether
-
-/-! Part of: Global class field theory: Albert–Brauer–Hasse–Noether, reciprocity, existence, norms
-(known result; see Lib.ClassField.Global.AlbertBrauerHasseNoether).
-
-This file: Artin reciprocity law on principal finite ideles, via cyclotomic characters; sign law. -/
-
 open Nat Set QZChar IsCyclotomicExtension MulSemiringAction NumberField Polynomial QZ Valuation ZMod
-
-variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K]
-  [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
-
-/-- Artin reciprocity for K(μ_q), q an odd prime: some continuous character χ has the same
-kernel as the cyclotomic character modulo q, and for x ∈ K^×, χ(Art x) = 0 exactly when
-N_{K/ℚ} x > 0. -/
+variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
 lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < q)) :
     ∃ χ, ker χ = (cycCharMod Ω q).ker ∧ ∀ x,
   abelianLift χ (artinMap Γ (principalIdele x)) = 1 ↔ 0 < Algebra.norm ℚ x.1 := by
@@ -59,10 +47,6 @@ lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < 
   use QZChar.comap ⟨toAlgAut .., continuous_of_equivariant_emb 1⟩ ξ, congrArg (Subgroup.comap _) h,
     fun x ↦ (artinMap Γ _).out_eq' ▸ congr(abelianLift ξ $((artinMap_adeleNorm (Quot.out_eq
     _).symm).symm.trans (congrArg _ (map_adeleNorm_principalIdele x)))).congr_left.trans (M _)
-
-/-- Artin's reciprocity law: if the symbol (ξ, x), x ∈ K^×, restricts to zero on some open
-subgroup containing all complex conjugations, then ξ kills the Artin image of the principal
-finite idele of x. -/
 lemma artin_reciprocity {ξ x} (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c → c ∈ U)
     (e : (unitsModule Γ).resH2 U (cyclicClass _ ξ (DiscreteUnits.ofBase Γ Ω (.ofMul x))) = 0) :
   abelianLift ξ (artinMap Γ (principalIdele x)) = 1 := by
@@ -113,26 +97,9 @@ lemma artin_reciprocity {ξ x} (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c
     ((Subgroup.orderOf_dvd_natCard _ (((FinPlace.isPlaceOver_placeOver _).range_abelianLift_artinAt
     _).ge ⟨_, (hσ _).1, rfl⟩)).trans (by grw [o.isPlaceOver_below.range_abelianLift_artinAt,
     ← Subgroup.relIndex_ker, d, gcd_dvd_left])))⟩, by simp⟩)
-
-/-- Artin reciprocity: if χ kills all complex conjugations, then χ kills the Artin image of the
-principal finite idele of every x ∈ K^×.
-
-Known result: Global class field theory: Albert–Brauer–Hasse–Noether, reciprocity, existence,
-norms. -/
-lemma char_artinMap_principalIdele_eq_one χ x (h : ∀ c, IsComplexConj c → χ.1 c = 0) :
-    abelianLift χ (artinMap Γ (principalIdele x)) = 1 :=
-  artin_reciprocity _ h (((cyclicClass_spec χ).1 _).2 ⟨x, rfl⟩)
-
-/-- The global Artin map kills the principal finite idele of every totally positive x ∈ K^×. -/
-lemma artinMap_principalIdele {x} (h : IsTotallyPositive x.1) :
-    artinMap Γ (principalIdele x) = 1 := abelianization_ext fun _ ↦
-  (h.exists_resH2_cyclicClass_eq_zero.choose_spec.elim (artin_reciprocity _)).trans (by simp)
-
-/-- Sign law: let K be a number field and χ a continuous character of its Galois group Γ
-non-trivial on every complex conjugation in Γ. Then for b in K^×, χ(Art b) is trivial
-exactly when the norm of b to ℚ is positive. -/
-lemma char_artinMap_principalIdele_eq_one_iff {χ} (h : ∀ c, IsComplexConj c → χ.1 c ≠ 0) b :
-  abelianLift χ (artinMap Γ (principalIdele b)) = 1 ↔ 0 < Algebra.norm ℚ b.1 :=
+lemma char_artinMap_principalIdele_eq_one χ x (h : ∀ c, IsComplexConj c → χ.1 c = 0) : abelianLift χ (artinMap Γ (principalIdele x)) = 1 := artin_reciprocity _ h (((cyclicClass_spec χ).1 _).2 ⟨x, rfl⟩)
+lemma artinMap_principalIdele {x} (h : IsTotallyPositive x.1) : artinMap Γ (principalIdele x) = 1 := abelianization_ext fun _ ↦ (h.exists_resH2_cyclicClass_eq_zero.choose_spec.elim (artin_reciprocity _)).trans (by simp)
+lemma char_artinMap_principalIdele_eq_one_iff {χ} (h : ∀ c, IsComplexConj c → χ.1 c ≠ 0) b : abelianLift χ (artinMap Γ (principalIdele b)) = 1 ↔ 0 < Algebra.norm ℚ b.1 :=
   (artin_reciprocity_cyclotomic ⟨.refl⟩).elim fun ξ ⟨e, l⟩ ↦ (div_eq_one.1 (.trans (by
   rcases artinMap _ _; rfl) (char_artinMap_principalIdele_eq_one (χ - ξ) b fun c g ↦ sub_eq_zero.2 (
   have k χ := (Fin.exists_fin_two.1 (exists_ofZMod ((two_nsmul _).trans (map_mul_eq_one (toHom χ)

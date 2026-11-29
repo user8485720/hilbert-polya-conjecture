@@ -1,21 +1,5 @@
 import Lib.ClassField.Global.CMNorms
-
-/-! Known result: Algebraic Hecke characters (type A₀) and the extension of the quadratic character
-of a CM field. The result is stated here for tamely ramified characters of the norm-one torus of a
-CM field. The extension of the quadratic character is everywhere unramified of weight one, which
-holds for the fields used here and not in general. Source: A. Weil, On a certain type of characters
-of the idèle-class group of an algebraic number-field, Tokyo–Nikko symposium 1955 (1956); exposition
-A. Raghuram, Notes on the arithmetic of Hecke L-functions, arXiv:2207.03399, §4.
-
-This file: Existence of an unramified splitting Hecke character of a CM field. -/
-
 open NumberField Units Finset Complex ComplexOrder Embeddings Circle Function Submonoid
-
-/-- Let the CM field E be stably unramified (`StablyUnram`), and let every root of unity of E be
-δ/δ̄ for some unit δ with ∏_w Φ_w(δ) = 1. Then E has a splitting character (`SplittingChar`).
-
-Known result: Algebraic Hecke characters (type A₀); extension of the quadratic character of a CM
-field. -/
 lemma nonempty_splittingChar {E : Type} [Field E] [CMType E] [StablyUnram E] (hE : ∀ y, IsOfFinOrder
   y → ∃ δ : (𝓞 E)ˣ, ∏ w, Φ w (δ : E) = 1 ∧ y * star (δ : E) = δ) : Nonempty (SplittingChar E) := by
   have (x : (𝔸 E)ˣ) v := left_ne_zero_of_mul_eq_one congr($(x.3).1 v)

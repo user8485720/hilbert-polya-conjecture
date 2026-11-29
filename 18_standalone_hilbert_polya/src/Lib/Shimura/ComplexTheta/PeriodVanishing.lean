@@ -1,28 +1,9 @@
 import Lib.SiegelWeil.SingularForms.SingularForms
 import Lib.Weil.DualPair.FourierCoefficient
-
-/-! Known result: Fourier coefficients of theta lifts as periods over stabilisers. Here one
-non-degenerate coefficient of a theta lift to a split unitary group is unfolded once by Witt's
-theorem. Hence a form on the definite U(n) orthogonal to the theta kernels of the split space has
-zero period over the complementary unitary group. Source: P. Walls, The theta correspondence,
-periods of automorphic forms and special values of standard automorphic L-functions, arXiv
-1501.01565 (2015), Prop. 2.1.1; S. Rallis, On the Howe duality conjecture, Compositio Math. 51
-(1984) 333–399.
-
-This file: Vanishing theta descent to the split group forces zero period over the stabiliser. -/
-
 open ContinuousMap Subgroup AddChar G Gf MatMul Matrix MeasureTheory Space WeilData Splitting
-
 attribute [local simp ←] Circle.coe_inv_eq_conj conjTranspose_mul ext_iff add_mul map_add map_mul
-
 attribute [local simp] IsIntMatrix Matrix.mul_apply val_scaleIdele_snd inclMatrix ite_mem mul_add
   mul_assoc sq matToVec
-
-/-- Let Y on U(I_n), n = n₁ + n₂, be continuous, left invariant under rational points, fixed by
-the part of K₀ = `Kf` above T ∪ T̄, and satisfy `DescentsVanish` for ℍ^{n₁}, υ^{n₁}, T. Then the
-period ∫Y(h₁u)du over [U(I_{n₂})] vanishes for every h₁ in the first block.
-
-Known result: Fourier coefficients of theta lifts as periods over stabilisers. -/
 lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n₁]
     [Fintype n₂] {T Y} (c : Continuous Y) (hY : (stdSpace E n).Γ.FixesLeft Y) (hK : HasLevel Y
     (Kf E n ⊓ supportedOn n T)) (o : n₁ ⊕ n₂ ≃ n) hs (h :

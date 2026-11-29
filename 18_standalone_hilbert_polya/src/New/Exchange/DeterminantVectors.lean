@@ -1,46 +1,16 @@
 import Lib.Weil.MixedModel.EquivariantCoefficients
-
-/-! Part of: Exchange theorem for theta integrals of complementary rank (see
-New.Exchange.ExchangeTheorem).
-
-Part of: Schrödinger and mixed models of the Weil representation; action of parabolic subgroups
-(known result; see Lib.Weil.MixedModel.ZeroTermLaw).
-
-This file: Determinant vectors in Fock space are cone integrals of determinant vectors one floor
-up. -/
 seal Finset.univ Finset.sum Finset.prod
-
 noncomputable section
-
-
 attribute [-simp] principalMinor_of_forall principalMinor_of_forall_not
-open Matrix MeasureTheory Complex WeilData Space Splitting MvPolynomial Finset Fintype MatMul
-  Heisenberg IsVacuum MixedModel Prod
-attribute [local simp] div_mul_eq_mul_div slice_vac sum_prod_type fst_sum realVec Splitting.frameAt
-  realMatrix negCount zpow_add₀ mul_div mul_pow prod_ne_zero_iff div_pow pairSign
-  mul_eq_one_iff_eq_inv integral_smul_const blockDiagonal div_eq_iff
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
-  [Fintype r'] (s : n → ℤˣ) (t : r → ℤˣ) (k) (m : _ → ℕ) (c) (F : Matrix n r (𝔸 E))
-
-/-- The square matrix ζF, where ζ is the real adelic matrix formed from the coordinates of u
-that join lines of equal sign. -/
-abbrev posCoordMatrix u :=
-  atRealPlace (vecToMat (realVec (posProj (realSigns E (homSigns s t)) *ᵥ u)) * F)
-
-/-- c times the Gaussian at u times the conjugate of ∏_w det₊(M_w)^{m_w}·det₋(M_w)^{m_w+2k},
-where M = `posCoordMatrix` s t F u and det± are the principal minors on t = ±1. -/
+open Matrix MeasureTheory Complex WeilData Space Splitting MvPolynomial Finset Fintype MatMul Heisenberg IsVacuum MixedModel Prod
+attribute [local simp] div_mul_eq_mul_div slice_vac sum_prod_type fst_sum realVec Splitting.frameAt realMatrix negCount zpow_add₀ mul_div mul_pow prod_ne_zero_iff div_pow pairSign mul_eq_one_iff_eq_inv integral_smul_const blockDiagonal div_eq_iff
+variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] (s : n → ℤˣ) (t : r → ℤˣ) (k) (m : _ → ℕ) (c) (F : Matrix n r (𝔸 E))
+abbrev posCoordMatrix u := atRealPlace (vecToMat (realVec (posProj (realSigns E (homSigns s t)) *ᵥ u)) * F)
 def detVectorFn u := c * realVac u * star (∏ w, let M := posCoordMatrix s t F u w
              principalMinor M (t · = 1) ^ m w * principalMinor M (t · = -1) ^ (m w + 2 * k))
-
-variable {s t k m} {s' t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
-  {V' : Space E r' t'} (A : W'.Splitting W Unit) (X :
-  V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] {D : W.Splitting W' r}
-
-/-- Determinant vectors: v is rapid and equals the function `detVectorFn` s t k m c F for some
-constant c and matrix F. -/
+variable {s t k m} {s' t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] {D : W.Splitting W' r}
 def detVectors k m :=
   {v : PairFock E s t | IsRapidDatum v ∧ ∃ c F, ∀ u, v u = detVectorFn s t k m c F u}
-
 omit [WeilData E] in
 lemma frameAt_real_unitary {t} (h :
   D.IsAdapted 1 t) w : let P := atRealPlace (D.frameAt 1 t) w; (Pᴴ * P = 1 ∧ P * Pᴴ = 1) ∧
@@ -48,14 +18,7 @@ lemma frameAt_real_unitary {t} (h :
   intro P; have o := (mul_eq_one_comm_of_card_eq _ _ _ (by simp +arith [D.card_eq])).1 (h.1 w)
   erw [h.1, o, ← Matrix.one_mul (_ * P), ← o, P.mul_assoc, ← Pᴴ.mul_assoc, gram_map_real]
   simp [↓gram_frameAt, stdForm, signMatrix]
-
-omit [Fintype n] in
-lemma posProj_eq : posProj s =
-  (2⁻¹ : ℂ) • (1 + signMatrix s) := by rw [signMatrix_eq_posProj_sub]; module
-
-/-- In the mixed model of a splitting adapted at 1, for all a, u some U has positive part
-Iu₊ − La − Ka and (slice a v)(u) = v(U) for every Fock vector v of a polynomial in the positive
-coordinates. -/
+omit [Fintype n] in lemma posProj_eq : posProj s = (2⁻¹ : ℂ) • (1 + signMatrix s) := by rw [signMatrix_eq_posProj_sub]; module
 lemma PositivePart.exists_slice_eq {t} (h : D.IsAdapted 1 t) a u : ∃ U,
   posProj (realSigns E s) *ᵥ U = h.mixedModel.L *ᵥ -a + h.mixedModel.I *ᵥ posProj
   (realSigns E s') *ᵥ u + h.mixedModel.K *ᵥ -a ∧ ∀ P, let v := polyVector _ (rename
@@ -81,13 +44,7 @@ lemma PositivePart.exists_slice_eq {t} (h : D.IsAdapted 1 t) a u : ∃ U,
     (by ext; simp_all [realCoordSum, posProj] : (realCoordSum he).equiv (y, 0) = posProj (realSigns
     E s) *ᵥ (realCoordSum he).equiv (y, 0)), ← e ((realCoordSum _).equiv _), q, slice_realHeisOp]
   simp [*, realHeis.eq_1, realVac, ← exp_add, signMatrix_eq_posProj_sub, ↓signMatrix_one]; grind
-
-/-- Let W′, V′ be W, V plus a hyperbolic plane, with adapted splittings, z ≥ 1 and rk W′ = 2k +
-2·(negative signs of W′). Every determinant vector v (`detVectors` k m) is the cone
-integral at z, with weights k + m, of a determinant vector v′. -/
-lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k + negCount s')) :
-  (detVectors k m).SurjOn
-  (∫ p, coneIntegrand A X (k + m ·) β z · p ∂.prod .haar .haar) (detVectors k m) :=
+lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k + negCount s')) : (detVectors k m).SurjOn (∫ p, coneIntegrand A X (k + m ·) β z · p ∂.prod .haar .haar) (detVectors k m) :=
   fun v ⟨_, c, F, e⟩ ↦ (tsum_lineTerm A X β).2.choose_spec.choose_spec.elim fun _ ⟨hy, l⟩ ↦ by
   let G := ((-(scaleIdele E).1.1⁻¹, 0) :
     𝔸 E) • (A.kAdelic * X.kAdelicᴴ + A.lAdelic * X.lAdelicᴴ) + A.iAdelic * F * X.iAdelicᴴ

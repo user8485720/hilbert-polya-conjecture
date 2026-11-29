@@ -2,60 +2,23 @@ import Lib.General.Analysis.HolomorphicIntegral
 import Lib.ClassField.Places.AdeleNorm
 import Lib.ClassField.HeckeL.IdelicThetaSum
 import Lib.Adelic.Adeles.MatrixApprox
-
-/-! Known result: Euler product, continuation to s = 1, non-vanishing and prime densities for Hecke
-L-functions. Only real s is treated, and a non-trivial character of integral angular type is
-continued to a neighbourhood of 1 from Tate's integral by a Riemann sum instead of Poisson
-summation. Non-vanishing is proved only when its square is non-trivial, and densities are over
-primes of degree one, with bounded error. Source: J. Tate, Fourier analysis in number fields and
-Hecke's zeta-functions, 1950, in Cassels–Fröhlich ch. XV, §4.4–4.5; J. Milne, Class Field Theory, VI
-4.8–4.9 (finite order); S. Lang, Algebraic Number Theory, Part Three (Analytic Theory)
-(non-vanishing); the Riemann-sum continuation is Müntz's formula over ℚ, Titchmarsh, Theory of the
-Riemann zeta-function, §2.11.
-
-This file: Hecke's theorem: L-function of a nontrivial Hecke character is analytic at 1. -/
-
 open NumberField Complex MeasureTheory Valued Function IsDedekindDomain
-
-
 variable {K} [Field K] [NumberField K] {ψ : (𝔸f K)ˣ →* ℂˣ}
-
-lemma CharUnramifiedAt.apply_locIdele_eq_zpow {w} (h : CharUnramifiedAt ψ w) x : ψ (locIdele w x) =
-  ψ (locIdele w (uniformizer w)) ^ (-(v x.1).log)
-  := by
-  simpa [← div_eq_one] using h (x * _ ^ (v x.1).log) (by simp [-WithZero.inv_exp, WithZero.exp_neg])
-
+lemma CharUnramifiedAt.apply_locIdele_eq_zpow {w} (h : CharUnramifiedAt ψ w) x : ψ (locIdele w x) = ψ (locIdele w (uniformizer w)) ^ (-(v x.1).log) := by simpa [← div_eq_one] using h (x * _ ^ (v x.1).log) (by simp [-WithZero.inv_exp, WithZero.exp_neg])
 namespace IsHeckeOfType
-
 variable [PlaceEmbedding K] {n S} (h : IsHeckeOfType ψ n) (hS : Set.Finite S)
 include h
 attribute [-simp] Function.extend_apply' map_smul pow_eq_one_iff map_sub Prod.algebraMap_apply
 attribute [local fun_prop] Continuous.rpow_const
-
-/-- A Hecke character ψ of type n on the finite ideles of K is unitary: |ψ(x)| = 1 for every x. -/
-lemma norm_eq_one x : ‖(ψ x).1‖ = 1 := by
-  let U := (normHom.toMonoidHom.comp (Units.coeHom ℂ)).ker.comap ψ
-  simpa [U, pow_eq_one_iff_of_nonneg, (finiteIndex_idele_subgroup_of_isOpen U (ψ.ker.isOpen_mono
-    (by aesop_cat) h.1) fun x _ ↦ by simpa using congr(‖$(h.2 x)‖)).1] using U.pow_index_mem x
-
-lemma norm_heckeCoeff_le v : ‖heckeCoeff ψ S v‖ ≤ 1 :=
-  h.norm_eq_one _ ▸ norm_indicator_le_norm_self ..
-
-lemma pow (d : ℕ) : IsHeckeOfType (ψ ^ d) (d • n) := h.imp (Subgroup.isOpen_mono
-  (by aesop_cat)) (by simp_all [Finset.prod_pow, zpow_mul', ← mul_pow])
-
-/-- Over a CM field K, if ψ is the finite part of a Hecke character of type n and n ≠ 0, then ψ
-is not the trivial character. -/
+lemma norm_eq_one x : ‖(ψ x).1‖ = 1 := by let U := (normHom.toMonoidHom.comp (Units.coeHom ℂ)).ker.comap ψ; simpa [U, pow_eq_one_iff_of_nonneg, (finiteIndex_idele_subgroup_of_isOpen U (ψ.ker.isOpen_mono (by aesop_cat) h.1) fun x _ ↦ by simpa using congr(‖$(h.2 x)‖)).1] using U.pow_index_mem x
+lemma norm_heckeCoeff_le v : ‖heckeCoeff ψ S v‖ ≤ 1 := h.norm_eq_one _ ▸ norm_indicator_le_norm_self ..
+lemma pow (d : ℕ) : IsHeckeOfType (ψ ^ d) (d • n) := h.imp (Subgroup.isOpen_mono (by aesop_cat)) (by simp_all [Finset.prod_pow, zpow_mul', ← mul_pow])
 lemma ne_one [IsCMField K] (hn : n ≠ 0) : ψ ≠ 1 := (ne_iff.1 hn).rec fun w _ e ↦ by
   have := (by fun_prop (disch := simp) : ContinuousAt (fun y ↦ ∏ u, (y u / ‖y u‖ : ℂ) ^ n u)
     (exp ∘ Pi.single w (log (-1) / n w))).continuousWithinAt.eq_const_of_mem_closure
     (denseRange_Φ.sdiff_singleton 0 _) (by simpa [e] using (h.2 <| .mk0 · ·))
   simp_all [neg_eq_self, log, apply_ite, ← exp_int_mul, mul_div]
-
 open Real HeightOneSpectrum UniqueFactorizationMonoid FractionalIdeal Set in
-/-- Tate's finite integral: let f vanish off ideles integral outside S and units at S, see only
-S-components of integral ideles, with fψ = 1_V on Ô^×, V ∋ 1 open. Then κ = μ(Ô^× ∩ V) ≠ 0
-and ∫ fψ|·|^s dμ converges to κ L^S(s, ψ) for real s > 1. -/
 lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOpen V) (h₂ : 1 ∈ V)
   (h₀ : ∀ x, f x ≠ 0 → (∀ w ∉ S, v (x.1 w) ≤ 1) ∧ ∀ w ∈ S, v (x.1 w) = 1) (h₁ :
   ∀ u ∈ idelesUnitOff ∅, f u * ψ u = if u ∈ V then 1 else 0) (h₃ : ∀ x y, ↑x ∈ Ô K → ↑y ∈ Ô K →
@@ -95,15 +58,8 @@ lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOp
     ((hasSum_integral_of_summable_integral_norm (fun I ↦ .const_mul (.of_integral_ne_zero ?_) _) ?_
     ).unique ?_)) <;> simp [*, U.measurableSet, Pi.one_def, E.mul_right, integral_mul_left_eq_self,
     norm_indicator_eq_indicator_norm]; simpa using E.summable.norm.mul_right _
-
 include hS
-
 open InfinitePlace Valuation Units Real Module Pi DFunLike in
-/-- Hecke's theorem at s = 1: for a Hecke character ψ ≠ 1 and a finite set S of primes, some
-function of a real variable, analytic at 1, agrees with L^S(s, ψ) at all real s > 1 near 1.
-
-Known result: Hecke L-functions: Euler product, continuation to s = 1, non-vanishing, prime
-densities. -/
 lemma exists_analyticAt_one_eulerProd (h0 : ψ ≠ 1) :
     ∃ F, AnalyticAt ℝ F 1 ∧ ∀ᶠ s in nhds 1, 1 < s → F s = eulerProd (heckeCoeff ψ S) s := by
   choose p hp using fun w ↦ show ∃ p : _ →A[ℝ] ℂ, ∀ x, p (mixedEmbedding K x) = Φ w x by
@@ -160,13 +116,7 @@ lemma exists_analyticAt_one_eulerProd (h0 : ψ ≠ 1) :
     hc) (ofReal_ne_zero.2 hκ)) (by simp only [↓div_eq_iff b, *, heckeCoeff, comp]; ring)⟩
   simp [← ofReal_sub, abs_of_pos, rpow_pos_of_pos, rpow_add, -adelicTent]; grw [abs_sub_le,
     abs_sub_comm, hC, hC]; ring_nf; repeat simp [*, rpow_nonneg, le_of_lt]
-
-/-- For a Hecke character ψ ≠ 1 and S finite, L^S(s, ψ) is continuous on real s ≥ 1, and the
-ψ(ϖ_v), v ∉ S, have density −m on primes of degree one for some integer m ≥ 0, with L^S(1,
-ψ) ≠ 0 if m = 0. -/
-lemma exists_hasPrimeDensity (h0 : ψ ≠ 1) : ContinuousOn (eulerProd (heckeCoeff ψ S)) (.Ici 1) ∧
-  ∃ m : ℕ, (m = 0 → ∀ s ≥ 1, eulerProd (heckeCoeff ψ S) s ≠ 0) ∧ HasPrimeDensity (heckeCoeff ψ S)
-  (-m) := have ⟨F, hF, e⟩ := h.exists_analyticAt_one_eulerProd hS h0
+lemma exists_hasPrimeDensity (h0 : ψ ≠ 1) : ContinuousOn (eulerProd (heckeCoeff ψ S)) (.Ici 1) ∧ ∃ m : ℕ, (m = 0 → ∀ s ≥ 1, eulerProd (heckeCoeff ψ S) s ≠ 0) ∧ HasPrimeDensity (heckeCoeff ψ S) (-m) := have ⟨F, hF, e⟩ := h.exists_analyticAt_one_eulerProd hS h0
   have A {s} := eulerProd_eq_exp (s := s) h.norm_heckeCoeff_le
   have T := hF.continuousAt.continuousWithinAt.congr' (eventually_nhdsWithin_iff.2 (by grind))
   ⟨continuousOn_extendFrom (by simp) fun _ ↦ (·.out.eq_or_lt.rec (· ▸ ⟨_, T⟩) (⟨_, A ·
@@ -175,16 +125,4 @@ lemma exists_hasPrimeDensity (h0 : ψ ≠ 1) : ContinuousOn (eulerProd (heckeCoe
   simp_all [le_iff_eq_or_lt, or_imp, eulerProd, extendFrom_eq _ T, l.self_of_nhds],
     hasPrimeDensity_of_tendsto h.norm_heckeCoeff_le k (g.continuousAt.continuousWithinAt.congr'
     (eventually_nhdsWithin_iff.2 ((e.and l).mono (by aesop (add simp [ne_of_gt, cpow_neg])))))⟩⟩
-
-/-- For a Hecke character ψ of a number field with ψ² ≠ 1 and a finite set S of primes, the
-partial L-function L^S(s, ψ) does not vanish at any real s ≥ 1.
-
-Known result: Hecke L-functions: Euler product, continuation to s = 1, non-vanishing, prime
-densities. -/
-lemma eulerProd_ne_zero (h2 : ψ ^ 2 ≠ 1) {s} (hs : 1 ≤ s) : eulerProd (heckeCoeff ψ S) s ≠ 0 := by
-  choose _ m k H using fun i ↦
-    (h.pow (![1, 2] i)).exists_hasPrimeDensity hS (by fin_cases i <;> aesop)
-  have := (hasPrimeDensity_const (-3)).re_le_re (.sum ![4, 1] H) (.mono hS.compl_mem_cofinite fun v
-    _ _ ↦ by simp [sq,
-    heckeCoeff, *]; nlinarith [h.norm_eq_one (locIdele v (uniformizer _)) ▸ sq_norm_sub_sq_re _])
-  simp_all; norm_cast at *; grind
+lemma eulerProd_ne_zero (h2 : ψ ^ 2 ≠ 1) {s} (hs : 1 ≤ s) : eulerProd (heckeCoeff ψ S) s ≠ 0 := by choose _ m k H using fun i ↦ (h.pow (![1, 2] i)).exists_hasPrimeDensity hS (by fin_cases i <;> aesop); have := (hasPrimeDensity_const (-3)).re_le_re (.sum ![4, 1] H) (.mono hS.compl_mem_cofinite fun v _ _ ↦ by simp [sq, heckeCoeff, *]; nlinarith [h.norm_eq_one (locIdele v (uniformizer _)) ▸ sq_norm_sub_sq_re _]); simp_all; norm_cast at *; grind

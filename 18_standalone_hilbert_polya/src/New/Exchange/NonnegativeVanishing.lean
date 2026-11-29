@@ -1,23 +1,8 @@
 import Lib.Weil.MixedModel.EquivariantCoefficients
-
-/-! Part of: Exchange theorem for theta integrals of complementary rank (see
-New.Exchange.ExchangeTheorem).
-
-This file: Theta integral coefficient vanishes at forms not negative definite, by circle weights. -/
-
 attribute [-simp] map_zero map_neg
-open Matrix MatMul MeasureTheory Measure Space Pointwise Pi Fintype MulAction ComplexConjugate
-  ComplexOrder MatrixOrder Heisenberg.IsVacuum Finset CStarAlgebra Kronecker
-attribute [local simp] neg_eq_iff_eq_neg vecMulVec_mulVec card_subtype_le vecMulVec_apply
-  blockDiagonal pairSign sum_prod_type mul_vecMulVec vecMulVec_mul neg_mulVec commute_iff_eq
-  star_mulVec rep_apply_apply mulVec Matrix.single_apply negCount RCLike.mul_conj mul_assoc add_mul
-  ite_and vecMul mem_blockDiagAlg_iff_commute pairHomInf pairHom holCoord_eq
+open Matrix MatMul MeasureTheory Measure Space Pointwise Pi Fintype MulAction ComplexConjugate ComplexOrder MatrixOrder Heisenberg.IsVacuum Finset CStarAlgebra Kronecker
+attribute [local simp] neg_eq_iff_eq_neg vecMulVec_mulVec card_subtype_le vecMulVec_apply blockDiagonal pairSign sum_prod_type mul_vecMulVec vecMulVec_mul neg_mulVec commute_iff_eq star_mulVec rep_apply_apply mulVec Matrix.single_apply negCount RCLike.mul_conj mul_assoc add_mul ite_and vecMul mem_blockDiagAlg_iff_commute pairHomInf pairHom holCoord_eq
 attribute [local simp ←] dotProduct_mulVec replicateCol_mulVec
-
-/-- Let X split over Z along b lines, Y have a positive sign and b more negative signs than Z,
-and weights of ν be below the number of positive signs of Z. For integrable terms, the theta
-integral with characters νυ^b has coefficient 0 at invertible T with ȷ⁻¹T not totally
-negative. -/
 lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData E] {a b m n}
   [Fintype a] [Fintype b] [Fintype m] [Fintype n] {r ν} {X : Space E m r} {s} {Y : Space E n s} {t}
   {Z : Space E a t} {D : X.Splitting Z b} {μ ψ δ f g T} [AutChar.HasWeight ν μ ψ] i (hγ : ∀ τ,
@@ -36,7 +21,6 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   have ⟨u, hu⟩ := witt ⟨.I, by simp⟩ (posProj_mul_self (ε := s)).2.2 IsHermInvolution.isUnit
     (.of_ne_zero (x := w *ᵥ v) (by simp [← mulVec_mulVec, ·] at hv))
     (.of_ne_zero ((basisFun ℂ _).ne_zero i)) (by ext; simp_all [← replicateRow_vecMul, signMatrix])
-  -- no invariant functional on the Fock space: enough negative lines can be rotated
   have K (l : PairFock E t s →L[ℂ] ℂ) (k : ∀ c ∈ maxCompactU s, c.1.1 * (u.1.1 * w) = u.1.1 * w →
     ∀ v, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) : l = 0 := hom_ext fun y ↦ by
     let f := ((u.1.1 * w).vecMulLinear.prod (of fun i (j : {j // t j = -1}) ↦ y (τ, i,
@@ -86,7 +70,6 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   have : MeasurableConstSMul Cᵐᵒᵖ C := ⟨fun c ↦ measurable_mul_const c.unop⟩
   have : (haar (G := C)).IsMulRightInvariant := inferInstance
   have : κ.IsMulRightInvariant := isMulRightInvariant_smul _
-  -- `C` keeps the Haar measure of `H`, which is read on a compact neighbourhood stable under `C`
   simpa using! J.trans (integral_quotMeasure_eq_zero_of_mean _ I (by fun_prop [Splitting.thetaTerm])
     (fun _ ⟨_, _, e⟩ ↦ e ▸ (ratMap_mul_toAdele ..).trans (by congr)) κ (fun _ ↦ (↑)) 1 (fun _ k ↦
     (one_smul ..).substr (((haarMeasure_unique ..).congr (haarMeasure_unique _ ⟨⟨_, A.mul c⟩, _,

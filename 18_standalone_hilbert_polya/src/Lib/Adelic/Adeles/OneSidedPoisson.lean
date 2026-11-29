@@ -1,18 +1,5 @@
 import Lib.Adelic.Adeles.AdeleSelfDual
-
-/-! Known result: self-duality of a number field in its adeles, strong approximation, and the
-Poisson inequality. The file treats totally complex fields, for which the field is its own
-annihilator and the pairing is non-degenerate. Strong approximation omitting a nonempty set of
-finite places is deduced from duality, and Poisson summation is an inequality for nonnegative lower
-semicontinuous functions. Source: J. Tate, Fourier analysis in number fields and Hecke's
-zeta-functions, thesis 1950, in Cassels-Fröhlich ch. XV, Theorem 4.1.4; for strong approximation,
-Cassels, ch. II §15. -/
-
 open MeasureTheory Measure Complex QuotientAddGroup NumberField Finset Circle
-
-/-- One-sided Poisson summation on the adeles of E: let F ≥ 0 be integrable and lower
-semicontinuous at the points of a finite set T ⊂ E. If S bounds all finite sums of |∫
-ψ(−ξx)F(x) dx| over ξ in E, then ∑_{t∈T} F(t) ≤ S. -/
 lemma IsDualFamily.sum_le_of_fourier {E} [Field E] [NumberField E] [IsTotallyComplex E]
   [PlaceEmbedding E] {S} {F : 𝔸 E → ℝ} (hF : Integrable F) (h₀ : 0 ≤ F) (T : Finset (ratAdeles E))
   (hT : ∀ t ∈ T, LowerSemicontinuousAt F t) (hS : ∀ Y, ∑ i ∈ Y, ‖∫ x, stdAddChar E (toAdele

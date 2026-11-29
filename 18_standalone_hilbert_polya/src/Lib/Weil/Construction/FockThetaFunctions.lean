@@ -1,66 +1,22 @@
 import Lib.Shimura.GoodReduction.ThetaOrthogonality
 import Lib.Shimura.Uniformisation.PeriodLattice
 import Lib.Weil.Construction.ConjugateJetDefs
-
-/-! Part of: Adelic Weil representation of a unitary group and the invariant theta functional (known
-result; see Lib.Weil.DualPair.PairSplitting).
-
-This file: Entire canonical theta functions come from finite Weil vectors, with Schur
-orthogonality. -/
 seal Finset.univ Finset.sum Finset.prod
-
-open AddSubgroup Complex ComplexConjugate Heisenberg IsAppellHumbert stdLattice NumberField Space
-  WeilData
-
+open AddSubgroup Complex ComplexConjugate Heisenberg IsAppellHumbert stdLattice NumberField Space WeilData
 variable {E n : Type} [Field E] [CMType E] [WeilData E] (γ : n → E)
-
-/-- The archimedean image of γ in E^n in Fock's coordinates: the complex vector with entry √(2π
-Im τ(ȷ))·τ(γ_i) at (τ, i). -/
 noncomputable def realImage p := realCoord (toAdele ∘ γ) p
-
-attribute [local simp] Finset.mul_sum Real.pi_nonneg Real.sqrt_ne_zero' IsStd.point_eq_one
-  vecAtPoint entireTheta finHeisOp im_pos val_scaleIdele_fst val_scaleIdele_snd dotProduct
-  finiteImage fieldEq funext_iff realCoord realImage realVac signMatrix
-
-lemma denseRange_finiteImage : @DenseRange _ _ (n → E) finiteImage := .piMap fun _ ↦
-    α⁻¹.mulLeft_bijective.2.denseRange.comp denseRange_algebraMap_finAdele (by fun_prop)
-
-variable [Fintype n] {ε} {b : (_ → ℂ) →L[ℂ] _ × n → ℂ}
-  (hb : ∀ u x, b u x = conj (Φ x.1 (traceOne : E)) * u x) (V : Space E n ε)
-  {B : RealComplexForm (InfinitePlace E × n → ℂ)} (hB : ∀ l z, B l z = star l ⬝ᵥ z) [i : V.IsStd]
-
-lemma exists_finiteImage_approx {V : Space E n ε} {F} (hF : F ∈ V.finitePart) x :
-    ∃ γ, finiteImage γ - x ∈ stdLattice .. ∧ V.ϱ (finVec (finiteImage γ)) F = V.ϱ (finVec x) F :=
-  denseRange_finiteImage.exists_mem_open ((isOpen_stdLattice.preimage_of_continuous (f :=
-  (· - _))).and (isLocallyConstant_rho_finVec hF {_})) ⟨x, by simp⟩
-
-lemma vecAtPoint_eq_adelicSum : V.vecAtPoint γ =
-  (adelicSum E ε).equiv (realImage γ, finiteImage γ) := by simp [adelicSum, Prod.ext_iff]
-
-/-- For standard V, γ in E^n and f in 𝒮(V), translation ϱ by the finite part of γ turns the
-theta function Θ_f into y ↦ exp(⟨r,y⟩ − ⟨r,r⟩/2)·Θ_f(y − r), where r = `realImage` γ and ⟨z,w⟩
-= ∑ z̄_i w_i. -/
-lemma entireTheta_translate_finiteImage (hB : ∀ l z, B l z = star l ⬝ᵥ z) f :
-  entireTheta (V.ϱ (finVec (finiteImage γ)) f) = thetaShift B (-realImage γ) (entireTheta f) := by
-  ext; erw [thetaShift_apply, entireTheta, entireTheta, ← V.apply_vecAtPoint_add f γ,
-    ← heisRep_right_rho, ϱ_apply]
-  simp_rw [vecAtPoint_eq_adelicSum, ← adelicSum_real_eq_realVec ε, OrthogonalSum.beta_equiv,
-    ← map_add]; simp [i.1, hB, mul_assoc, realHeis, ← exp_add, mul_add, add_mul, -realImage]; grind
-
+attribute [local simp] Finset.mul_sum Real.pi_nonneg Real.sqrt_ne_zero' IsStd.point_eq_one vecAtPoint entireTheta finHeisOp im_pos val_scaleIdele_fst val_scaleIdele_snd dotProduct finiteImage fieldEq funext_iff realCoord realImage realVac signMatrix
+lemma denseRange_finiteImage : @DenseRange _ _ (n → E) finiteImage := .piMap fun _ ↦ α⁻¹.mulLeft_bijective.2.denseRange.comp denseRange_algebraMap_finAdele (by fun_prop)
+variable [Fintype n] {ε} {b : (_ → ℂ) →L[ℂ] _ × n → ℂ} (hb : ∀ u x, b u x = conj (Φ x.1 (traceOne : E)) * u x) (V : Space E n ε) {B : RealComplexForm (InfinitePlace E × n → ℂ)} (hB : ∀ l z, B l z = star l ⬝ᵥ z) [i : V.IsStd]
+lemma exists_finiteImage_approx {V : Space E n ε} {F} (hF : F ∈ V.finitePart) x : ∃ γ, finiteImage γ - x ∈ stdLattice .. ∧ V.ϱ (finVec (finiteImage γ)) F = V.ϱ (finVec x) F := denseRange_finiteImage.exists_mem_open ((isOpen_stdLattice.preimage_of_continuous (f := (· - _))).and (isLocallyConstant_rho_finVec hF {_})) ⟨x, by simp⟩
+lemma vecAtPoint_eq_adelicSum : V.vecAtPoint γ = (adelicSum E ε).equiv (realImage γ, finiteImage γ) := by simp [adelicSum, Prod.ext_iff]
+lemma entireTheta_translate_finiteImage (hB : ∀ l z, B l z = star l ⬝ᵥ z) f : entireTheta (V.ϱ (finVec (finiteImage γ)) f) = thetaShift B (-realImage γ) (entireTheta f) := by ext; erw [thetaShift_apply, entireTheta, entireTheta, ← V.apply_vecAtPoint_add f γ, ← heisRep_right_rho, ϱ_apply]; simp_rw [vecAtPoint_eq_adelicSum, ← adelicSum_real_eq_realVec ε, OrthogonalSum.beta_equiv, ← map_add]; simp [i.1, hB, mul_assoc, realHeis, ← exp_add, mul_add, add_mul, -realImage]; grind
 include hb hB
-
-/-- Product formula: if b multiplies the coordinates at τ by the conjugate of τ(c₀), then for γ
-in E^n the finite factor `stdLattice.semichar` at α⁻¹γ is the inverse of the canonical multiplier of
-b at −r, r = `realImage` γ. -/
 lemma semichar_finiteImage : semichar (finiteImage γ) =
   (canonicalMultiplier B b (-realImage γ))⁻¹ := by refine eq_inv_of_mul_eq_one_right (.trans
   congr(exp ($(?_)) * psi₀ E $(?_)) (by simpa only [vecAtPoint_eq_adelicSum,
   OrthogonalSum.beta_equiv] using! (beta_vecAtPoint_eq_one (stdSpace ..) ((traceOne : E) • γ)
   γ))) <;> simp [*, stdLattice.traceOneAdele, ↓riemannForm_def, ↓im_eq_sub_conj, -sub_im] <;> grind
-
-/-- Let V be standard, d in E integral, d d̄ = N ≠ 0. An entire S fixed by the normalised
-translations by −`realImage`(d̄γ), for all γ with α⁻¹γ integral, is Θ_F for some F in 𝒲_f that
-has orthogonality data `Space.VacuumExpansion` for d, N. -/
 lemma Space.exists_entireTheta_eq {d : E} (hd : ↑d ∈ Ô E) {N : ℕ} (h0 : N ≠ 0) (hN : d * star d =
   N) {S} (hS : Differentiable ℂ S) (h : ∀ γ, finiteImage γ ∈ stdLattice .. →
   normalizedShift B b (-realImage (star d • γ)) S = S) :

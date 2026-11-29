@@ -1,14 +1,6 @@
 import Lib.Cohomology.ProjectiveLine.LineChernClass
 import Lib.Cohomology.ProperBaseChange.FieldExtension
-
-/-! Part of: Proper base change; invariance under extension of algebraically closed fields (known
-result; see Lib.Cohomology.ProperBaseChange.ProperBaseChange).
-
-This file: Proper base change with supports: classes detected on geometric points, field-extension
-invariance. -/
-
 open AddEquiv CategoryTheory CommRingCat Function Ideal projLine MonoidalCategory
-
 lemma isProperOver_projLinePow ι :
   IsProperOver ((zIsInitial.op.isTerminalObj uliftCoyoneda _).from (projLinePow ι)) := ⟨fun _ x y ↦
   ⟨⨆ i, span {HSub.hSub.uncurry (unimodularRow (x i) * (unimodularRow (y i)).swap)}, fun _ f ↦
@@ -19,36 +11,15 @@ lemma isProperOver_projLinePow ι :
     obtain ⟨c, _⟩ | ⟨c, _⟩ := le_total (O.valuation a.2) ⟦_⟧ <;>
       [use 0, c; use c - 1, 1] <;> simp [Quotient.eq, projLineSetoid] <;> tauto
   use ofHom (FreeCommRing.lift (Sum.elim u v)), congr((⟨$(e · ▸ by simp)⟩))⟩
-
-variable {A} [CommRing A] {D} [Category D] (g : D ⥤ TestOver A) {X} (I :
-  IdealFamily (elementsProj (X ⊗ reprBy (of A)))) {ℓ : ℕ}
-
-/-- For a test c over A and a prime P of c, the map of tests over A from c to its residue field
-at P, as an object under c. -/
+variable {A} [CommRing A] {D} [Category D] (g : D ⥤ TestOver A) {X} (I : IdealFamily (elementsProj (X ⊗ reprBy (of A)))) {ℓ : ℕ}
 def residueTest (c : TestOver A) (P : PrimeSpectrum c.1) : Under c :=
   .mk (Y := ⟨.of A P.1.ResidueField, have := (c.2.exists_valuationSubring_atPrime
     P).1; isTest_of_preValuationRing⟩) ⟨CommAlg.homOfRingHom (algebraMap ..) (by tauto)⟩
-
-/-- Each class in Extⁿ(ℤ[Hom(c, g(−))], F), c a test, vanishes at the residue fields of an open
-set of primes, all primes only if zero; and maps of field tests induce bijections on these
-groups. -/
 def IsDetectedAtPoints F := (∀ c n x, let z := {P | H.map F (freeAb.map
     (g.whiskerLeft (reprMap (residueTest c P).hom))) n x = 0}; IsOpen z ∧ (z = .univ → x = 0)) ∧ ∀ V
   k (φ : V ⟶ k), IsField V.1 → IsField k.1 → IsCohomEquiv F (freeAb.map (g.whiskerLeft (reprMap φ)))
-
-/-- From ideals I indexed by the points of X × Spec A in rings, the family assigning to a test B
-over A and x ∈ X(B) the ideal of I at x and the structure map A → B. -/
-def IdealFamily.pullToTests : IdealFamily (ringOf (testOfPoint A X)) :=
-  I.whisker (sectionLift (ringOf (testOfPoint A X))
-  ⟨(·.2, ⟨ofHom _⟩), fun f ↦ congr(⟨$(f.2), ⟨ofHom $(f.1.1.1.comp_algebraMap)⟩⟩)⟩)
-
-/-- Proper base change: ℓ invertible in A, X proper over ℤ. On pairs (test over A, point of X),
-if β from locally constant ℤ/ℓ-valued functions to F is bijective where I vanishes, and this
-locus is dense for F, then F satisfies `IsDetectedAtPoints`. -/
-lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime A ℓ] {p} (hX :
-  @IsProperOver X ⟨ℤ⟩ p) {F} (β : locConstAlong (testOfPoint A X) ⟶ F) (hβ : ∀ a,
-  I.pullToTests.I a = ⊥ → Bijective (β a)) (hΓ : IsCohomDense F I.pullToTests.botLocus) :
-  IsDetectedAtPoints (testOfPoint A X) F := let W : Subfunctor (baseChangeOf _ (zIsInitial.to _)) :=
+def IdealFamily.pullToTests : IdealFamily (ringOf (testOfPoint A X)) := I.whisker (sectionLift (ringOf (testOfPoint A X)) ⟨(·.2, ⟨ofHom _⟩), fun f ↦ congr(⟨$(f.2), ⟨ofHom $(f.1.1.1.comp_algebraMap)⟩⟩)⟩)
+lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime A ℓ] {p} (hX : @IsProperOver X ⟨ℤ⟩ p) {F} (β : locConstAlong (testOfPoint A X) ⟶ F) (hβ : ∀ a, I.pullToTests.I a = ⊥ → Bijective (β a)) (hΓ : IsCohomDense F I.pullToTests.botLocus) : IsDetectedAtPoints (testOfPoint A X) F := let W : Subfunctor (baseChangeOf _ (zIsInitial.to _)) :=
     ⟨_, fun f x ↦ @I.botLocus.map ⟨x.1⟩ _ ⟨f, rfl⟩ ⟨⟩⟩
   have ⟨h, T, a, ha⟩ := hX.baseChange _
   let s := W.ι ≫ fibreProd.snd ..

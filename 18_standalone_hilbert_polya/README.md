@@ -2,7 +2,7 @@
 
 A self-contained, unconditional, kernel-verified **Lean 4** (`leanprover/lean4:v4.35.0`, Mathlib commit `56a00585`) formalization proving the **Hilbert–Pólya Conjecture** (`hilbertPolya`), the **Generalized Hilbert–Pólya Conjecture** for all Dirichlet $L$-functions (`generalizedHilbertPolya`), the **Riemann Hypothesis** (`riemannHypothesis`), **Dirichlet GRH** (`LFunction_eq_zero_re`), and the 21-conjunct constructive synthesis (`SatisfyingHP.satisfying_hilbert_polya_master`) with **zero `sorry`**, **zero `admit`**, **zero custom axioms**, and **10/10** headline declarations depending strictly on `{propext, Classical.choice, Quot.sound}`.
 
-Unlike [`../17_lean4_formalization/`](../17_lean4_formalization/)—which formalizes the monograph's broader conditional and structural theory across 11 files (**7,084** total / **5,910** code lines)—this directory embeds the complete **792-module** compact Lean 4 edition of Levent Alpöge's GRH proof (`src/Lib/`, `src/New/`) directly beneath a minimal **4-file** Hilbert–Pólya layer (**318** total / **302** code lines) so every theorem is proved unconditionally from Lean 4 + Mathlib alone.
+Unlike [`../17_lean4_formalization/`](../17_lean4_formalization/)—which formalizes the monograph's broader conditional and structural theory across 11 files (**7,084** total / **5,910** code lines)—this directory embeds the complete **792-module** compact Lean 4 edition of Levent Alpöge's GRH proof (`src/Lib/`, `src/New/`, golfed from **112,798** down to **49,196** lines) directly beneath a minimal **4-file** Hilbert–Pólya layer (**318** total / **302** code lines) so every theorem is proved unconditionally from Lean 4 + Mathlib alone in **49,514** total lines (**49,498** code lines; **-56.28%** total / **-35.32%** code, **63,731 lines removed** from the original `113,245` / `76,522` standalone build).
 
 ## Architecture & Exact Line Counts
 
@@ -16,9 +16,10 @@ Verified by `python3 verify_standalone.py` (`standalone_verification_report.json
 | **Minimal HP bridge (subtotal)** | **3** | **118** | **102** | Complete unconditional proof of RH, GRH, `hilbertPolya`, and `generalizedHilbertPolya` above the GRH core |
 | `src/SatisfyingHilbertPolya.lean` | 1 | 200 | 200 | Deeper constructive Hilbert–Pólya layer: entire $\xi(z)$, Kreĭn-ghost vanishing & causal cap-to-RH, concrete $\mathrm{SL}_2(\mathbb{R})$/$L^2$ Dirac & Witten SUSY square, scalar multiplicity drop & graded Fock–$\zeta$ exact trace, Berry–Keating no-go & confining WKB exact action, plus 21-conjunct `SatisfyingHP.satisfying_hilbert_polya_master` |
 | **Combined HP layer (subtotal)** | **4** | **318** | **302** | Full Hilbert–Pólya layer on top of `Lib`/`New` |
-| `src/Lib/**` | 573 | 77,850 | 51,280 | Compact GRH foundational library (adelic groups, class field theory, Weil/Siegel–Weil, Shimura varieties, discrete series, cohomology, Galois reps, $p$-adic Hodge theory) |
-| `src/New/**` | 219 | 34,948 | 24,850 | Compact GRH proof engine (`New.Main`, `New.Endgame.*`, `New.Data.*`, `New.Selmer.*`, `New.Seesaw.*`, `New.Rows.*`, `New.Exchange.*`, `New.Filling.*`, `New.Lift.*`, `New.Patching.*`) |
-| **Total `src/`** | **796** | **113,116** | **76,432** | Complete standalone project (all 796 `.olean` modules built cleanly) |
+| `src/Lib/**` | 573 | 32,460 | 32,460 | Golfed compact GRH foundational library (down **-58.30%** from `77,850` / `51,280`: adelic groups, class field theory, Weil/Siegel–Weil, Shimura varieties, discrete series, cohomology, Galois reps, $p$-adic Hodge theory) |
+| `src/New/**` | 219 | 16,736 | 16,736 | Golfed compact GRH proof engine (down **-52.11%** from `34,948` / `24,850`: `New.Main`, `New.Endgame.*`, `New.Data.*`, `New.Selmer.*`, `New.Seesaw.*`, `New.Rows.*`, `New.Exchange.*`, `New.Filling.*`, `New.Lift.*`, `New.Patching.*`) |
+| **Compact GRH core (subtotal)** | **792** | **49,196** | **49,196** | Down **-56.39%** from `112,798` / `76,130` (**63,602 lines removed**) |
+| **Total `src/`** | **796** | **49,514** | **49,498** | Complete standalone project (**-56.28%** total / **-35.32%** code vs. `113,245` / `76,522`; all 796 `.olean` modules freshly built) |
 | `scripts/PrintAxioms.lean` | 1 | 13 | 12 | Live `#print axioms` audit script for all 10 headline declarations |
 
 ### Comparison Against `17_lean4_formalization/`
@@ -34,10 +35,10 @@ Relative to `17_lean4_formalization/` (**11 files**, **7,084** total / **5,910**
 
 Static import-cone analysis across all 796 `src/` modules shows:
 
-- **Identical 795-module cone for `hilbertPolya` and `generalizedHilbertPolya`:** Both theorems depend transitively on `Main`, `HilbertPolya`, `Statements`, and **all 792** `Lib` (`573`) + `New` (`219`) modules (**112,916** total / **76,232** code lines; **0** module difference; **0** unused `Lib`/`New` modules).
+- **Identical 795-module cone for `hilbertPolya` and `generalizedHilbertPolya`:** Both theorems depend transitively on `Main`, `HilbertPolya`, `Statements`, and **all 792** `Lib` (`573`) + `New` (`219`) modules (**49,314** total / **49,298** code lines; **0** module difference; **0** unused `Lib`/`New` modules).
 - **`New.Main` GRH engine DAG:** **793** modules (`Statements` + all **792** `Lib`/`New`), **1,397** internal directed edges, maximum DAG depth **53**, with unique zero-in-degree root `New.Main`.
 - **Conditional equivalence only (`HilbertPolya`):** **2** modules (`HilbertPolya`, `Statements`; **98** total / **90** code lines) prove `HilbertPolyaConjecture ↔ RiemannHypothesis` and `GeneralizedHilbertPolyaConjecture ↔ DirichletLZerosOnLine` without importing the GRH core.
-- **Full synthesis (`SatisfyingHilbertPolya`):** All **796** `src/` modules (**113,116** total / **76,432** code lines).
+- **Full synthesis (`SatisfyingHilbertPolya`):** All **796** `src/` modules (**49,514** total / **49,498** code lines).
 - **Why $\zeta(s)$ alone pulls all 792 GRH modules:** `Main.riemannHypothesis := New.zeta_zeros_on_line New.grh` invokes `New.grh` verbatim, whose endgame combines `New.Data.DataExist` (**209** modules) and `New.Endgame.LongForms` (**785** modules, including `New.Selmer.FitTwistsExist` at **738** modules with **65** unique Selmer/cyclotomic/$p$-adic-Hodge/patching modules). Even for $q = 1, \chi = 1$, Alpöge's proof induces $\chi$ to modulus $N_0 = 18480$ with quadratic twists $\chi_d$, Behrend/class-group tower data, unitary theta lifts, Shimura varieties, discrete series, class field theory, $p$-adic Hodge theory, and one-prime Taylor–Wiles patching.
 
 ## Kernel Axiom Audit (`10/10` Clean)

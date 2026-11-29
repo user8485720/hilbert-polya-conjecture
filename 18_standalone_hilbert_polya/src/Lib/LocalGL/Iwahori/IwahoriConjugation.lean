@@ -1,44 +1,14 @@
 import Lib.General.Groups.CyclicSubrep
-
-/-! Part of: Exponents, U-operators and spherical vectors at pro-p Iwahori level; conjugacy in I t I
-(known result; see Lib.LocalGL.Tadic.ChainLemma).
-
-This file: Elements of I t I, t strictly dominant, are twisted-conjugate into the torus. -/
-
 open Matrix WithZero Valued GeneralLinearGroup DoubleCoset Filter
-
-
 attribute [local simp] zero_lt_iff mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori
 attribute [local simp ←] map_zpow
-variable {F F' N} [Field F] [Valued F ℤᵐ⁰] [Field F'] [Valued F' ℤᵐ⁰]
-  {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.1))
-
-/-- The double coset I₁ diag(t) I₁ in GL_n(F), where I₁ = `proIwahori` is the pro-p Iwahori subgroup
-and t a family of nonzero elements of F. -/
-abbrev iwahoriDoubleCoset (t : Fin N → Fˣ) :=
-  doubleCoset (diagGL t) (SetLike.coe proIwahori) (SetLike.coe proIwahori)
-
-lemma diagGL_mem_proIwahori : diagGL t ∈ proIwahori ↔ ∀ i, v ((t i).1 - 1) < 1 := by
-  simp [diagonal]; grind [v.map_eq_of_sub_lt, one_pos]
-
-lemma map_mem_proIwahori_iff_of_isEquiv {ι : F →+* F'} (h : (v.comap ι).IsEquiv v) :
-  g.map ι ∈ proIwahori ↔ g ∈ proIwahori := by simp [← h.le_one_iff_le_one, ← h.lt_one_iff_lt_one]
-
+variable {F F' N} [Field F] [Valued F ℤᵐ⁰] [Field F'] [Valued F' ℤᵐ⁰] {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.1))
+abbrev iwahoriDoubleCoset (t : Fin N → Fˣ) := doubleCoset (diagGL t) (SetLike.coe proIwahori) (SetLike.coe proIwahori)
+lemma diagGL_mem_proIwahori : diagGL t ∈ proIwahori ↔ ∀ i, v ((t i).1 - 1) < 1 := by simp [diagonal]; grind [v.map_eq_of_sub_lt, one_pos]
+lemma map_mem_proIwahori_iff_of_isEquiv {ι : F →+* F'} (h : (v.comap ι).IsEquiv v) : g.map ι ∈ proIwahori ↔ g ∈ proIwahori := by simp [← h.le_one_iff_le_one, ← h.lt_one_iff_lt_one]
 include ht
-
-lemma eventually_v_mul_pow_le_one (a : _ → _ → F) : ∀ᶠ k in atTop, ∀ i j, i < j →
-    v (t i ^ k / t j ^ k * a i j) ≤ 1 := by
-  simp_rw [eventually_all, ← div_pow]
-  exact fun i j h ↦ (tendsto_zero_pow_of_v_lt_one (by simp [ht h, field])).mul_const _
-    ((isOpen_integer F).mem_nhds (by simp))
-
-lemma eventually_pow_mul_mem_dominantTorus s : ∀ᶠ k in atTop, t ^ k * s ∈ dominantTorus :=
-  (eventually_v_mul_pow_le_one ht
-  (s · / s ·)).mono (by simp [dominantTorus, monotone_iff_forall_lt, field])
-
-/-- Let σ be a continuous isometric endomorphism of the local field F, surjective on GL_n(F),
-and t diagonal with strictly increasing absolute values. Every g in I₁tI₁ (I₁ the pro-p
-Iwahori subgroup) satisfies k⁻¹gσ(k) = td with k, d in I₁, d diagonal. -/
+lemma eventually_v_mul_pow_le_one (a : _ → _ → F) : ∀ᶠ k in atTop, ∀ i j, i < j → v (t i ^ k / t j ^ k * a i j) ≤ 1 := by simp_rw [eventually_all, ← div_pow]; exact fun i j h ↦ (tendsto_zero_pow_of_v_lt_one (by simp [ht h, field])).mul_const _ ((isOpen_integer F).mem_nhds (by simp))
+lemma eventually_pow_mul_mem_dominantTorus s : ∀ᶠ k in atTop, t ^ k * s ∈ dominantTorus := (eventually_v_mul_pow_le_one ht (s · / s ·)).mono (by simp [dominantTorus, monotone_iff_forall_lt, field])
 lemma exists_twisted_conj_diag [CompactSpace 𝒪[F]]
     (σ : F →+* F) (hσ : ∀ x, v (σ x) = v x) (cont : Continuous σ) (sur :
   (⇑(map (n := Fin N) σ)).Surjective) (hg : g ∈ iwahoriDoubleCoset t) : ∃ k ∈ proIwahori, ∃ d,

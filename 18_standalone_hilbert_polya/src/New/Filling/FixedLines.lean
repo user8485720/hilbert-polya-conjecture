@@ -1,42 +1,8 @@
 import New.Filling.GlobalToLocal
-
-/-! Part of: Phase sums are sharply dominated by local Bessel kernels (see New.Filling.Moments).
-
-This file: A group Z between K(g) and K for which `Level.floorZeroForm` Z, divided by the measure of
-Z, is smaller than for K by b^(6|κ|) for each given place above q₀ where a frame vector is fixed. -/
-
 open Pi Subgroup Classical ENNReal Finset Fintype Matrix MeasureTheory IntegralPlace
-
 namespace Filling
-
-variable {E 𝔰} [Field E] [CMType E] {S : Filling E 𝔰} [S.IsAdmissible] {T T₀ :
-  Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)] {F} [h :
-  S.IsFillingLevel T F] (Sg : Finset (S.chosenPlaces 0))
-
-omit [S.IsAdmissible] in
-/-- If every place of T is a chosen place above g or the conjugate of one, then b⁹ ≥ 2 and the
-non-units of the integers R at T have volume at most b⁻⁹. -/
-lemma volume_nonunits_le (k : T ⊆ univ.biUnion fun p : Σ i, S.chosenPlaces i ↦
-  {p.2.1, star p.2.1}) : 2 ≤ ENNReal.ofReal (S.b ^ 9) ∧
-  volume (P.R \ P.intUnits) ≤ (.ofReal (S.b ^ 9))⁻¹ := by
-  have b := S.thousand_le_b
-  refine ⟨by grw [← b]; bound, .trans' ?_ (measure_mono_ae (t := ⋃ w, {x | (MulEquiv.piUnits.symm
-    (mulSingle w (uniformizer _)) : (LocProd T)ˣ)⁻¹.1 * x ∈ R}) (P.ae_isUnit.mono fun x ⟨y, u⟩ ⟨a,
-    n⟩ ↦ by_contra (n ⟨a, y, mem_O_locProd.2 fun j ↦ by_contra fun _ ↦ · ⟨_, ⟨j, rfl⟩,
-    mem_O_locProd.2 fun i ↦ by obtain rfl | _ := (eq_or_ne i j) <;> simp_all [mem_O_locProd,
-    v_uniformizer_inv_mul_le_one_iff, -map_mul, one_lt_inv_iff₀]⟩, u⟩)))⟩
-  grw [measure_iUnion_fintype_le, sum_le_card_nsmul _ _ (.ofReal (S.b ^ 10)⁻¹) fun w _ ↦ ?_,
-    card_univ, card_coe, k, card_biUnion_le_card_mul _ _ 2 (by grind),
-    ← ofReal_nsmul, ← ofReal_inv_of_pos (by bound)]
-  gcongr; simp [S.card_chosenPlaces, field]; bound [S.f_le_b]
-  rw [volume_setOf_mul_mem, md_eq_inv_genIndex, genIndex_eq_inv_prod_norm,
-    Fintype.prod_eq_single w] <;> simp +contextual [norm_locField_eq_q_zpow, -FinPlace.q_bounds]
-  cases' mem_biUnion.1 (k w.2) with p; grw [S.le_levelPrime p.1]; grind [chosenPlaces_q, q_star]
-
-/-- Let 1/g be integral off T₀, and T = T₀ ∩ {w, w̄} if o is a place w ∈ Sg. Some K(g) ≤ Z ≤ K
-over T contains k_T for all k reducing into `Filling.fixingSet` Sg d, and kk(Z)·M(K)·c ≤
-kk(K)·M(Z), where c = b^(6|κ|), or 1 if o is empty; kk = `Level.floorZeroForm`,
-M = `Level.groupMeasure`. -/
+variable {E 𝔰} [Field E] [CMType E] {S : Filling E 𝔰} [S.IsAdmissible] {T T₀ : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)] {F} [h : S.IsFillingLevel T F] (Sg : Finset (S.chosenPlaces 0))
+omit [S.IsAdmissible] in lemma volume_nonunits_le (k : T ⊆ univ.biUnion fun p : Σ i, S.chosenPlaces i ↦ {p.2.1, star p.2.1}) : 2 ≤ ENNReal.ofReal (S.b ^ 9) ∧ volume (P.R \ P.intUnits) ≤ (.ofReal (S.b ^ 9))⁻¹ := by have b := S.thousand_le_b; refine ⟨by grw [← b]; bound, .trans' ?_ (measure_mono_ae (t := ⋃ w, {x | (MulEquiv.piUnits.symm (mulSingle w (uniformizer _)) : (LocProd T)ˣ)⁻¹.1 * x ∈ R}) (P.ae_isUnit.mono fun x ⟨y, u⟩ ⟨a, n⟩ ↦ by_contra (n ⟨a, y, mem_O_locProd.2 fun j ↦ by_contra fun _ ↦ · ⟨_, ⟨j, rfl⟩, mem_O_locProd.2 fun i ↦ by obtain rfl | _ := (eq_or_ne i j) <;> simp_all [mem_O_locProd, v_uniformizer_inv_mul_le_one_iff, -map_mul, one_lt_inv_iff₀]⟩, u⟩)))⟩; grw [measure_iUnion_fintype_le, sum_le_card_nsmul _ _ (.ofReal (S.b ^ 10)⁻¹) fun w _ ↦ ?_, card_univ, card_coe, k, card_biUnion_le_card_mul _ _ 2 (by grind), ← ofReal_nsmul, ← ofReal_inv_of_pos (by bound)]; gcongr; simp [S.card_chosenPlaces, field]; bound [S.f_le_b]; (rw [volume_setOf_mul_mem, md_eq_inv_genIndex, genIndex_eq_inv_prod_norm, Fintype.prod_eq_single w] <;> simp +contextual [norm_locField_eq_q_zpow, -FinPlace.q_bounds]); cases' mem_biUnion.1 (k w.2) with p; grw [S.le_levelPrime p.1]; grind [chosenPlaces_q, q_star]
 lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
   ↑S.gIdele⁻¹ ∈ integralOff T₀) (f : ∀ w ∈ o, ∀ j, j ∈ T ↔ j ∈ T₀ ∧ (j = w
   ∨ star j = w)) : ∃ Z : F.IntermediateGroup,
@@ -60,7 +26,6 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
     map_comap_eq_self (r ▸ unitaryLevel_le_unitaryLevel_one)], r ▸ H.map_le_range _⟩
   use Z, (⟨·, ·.1 w m, rfl⟩)
   intro K
-  -- Z and the non-units are rare, so the form is small against that of K
   nth_grw 1 [Option.elim, pow_le_pow_right₀ o (?_ : _ ≤ 9 * _), pow_mul, ofReal_pow (by bound),
   h.floorZeroForm_le_main_term Z (𝔰.k - 10 ^ 10 * 𝔰.n ^ 4) (by omega), B.2,
     h.inv_two_pow_le_groupMeasure B, mul_right_comm, mul_assoc _ (_ + _),
@@ -79,10 +44,6 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
   exact_mod_cast
     (pow_lt_pow_right₀ (S.levelPrime_prime 0).1.one_lt (by simp; clear * - c; lia)).le_pred
   omega
-
-/-- Let Sg be a set of chosen places above q₀, and 1/g integral off T. Some group K(g) ≤ Z ≤ K
-contains k_T whenever k reduces into `Filling.fixingSet` Sg d, and kk(Z)·M(K)·b^(6|κ||Sg|) ≤
-kk(K)·M(Z), kk = `Level.floorZeroForm`, M = `Level.groupMeasure`. -/
 lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
     d [hT : Fact (↑S.gIdele⁻¹ ∈ integralOff T)] :
   ∃ Z : F.IntermediateGroup,

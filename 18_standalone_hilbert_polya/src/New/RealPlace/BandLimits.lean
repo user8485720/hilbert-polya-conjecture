@@ -1,28 +1,9 @@
 import New.RealPlace.ComplexShells
-
-/-! Part of: Real-place Bessel integrals: band limits, energy and open-cell bound (see
-New.Filling.FillingData).
-
-This file: Band limits and energy bound for cut Bessel function at a real place. -/
-
-
-open Matrix MeasureTheory Measure Fintype Real ENNReal InnerProductSpace Finset IsCutBessel Function
-  Norms.L2Operator Level Gauge
-variable {𝔰 : Shape} {s I} [Fintype I] {rep ρ b n} {F W : C(𝔰.G₁, EuclideanSpace ℂ I)}
-  (hF : IsCutBessel F rep ρ s b W n) {p}
-
-variable (F) in
-/-- The vector Ξ(p) = ω(p)J_F(γ_p) (`normCorrelation`), with γ_p = w_{(p₁,…,p_ϱ)}·w_ϱ(p_n/min(1,
-|p_n|)), n = ϱ+1, and w_ϱ the boost `cellChart`. -/
-noncomputable def sieveVector p := normCorrelation (cellChart 𝔰 𝔰.ϱ (p 𝔰.ϱ)) F p
-
+open Matrix MeasureTheory Measure Fintype Real ENNReal InnerProductSpace Finset IsCutBessel Function Norms.L2Operator Level Gauge
+variable {𝔰 : Shape} {s I} [Fintype I] {rep ρ b n} {F W : C(𝔰.G₁, EuclideanSpace ℂ I)} (hF : IsCutBessel F rep ρ s b W n) {p}
+variable (F) in noncomputable def sieveVector p := normCorrelation (cellChart 𝔰 𝔰.ϱ (p 𝔰.ϱ)) F p
 include hF
-attribute [local simp] weylRatio ContinuousLinearMap.inner_map_map_of_mem_unitary upperPairing
-  Unitary.map_mem cellDensity sqrt_eq_zero' abs_of_pos normCorrelation embedH_mem_floorGroup
-  cellChart_mem weylElem_mul_left_comm
-
-/-- If F satisfies `IsCutBessel`, the normalised Bessel integral Ξ(p) = `sieveVector` F p is a
-continuous function of p. -/
+attribute [local simp] weylRatio ContinuousLinearMap.inner_map_map_of_mem_unitary upperPairing Unitary.map_mem cellDensity sqrt_eq_zero' abs_of_pos normCorrelation embedH_mem_floorGroup cellChart_mem weylElem_mul_left_comm
 lemma IsCutBessel.continuous_sieveVector : Continuous (sieveVector F) := .of_at fun p ↦ by
   choose L _ a _ using hF.exists_gauge_isHead _ p p 0
   refine have : Continuous fun c : (_ → ℂˣ) × 𝔰.G₁ ↦ cellChart 𝔰 𝔰.ϱ (c.1 𝔰.ϱ) :=
@@ -33,13 +14,6 @@ lemma IsCutBessel.continuous_sieveVector : Continuous (sieveVector F) := .of_at 
       hasMatSize_of_ne_zero _ hF.isCut_complexLevel m cellChart_mem (n <| · ▸ by simp) (n <|
     · ▸ by simp))).continuousAt ((Set.finite_Iic _).eventually_all.2 fun i l ↦ (ContinuousAt.norm
     ?_).eventually_le_const ((a i l).trans_lt (by simp)))) <;> fun_prop (disch := simp [ne_of_gt])
-
-/-- Let W, F be a cut pair of Bessel functions with the numerical conditions of `IsCutBessel`. If W
-has Schur's bound with constant deg⁻¹|I|, where 0 < deg and deg·Θ ≤ b^{4r²} (Θ =
-`Shape.bandConst`), then F has the band
-limits `HasBandLimits` for some forms J.
-
-Real-place Bessel integrals: band limits, energy and open-cell bound. -/
 lemma hasBandLimits_of_isCutBessel [Nonempty I]
     {deg} (hd : 0 < deg) (hS : SchurLe W (.ofReal deg⁻¹ * card I))
   (hD : deg * 𝔰.bandConst ≤ b ^ (4 * 𝔰.r ^ 2)) : ∃ J, HasBandLimits b F deg J := by
@@ -56,7 +30,6 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     simpa using! hF.continuous_sieveVector.fst'.inner hF.continuous_sieveVector.snd', fun p q ↦ ?_,
     fun i p q h y ↦ ite_eq_left h ▸ hF.norm_floorForm_le h y.unit (by simp)
     (·.formModulus_sq_le_of_heads c h · ⟨⟩ rfl (by simp))⟩, fun σ h p q e f ↦ by
-    -- the isometry clause
     by_cases! t : ‖(p 𝔰.ϱ).1‖ ≤ 1
     simp [sieveVector, *]
     obtain ⟨k, k', rfl⟩ := cartan_decomposition h e t
@@ -65,7 +38,6 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
       -map_inv, B.3, weylElem_mul_left_comm]⟩
   obtain h | rfl := hi.lt_or_eq
   simpa [h] using Γ.integral_floorForm_succ c ⟨i, h⟩ _ ξ (hF.lintegral_formMajorant_ne_top hi)
-  -- the top floor is the integral of the products of two vectors with one last entry
   refine integral_succ_floor_eq Γ c 𝔰.top ξ (hF.lintegral_formMajorant_ne_top hi)
     (hF.complexLevel.measureH_spec.1.mono unitriGroup_inf_floorGroup_last.ge) (by simp)
     ((ite_eq_right (by simp)).trans (ite_eq_left rfl)) (Place.ae_isUnit.mono fun
@@ -82,7 +54,6 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
   grind [formConst, toReal_ne_zero, Shape.openCellConst, 𝔰.openCellConst_pos, pow_right_comm]
   simp (disch := fun_prop) [formIntegrandOne, descConv, integral_map]
   simp [mul_assoc, weylElem_mul_left_comm, B.3]
-  -- the energy
   have K {B} h := by simpa using Γ.isPairingKernel_translatePairing (W' := B) c h 0 1 1
   obtain ⟨k, k', V⟩ := K c.1, @K W ⟨hW.1, by simpa using hW.2⟩, (⟨⟨by fun_prop, _,
     (norm_sub_le_of_le (a _) <| d ·)⟩, by simp_all [hW.2, B.2, smul_sub]⟩ :

@@ -1,44 +1,11 @@
 import Lib.PadicHodge.PeriodRings.CpIntegers
 import Lib.ClassField.Places.UnramifiedCharacters
-
-/-! Part of: Hilbert ramification theory for infinite Galois extensions; ideles and ideal classes
-(known result; see Lib.ClassField.Places.LocalFrobenius).
-
-Part of: Ax–Sen–Tate theorem and Tate's vanishing of the invariants of C_p(i) (known result; see
-Lib.PadicHodge.TateSen.NearOne).
-
-This file: Ax-Sen-Tate: fixed points in C_p are limits of fixed algebraic numbers. Decomposition
-group identified with Galois group of the p-adic completion (Krasner). -/
-
-open Nat Polynomial Finset InfiniteGalois IntermediateField IsAlgClosed IsPrimitiveRoot
-  IsUltrametricDist Multiset Padic PadicComplex Real UniformSpace.Completion
+open Nat Polynomial Finset InfiniteGalois IntermediateField IsAlgClosed IsPrimitiveRoot IsUltrametricDist Multiset Padic PadicComplex Real UniformSpace.Completion
 variable {F} [NormedField F] [IsUltrametricDist F] {ζ : F} {p : ℕ} [Fact p.Prime]
-
-lemma norm_pow_sub_one_le_norm_sub_one (h : ‖ζ‖ ≤ 1) a : ‖ζ ^ a - 1‖ ≤ ‖ζ - 1‖ :=
-    (Valuation.integer.integers NormedField.valuation).le_of_dvd (sub_one_dvd_pow_sub_one ⟨ζ, h⟩ a)
-
-/-- If ζ is a primitive p^(m+1)-th root of unity in an ultrametric normed field, then ‖ζ −
-1‖^(p^m(p−1)) = ‖p‖. -/
-lemma norm_zeta_sub_one_pow {m} (h : IsPrimitiveRoot ζ (p ^ (m + 1))) :
-    ‖ζ - 1‖ ^ φ (p ^ (m + 1)) = ‖(p : F)‖ := by
-  simp [← eval_one_cyclotomic_prime_pow m, cyclotomic_eq_prod_X_sub_primitiveRoots h, eval_prod]
-  grind [prod_eq_pow_card, card_primitiveRoots, mem_primitiveRoots, isOfFinOrder, norm_sub_rev,
-    isPrimitiveRoot_iff, IsOfFinOrder.norm_eq_one, norm_pow_sub_one_le_norm_sub_one]
-
-/-- Let K be algebraically closed, L a normed field over K, f in K[X] with leading coefficient
-a, x in L, r ≥ 0. If ‖x − w‖ ≥ r for every root w of f, then ‖f(x)‖ ≥ ‖a‖ r^(deg f). -/
-lemma pow_le_norm_aeval {K L} [Field K] [IsAlgClosed K] [NormedField L] [Algebra K L] (f : K[X]) x
-    {r} (hr : 0 ≤ r) (h : ∀ w ∈ f.roots, r ≤ ‖x - algebraMap K L w‖) :
-    ‖algebraMap K L f.leadingCoeff‖ * r ^ f.natDegree ≤ ‖aeval x f‖ := by
-  nth_rw 3 [(splits f).eq_prod_roots]; simp [← normHom_apply, map_multiset_prod]
-  grw [← prod_map_le_prod_map₀ fun _ ↦ r] <;> simp_all [card_roots_eq_natDegree]
-
-/-- Ax's theorem: for a subgroup J of G_p, every x in C_p fixed by J is within any distance ε > 0 of
-an element of Q̄_p fixed by J.
-
-Known result: Ax's approximation step of the Ax–Sen–Tate theorem. -/
-lemma ax_exists_near_fixed (J : Subgroup (Gp p)) {x : ℂ_[p]} (hx : ∀ g ∈ J, g • x = x) : x ∈ closure
-    (coe' '' fixedField J) := SeminormedAddCommGroup.mem_closure_iff.2 fun ε _ ↦ by_contra fun _ ↦
+lemma norm_pow_sub_one_le_norm_sub_one (h : ‖ζ‖ ≤ 1) a : ‖ζ ^ a - 1‖ ≤ ‖ζ - 1‖ := (Valuation.integer.integers NormedField.valuation).le_of_dvd (sub_one_dvd_pow_sub_one ⟨ζ, h⟩ a)
+lemma norm_zeta_sub_one_pow {m} (h : IsPrimitiveRoot ζ (p ^ (m + 1))) : ‖ζ - 1‖ ^ φ (p ^ (m + 1)) = ‖(p : F)‖ := by simp [← eval_one_cyclotomic_prime_pow m, cyclotomic_eq_prod_X_sub_primitiveRoots h, eval_prod]; grind [prod_eq_pow_card, card_primitiveRoots, mem_primitiveRoots, isOfFinOrder, norm_sub_rev, isPrimitiveRoot_iff, IsOfFinOrder.norm_eq_one, norm_pow_sub_one_le_norm_sub_one]
+lemma pow_le_norm_aeval {K L} [Field K] [IsAlgClosed K] [NormedField L] [Algebra K L] (f : K[X]) x {r} (hr : 0 ≤ r) (h : ∀ w ∈ f.roots, r ≤ ‖x - algebraMap K L w‖) : ‖algebraMap K L f.leadingCoeff‖ * r ^ f.natDegree ≤ ‖aeval x f‖ := by nth_rw 3 [(splits f).eq_prod_roots]; simp [← normHom_apply, map_multiset_prod]; grw [← prod_map_le_prod_map₀ fun _ ↦ r] <;> simp_all [card_roots_eq_natDegree]
+lemma ax_exists_near_fixed (J : Subgroup (Gp p)) {x : ℂ_[p]} (hx : ∀ g ∈ J, g • x = x) : x ∈ closure (coe' '' fixedField J) := SeminormedAddCommGroup.mem_closure_iff.2 fun ε _ ↦ by_contra fun _ ↦
   have H {k} : ∀ S, #(toFinset S) ≤ 2 ^ k → (∀ g ∈ J, ∀ z, z ∈ S ↔ g z ∈ S) → ∀ z ∈ S, ε / 16 *
     2 ^ ((2 * k.cast + 4) / 2 ^ k : ℝ) ≤ ‖x - z‖ := k.rec (by simp_all [card_le_one]; grind)
     fun k ih S h _ z _ ↦ le_of_pow_le_pow_left₀ k.two_pow_pos.ne' (by simp) (by
@@ -57,51 +24,23 @@ lemma ax_exists_near_fixed (J : Subgroup (Gp p)) {x : ℂ_[p]} (hx : ∀ g ∈ J
   (denseRange_coe.exists_dist_lt x (by bound : 0 < ε / 16)).rec fun z ↦ by
    grw [dist_eq_norm, ← H ((minpoly ℚ_[p] z).aroots _) lt_log2_self.le] <;> simp (disch :=
     bound) [one_le_rpow, aeval_algEquiv, minpoly.ne_zero_iff, IsGalois.integral]
-
-/-- If x in ℂ_p is fixed by every g in some neighbourhood of the identity of G_p, then x lies in
-the image of Q̄_p in ℂ_p. -/
-lemma exists_algebraic_of_fixed_near_one {x : ℂ_[p]} (hx : ∀ᶠ g : Gp p in nhds 1, g • x = x) :
-    ∃ y, x = coe' y := ((krullTopology_mem_nhds_one_iff ..).1 hx).elim fun E ⟨_, h⟩ ↦
-    ((E.toSubmodule.map toComplL.1).closed_of_finiteDimensional.closure_subset
-    (fixedField_fixingSubgroup E ▸ ax_exists_near_fixed _ h)).imp (by tauto)
-
+lemma exists_algebraic_of_fixed_near_one {x : ℂ_[p]} (hx : ∀ᶠ g : Gp p in nhds 1, g • x = x) : ∃ y, x = coe' y := ((krullTopology_mem_nhds_one_iff ..).1 hx).elim fun E ⟨_, h⟩ ↦ ((E.toSubmodule.map toComplL.1).closed_of_finiteDimensional.closure_subset (fixedField_fixingSubgroup E ▸ ax_exists_near_fixed _ h)).imp (by tauto)
 open Subtype decompGroup MulSemiringAction PadicInt Set Topology
-variable {p : _} [Fact (Nat.Prime p)] (ι : Ω →+* PadicAlgCl p) {K} [Field K] {Γ} [Group Γ]
-  [TopologicalSpace Γ] (e : K →+* PadicAlgCl p) (j : Γ →* Gp p)
-
-lemma valuation_comap_intQpBar_lt_one :
-  ((intQpBar p).comap ι) p < 1 := by simp [val_comap_lt_one, _root_.norm_p_lt_one]
-
-lemma residueCard_padic : residueCard ℚ_[p] (intQpBar p) = p :=
-  (Nat.card_congr ((IsLocalRing.ResidueField.mapEquiv
-  (.subringCongr (t := subring p) (by aesop))).trans residueField).1).trans (by simp)
-
+variable {p : _} [Fact (Nat.Prime p)] (ι : Ω →+* PadicAlgCl p) {K} [Field K] {Γ} [Group Γ] [TopologicalSpace Γ] (e : K →+* PadicAlgCl p) (j : Γ →* Gp p)
+lemma valuation_comap_intQpBar_lt_one : ((intQpBar p).comap ι) p < 1 := by simp [val_comap_lt_one, _root_.norm_p_lt_one]
+lemma residueCard_padic : residueCard ℚ_[p] (intQpBar p) = p := (Nat.card_congr ((IsLocalRing.ResidueField.mapEquiv (.subringCongr (t := subring p) (by aesop))).trans residueField).1).trans (by simp)
 instance isLocalGalois_padic : IsLocalGalois (Gp p) ℚ_[p] (intQpBar p) := ⟨fun g ↦
   mem_decompGroup_iff.2 (by simp [← nndist_zero_right, ← nndist_smul g ·]), (congrArg (a₁ :=
   subring p) (IsDiscreteValuationRing ·) (by aesop)).mp instIsDiscreteValuationRing,
   (Nat.card_ne_zero.1 (residueCard_padic.trans_ne NeZero.out)).2⟩
-
-/-- In a normed field F over ℚ_p, the topological closure of any subfield contains the image of
-ℚ_p. -/
-lemma padic_mem_topologicalClosure {F} [NormedField F] [PadicField F p] (S : Subfield F) x :
-  algebraMap ℚ_[p] F x ∈
-  S.topologicalClosure := map_mem_closure (by fun_prop) (x.denseRange_ratCast _) (by simp)
-
-/-- Every embedding of Ω, the algebraic closure of ℚ, into ℚ̄_p has dense image. -/
+lemma padic_mem_topologicalClosure {F} [NormedField F] [PadicField F p] (S : Subfield F) x : algebraMap ℚ_[p] F x ∈ S.topologicalClosure := map_mem_closure (by fun_prop) (x.denseRange_ratCast _) (by simp)
 lemma denseRange_emb_padicAlgCl : DenseRange ι := isDenseInducing_coe.dense_iff.2
   (let L :=
     Subfield.toIntermediateField _ (padic_mem_topologicalClosure (coeRingHom.comp ι).fieldRange)
   range_comp .. ▸ (IsGalois.integral _ · |>.algebraMap.mem_intermediateField_of_minpoly_splits
   ((@IsAlgClosed.of_denseRange Ω L _ _ isClosed_closure.completeSpace_coe _ _ (RingHom.codRestrict _
   L (subset_closure ⟨·, rfl⟩)).toAlgebra (dense_iff.2 (range_comp .. ▸ .rfl)) _).1 _)))
-
-/-- The homomorphism j : Γ → Gal(Q̄_p over ℚ_p) is an open embedding whose image consists of the
-elements fixing e(K) pointwise. -/
 def IsCompletionGroup := IsOpenEmbedding j ∧ ∀ g, g ∈ j.range ↔ ∀ x, g (e x) = e x
-
-/-- If j is an open embedding of the topological group Γ into G_p, then Γ, acting on Q̄_p
-through j, is the absolute Galois group of the fixed field of j(Γ), in the sense of
-`IsLocalGalois` for the integers of Q̄_p. -/
 lemma isLocalGalois_localFieldOf {j : Γ →* Gp p} (hj :
   IsOpenEmbedding j) : let := compHom (PadicAlgCl p) j
   IsLocalGalois Γ (fixedFieldOf j.range) (intQpBar p) := by intro; exact
@@ -110,20 +49,9 @@ lemma isLocalGalois_localFieldOf {j : Γ →* Gp p} (hj :
   hj.1.2) (by tauto), (isLocalGalois_padic.of_finite (id ⟨j.range, hj.2⟩)).1 with
                                 mem_decompGroup g := isLocalGalois_padic.4 _, isOpen_stabilizer x :=
                                   hj.continuous.1 _ (isLocalGalois_padic.1.6 x) }
-
-/-- e : Ω → ℚ̄_p induces A, and j embeds the decomposition group of A openly in Gal(ℚ̄_p over
-ℚ_p), compatibly with e, onto the elements fixing e(K) pointwise. -/
-def InducesPlace [MulSemiringAction Γ Ω] K [Field K] [Algebra K Ω] (A : ClosurePlace) e (j :
-  decompGroup Γ A →* Gp p) := ((intQpBar p).comap e = A ∧ ∀ g x, j g (e x) = e (g.1 • x)) ∧
-  IsCompletionGroup (e.comp (algebraMap K Ω)) j
-
+def InducesPlace [MulSemiringAction Γ Ω] K [Field K] [Algebra K Ω] (A : ClosurePlace) e (j : decompGroup Γ A →* Gp p) := ((intQpBar p).comap e = A ∧ ∀ g x, j g (e x) = e (g.1 • x)) ∧ IsCompletionGroup (e.comp (algebraMap K Ω)) j
 variable (K Γ) [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
-
-/-- An embedding ι : Ω → Q̄_p pulling the integers back to A induces an open embedding j of the
-decomposition group of A in Gal(Q̄_p/ℚ_p), with j(g)(ιx) = ι(gx), whose image consists of
-the automorphisms fixing ι(K) pointwise. -/
-lemma exists_inducesPlace [NumberField K] {ι A} (h : (intQpBar p).comap ι = A) :
-    ∃ j, InducesPlace (Γ := Γ) K A ι j := h ▸ let U := id (OpenSubgroup.mk _
+lemma exists_inducesPlace [NumberField K] {ι A} (h : (intQpBar p).comap ι = A) : ∃ j, InducesPlace (Γ := Γ) K A ι j := h ▸ let U := id (OpenSubgroup.mk _
          (adjoin ℚ_[p] (Set.range (ι.comp (algebraMap K Ω)))).fixingSubgroup_isOpen)
   have ⟨⟨f, c⟩, hf⟩ := exists_galois_restrict Γ U.1 ι
   let e := (f.ofInjective fun g h e ↦ Subtype.coe_injective (eq_of_smul_eq_smul

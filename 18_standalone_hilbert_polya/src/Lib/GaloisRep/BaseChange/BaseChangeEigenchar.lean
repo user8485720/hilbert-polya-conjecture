@@ -1,35 +1,13 @@
 import Lib.GaloisRep.BaseChange.WeilDataExtension
 import Lib.GaloisRep.BaseChange.ParahoricColumns
 import Lib.GaloisRep.BaseChange.BaseChangeLevel
-
-/-! Known result: cyclic base change of prime degree for definite unitary groups (weak lift, local
-matching). Only existence is proved, for a lift from U(n) over E to U(n) over E' (not GL_n), with
-E'/E tame and E containing enough roots of unity. Hecke polynomials match where the place splits
-completely and an auxiliary character is trivial, tame types are kept, and class sums are compared
-directly, without stabilisation. Source: J.-P. Labesse, Changement de base CM et séries discrètes,
-in On the stabilization of the trace formula, 2011, Cor. 5.3, and Cohomologie, stabilisation et
-changement de base, Astérisque 257, 1999; J. Arthur and L. Clozel, Simple algebras, base change, and
-the advanced theory of the trace formula, Ann. Math. Studies 120, 1989; local matching after P.
-Scholze, The Langlands-Kottwitz approach for some simple Shimura varieties, 2013, Prop. 2.1 (norms
-inverted inside O[γ]) and J.-P. Labesse, Fonctions élémentaires et lemme fondamental pour le
-changement de base stable, Duke Math. J. 61, 1990.
-
-This file: Twisted trace over E' is proportional to trace over E for matching functions. Existence
-of weak prime-degree base change for definite unitary groups with matched local data. Base change
-keeps a pro-p Iwahori eigencharacter, composed with the norm. -/
-
 open Module Filter Matrix Polynomial Space U Matrix.Module
-
 variable {E E' n : Type} [Field E] [CMType E] [Field E'] [Algebra E E'] {μ : (𝔸f E)ˣ →* ℂˣ}
   [CMOver E E'] {E₁ E'' : Type} {n'} [Field E₁] [CMType E₁] [Field E''] [Algebra E₁ E'']
   [CMOver E₁ E''] [Fintype n']
-
 open Function in
 attribute [local implicit_reducible] stdSpace in
 attribute [local simp] Function.Injective _root_.Gf.atPlace RingHom.comp mul_assoc in
-/-- Twisted trace identity for a step E'/E: if norm-one elements of integral K are σ-coboundaries
-and L ≤ K is open, σ-stable, there are c ≠ 0 and a σ-intertwiner t on base-changed forms with
-tr(T't) = c tr T for operators of matching pairs (f, φ). -/
 lemma twisted_trace_identity [Fintype n] {σ : Gal(E'/E)} (hσ : σ ≠ 1) [IsStep (E := E) E' μ] κ {K L}
     (hK : K ≤ Kf _ n) (hL : L ≤ K) (oL : L.IsOpen) (σL : L.comap (galoisGf σ) = L) (coh : ∀ s ∈ K,
   twistedNorm (galoisGf σ) (finrank E E') s = 1 → ∃ t ∈ K, galoisGf σ t = s⁻¹ * t) : ∃ c ≠ 0, ∃ t :
@@ -114,40 +92,19 @@ lemma twisted_trace_identity [Fintype n] {σ : Gal(E'/E)} (hσ : σ ≠ 1) [IsSt
     simp [ν, ← c, hτ, nc, M, nA d, -mul_assoc, -map_inv, e.map_inv a])
     (fτ (a * g)⁻¹ (by simp [hg, ← c, cj _ d N])).imp fun _ ha ↦ ⟨⟨by simpa [cj _ d N, ey, ← hj, ha]
       using (inv_mem (mul_mem b hk)), ij (by simp [ha, eγ, ← N])⟩, by simp [ha]⟩⟩)
-
-/-- Weak base change: Z is finite and, for u above w ∉ Z ∪ Z̄, sphericity passes from f to f' at
-`IsStepUnramifiedAt` places, and Hecke polynomials at split `IsMatched` places. -/
-def IsWeakBaseChange [Fintype n] μ {M M'} Z (f : Gf E n → M → ℂ) (f' : Gf E' n → M' → ℂ) :=
-  Set.Finite Z ∧ ∀ w ∉ Z.conjClosure, ∀ u, .below E u = w → (IsStepUnramifiedAt E' μ w →
-  f ∈ sphericalAt (rightRegular ℂ ..) w → f' ∈ sphericalAt (rightRegular ℂ ..)
-  u) ∧ (IsMatched E' μ w → ∀ hw P, HasHeckePolyAt f w hw P → ∃ hu, HasHeckePolyAt f' u hu P)
-
-/-- Matching local data above a finite set Z: retracts G, G' of the adelic groups, compatible
-levels L, L', and bi-invariant functions F_j, F'_j that form pairs for j ∈ P at a level
-where σ-cocycles split. -/
+def IsWeakBaseChange [Fintype n] μ {M M'} Z (f : Gf E n → M → ℂ) (f' : Gf E' n → M' → ℂ) := Set.Finite Z ∧ ∀ w ∉ Z.conjClosure, ∀ u, .below E u = w → (IsStepUnramifiedAt E' μ w → f ∈ sphericalAt (rightRegular ℂ ..) w → f' ∈ sphericalAt (rightRegular ℂ ..) u) ∧ (IsMatched E' μ w → ∀ hw P, HasHeckePolyAt f w hw P → ∃ hu, HasHeckePolyAt f' u hu P)
 def IsLocalMatching μ Z {G G' J} [Group G] [Group G'] a a' L L' P (F : J → G → ℂ) (F' : J → G' →
   ℂ) := ∃ σ ≠ (1 : Gal(E''/E₁)), ∃ r r', ((∀ j, IsBiInvariant L (F j) ∧ IsBiInvariant L' (F' j)) ∧
   IsLocalRetraction a r Z ∧ IsLocalRetraction a' r' (placesAbove _ Z) ∧ Z.Finite ∧ ∀ k, r' (galoisGf
   σ k) ∈ L' ↔ r' k ∈ L') ∧ let M := L'.comap r'; M.comap baseChangeGf = L.comap r ∧ M.IsOpen ∧
     ∃ K ∈ Set.Icc M (localLevel n' (placesAbove _ Z)), CocyclesSplit (finrank E₁ E'') (idem
     (placesAbove _ Z)) K (galoisGf σ) ∧ P ⊆ {j | IsMatchingPairAbove σ μ Z K (F j ∘ r) (F' j ∘ r')}
-
 variable [hμ : IsStep (E := E) E' μ] {u : FinPlace E'} {hw : (u.below E).IsSplit} (hu : u.IsSplit)
-
-/-- For a step (E'/E, μ), the constant functions 1 on trivial local groups are matching local
-data (`IsLocalMatching`) above the empty set of places. -/
 lemma isLocalMatching_empty : IsLocalMatching (G := Unit) μ ∅ 1 (1 :
   Unit →* Gf E' n') ⊤ ⊤ {()} 1 1 := hμ.exists_gal_ne_one.imp fun _ ↦
   (⟨·, 1, 1, by simp [IsLocalRetraction, Gf.trivialOn, placesAbove, IsBiInvariant, Set.toFinite,
   localLevel, CocyclesSplit, IsMatchingPair, IsNormRoot, IsRootQuotient, twistedNorm_map_eq_prod,
   isOpen_iff_eventually, show idem ∅ = (0 : 𝔸f E') by aesop]; rfl⟩)
-
-/-- Base change along a step: given matching local data with commuting operators A_j, A'_j, P stable
-under the A_{o(i)}, and A_{j₀} of nonzero trace on stable spaces through f of generalised
-eigenvalues θ, some weak base change eigenform in the image of A'_{j₀} has eigenvalues θ.
-
-Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local
-matching). -/
 lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E) E' μ] [StablyUnram
   E'] {κ} f {Z G G'} [Group G] [Group G'] {a : G →* _} {a' : G' →* _} {L L'} {ι J : Type} {P F F'}
   (hM : IsLocalMatching μ Z a a' L L' P F F') (o : ι → J) (θ : ι → ℂ) j₀ (h₀ : j₀ ∈ P)
@@ -237,12 +194,7 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
   exact ⟨_, (b.2 u rfl).1 ▸ _root_.funext ((((bijective_pow_gal hσ).2.exists.1
     (FinPlace.exists_gal_comap_eq (hU x))).rec fun i ↦ (· ▸ i.1.rec (fun _ i ↦ congr($t₂
     (.inr ⟨(x, i), _, End.mem_eigenspace_iff.2 (ht _)⟩))) fun _ ↦ h _) : P u) x.2) ▸ eig _⟩
-
 open Finset Valued
-
-/-- For a step (E'/E, μ), u split, the only place above a split w, and μ_w trivial: the
-indicators of the pro-p Iwahori double cosets of N(t) at w and t at u are matching local
-data (`IsLocalMatching`), paired for t strictly dominant. -/
 lemma isLocalMatching_proIwahori (h : ∀ u', .below E u' = u.below E ↔ u' = u) (hD : ∀ x,
   μ (locIdele (u.below E) x) = 1) : IsLocalMatching (n' := n') μ {u.below E} (embedAtSplit hw)
   (embedAtSplit hu) proIwahori proIwahori {t : dominantTorus | StrictMono (v <| t.1
@@ -293,15 +245,7 @@ lemma isLocalMatching_proIwahori (h : ∀ u', .below E u' = u.below E ↔ u' = u
       (fun B g i k ↦ by exact if_congr (B _ (i ▸ rfl) (by simp [*])) rfl rfl) (by simp_all)⟩⟩⟩
   ext1; simp; intro; erw [← adeleMap_apply, finAdeleIncl_adeleNorm, map_prod (evalAt _), prod_range,
     ← (bijective_pow_gal hτ).prod_comp]; simp [← adeleMap_gal_pow, l]
-
 attribute [-simp] MonoidHom.coe_comp exists_const mem_levelSpace
-
-/-- Base change along a step E'/E with compatible CM types, at a split w with μ_w = 1 and one
-split place u above: if f has eigencharacter ξ at w, some eigenform f' over E' matches f off
-w (`IsWeakBaseChange`) with eigencharacter ξ∘Nm at u.
-
-Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local
-matching). -/
 lemma exists_baseChange_isIwahoriEigen (h : ∀ u', .below E u' = u.below E ↔ u' = u)
     (hD : ∀ x, μ (locIdele (u.below E) x) = 1) {m} [Fintype m] [StablyUnram E'] {κ f θ}
     (H : IsIwahoriEigen (localFormRep (stdSpace E m) κ hw) (torusChar θ) f) : ∃ f' :

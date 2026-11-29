@@ -1,16 +1,6 @@
 import Lib.Adelic.CuspForms.ClassReps
 import New.Filling.BoxPartition
-
-/-! Part of: Reduction theory: Mahler-Godement compactness, finite covolume, adelic Minkowski
-theorems (known result; see Lib.Adelic.Reduction.Defs).
-
-This file: Crude explicit bound for the class number of the standard unimodular hermitian genus. -/
-
 open NumberField Matrix Fintype DoubleCoset Units
-
-/-- If N is a nonzero natural number in the different of E and f is the number of infinite
-places, then the standard definite hermitian space of rank n has at most (1 + 2(6N(fn)²)³)^{4fn²}
-classes Γ\G_f/K, K = `Kf` the stabiliser of the standard lattice. -/
 lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
     [NeZero N] (h : ↑N ∈ differentIdeal ℤ (𝓞 E)) {n} [Fintype n] : .card (StdClasses
     (Kf E n)) ≤ (1 + 2 * shortBasisConst E n N ^ 3) ^ (4 * numInfPlaces E * card n ^ 2) := by

@@ -1,24 +1,9 @@
 import Lib.Cohomology.PointClass.LinePointClass
 import Lib.Cohomology.PointClass.PointClassProduct
-
-/-! Part of: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles
-(known result; see Lib.Cohomology.PointClass.GaloisRep).
-
-This file: Hodge–Tate map does not kill the class of a point of projective space. -/
-
 open CategoryTheory Finset CartesianMonoidalCategory CommAlgCat Fin Polynomial
 set_option backward.isDefEq.respectTransparency false
-
-seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
-  CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
-  CategoryTheory.Abelian.Ext.mapExactFunctor in
-/-- For a field k with an embedding in Q̄_p and any k-point z of projective d-space
-`projSpace`, the Hodge–Tate map of weight d does not kill the class cl(z) ∈ Hdg^d.
-
-Known result: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles. -/
-lemma projSpace.hodgeTateMap_pointClass_ne_zero {p k} [Field k] [EmbeddedInQpBar p k] {d} z :
-  hodgeTateMap d (pointClass (X := projSpace k d) d z) ≠ 0
-  := exists_hodgeTateMap_pointClass_line.rec fun η ⟨hη, P⟩ ↦ by
+seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv CategoryTheory.Abelian.Ext.mapExactFunctor in
+lemma projSpace.hodgeTateMap_pointClass_ne_zero {p k} [Field k] [EmbeddedInQpBar p k] {d} z : hodgeTateMap d (pointClass (X := projSpace k d) d z) ≠ 0 := exists_hodgeTateMap_pointClass_line.rec fun η ⟨hη, P⟩ ↦ by
   have c {d} : ∀ z, pointClass d z = pointClass d (@affinePoint k _ d _ 0 0) :=
     Quot.ind fun ⟨⟨u⟩, h⟩ ↦ pointClass_eq_of_functions_eq fun g ↦
     have n {B C z} (ψ : B ⟶ C) x (e : z =
