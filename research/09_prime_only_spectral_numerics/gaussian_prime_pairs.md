@@ -71,6 +71,8 @@ For the upper bound keep the distance to $I$ in the zero sum, bounding one Gauss
 
 For a particular $C$, a finite set of these local estimates suffices. To see this explicitly, use the first enclosed real mode $a\in(0.5459722,0.5459726)$ and set $h=0.5459722(1-0.5459726)^C$. Write $M=2S_1\ge\sum|y|$, using the angular bound on the modes. Choose an integer $P$ with $2^{P-1}>M/h$ and take $T_*>\max\{1,\sqrt{2w/h+1},P(1+C)\}$. If the local estimates hold for $[k,k+1]$, $1\le k\le\lceil T_*\rceil$, all possible nonreal modes have ordinate $t>T_*$. For those modes $|y|\le w/(w+t^2-1/4)<h/2$. When $p\ge P$ their total contribution in modulus is at most $M(h/2)^{p-1}<h^p$, whereas the known real mode contributes at least $h^p$. When $p<P$, the bounds $|\arg y|\le1/t$ and $|\arg(1-y)|\le |y|\,|\arg y|/(1-|y|)$ put the absolute phase of every term below $P(1+C)/T_*<1$. This gives all degrees of that cone. The size of $T_*$ here is a sufficient bound obtained from a single real mode.
 
+The same Gaussian sums give a finite-dimensional test at each half-integer height. Its least eigenvalue separates the contribution of an off-line pair from all critical-line zeros, including those with larger scalar contributions. [Local prime matrix and its exact exponential rate](local_prime_matrix.md)
+
 <a id="an-exact-prime-mean-square-on-the-band-from-1-to-100"></a>
 
 ## An exact prime mean square on the band from 1 to 117
