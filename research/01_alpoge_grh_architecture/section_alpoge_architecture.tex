@@ -1,0 +1,124 @@
+\section{The one-sided arithmetic estimate and Landau's theorem}\label{sec:alpoge-architecture}
+
+We use the statement of the Dirichlet GRH result in the supplied Alp\"oge source as an upstream input. The source locations below refer to the bundled compact edition under \path{lean/src/New/}. They expose precisely which analytic result enters the spectral construction.
+
+\begin{proposition}[The arithmetic budget]\label{thm:m01-ineq-m}
+For the auxiliary data $D$ specified in that edition, \texttt{Main.lean}, declaration \texttt{star\_inequality}, gives
+\[
+ D.m\,D.\mathrm{remainder}\ \leq\ (D.\mathrm{logB})^2 D.\mathrm{budget}.
+\]
+The source compares a lower bound for lengths of integral forms with an upper bound for a large family of forms and its lattice index. The auxiliary remainder is related to prime errors at two scales by \texttt{Data.remainder\_eq} in \texttt{Endgame/ShortAndEnough.lean}.
+\end{proposition}
+
+For the auxiliary prime $d\equiv7\pmod8$, modulus $M$ coprime to $d$, and quadratic character $\chi_d(n)=(n/d)$, the error in \texttt{Endgame/PrimeError.lean} is
+\[
+ R_{d,M}(x)=
+ \sum_{\substack{n\leq x\\ n\equiv1\pmod M}}
+ \Lambda(n)\big(1-\chi_d(n)\big)\left(\frac1n-\frac1x\right)
+ -\frac{\log x}{\varphi(M)}-c_{d,M},
+\]
+where $c_{d,M}=\operatorname{Re}(\texttt{logDerivMean}(d,M,1))$ uses the entire factors in the source. In \texttt{eventually\_primeError\_le\_rpow}, the budget and a choice of the auxiliary scale give, for the admissible parameters and $0<\epsilon<1/100$, the eventual upper bound $R_{d,M}(x)\leq x^{1/2+8\epsilon-1}$. The assertion is one-sided and asymptotic.
+
+\begin{proposition}[Pole exclusion]\label{thm:m01-landau-dichotomy}
+The declaration \texttt{entireL\_ne\_zero\_of\_primeError\_le} in \texttt{Endgame/OneSidedCriterion.lean} turns the family of one-sided bounds in a prescribed prime residue class, at exponent $\beta-1$ with $\beta>1/2$, into nonvanishing of the relevant entire Dirichlet factors for $\operatorname{Re}\rho>\beta$.
+\end{proposition}
+\begin{proof}[Mechanism]
+The polar coefficient of the Laplace transform of $e^vR_{d,M}(e^v)$ at a candidate $\rho$ is
+\[
+ \frac{\sum_{\chi\bmod M}\big(\operatorname{ord}_{\rho}E_\chi-
+ \operatorname{ord}_{\rho}E_{\chi\chi_d}\big)}
+ {\varphi(M)\rho(1-\rho)} .
+\]
+Here $E$ denotes the pole-removed factor used in the source. The twist-selection lemma supplies $d$ with all relevant twisted factors nonzero in the prescribed region. The one-sided majorant permits Landau's theorem to be applied to an eventually nonnegative function. The resulting pole constraint contradicts the proposed zero. The functional equation supplies the left half of the critical strip.
+\end{proof}
+
+The accompanying Riesz-sum script studies finite prime sums and an artificial single-zero perturbation against a chosen envelope $\sqrt q(1+\log q)\sqrt{x}\log^2x$. Its reported crossing scales are values of that model. The upstream theorem supplies neither this two-sided envelope for individual characters nor a finite exclusion height from these samples.
+
+\subsection{A lattice calculation and a conditional growth estimate}
+Let $K$ be a number field. For a Hermitian lattice $\overline{\mathcal E}$ of rank $r$, choose a $K$-basis $e_i$ in $\mathcal E$ and use unnormalized Arakelov degree
+\begin{equation}\label{eq:m01-arakelov-deg}
+\begin{aligned}
+\widehat{\deg}(\overline{\mathcal{E}}) &:= \log \#\!\left(\mathcal{E} \Big/ \bigoplus_{i=1}^r \mathcal{O}_K e_i\right) - \frac{1}{2} \sum_{\sigma : K \hookrightarrow \C} \log \det\!\big(\langle e_i, e_j\rangle_\sigma\big), \\
+\widehat{\mu}(\overline{\mathcal{E}}) &:= \frac{\widehat{\deg}(\overline{\mathcal{E}})}{\operatorname{rk}(\mathcal{E})},
+\end{aligned}
+\end{equation}
+and Harder--Narasimhan extrema $\widehat{\mu}_{\max}(\overline{\mathcal{E}}) = \sup_{0 \ne \mathcal{S} \subset \mathcal{E}} \widehat{\mu}(\overline{\mathcal{S}})$ and $\widehat{\mu}_{\min}(\overline{\mathcal{E}}) = \inf_{\mathcal{E} \twoheadrightarrow \mathcal{Q} \ne 0} \widehat{\mu}(\overline{\mathcal{Q}})$.
+
+\begin{lemma}[A determinant inequality for Hermitian lattices]\label{lem:m01-bost-m3}
+Let $\overline{\mathcal{E}}$ and $\overline{\mathcal{F}}$ be hermitian $\mathcal{O}_K$-bundles over $\operatorname{Spec}\mathcal{O}_K$.
+\begin{enumerate}
+\item (\emph{Injective form}) If $\varphi : \overline{\mathcal{E}} \hookrightarrow \overline{\mathcal{F}}$ is an injective $\mathcal{O}_K$-linear morphism of rank $r = \operatorname{rk}(\mathcal{E}) \le \operatorname{rk}(\mathcal{F})$ and $\mathcal{G} = (\varphi(\mathcal{E}) \otimes_{\mathcal{O}_K} K) \cap \mathcal{F}$ is the saturation of $\varphi(\mathcal{E})$ in $\mathcal{F}$ with finite torsion quotient $\mathcal{T} = \mathcal{G}/\varphi(\mathcal{E})$, then
+\begin{equation}\label{eq:m01-bost-inj}
+\widehat{\deg}(\overline{\mathcal{E}}) + \log \#\mathcal{T} \le r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\wedge^r \varphi_\sigma\|_{\mathrm{op}}.
+\end{equation}
+\item (\emph{Quotient-induced form}) If $\psi : \overline{\mathcal{E}} \to \overline{\mathcal{Q}}$ is a generically surjective $\mathcal{O}_K$-morphism onto a bundle of rank $q_0 = \operatorname{rk}(\mathcal{Q}) \ge 1$ with finite torsion cokernel $\mathcal{T}_{\mathrm{cok}} = \mathcal{Q}/\psi(\mathcal{E})$, then
+\begin{equation}\label{eq:m01-bost-quot}
+\widehat{\mu}_{\min}(\overline{\mathcal{E}}) + \frac{1}{q_0}\log \#\mathcal{T}_{\mathrm{cok}} \le \widehat{\mu}(\overline{\mathcal{Q}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\psi_\sigma\|_{\mathrm{op}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), passing to exterior powers $\wedge^r\varphi : \wedge^r \overline{\mathcal{E}} \hookrightarrow \wedge^r \overline{\mathcal{G}} \subset \wedge^r \overline{\mathcal{F}}$ reduces to rank $1$. By the definition \eqref{eq:m01-arakelov-deg} of Arakelov degree under finite-index lattice inclusion $\wedge^r \varphi(\mathcal{E}) \subset \wedge^r \mathcal{G}$ of index $\#(\wedge^r\mathcal{G}/\wedge^r\varphi(\mathcal{E})) = \#\mathcal{T}$, we have the exact identity
+\[
+\widehat{\deg}(\overline{\mathcal{E}}) + \log \#\mathcal{T} = \widehat{\deg}(\overline{\mathcal{G}}) + \sum_{\sigma : K \hookrightarrow \C} \log \|\wedge^r \varphi_\sigma\|_{\mathrm{op}}.
+\]
+Since $\overline{\mathcal{G}}$ is a saturated subbundle of $\overline{\mathcal{F}}$ of rank $r$, $\widehat{\deg}(\overline{\mathcal{G}}) \le r\,\widehat{\mu}_{\max}(\overline{\mathcal{F}})$, giving \eqref{eq:m01-bost-inj}. For (2), let $\mathcal{K} = \ker(\psi) \subset \mathcal{E}$ (saturated) and $\mathcal{I} = \psi(\mathcal{E}) \subset \mathcal{Q}$, equipped with the quotient hermitian metric $\overline{\mathcal{I}}_{\mathrm{quot}}$ induced from $\overline{\mathcal{E}}/\overline{\mathcal{K}}$. Exact additivity of $\widehat{\deg}$ in the isometric short exact sequence $0 \to \overline{\mathcal{K}} \to \overline{\mathcal{E}} \to \overline{\mathcal{I}}_{\mathrm{quot}} \to 0$ yields $\widehat{\mu}(\overline{\mathcal{I}}_{\mathrm{quot}}) \ge \widehat{\mu}_{\min}(\overline{\mathcal{E}})$. Applying \eqref{eq:m01-bost-inj} to the injection $\overline{\mathcal{I}}_{\mathrm{quot}} \hookrightarrow \overline{\mathcal{Q}}$ (saturated in $\mathcal{Q}$ with torsion quotient $\mathcal{T}_{\mathrm{cok}}$ and $\|\wedge^{q_0}\psi_\sigma\|_{\mathrm{op}} \le \|\psi_\sigma\|_{\mathrm{op}}^{q_0}$) and dividing by $q_0$ establishes \eqref{eq:m01-bost-quot}.
+\end{proof}
+
+\begin{proposition}[Conditional logarithmic penalty]\label{thm:m01-bost-sha}
+If $1\le S(X)\le C X^\kappa$ for $X\ge2$ with $C>0$, then
+$\log S(X)/(\sqrt X\log X)\to0$. Indeed, the quotient lies between zero and $(\log C/\log X+\kappa)/\sqrt X$.
+\end{proposition}
+This is the conditional statement in the companion Lean declaration \texttt{eisenstein\_sha\_asymptotically\_negligible}. Applying it to an arithmetic group requires a separate proof of the polynomial hypothesis.
+
+\subsection{Finite Riesz-sum diagnostic}
+\begin{definition}[Riesz-$k$ Smoothed Chebyshev Ramp Sum and Remainder]\label{def:m01-riesz-sum}
+For integer smoothing order $k \ge 1$ and $x \ge 1$, the Riesz-$k$ weighted prime-power sum is
+\begin{equation}\label{eq:m01-psik}
+\psi_k(x, \chi) := \frac{1}{k!} \sum_{n \le x} \Lambda(n)\,\chi(n)\left(1 - \frac{n}{x}\right)^k,
+\end{equation}
+and its normalized prime-power remainder after subtracting the $s=1$ pole main term is
+\begin{equation}\label{eq:m01-ek}
+E_k(x, \chi) := \psi_k(x, \chi) - \delta_{q,1}\,\frac{x}{(k+1)!}, \qquad \widetilde{E}_k(x, \chi) := x^{-1/2} E_k(x, \chi).
+\end{equation}
+\end{definition}
+
+For $\re(s) > 1$, substituting $u = n/x \in (0,1)$ yields the exact Mellin transform identity
+\begin{equation}\label{eq:m01-mellin-fk}
+F_k(s, \chi) := \int_1^\infty E_k(x, \chi)\, x^{-s-1}\,\dif x
+= \mathcal{K}_k(s)\left(-\frac{L'}{L}(s, \chi)\right) - \frac{\delta_{q,1}}{(k+1)!(s-1)},
+\end{equation}
+where the \emph{Riesz-$k$ Mellin kernel} is
+\begin{equation}\label{eq:m01-riesz-kernel}
+\mathcal{K}_k(s) := \frac{\Gamma(s)}{\Gamma(s + k + 1)} = \frac{1}{\prod_{j=0}^{k}(s + j)}.
+\end{equation}
+Because $\mathcal{K}_k(1) = \frac{1}{(k+1)!}$ and $-\frac{\zeta'}{\zeta}(s) = \frac{1}{s-1} + O(1)$ near $s=1$, the $s=1$ pole in \eqref{eq:m01-mellin-fk} cancels identically, so $F_k(s,\chi)$ is meromorphic on $\C$ with poles in $\re(s) > 0$ located precisely at the nontrivial zeros $\rho$ of $L(s,\chi)$, each of simple pole residue $-m_\chi(\rho)\,\mathcal{K}_k(\rho)$, where $m_\chi(\rho) = \ord_{s=\rho} L(s,\chi) \ge 1$.
+
+In Table~\ref{tab:m01-empirical-riesz}, the last two columns evaluate the model's localized probe with frequency $0$ and $14.13$. The maximum is over the finite sampled arguments in each window. The sample values are archived in \texttt{landau\_dichotomy\_results.json}.
+\begin{table}[htbp]
+\centering
+\caption{Sampled Riesz-$2$ errors against the chosen model envelope $C_\chi(\log x)^2$, with $C_\chi=\sqrt q(1+\log q)$.}\label{tab:m01-empirical-riesz}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Char. & $[Y, Y_{\mathrm{hi}}]$ & $\max |E_2|/x^{1/2}$ & $C_\chi(\log Y)^2$ & Max Ratio & $|\widetilde{\mathcal{L}}_{2,Y}(0)|/Y^{1/2}$ & $|\widetilde{\mathcal{L}}_{2,Y}(14.13)|/Y^{1/2}$ \\
+\midrule
+$\zeta$ ($q=1$) & $[10, 31]$ & 0.23490 & 5.302 & 0.04431 & 0.19430 & 0.00129 \\
+ & $[100, 1000]$ & 0.08931 & 21.208 & 0.00421 & 0.05206 & 0.00035 \\
+ & $[1000, 31622]$ & 0.02915 & 47.717 & 0.00061 & 0.01267 & 0.00035 \\
+ & $[2154, 99976]$ & 0.01937 & 58.907 & 0.00033 & 0.00791 & 0.00035 \\
+\midrule
+$\chi_{-4}$ ($q=4$) & $[10, 31]$ & 0.06426 & 25.304 & 0.00187 & 0.05866 & 0.00249 \\
+ & $[100, 1000]$ & 0.04188 & 101.215 & 0.00039 & 0.02157 & 0.00029 \\
+ & $[1000, 31622]$ & 0.01848 & 227.734 & 0.00008 & 0.00542 & 0.00028 \\
+ & $[2154, 99976]$ & 0.01507 & 281.138 & 0.00005 & 0.00337 & 0.00044 \\
+\midrule
+$\chi_5^{(1)}$ ($q=5$) & $[10, 31]$ & 0.05701 & 30.936 & 0.00153 & 0.04206 & 0.00340 \\
+ & $[100, 1000]$ & 0.03312 & 123.744 & 0.00018 & 0.01965 & 0.00073 \\
+ & $[1000, 31622]$ & 0.02279 & 278.423 & 0.00008 & 0.00492 & 0.00060 \\
+ & $[2154, 99976]$ & 0.02015 & 343.715 & 0.00005 & 0.00278 & 0.00043 \\
+\bottomrule
+\end{tabular}
+\end{table}

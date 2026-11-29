@@ -1,0 +1,307 @@
+\section{Dirac and Schr\"odinger equations for the smoothed canonical system}\label{sec:concrete-l2}
+
+Section~\ref{sec:canonical-systems} constructs a smoothed local canonical system. A positive definite locally Lipschitz metric in that system admits an explicit unitary change of variables to ordinary $L^2$ on its optical interval. We derive the corresponding equation and its supersymmetric factorization, then compare finite discretizations with the exponential wall. Equality of this model's spectrum with the zeta ordinates has not been established.
+
+% -----------------------------------------------------------------------------
+\subsection{Iwasawa--Kulish--Sklyanin Gauge and Standard-$L^2$ Dirac Equivalence}\label{subsec:m16-gauge}
+% -----------------------------------------------------------------------------
+
+Let $\chi \bmod q$ be any primitive Dirichlet character, and let $J := \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and Pauli matrices $\sigma_z := \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$, $\sigma_x := \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$. Suppose $\mathcal{M}_\chi : [0, T_{\max}) \to \R^{2\times 2}$ ($0 < T_{\max} \le \infty$) is a locally Lipschitz (or $C^1$) real symmetric strictly positive-definite canonical Hamiltonian, $\mathcal{M}_\chi(t) \succ 0$ with $\Delta_\chi(t) := \det \mathcal{M}_\chi(t) > 0$.
+
+\begin{theorem}[Unitary change of variables on the optical interval]\label{thm:m16-l2-dirac-gauge}
+Define the optical-depth coordinate and unimodular metric
+\begin{equation}\label{eq:m16-optical-depth}
+s(t) := \int_0^t \sqrt{\Delta_\chi(\tau)}\,\dif\tau, \qquad
+S_{\max} := s(T_{\max}) \in (0, \infty], \qquad
+\widetilde{\mathcal{M}}_\chi(s) := \Delta_\chi(t(s))^{-1/2} \mathcal{M}_\chi(t(s)),
+\end{equation}
+so that $\det\widetilde{\mathcal{M}}_\chi(s) \equiv 1$. Introduce the Iwasawa $\mathrm{SL}_2(\R)$ factor and intermediate potential
+\begin{equation}\label{eq:m16-iwasawa-factor}
+a(s) := \sqrt{\tilde{m}_{11}(s)} > 0, \quad b(s) := \tilde{m}_{12}(s), \quad
+R_\chi(s) := \begin{pmatrix} a(s) & b(s)/a(s) \\ 0 & 1/a(s) \end{pmatrix} \in \mathrm{SL}_2(\R),
+\end{equation}
+\begin{equation}\label{eq:m16-v0}
+V_{0,\chi}(s) := J R_\chi'(s) R_\chi(s)^{-1} = \begin{pmatrix} 0 & a'(s)/a(s) \\ a'(s)/a(s) & b'(s) - 2b(s)a'(s)/a(s) \end{pmatrix},
+\end{equation}
+and the $\mathrm{SO}(2)$ gauge angle $\theta_\chi(s)$ solving $\theta_\chi'(s) = \frac{1}{2}\tr V_{0,\chi}(s) = \frac{1}{2}\big(b'(s) - 2b(s)a'(s)/a(s)\big)$ with $\theta_\chi(0) = 0$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Unitary Isometry onto Unweighted $L^2$.} The linear gauge map
+\begin{equation}\label{eq:m16-unitary-map}
+(\mathcal{U}_\chi y)(s) := e^{\theta_\chi(s) J} R_\chi(s)\, y(t(s))
+\end{equation}
+satisfies the pointwise norm identity $\|(\mathcal{U}_\chi y)(s)\|_{\C^2}^2 \equiv y(t(s))^*\,\widetilde{\mathcal{M}}_\chi(s)\, y(t(s))$ and extends to a unitary isomorphism
+\[
+\mathcal{U}_\chi : L^2_{\mathcal{M}_\chi}\big((0, T_{\max}); \C^2\big) \xrightarrow{\;\sim\;} L^2\big((0, S_{\max}), \dif s; \C^2\big), \qquad
+\int_0^{S_{\max}} |\Psi(s)|^2\,\dif s = \int_0^{T_{\max}} y(t)^* \mathcal{M}_\chi(t) y(t)\,\dif t,
+\]
+preserving the initial boundary condition $\Psi_2(0) = 0 \iff y_2(0) = 0$.
+\item[\textup{(b)}] \textbf{Traceless Symmetric Dirac Operator.} A function $y$ solves $J y'(t) = -z \mathcal{M}_\chi(t) y(t)$ on $[0,T_{\max})$ with $y_2(0)=0$ if and only if $\Psi := \mathcal{U}_\chi y$ solves the unweighted 1D Dirac equation
+\begin{equation}\label{eq:m16-dirac-eq}
+\mathbf{H}_{\mathrm{Dirac},\chi}\Psi := \left(-J\frac{\dif}{\dif s} + V_\chi(s)\right)\Psi = z\Psi, \qquad \Psi_2(0) = 0,
+\end{equation}
+where the rotated potential
+\begin{equation}\label{eq:m16-vchi-formula}
+V_\chi(s) := e^{\theta_\chi(s) J}\!\left(V_{0,\chi}(s) - \tfrac{1}{2}\tr V_{0,\chi}(s)\,I_2\right) e^{-\theta_\chi(s) J}
+= v_{1,\chi}(s)\,\sigma_z + v_{2,\chi}(s)\,\sigma_x
+\end{equation}
+is real symmetric ($V_\chi^T = V_\chi$) and strictly traceless ($\tr V_\chi \equiv 0$), with explicit components
+\begin{equation}\label{eq:m16-v1-v2}
+v_{1,\chi}(s) = -\theta_\chi'(s)\cos\big(2\theta_\chi(s)\big) - \frac{a'(s)}{a(s)}\sin\big(2\theta_\chi(s)\big), \qquad
+v_{2,\chi}(s) = -\theta_\chi'(s)\sin\big(2\theta_\chi(s)\big) + \frac{a'(s)}{a(s)}\cos\big(2\theta_\chi(s)\big).
+\end{equation}
+\item[\textup{(c)}] \textbf{Identification with the KGL Matrizant Clock.} Under the prime-only KGL reconstruction of Theorem~\ref{thm:m06-kgl-reconstruction} (with Kre\u{\i}n length $r \in [0, L]$ and $\gamma_\chi(r) = \alpha_\chi(r) + i\beta_\chi(r)$), one has the exact optical-depth identity $s(t(r)) = \frac{1}{2} r$, $\Psi(s) \equiv (A_\chi(2s, z), B_\chi(2s, z))^T$, and $V_\chi(s) \equiv 2\beta_\chi(2s)\,\sigma_z + 2\alpha_\chi(2s)\,\sigma_x$.
+\item[\textup{(d)}] For $S_{\max}=\infty$ and a locally integrable real symmetric $V_\chi$, the regular-left, limit-point-right self-adjoint domain consists of $\Psi\in L^2$ locally absolutely continuous up to the left endpoint, with $-J\Psi'+V_\chi\Psi\in L^2$ and $\Psi_2(0)=0$. On a finite regular interval a right self-adjoint boundary condition is also needed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), since $\det\widetilde{\mathcal{M}}_\chi = \tilde{m}_{11}\tilde{m}_{22} - \tilde{m}_{12}^2 \equiv 1$, direct multiplication gives
+\[
+R_\chi(s)^T R_\chi(s)
+= \begin{pmatrix} a & 0 \\ b/a & 1/a \end{pmatrix}
+  \begin{pmatrix} a & b/a \\ 0 & 1/a \end{pmatrix}
+= \begin{pmatrix} a^2 & b \\ b & (1 + b^2)/a^2 \end{pmatrix}
+= \widetilde{\mathcal{M}}_\chi(s).
+\]
+Because $e^{\theta_\chi(s) J} \in \mathrm{SO}(2)$ is orthogonal, $\|\Psi(s)\|_{\C^2}^2 = \|R_\chi(s) y(t(s))\|_{\C^2}^2 = y(t(s))^*\,R_\chi(s)^T R_\chi(s)\,y(t(s)) = y(t(s))^*\,\widetilde{\mathcal{M}}_\chi(s)\,y(t(s))$. Changing variables via $\dif s = \sqrt{\Delta_\chi(t)}\,\dif t$ yields $\int_0^{S_{\max}} |\Psi(s)|^2\,\dif s = \int_0^{T_{\max}} y(t)^* \Delta_\chi(t)^{-1/2}\mathcal{M}_\chi(t) y(t)\sqrt{\Delta_\chi(t)}\,\dif t = \int_0^{T_{\max}} y(t)^* \mathcal{M}_\chi(t) y(t)\,\dif t$. Since $\theta_\chi(0) = 0$ and $R_\chi(0)$ is upper-triangular with $1/a(0) > 0$, $\Psi_2(0) = a(0)^{-1} y_2(0)$, so $\Psi_2(0) = 0 \iff y_2(0) = 0$.
+
+For~(b), dividing $J\frac{\dif y}{\dif t} = -z\mathcal{M}_\chi(t) y$ by $\sqrt{\Delta_\chi(t)}$ gives $J\frac{\dif y}{\dif s} = -z\widetilde{\mathcal{M}}_\chi(s) y$. Setting $\Psi_0(s) := R_\chi(s) y(t(s))$ and substituting $y = R_\chi^{-1}\Psi_0$ gives
+\[
+J R_\chi^{-1} \Psi_0'(s) + J (R_\chi^{-1})'(s) \Psi_0(s) = -z R_\chi^T \Psi_0(s).
+\]
+Because $R_\chi(s) \in \mathrm{SL}_2(\R)$ satisfies $R_\chi J R_\chi^T = (\det R_\chi) J = J$, left multiplication by $(R_\chi^T)^{-1}$ yields $(R_\chi^T)^{-1} J R_\chi^{-1} = J$. Using $(R_\chi^{-1})' = -R_\chi^{-1} R_\chi' R_\chi^{-1}$ and negating gives $-J \Psi_0'(s) + V_{0,\chi}(s)\Psi_0(s) = z\Psi_0(s)$ with $V_{0,\chi} = J R_\chi' R_\chi^{-1}$. Explicitly computing
+\[
+R_\chi' R_\chi^{-1} = \begin{pmatrix} a' & (b'a - ba')/a^2 \\ 0 & -a'/a^2 \end{pmatrix}
+\begin{pmatrix} 1/a & -b/a \\ 0 & a \end{pmatrix}
+= \begin{pmatrix} a'/a & b' - 2ba'/a \\ 0 & -a'/a \end{pmatrix}
+\]
+and multiplying on the left by $J$ produces~\eqref{eq:m16-v0}, which is real symmetric with trace $b' - 2ba'/a$. Applying $\Psi(s) = e^{\theta_\chi(s) J}\Psi_0(s)$ (noting $J$ commutes with $e^{\theta_\chi J}$ and $J^2 = -I_2$) gives
+\[
+-J\Psi'(s) + \Big(e^{\theta_\chi(s) J} V_{0,\chi}(s) e^{-\theta_\chi(s) J} - \theta_\chi'(s)\,I_2\Big)\Psi(s) = z\Psi(s).
+\]
+Choosing $\theta_\chi'(s) = \frac{1}{2}\tr V_{0,\chi}(s)$ removes the trace identically, and conjugating $-\theta_\chi'\sigma_z + (a'/a)\sigma_x$ by $e^{\theta_\chi J} = \cos\theta_\chi I_2 + \sin\theta_\chi J$ via $e^{\theta J}\sigma_z e^{-\theta J} = \cos(2\theta)\sigma_z + \sin(2\theta)\sigma_x$ and $e^{\theta J}\sigma_x e^{-\theta J} = -\sin(2\theta)\sigma_z + \cos(2\theta)\sigma_x$ yields~\eqref{eq:m16-vchi-formula}--\eqref{eq:m16-v1-v2}.
+
+For~(c), in Theorem~\ref{thm:m06-kgl-reconstruction} the KGL matrix $\Phi_\chi(r) \in \mathrm{SL}_2(\R)$ satisfies $\Phi_\chi'(r) = Q_\chi(r)\Phi_\chi(r)$ with $Q_\chi(r) = \bigl(\begin{smallmatrix} \alpha_\chi & -\beta_\chi \\ -\beta_\chi & -\alpha_\chi \end{smallmatrix}\bigr)$, $\frac{\dif t}{\dif r} = \frac{1}{2}\tr(\Phi_\chi^T\Phi_\chi)$, and $\mathcal{M}_\chi(t(r)) = \Phi_\chi^T\Phi_\chi / \tr(\Phi_\chi^T\Phi_\chi)$. Since $\det(\Phi_\chi^T\Phi_\chi) = 1$, $\sqrt{\Delta_\chi(t(r))} = \tr(\Phi_\chi^T\Phi_\chi)^{-1}$, whence $\frac{\dif s}{\dif r} = \sqrt{\Delta_\chi}\,\frac{\dif t}{\dif r} = \frac{1}{2}$ and $s(t(r)) = \frac{1}{2} r$. Moreover, $\Phi_\chi(2s)^T\Phi_\chi(2s) = \widetilde{\mathcal{M}}_\chi(s) = R_\chi(s)^T R_\chi(s)$ with both factors in $\mathrm{SL}_2(\R)$ and equal to $I_2$ at $s=0$, so $R_\chi(s) = e^{-\phi(s)J}\Phi_\chi(2s)$ for a unique $\phi(s)$ with $\phi(0)=0$. Differentiating yields $V_{0,\chi}(s) = \phi'(s)I_2 + 2e^{-\phi(s)J}(J Q_\chi(2s))e^{\phi(s)J}$. Since $\tr(JQ_\chi) = 0$, $\theta_\chi'(s) = \frac{1}{2}\tr V_{0,\chi}(s) = \phi'(s)$, forcing $\theta_\chi \equiv \phi$, $e^{\theta_\chi J}R_\chi(s) \equiv \Phi_\chi(2s)$, $\Psi(s) \equiv (A_\chi(2s,z), B_\chi(2s,z))^T$, and $V_\chi(s) \equiv 2JQ_\chi(2s) = 2\beta_\chi(2s)\sigma_z + 2\alpha_\chi(2s)\sigma_x$.
+
+For~(d), if $\Psi^{(1)}, \Psi^{(2)}$ are linearly independent solutions of $(-J\frac{\dif}{\dif s} + V_\chi)\Psi = z\Psi$ with Wronskian $W(s) := (\Psi^{(1)}(s))^T J \Psi^{(2)}(s)$, then using $\Psi' = J(zI_2 - V_\chi)\Psi$ and $V_\chi^T = V_\chi$,
+\[
+W'(s) = (\Psi^{(1)})^T (zI_2 - V_\chi) J^T J \Psi^{(2)} + (\Psi^{(1)})^T J^2 (zI_2 - V_\chi)\Psi^{(2)} = 0.
+\]
+Thus two independent solutions cannot both be square integrable when $S_{\max}=\infty$. The Weyl limit-point alternative supplies the self-adjoint maximal realization with the single left boundary condition.
+\end{proof}
+
+\begin{corollary}[Exact Witten Supersymmetry vs.\ $p=2$ Chiral-Mass Turn-On]\label{cor:m16-witten-susy}
+Let $\chi \bmod q$ be primitive.
+\begin{enumerate}
+\item[\textup{(a)}] If $\chi$ is real and $\mathcal M_\chi$ is the smoothed arithmetic KGL Hamiltonian, then $b \equiv 0$, $\theta_\chi \equiv 0$, and $v_{1,\chi} \equiv 0$ identically, while $v_{2,\chi}(s) = w_\chi(s) := \frac{1}{2}\frac{\dif}{\dif s}\log\tilde{m}_{11}(s) = a'(s)/a(s)$. Consequently $\mathbf{H}_{\mathrm{Dirac},\chi}$ has the following factorization on its optical interval, with the self-adjoint endpoint conditions specified below:
+\begin{equation}\label{eq:m16-witten-dirac}
+\mathbf{H}_{\mathrm{Dirac},\chi} = \begin{pmatrix} 0 & \partial_s + w_\chi(s) \\ -\partial_s + w_\chi(s) & 0 \end{pmatrix} = \begin{pmatrix} 0 & D_+^* \\ D_+ & 0 \end{pmatrix},
+\qquad
+\mathbf{H}_{\mathrm{Dirac},\chi}^2 = \begin{pmatrix} \mathbf{S}_\chi^+ & 0 \\ 0 & \mathbf{S}_\chi^- \end{pmatrix},
+\end{equation}
+Here $\mathbf S^+=D_+^*D_+$ and $\mathbf S^-=D_+D_+^*$ use their composition domains: $f\in\operatorname{Dom}D_+$ with $D_+f\in\operatorname{Dom}D_+^*$ and the reverse, respectively. On a half-line $\operatorname{Dom}D_+=\{f\in L^2:f\in AC_{\rm loc},-f'+wf\in L^2\}$ and $\operatorname{Dom}D_+^*=\{g\in L^2:g\in AC_{\rm loc},g'+wg\in L^2,\ g(0)=0\}$. The induced left conditions are $-f'(0)+w(0)f(0)=0$ and $g(0)=0$ when traces exist. For locally absolutely continuous $w$, the scalar expressions are $-\partial_s^2+w^2\pm w'$; unbounded potentials can change the global Sobolev domains. The finite-interval factorization requires compatible separated conditions at the other endpoint.
+\item[\textup{(b)}] For $\chi_5^{(1)}(2)=i$ and $0<\delta<\log2$, the smoothed potential satisfies $v_{1,\chi}(s)=0$ on $0\le s\le(\log2-\delta)/2$. Beyond this threshold the kernel may contain a complex prime contribution. The numerical example detects such a contribution.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The closed maximal operator $D_+=-\partial_s+w$ and its adjoint with the left Dirichlet condition give the stated factorization by integration by parts on their maximal graph domains. Applying the first-order expressions twice gives $w^2+w'$ and $w^2-w'$ whenever $w$ is locally absolutely continuous. For complex input the imaginary part of the smoothed prime kernel can enter only when its support reaches a non-real character value. Its first observed effect is reported in the table.
+\end{proof}
+
+Executing \texttt{concrete\_l2\_hamiltonians.py} on $L = 4.6$ ($S_{\max} = 2.3$, $\delta = 0.4$, $N = 1600$, prime powers $p^r \le 148$) samples the identities of Theorem~\ref{thm:m16-l2-dirac-gauge} and Corollary~\ref{cor:m16-witten-susy} across $\zeta$, $\chi_{-4}$, and $\chi_5^{(1)}$ (Tables~\ref{tab:m16-gauge-summary} and~\ref{tab:m16-gauge-samples}). Unitary ODE integration across $z \in \{1.5,\, 6.2 + 0.3i,\, 14.1347\}$ matches $\Psi(s)$ against $e^{\theta_\chi(s)J}R_\chi(s)y(t(s))$ to $\le 5.54\times 10^{-11}$, preserves the pointwise metric norm to $\le 3.25\times 10^{-11}$, and preserves the unweighted vs.\ weighted $L^2$ norm to $\le 2.03\times 10^{-11}$. For $\chi_5^{(1)}$, $v_{1,\chi_5^{(1)}}(s)$ is identically $0.0$ across $s < s_2(0.4) = 0.146574$ and first becomes nonzero at $s = 0.146625$, peaking at $\|v_{1,\chi_5^{(1)}}\|_\infty = 2.210227$.
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
+
+\begin{table}[htbp]
+\centering
+\caption{Part~A verification of the Iwasawa--Kulish--Sklyanin gauge onto unweighted $L^2((0, 2.3), \dif s; \C^2)$ ($L = 4.6$, $\delta = 0.4$, $p^r \le 148$, $N = 1600$).}\label{tab:m16-gauge-summary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Char. & $\max|\det\widetilde{\mathcal{M}}_\chi - 1|$ & $\max|\tr V_\chi|$ & $\|V_\chi - V_\chi^T\|_\infty$ & $\|v_{1,\chi}\|_\infty$ & $\|v_{2,\chi}\|_\infty$ & ODE Rel.\ Err. & $L^2$ Norm Err. \\
+\midrule
+\texttt{zeta}    & $3.33\times 10^{-16}$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.000000$ & $1.120377$ & $8.92\times 10^{-12}$ & $5.90\times 10^{-12}$ \\
+\texttt{chi\_m4} & $3.33\times 10^{-16}$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.000000$ & $7.353740$ & $2.07\times 10^{-11}$ & $2.03\times 10^{-11}$ \\
+\texttt{chi\_5\_1} & $4.44\times 10^{-16}$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $2.210227$ & $8.841383$ & $5.54\times 10^{-11}$ & $1.43\times 10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit standard-$L^2$ gauge fields $(a, b, \theta_\chi)$, Dirac potentials $(v_{1,\chi}, v_{2,\chi})$, and Witten--Schr\"odinger potentials $U_\chi^\pm$ across $s \in [0, 2.3]$ (note $v_{1,\chi_5^{(1)}} \equiv 0$ at $s = 0.1394 < s_2 = 0.1466$ turning nonzero at $s = 0.1596 > s_2$).}\label{tab:m16-gauge-samples}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Char. & $s$ & $a(s)$ & $b(s)$ & $v_{1,\chi}(s)$ & $v_{2,\chi}(s)$ & $w_\chi(s)$ & $U_\chi^+(s)$ & $U_\chi^-(s)$ \\
+\midrule
+\texttt{zeta}    & $0.0000$ & $1.000000$ & $0.000000$ & $0.000000$ & $-1.120377$ & $-1.120377$ & $2.663450$ & $-0.152960$ \\
+                 & $0.1394$ & $1.023541$ & $0.000000$ & $0.000000$ & $0.490827$ & $0.490827$ & $-19.058828$ & $19.540649$ \\
+                 & $0.2501$ & $0.981352$ & $0.000000$ & $0.000000$ & $-0.568718$ & $-0.568718$ & $13.855079$ & $-13.208199$ \\
+                 & $0.5003$ & $0.971291$ & $0.000000$ & $0.000000$ & $0.063130$ & $0.063130$ & $24.279952$ & $-24.271981$ \\
+                 & $1.0005$ & $1.002598$ & $0.000000$ & $0.000000$ & $0.648709$ & $0.648709$ & $-4.739790$ & $5.581437$ \\
+                 & $2.3000$ & $0.985305$ & $0.000000$ & $0.000000$ & $0.347243$ & $0.347243$ & $13.494479$ & $-13.253324$ \\
+\midrule
+\texttt{chi\_m4} & $0.0000$ & $1.000000$ & $0.000000$ & $0.000000$ & $-7.353740$ & $-7.353740$ & $108.494347$ & $-0.339351$ \\
+                 & $0.2501$ & $0.977100$ & $0.000000$ & $0.000000$ & $1.108185$ & $1.108185$ & $0.665809$ & $1.790339$ \\
+                 & $0.5003$ & $1.110679$ & $0.000000$ & $0.000000$ & $-1.493390$ & $-1.493390$ & $-23.347336$ & $27.807765$ \\
+                 & $1.0005$ & $0.980142$ & $0.000000$ & $0.000000$ & $-1.501319$ & $-1.501319$ & $39.463994$ & $-34.956079$ \\
+                 & $2.3000$ & $0.968286$ & $0.000000$ & $0.000000$ & $1.512420$ & $1.512420$ & $3.145838$ & $1.428988$ \\
+\midrule
+\texttt{chi\_5\_1} & $0.0000$ & $1.000000$ & $0.000000$ & $0.000000$ & $-8.841383$ & $-8.841383$ & $156.660268$ & $-0.320175$ \\
+                   & $0.1394$ & $0.786107$ & $0.000000$ & $0.000000$ & $1.870874$ & $1.870874$ & $-10.148677$ & $17.149014$ \\
+                   & $0.1596$ & $0.813700$ & $-0.000011$ & $0.001725$ & $1.545931$ & $1.545931$ & $-14.830264$ & $19.610069$ \\
+                   & $0.2501$ & $0.897172$ & $-0.036942$ & $0.678483$ & $0.934437$ & $0.957885$ & $2.199144$ & $-0.364055$ \\
+                   & $0.5003$ & $1.126035$ & $-0.522244$ & $-1.344023$ & $0.530417$ & $0.016058$ & $-5.159837$ & $5.160352$ \\
+                   & $1.0005$ & $1.019042$ & $-0.343054$ & $1.107430$ & $-0.399229$ & $-0.168620$ & $-25.063312$ & $25.120178$ \\
+                   & $2.3000$ & $0.971270$ & $-0.054004$ & $0.057126$ & $-0.017138$ & $-0.022983$ & $9.713924$ & $-9.712868$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Causal Prime Light-Cone Locality}\label{subsec:m16-causal-locality}
+% -----------------------------------------------------------------------------
+
+A hallmark of the unweighted Dirac representation $\mathbf{H}_{\mathrm{Dirac},\chi} = -J\frac{\dif}{\dif s} + V_\chi(s)$ is that the arithmetic potential $V_\chi(s)$ is built \emph{causally outward from $s=0$}: each prime power $p^k$ enters the dynamics only once the relativistic light cone $r_{\mathrm{KGL}} = 2s$ crosses $\log(p^k)$.
+
+\begin{theorem}[Prime Light-Cone Causality at $s = \frac{1}{2}\log(p^k)$]\label{thm:m16-causal-locality}
+Fix $\delta > 0$, and for any prime-power cutoff $P \ge 1$ let $V_\chi^{(P)}(s)$ denote the standard-$L^2$ Dirac potential reconstructed via Theorem~\ref{thm:m16-l2-dirac-gauge} from the truncated KGL accelerant $k_{\chi,\delta}^{(P)}$ retaining only prime powers $p^k \le P$ \textup{(}with $P = 1$ having zero primes\textup{)}. For any two cutoffs $1 \le P_1 < P_2$, let $n_{\mathrm{next}} := \min\{p^k : P_1 < p^k \le P_2\}$. On every interval $[0, s_{\mathrm{pd}}]$ where both $I + \mathcal{K}_{\chi, 2s}^{(P_1)}$ and $I + \mathcal{K}_{\chi, 2s}^{(P_2)}$ are positive definite:
+\begin{equation}\label{eq:m16-causal-identity}
+V_\chi^{(P_1)}(s) \equiv V_\chi^{(P_2)}(s)
+\qquad \text{identically for all } 0 \le s \le s_{\mathrm{crit}}(n_{\mathrm{next}}; \delta) := \frac{1}{2}\big(\log n_{\mathrm{next}} - \delta\big),
+\end{equation}
+on the common existence interval. The lower support threshold tends to $\tfrac12\log(p^k)$ as $\delta\downarrow0$. A prime dividing the conductor has coefficient zero, so its inclusion causes no change.
+\end{theorem}
+
+\begin{proof}
+In the smoothed explicit-formula accelerant $k_{\chi,\delta}^{(P)}(u) = \Tchi^{(P)}(B_\delta(\cdot - u))$, each prime power $n = p^k$ contributes $-\frac{\Lambda(n)}{\sqrt{n}}(\chi(n)B_\delta(\log n - u) + \overline{\chi(n)}B_\delta(-\log n - u))$. Because $\supp B_\delta = [-\delta, \delta]$, any $n \ge n_{\mathrm{next}}$ contributes zero whenever $|u| \le \log n_{\mathrm{next}} - \delta$. For any Kre\u{\i}n radius $r \le \log n_{\mathrm{next}} - \delta$, the KGL integral equation $(I + \mathcal{K}_{\chi, r}^{(P)}) g_r^{(P)} = -k_{\chi, r}^{(P)}$ on $L^2([0, r])$ evaluates $k_{\chi,\delta}^{(P)}(u - v)$ and $k_{\chi,\delta}^{(P)}(u)$ solely at lags $|u - v|, |u| \le r \le \log n_{\mathrm{next}} - \delta$. Hence $g_r^{(P_1)} \equiv g_r^{(P_2)}$, $\gamma_\chi^{(P_1)}(r) \equiv \gamma_\chi^{(P_2)}(r)$, and by Theorem~\ref{thm:m16-l2-dirac-gauge}(c) ($r = 2s$), $V_\chi^{(P_1)}(s) \equiv V_\chi^{(P_2)}(s)$ identically on $0 \le s \le \frac{1}{2}(\log n_{\mathrm{next}} - \delta)$. Beyond $\log n_{\mathrm{next}} - \delta$, the cubic $B$-spline edge behaves as $(u - (\log n_{\mathrm{next}} - \delta))^3 / (6(\delta/2)^4)$, inducing an $O((s - s_{\mathrm{crit}})^3)$ turn-on.
+\end{proof}
+
+Table~\ref{tab:m16-causal-locality} compares cutoff potentials on the sampled interval. For the complete set of prime powers through $148$ the recorded matrices remained positive through $s=2.3$. The tested horizon is finite.
+
+\begin{table}[htbp]
+\centering
+\caption{Part~B numerical verification of causal prime light-cone locality for $\zeta$ ($\delta = 0.4$, $N = 1600$).}\label{tab:m16-causal-locality}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Cutoff $P_1$ vs.\ $P_2$ & $n_{\mathrm{next}}$ & $s_{\mathrm{crit}}$ & $\max_{s \le s_{\mathrm{crit}}} |\Delta v_2^{\mathrm{KGL}}|$ & $\max_{s \le s_{\mathrm{crit}}} |\Delta w_{\mathrm{Iw}}|$ & $s_{\mathrm{emerge}}$ & $|\Delta v_2(s_{\mathrm{crit}}+0.25)|$ & $s_{\mathrm{pd}}(P_1)$ \\
+\midrule
+$1$ vs.\ $148$  & $2$  & $0.146574$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.146625$ & $2.674920$ & $0.829437$ \\
+$2$ vs.\ $148$  & $3$  & $0.349306$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.349313$ & $4.232339$ & $0.878312$ \\
+$3$ vs.\ $148$  & $4$  & $0.493147$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.494500$ & $4.801029$ & $1.001938$ \\
+$4$ vs.\ $148$  & $5$  & $0.604719$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.605188$ & $4.845182$ & $1.066625$ \\
+$5$ vs.\ $148$  & $7$  & $0.772955$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $0.773375$ & $7.760876$ & $1.178750$ \\
+$13$ vs.\ $148$ & $16$ & $1.186294$ & $0.00\times 10^0$ & $0.00\times 10^0$ & $1.187375$ & $11.557201$ & $1.536688$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Loss of invertibility in a synthetic deformation}\label{subsec:m16-soliton}
+\begin{proposition}[Conditional crossing of the local Fredholm family]\label{thm:m16-soliton-vs-alpoge}
+For a continuous Hermitian kernel on a compact lag interval, if $I+K_R$ has a negative direction, then $I+K_{r_c}$ has a zero eigenvalue at some $0<r_c<R$.
+\end{proposition}
+\begin{proof}
+Scale the intervals to $[0,1]$. Their kernels $r k(r(u-v))$ are continuous in Hilbert--Schmidt norm and tend to zero as $r\downarrow0$. Continuity of the spectral minimum gives a crossing. Compactness of $K_{r_c}$ makes the crossing an eigenvalue.
+\end{proof}
+A simple resolvent pole would require an isolated transverse eigenvalue crossing. A divergence of $g_r(r)$ would also require that the forcing and endpoint evaluation couple to that mode. A singular differential potential can admit self-adjoint realizations. Consequently this experiment proves neither a universal pole law nor zero exclusion.
+
+Table~\ref{tab:m16-soliton-blowup} records sampled loss of positivity for the synthetic finite matrices and the arithmetic comparison over $r\le 7.6$. The reported potentials near the crossing are discretized quantities.
+
+\begin{table}[htbp]
+\centering
+\caption{Estimated first loss of positivity $(r_c,s_c)$ in synthetic finite matrices ($\gamma_0 = 3.0$, $\delta_0 \in \{0.15, 0.30, 0.50\}$) and the arithmetic finite-interval comparison ($L = 7.6$, $p^r \le 2980$).}\label{tab:m16-soliton-blowup}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Configuration & $\delta_0$ & $r_c(\delta_0)$ & $s_c(\delta_0)$ & $\lambda_{\min}(I + \mathcal{K}_{7.6})$ & $\max |v_2|$ near $s_c$ & $\max |U^\pm|$ near $s_c$ \\
+\midrule
+Arithmetic input & $0.00$ & $>7.6$ & $>3.8$ & $+1.00000005$ & $1.121$ & $\le 28.3$ on grid \\
+\midrule
+Single pair ($\gamma_0 \pm i\delta_0$) & $0.15$ & $6.46499$ & $3.23250$ & $-0.65375$ & $344.2$ & $1.68\times 10^5$ \\
+                                        & $0.30$ & $4.04088$ & $2.02044$ & $-7.03066$ & $253.5$ & $9.74\times 10^4$ \\
+                                        & $0.50$ & $2.84978$ & $1.42489$ & $-33.97335$ & $5821.0$ & $3.51\times 10^7$ \\
+\midrule
+Quartet ($\pm\gamma_0 \pm i\delta_0$)   & $0.15$ & $6.36689$ & $3.18345$ & $-0.82774$ & $369.3$ & $1.89\times 10^5$ \\
+                                        & $0.30$ & $3.78574$ & $1.89287$ & $-7.99601$ & $5762.5$ & $3.44\times 10^7$ \\
+                                        & $0.50$ & $2.55883$ & $1.27942$ & $-39.37249$ & $1787.4$ & $3.53\times 10^6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Confining Semiclassical Schr\"odinger Operator and Prime Eigenvalue Flow}\label{subsec:m16-semiclassical}
+% -----------------------------------------------------------------------------
+
+The exponential wall is a comparison Hamiltonian with an explicitly computable phase-space action.
+
+\begin{proposition}[Confining $16\pi^2 q^{-2} e^{4s}$ WKB $T\log T$ Theorem]\label{prop:m16-semiclassical-wall}
+For any conductor $q \ge 1$ and $\gamma > \gamma_0(q) := 4\pi/q$, let $s_*(\gamma) := \frac{1}{2}\log\frac{q\gamma}{4\pi}$ be the unique turning point of $U_{\mathrm{sc}, q}(s) = \gamma^2$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Exact Closed-Form WKB Phase-Space Action.} With $u_0 := \frac{4\pi}{q\gamma} \in (0, 1)$,
+\begin{equation}\label{eq:m16-wkb-exact}
+\Phi_{\mathrm{WKB}}(\gamma; q) := \frac{1}{\pi}\int_0^{s_*(\gamma)} \sqrt{\gamma^2 - 16\pi^2 q^{-2} e^{4s}}\,\dif s
+= \frac{\gamma}{2\pi}\left[\log\!\left(\frac{1 + \sqrt{1 - u_0^2}}{u_0}\right) - \sqrt{1 - u_0^2}\right]
+= \frac{\gamma}{2\pi}\log\frac{q\gamma}{2\pi e} + O\!\left(\frac{1}{q^2\gamma}\right).
+\end{equation}
+\item[\textup{(b)}] With the Neumann condition at the regular endpoint and the limit-point condition at infinity, the exponential-wall operator is self-adjoint with compact resolvent. Its positive frequencies satisfy $K'_{i\gamma/2}(2\pi/q)=0$, where the prime differentiates the argument. The action in (a) provides the smooth semiclassical counting term.
+\item[\textup{(c)}] \textbf{Exact Abel Inversion for Prime Perturbations.} For any smooth target counting perturbation $\delta N(\gamma)$ supported on $\gamma \ge \gamma_0(q)$ with $\delta N(\gamma_0) = 0$, the exact potential perturbation solving $-\frac{1}{2\pi}\int_0^{s_*(\gamma)} \frac{\delta U(s)}{\sqrt{\gamma^2 - U_{\mathrm{sc}, q}(s)}}\,\dif s = \delta N(\gamma)$ is
+\begin{equation}\label{eq:m16-abel-inversion}
+\delta U(s) = -8\,\gamma_s^2 \int_{\gamma_0(q)}^{\gamma_s} \frac{\partial_\gamma \delta N(\gamma)}{\sqrt{\gamma_s^2 - \gamma^2}}\,\dif\gamma, \qquad \gamma_s := \frac{4\pi}{q} e^{2s}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), substituting $u = \frac{4\pi}{q\gamma}e^{2s}$ ($\dif s = \frac{\dif u}{2u}$) gives $\Phi_{\mathrm{WKB}}(\gamma; q) = \frac{\gamma}{2\pi}\int_{u_0}^1 \frac{\sqrt{1 - u^2}}{u}\,\dif u$. Using $\frac{\dif}{\dif u}\big(\sqrt{1-u^2} - \log\frac{1+\sqrt{1-u^2}}{u}\big) = \frac{\sqrt{1-u^2}}{u}$ yields the closed form in~\eqref{eq:m16-wkb-exact}; expanding $1 + \sqrt{1-u_0^2} = 2 + O(u_0^2)$ and $\sqrt{1-u_0^2} = 1 + O(u_0^2)$ yields $\frac{\gamma}{2\pi}(\log\frac{2}{u_0} - 1 + O(u_0^2)) = \frac{\gamma}{2\pi}\log\frac{q\gamma}{2\pi e} + O(q^{-2}\gamma^{-1})$. For~(b), changing variable $x = 2\pi q^{-1} e^{2s}$ transforms $-\psi''(s) + 16\pi^2 q^{-2}e^{4s}\psi(s) = \gamma^2\psi(s)$ into $x^2\psi''(x) + x\psi'(x) - (x^2 - \gamma^2/4)\psi(x) = 0$, whose unique decaying $L^2((0,\infty), \dif s)$ solution is the Macdonald function $K_{i\gamma/2}(2\pi q^{-1} e^{2s})$. The Neumann boundary condition differentiates the Bessel function in its argument at $2\pi/q$. The potential tends to infinity, giving compact resolvent. For~(c), setting $x = \gamma_s^2 = U_{\mathrm{sc}, q}(s)$ ($\dif s = \frac{\dif x}{4x}$) and $E = \gamma^2$ casts the WKB shift into the Abel equation $\int_{x_0}^E \frac{\delta U(s(x))/x}{\sqrt{E-x}}\,\dif x = -8\pi\,\delta N(\sqrt{E})$; inverting via Abel's formula and integrating by parts with $\delta N(\gamma_0) = 0$ produces~\eqref{eq:m16-abel-inversion}.
+\end{proof}
+
+The Abel-integral check uses four fixed rounded zeta ordinates as diagnostic arguments. These arguments do not enter the eight-level fit. The stored action integrals agree with numerical quadrature to $1.71\times10^{-13}$. The code separately fits eight eigenvalues of a finite-box potential using a damped, regularized Gram update with targets $\overline N_\zeta(\gamma)+S_\zeta^{(P)}(\gamma)=k+\tfrac12$. Each cutoff starts from the preceding fit. This finite inverse fit uses neither norming constants nor a Borg--Marchenko reconstruction theorem. Its recorded mean absolute discrepancy at $P=148$ is $0.00111$. The sequence contains individual nonmonotone levels. It gives no limiting potential or determinant identity.
+
+\begin{table}[htbp]
+\centering
+\caption{Part~D Chebyshev Sturm--Liouville eigenvalues $\overline{\gamma}_n^{\mathrm{Neu}}$ of $-\frac{\dif^2}{\dif s^2} + 16\pi^2 q^{-2} e^{4s}$ ($\psi'(0)=0$, $N_{\mathrm{ch}} = 200$) and WKB quantization law.}\label{tab:m16-wkb-neumann}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$n$ & $\overline{\gamma}_n^{\mathrm{Neu}}$ ($q=1$) & $\Phi_{\mathrm{WKB}}(\overline{\gamma}_n; 1)$ & $\Phi_{\mathrm{WKB}} - n$ & $\overline{\gamma}_n^{\mathrm{Neu}}$ ($q=4$) & $\Phi_{\mathrm{WKB}}(\overline{\gamma}_n; 4)$ & $\Phi_{\mathrm{WKB}} - n$ \\
+\midrule
+$0$  & $15.693552$ & $0.231280$ & $0.231280$ & $5.221042$  & $0.246235$  & $0.246235$ \\
+$1$  & $22.339879$ & $1.248404$ & $0.248404$ & $9.508805$  & $1.253544$  & $0.253544$ \\
+$2$  & $27.191193$ & $2.250142$ & $0.250142$ & $12.757392$ & $2.253353$  & $0.253353$ \\
+$3$  & $31.412737$ & $3.250625$ & $0.250625$ & $15.629421$ & $3.252965$  & $0.252965$ \\
+$5$  & $38.868950$ & $5.250856$ & $0.250856$ & $20.780044$ & $5.252374$  & $0.252374$ \\
+$8$  & $48.698078$ & $8.250847$ & $0.250847$ & $27.687368$ & $8.251841$  & $0.251841$ \\
+$11$ & $57.590930$ & $11.250779$ & $0.250779$ & $34.026126$ & $11.251519$ & $0.251519$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Finite-box potential fitted to eight tapered prime-count quantiles. Reference zeros enter the displayed errors.}\label{tab:m16-prime-flow}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Cutoff $P$ & $\gamma_1^{(P)}$ & $\gamma_2^{(P)}$ & $\gamma_3^{(P)}$ & $\gamma_4^{(P)}$ & $\gamma_5^{(P)}$ & $\gamma_6^{(P)}$ & Mean Err.\ (8 levels) & Max Err. \\
+\midrule
+$1$ ($0$ primes, $\approx\overline{\gamma}_n$) & $14.5220$ & $20.6591$ & $25.4961$ & $29.7427$ & $33.6276$ & $37.2602$ & $0.47765$ & $0.69249$ \\
+$2$ ($1$ prime power)    & $14.3969$ & $20.8139$ & $25.3580$ & $29.8611$ & $33.5134$ & $37.3323$ & $0.37604$ & $0.58284$ \\
+$3$ ($2$ prime powers)   & $14.2252$ & $21.0628$ & $25.0922$ & $30.1068$ & $33.2902$ & $37.4994$ & $0.19226$ & $0.37658$ \\
+$5$ ($4$ prime powers)   & $14.1745$ & $21.0642$ & $25.0055$ & $30.3719$ & $33.0291$ & $37.6046$ & $0.05734$ & $0.11093$ \\
+$13$ ($9$ prime powers)  & $14.1461$ & $21.0267$ & $25.0202$ & $30.4449$ & $32.9264$ & $37.5846$ & $0.01099$ & $0.02280$ \\
+$47$ ($22$ prime powers) & $14.1385$ & $21.0240$ & $25.0136$ & $30.4237$ & $32.9398$ & $37.5884$ & $0.00307$ & $0.00495$ \\
+$148$ ($47$ prime powers)& $14.1367$ & $21.0235$ & $25.0118$ & $30.4268$ & $32.9349$ & $37.5866$ & $0.00111$ & $0.00193$ \\
+\midrule
+True $\zeta$ zeros (post-hoc) & $14.1347$ & $21.0220$ & $25.0109$ & $30.4249$ & $32.9351$ & $37.5862$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,42 @@
+{
+  "output_sha256": {
+    "fig_flagship_concrete_l2_dirac_potentials.pdf": "f61b7cd07ab051f59315d1a102bc3fbf03eabba324b90111e2cc23cc0cca5ac6",
+    "fig_flagship_concrete_l2_dirac_potentials.png": "7fd29e4342cc4cb0c5418f12c3d352111774560860d8191f3b24e8ccc32cee0d",
+    "fig0_why_rh_holds_krein_ghost_bifurcation.pdf": "0148c71bca108f029f6daf64c6de0f7bc75f2831783516cb6d7d2d675b0a62e5",
+    "fig0_why_rh_holds_krein_ghost_bifurcation.png": "764447520d21b37917d7b356419cfaa166f712a191a5a98710e51b8b0942aca1",
+    "fig1_alpoge_to_hp_functor.pdf": "16f95ee57ca69f7880b3cea1442847afb7ab565fdda83ccf8cfde5dc90c0a4c9",
+    "fig1_alpoge_to_hp_functor.png": "410f21fc3a04272244689d3ca5d648d50362442fd60e6f9cfd1c504d1fd62cf8",
+    "fig2_prime_only_spectra_zeta_and_dirichlet.pdf": "59a96727b8b82a46124f01a3b1fe169be310d243cf25c26905261b5b9f540a76",
+    "fig2_prime_only_spectra_zeta_and_dirichlet.png": "1718c006c2666c0d9bb5faa57b86494b16c4b7248cd48ccf6337a675fa589d2f",
+    "fig3_hermite_biehler_and_de_branges_phase.pdf": "248f9a84562792b3e64ac4215f1e1b735491a2a44d604265fd46d7923eea870a",
+    "fig3_hermite_biehler_and_de_branges_phase.png": "b264ae66f93aed60782dcc81a059d9d2524473cfadfdf6a6dbf2c67f6c821288",
+    "fig4_canonical_hamiltonian_and_screw_kernel.pdf": "e3b928744745770407a34ac2b2b977bad11ae52b4d759fcc9bb4c7ddd47f9ee5",
+    "fig4_canonical_hamiltonian_and_screw_kernel.png": "1d6586b894ba9562d29c8c08254acec462807c5340946bb79650849cb68979a4",
+    "fig5_fejer_weil_multiplicity_and_suzuki_simplicity.pdf": "02b51a29e1276cad72ac36d58543b8d09f2794af146bb038f98ebd7dc64becd2",
+    "fig5_fejer_weil_multiplicity_and_suzuki_simplicity.png": "01f6979b9b356994e43f5a74c2eadce19a48682414668695898c2fe0dc443a35",
+    "fig6_dedekind_abelian_spectral_splitting.pdf": "a7c13ad05004a1778f8d59618ac5a17d3ee2fd336a2abf27d541950a60583b9f",
+    "fig6_dedekind_abelian_spectral_splitting.png": "6627a1f2dc0f55d904c4da28a21828f22e640cc4bbb94d1ec622f2e127c0e7d5"
+  },
+  "cache_mode": "released",
+  "cache_sha256": "2b3b41a52c1ce33fa0f05bf7cf464bb92f732eab957ad860647d9aee51fc69c9",
+  "input_sha256": {
+    "01_alpoge_grh_architecture/landau_dichotomy_results.json": "1e592f0227fd130a83bcbc2cefad00e8dab9bfa06b812bdb6712ca0bfcaad6e8",
+    "02_positivity_transfer_functor/positivity_transfer.json": "8694c7135b7b5520becc91b64d0b114146db6ca474203f127f7c8b2bcc55fe4d",
+    "04_multiplicity_obstruction_and_fock_lift/multiplicity_results.json": "3fd63722331f2f323d2ad114f7362818a695d9d47b4420a0384477eab4905ac8",
+    "05_hermite_biehler_de_branges/hb_phase_results.json": "61d8bcccec72a78be5701d4f7fd947cc0e661004caa488fe24388173d595fd57",
+    "06_canonical_dirac_hamiltonians/canonical_hamiltonians.json": "8e22f0ac5c68531a7971b42b930fd4db6c0fbb03da5f8b1452abf9d15cce52ac",
+    "07_suzuki_compressions_simplicity/suzuki_simplicity.json": "f54fa49bb10eefa1636aad758b324c64f8c82039b21bbc879e7c53652c8c36ae",
+    "08_connes_adelic_spectral_triple/adelic_dedekind_results.json": "75708ce207f94e54610675978a7d141c0fd3a1e41e3b02377bf813fe57282f4b",
+    "09_prime_only_spectral_numerics/prime_eigenvalues.json": "fe9e08e3897829f6843d8e77c84971f2df37d3ff12ef60924249b1406b01fb3d",
+    "10_berry_keating_semiclassical_gue/weyl_det_results.json": "db022654217d7e3be01fe58a166e367e9c6ba00451e68b097188a105091a3f46",
+    "15_explanatory_krein_ghost_operator/krein_ghost_results.json": "b13f9dc67f4e7b59ff68f81299ff25f1e13bdc83a85b9a695fb70d2aae40e28e",
+    "16_concrete_l2_dirac_schrodinger/concrete_l2_results.json": "210e67fbc5c744b70e3412e870f130de5acb942d7c2c538e9e04ad9a6b117f9a",
+    "13_figures/make_hp_figures.py": "cdab355c04b3181f4312305aa4101c94930d6b11d717826e3b3c95c58e83a0af"
+  },
+  "python": "3.11.18 (main, Nov  5 2026, 08:12:05) [GCC 12.2.0]",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "matplotlib": "3.8.4"
+  }
+}

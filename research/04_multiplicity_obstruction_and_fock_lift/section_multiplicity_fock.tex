@@ -1,0 +1,267 @@
+\section{Zero multiplicities in the scalar and graded Weil spaces}\label{sec:multiplicity-fock}
+
+A central structural obstruction separates the classical Weil--GNS and adelic $L^2$ spectral realizations of $L$-function zeros from a true Hilbert--P\'olya operator whenever the simplicity of zeros is not assumed a priori. Any Hilbert space obtained by GNS completion of a scalar convolution algebra against a single spectral Radon measure---and likewise any first-order differential realization on a single $\chi$-isotypic $L^2(\R)$ channel---acts with simple spectral multiplicity, automatically collapsing any hypothetical critical zero of multiplicity $m_\chi(\gamma) > 1$ to a one-dimensional eigenspace. In this section we prove this \emph{Multiplicity Drop Obstruction} rigorously, establish an unconditional prime-only detector $\mathfrak{m}_\chi(\lambda; T) := \mathcal{T}_\chi(k_{T,\lambda})$ built from arithmetic Fej\'er--Weil wavepackets, and use its Bochner--Schwartz level sets to construct the \emph{Graded Arithmetic Fock--Weil} operator $\mathbf{H}_\chi$ matching $\Spec(\mathbf{H}_\chi)$ with exact algebraic and geometric multiplicities $m_\chi(\gamma)$ without assuming zero simplicity.
+
+\subsection{The Multiplicity Drop Obstruction on $\mathcal{H}_{\mathrm{Weil},\chi}$ and Connes's $L^2$ Space}\label{subsec:m04-multiplicity-drop}
+
+Let $\chi \bmod q$ be a primitive Dirichlet character of parity $\mathfrak{a}_\chi \in \{0,1\}$, and denote by
+\begin{equation}\label{eq:m04-zero-set}
+  \Lambda_\chi := \bigl\{ \gamma \in \R : L(\tfrac{1}{2} + i\gamma, \chi) = 0 \bigr\}, \qquad m_\chi(\gamma) := \ord_{s = 1/2 + i\gamma} L(s, \chi) \in \Z_{\ge 0}
+\end{equation}
+the underlying set of critical ordinates and their analytic multiplicities (setting $m_\chi(\lambda) = 0$ for $\lambda \notin \Lambda_\chi$). Under Alp\"oge's GRH theorem (equivalently, Weil positivity $\Tchi(h * h^*) \ge 0$ for all $h \in C_c^\infty(\R)$), every nontrivial zero of $\Lambda(s,\chi)$ lies on $\re(s) = \tfrac{1}{2}$ and the purely arithmetic Guinand--Weil functional satisfies
+\begin{equation}\label{eq:m04-weil-form}
+  \Tchi(h_1 * h_2^*) = \sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)\,\widehat{h_1}(\gamma)\,\overline{\widehat{h_2}(\gamma)}, \qquad h_1, h_2 \in C_c^\infty(\R),
+\end{equation}
+where $\widehat{h}(z) = \int_{-\infty}^\infty h(x) e^{+izx}\,\dif x$ and $h^*(x) = \overline{h(-x)}$. Let $\mathcal{V}_c := C_c^\infty(\R)$ and define the GNS radical
+\begin{equation}\label{eq:m04-gns-radical}
+  \mathcal{N}_\chi := \bigl\{ h \in \mathcal{V}_c : \Tchi(h * h^*) = 0 \bigr\} = \bigl\{ h \in \mathcal{V}_c : \widehat{h}(\gamma) = 0 \;\;\forall \gamma \in \Lambda_\chi \bigr\}.
+\end{equation}
+The Weil--GNS Hilbert space $\mathcal{H}_{\mathrm{Weil},\chi}$ is the completion of $\mathcal{V}_c / \mathcal{N}_\chi$ under $\langle [h_1], [h_2] \rangle_{\mathrm{Weil},\chi} := \Tchi(h_1 * h_2^*)$, equipped with the unitary translation group $(U_t [h])(x) := [h(x - t)]$ and self-adjoint Stone generator $\Dchi = +i\,\frac{\dif}{\dif x}$ satisfying $\widehat{\Dchi h}(\gamma) = +\gamma \widehat{h}(\gamma)$.
+
+\begin{theorem}[Multiplicity Drop Theorem]\label{thm:m04-multiplicity-drop}
+Assume Weil positivity $\Tchi(h * h^*) \ge 0$ on $\mathcal{V}_c = C_c^\infty(\R)$. Then:
+\begin{enumerate}
+  \item The Fourier evaluation map $\Phi_\chi([h])(\gamma) := \widehat{h}(\gamma)$ extends uniquely to a unitary isomorphism
+  \begin{equation}\label{eq:m04-unitary-iso}
+    U_\chi : \mathcal{H}_{\mathrm{Weil},\chi} \xrightarrow{\;\sim\;} \ell^2(\Lambda_\chi, m_\chi) := \Bigl\{ f : \Lambda_\chi \to \C \;\Big|\; \sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)|f(\gamma)|^2 < \infty \Bigr\},
+  \end{equation}
+  intertwining $\Dchi = +i\,\frac{\dif}{\dif x}$ with the diagonal multiplication operator $(M_\gamma f)(\gamma) = \gamma f(\gamma)$.
+  \item Consequently, $\Spec(\Dchi) = \Lambda_\chi$, and every eigenspace of $\Dchi$ satisfies
+  \begin{equation}\label{eq:m04-drop-weil}
+    \dim \ker(\Dchi - \lambda I) = \min\bigl(m_\chi(\lambda),\, 1\bigr) = \mathbf{1}_{\Lambda_\chi}(\lambda) \le 1 \qquad \forall \lambda \in \R.
+  \end{equation}
+  In particular, quotienting by the GNS radical $\mathcal{N}_\chi$ collapses any higher-order zero $m_\chi(\gamma) \ge 2$ to geometric and algebraic multiplicity $1$.
+  \item Analogously, in Connes's adelic $L^2$ realization on the $\chi$-isotypic sector $L^2_\delta(C_\mathbb{Q})_\chi \cong L^2_\delta(\R_{>0}, d^\times u)$ (or any subquotient of distributions on $\R_{>0}$ under the scaling generator $D_\chi = -i\, u\,\partial_u$), the genuine eigenspace $\ker(D_\chi - \lambda I)$ has dimension at most $1$ for every $\lambda \in \R$; higher analytic multiplicities $m_\chi(\gamma) > 1$ can appear in Connes's non-unitary cokernel only as logarithmic Jordan vectors $u^{i\gamma}(\log u)^k$ ($0 \le k < m_\chi(\gamma)$), which are incompatible with self-adjointness and are annihilated in any $L^2$ self-adjoint projection.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:m04-weil-form} and \eqref{eq:m04-gns-radical}, $\Phi_\chi : \mathcal{V}_c / \mathcal{N}_\chi \to \ell^2(\Lambda_\chi, m_\chi)$ is well-defined and isometric. To verify surjectivity onto a dense subspace of $\ell^2(\Lambda_\chi, m_\chi)$, fix any $\gamma_0 \in \Lambda_\chi$ and pick $\eta \in C_c^\infty([-1/2, 1/2])$ with $\eta \ge 0$ and $\int_{\R} \eta(x)\,\dif x = 1$. Setting $\phi := \eta * \eta^* \in C_c^\infty([-1, 1])$, we have $\widehat{\phi}(\omega) = |\widehat{\eta}(\omega)|^2 \in [0, 1]$, $\widehat{\phi}(0) = 1$, and rapid decay $|\widehat{\phi}(\omega)| \le C_N (1 + |\omega|)^{-N}$ for every $N \ge 1$. Rescaling by $h_T(x) := \frac{1}{T}\phi(x/T)e^{-i\gamma_0 x} \in C_c^\infty([-T, T])$ yields $\widehat{h_T}(\omega) = \widehat{\phi}(T(\omega - \gamma_0))$, so $\widehat{h_T}(\gamma_0) = 1$. Since $\Lambda_\chi$ is discrete (zeros of the entire function $\xi_\chi$ have no finite accumulation point), $\delta_{\gamma_0} := \inf_{\gamma \in \Lambda_\chi \setminus \{\gamma_0\}} |\gamma - \gamma_0| > 0$. By the Riemann--von Mangoldt bound $N_\chi(R) = \#\{\gamma \in \Lambda_\chi \cap [-R, R] \text{ with mult.}\} = O(R \log(q(R+2)))$, partial summation gives $\sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)(1 + |\gamma - \gamma_0|^2)^{-2} < \infty$. Choosing $N = 2$ yields
+\begin{equation}\label{eq:m04-density-estimate}
+  \bigl\| \Phi_\chi([h_T]) - \mathbf{1}_{\{\gamma_0\}} \bigr\|_{\ell^2(\Lambda_\chi, m_\chi)}^2 = \sum_{\gamma \in \Lambda_\chi \setminus \{\gamma_0\}} m_\chi(\gamma)\,\bigl|\widehat{\phi}(T(\gamma - \gamma_0))\bigr|^2 \xrightarrow{T \to \infty} 0
+\end{equation}
+by dominated convergence. Since $\{\mathbf{1}_{\{\gamma_0\}} : \gamma_0 \in \Lambda_\chi\}$ spans a dense subspace of $\ell^2(\Lambda_\chi, m_\chi)$, $\Phi_\chi$ extends to a unitary isomorphism $U_\chi$.
+
+For $t \in \R$, $\widehat{U_t h}(\gamma) = e^{+i\gamma t}\widehat{h}(\gamma)$, so $U_\chi U_t U_\chi^{-1}$ acts on $\ell^2(\Lambda_\chi, m_\chi)$ as multiplication by $e^{+i\gamma t}$. Differentiating at $t=0$ gives $U_\chi \Dchi U_\chi^{-1} = M_\gamma$ on $\operatorname{Dom}(M_\gamma) = \{ f \in \ell^2(\Lambda_\chi, m_\chi) : \sum_\gamma m_\chi(\gamma)\gamma^2 |f(\gamma)|^2 < \infty \}$. Because $\Lambda_\chi$ is discrete, $\Spec(M_\gamma) = \Lambda_\chi$ and $\ker(M_\gamma - \lambda I) = \{ f \in \ell^2(\Lambda_\chi, m_\chi) : f(\gamma) = 0 \;\forall \gamma \neq \lambda \}$, which equals $\C \cdot \mathbf{1}_{\{\lambda\}}$ if $\lambda \in \Lambda_\chi$ and $\{0\}$ otherwise. Since $M_\gamma$ is self-adjoint, $\ker(M_\gamma - \lambda I)^k = \ker(M_\gamma - \lambda I)$ for all $k \ge 1$, proving \eqref{eq:m04-drop-weil}. Notice precisely why the multiplicity drops: the Bochner--Schwartz weight $m_\chi(\gamma)$ scales only the squared norm $\|\mathbf{1}_{\{\gamma\}}\|^2 = m_\chi(\gamma)$ of a \emph{single} vector rather than generating $m_\chi(\gamma)$ orthogonal eigendirections, while any two test functions sharing the same values on $\Lambda_\chi$ become congruent modulo $\mathcal{N}_\chi$.
+
+Finally, for Connes's space, let $C_\mathbb{Q} = \mathbb{A}_\mathbb{Q}^\times / \mathbb{Q}^\times \cong \R_{>0} \times \widehat{\Z}^\times$. Restricting to the $\chi$-isotypic component on the compact subgroup $\widehat{\Z}^\times$ yields $L^2_\delta(C_\mathbb{Q})_\chi \cong L^2_\delta(\R_{>0}, d^\times u)$ (a single scalar function space on $\R_{>0}$), where the dilation generator acts as the first-order ordinary differential operator $D_\chi = -i\,u\,\partial_u$ (equivalently $+i\,\partial_x$ under $x = -\log u$, or $-i\,\partial_x$ under $x = \log u$). On any subspace or subquotient of distributions in this scalar channel, the eigenvalue equation $(D_\chi - \lambda)f = 0$ is a first-order scalar ODE whose solution space has dimension at most $1$ (spanned by $u^{i\lambda}$), whereas higher-order roots of $(D_\chi - \lambda)^m f = 0$ introduce logarithmic polynomials $(\log u)^k u^{i\lambda}$ ($1 \le k < m$) corresponding to non-normal Jordan blocks that cannot exist for any self-adjoint operator on a Hilbert space.
+\end{proof}
+
+\subsection{The Arithmetic Fej\'er--Weil Spectral Multiplicity Functional}\label{subsec:m04-fejer-functional}
+
+To recover the lost multiplicities $m_\chi(\lambda)$ without touching $L(s,\chi)$ or its zeros, we construct a compactly supported positive-definite test family inside the arithmetic domain of $\Tchi$. For scale $T > 0$ and spectral probe $\lambda \in \R$, define the \emph{Fej\'er--Weil wavepacket}
+\begin{equation}\label{eq:m04-fejer-kernel}
+  k_{T,\lambda}(x) := \frac{1}{T}\left(1 - \frac{|x|}{T}\right)_+ e^{-i\lambda x}, \qquad \supp(k_{T,\lambda}) = [-T, T].
+\end{equation}
+Setting $\psi_{T,\lambda}(x) := \frac{1}{T}\mathbf{1}_{[-T/2, T/2]}(x) e^{-i\lambda x} \in L^2_c(\R)$, one checks immediately that $k_{T,\lambda} = \psi_{T,\lambda} * \psi_{T,\lambda}^*$ and that its entire Fourier--Laplace transform is the nonnegative Fej\'er kernel
+\begin{equation}\label{eq:m04-fejer-hat}
+  \widehat{k_{T,\lambda}}(z) = \int_{-T}^T \frac{1}{T}\left(1 - \frac{|x|}{T}\right) e^{+i(z - \lambda)x}\,\dif x = \left(\frac{\sin\bigl(T(z-\lambda)/2\bigr)}{T(z-\lambda)/2}\right)^2,
+\end{equation}
+normalized by $\widehat{k_{T,\lambda}}(\lambda) = 1$ and satisfying $\widehat{k_{T,\lambda}}(\omega) \in [0, 1]$ for all $\omega \in \R$.
+
+Because $k_{T,\lambda}$ is continuous everywhere on $\R$ and piecewise $C^\infty$ with linear corners at $x=0$ and $x=\pm T$, we must verify both the validity of Weil's explicit formula and the convergence of the archimedean integral $\mathcal{A}_\infty(k_{T,\lambda}; \mathfrak{a}_\chi)$. Indeed, since $k_{T,\lambda}(y) + k_{T,\lambda}(-y) = \frac{2}{T}(1 - y/T)\cos(\lambda y)$ for $0 \le y \le T$, the $1/y$ singularity at $y=0$ cancels completely in $\mathcal{A}_\infty$:
+\begin{equation}\label{eq:m04-arch-limit}
+  \lim_{y \to 0^+} \left(\frac{k_{T,\lambda}(0)e^{-2y}}{y} - \frac{(k_{T,\lambda}(y)+k_{T,\lambda}(-y))e^{-(\frac{1}{2}+\mathfrak{a})y}}{1-e^{-2y}}\right) = \frac{1}{T}\left(\mathfrak{a} - \frac{5}{2} + \frac{1}{T}\right).
+\end{equation}
+Thus we define the \emph{Arithmetic Fej\'er--Weil Spectral Multiplicity Functional} purely from prime powers $p^r \le e^T$ and $\psi = \Gamma'/\Gamma$ by
+\begin{align}\label{eq:m04-mchi-def}
+  \mathfrak{m}_\chi(\lambda; T) := \Tchi(k_{T,\lambda})
+  &= \frac{1}{T}\log\frac{q}{\pi} + \mathcal{A}_\infty(k_{T,\lambda}; \mathfrak{a}_\chi) + 2\,\delta_{q,1}\,\re\!\left[\left(\frac{\sinh\bigl(T(\frac{1}{2}+i\lambda)/2\bigr)}{T(\frac{1}{2}+i\lambda)/2}\right)^2\right] \nonumber \\
+  &\quad - \frac{2}{T}\sum_{2 \le n \le e^T} \frac{\Lambda(n)}{\sqrt{n}}\left(1 - \frac{\log n}{T}\right) \re\!\bigl(\chi(n)\,e^{-i\lambda\log n}\bigr),
+\end{align}
+where the $q=1$ pole term evaluates $\widehat{k_{T,\lambda}}(i/2) + \widehat{k_{T,\lambda}}(-i/2)$ in closed form. Notice that $\mathfrak{m}_\chi(\lambda; T) \in \R$ for all $\lambda \in \R$ and all primitive characters $\chi$ (real or complex).
+
+\begin{theorem}[Arithmetic Fej\'er--Weil Spectral Multiplicity Theorem]\label{thm:m04-fejer-multiplicity}
+For every primitive Dirichlet character $\chi \bmod q$, the prime-only functional $\mathfrak{m}_\chi(\lambda; T) = \Tchi(k_{T,\lambda})$ satisfies the following unconditional equivalence:
+\begin{equation}\label{eq:m04-fejer-iff}
+  \lim_{T \to \infty} \mathfrak{m}_\chi(\lambda; T) = m_\chi(\lambda) \in \Z_{\ge 0} \quad \text{exists and is finite for all } \lambda \in \R
+  \qquad \Longleftrightarrow \qquad \text{GRH holds for } L(s,\chi).
+\end{equation}
+Moreover, under GRH, for every $\lambda \in \R$ not equal to a zero, $\mathfrak{m}_\chi(\lambda; T) = O\bigl(\frac{(1+\delta_\lambda^{-2})\log(q(|\lambda|+2))}{T^2}\bigr) \to 0$, while at any zero $\lambda = \gamma \in \Lambda_\chi$ of multiplicity $m_\chi(\gamma) \ge 1$,
+\begin{equation}\label{eq:m04-fejer-rate}
+  \mathfrak{m}_\chi(\gamma; T) = m_\chi(\gamma) + O\!\left(\frac{(1+\delta_\gamma^{-2})\log(q(|\gamma|+2))}{T^2}\right) \xrightarrow{T \to \infty} m_\chi(\gamma),
+\end{equation}
+where $\delta_\lambda := \inf_{\gamma' \in \Lambda_\chi \setminus \{\lambda\}} |\gamma' - \lambda| > 0$.
+\end{theorem}
+
+\begin{proof}
+We first establish unconditionally (without assuming GRH) that for all $T > 0$ and $\lambda \in \R$,
+\begin{equation}\label{eq:m04-uncond-explicit}
+  \mathfrak{m}_\chi(\lambda; T) = \sum_{\rho = \frac{1}{2} + i z_\rho} m_\chi(\rho)\,\widehat{k_{T,\lambda}}(z_\rho),
+\end{equation}
+where the sum runs over all nontrivial zeros $\rho$ of $\Lambda(s, \chi)$ (necessarily inside $0 < \re(\rho) < 1$, so $|\im(z_\rho)| < \tfrac{1}{2}$). Indeed, $\widehat{k_{T,\lambda}}(z)$ is entire of exponential type $T$, and on every fixed vertical strip $-1 \le \re(s) \le 2$ (with $s = \tfrac{1}{2} + iz$) it decays as $|\widehat{k_{T,\lambda}}(z)| = O_T((1 + |t|)^{-2})$. Since $\frac{\Lambda'}{\Lambda}(\sigma + iT_m, \chi) = O(\log^2(qT_m))$ on horizontal contours $t = \pm T_m$ chosen at distance $\gg (\log T_m)^{-1}$ from zeros, the horizontal contour integrals vanish as $O_T(T_m^{-2}\log^2 T_m) \to 0$. Along the right line $\re(s) = 2$, integrating term-by-term the Dirichlet series $-\frac{L'}{L}(s,\chi) = \sum_{n \ge 2} \Lambda(n)\chi(n)n^{-s}$ against $\widehat{k_{T,\lambda}}$ reproduces $-\sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}\chi(n) k_{T,\lambda}(\log n)$ pointwise because $k_{T,\lambda}$ is continuous and compactly supported with $k_{T,\lambda}(\pm T) = 0$; the left line $\re(s) = -1$ produces the conjugate prime sum via the functional equation $\Lambda(s,\chi) = \eps(\chi)\Lambda(1-s,\overline{\chi})$. Finally, because $\widehat{k_{T,\lambda}}(\omega) = O(\omega^{-2})$ and $\re\,\psi(\frac{\frac{1}{2}+\mathfrak{a}+i\omega}{2}) = O(\log(|\omega|+2))$, the frequency-domain archimedean integral converges absolutely and equals the $x$-space integral \eqref{eq:m04-arch-limit} by Fubini's theorem applied to Gauss's digamma representation $\psi(w) = \int_0^\infty (e^{-t}/t - e^{-wt}/(1-e^{-t}))\,\dif t$.
+
+($\Leftarrow$) Suppose GRH holds for $L(s, \chi)$, so every nontrivial zero satisfies $z_\rho = \gamma \in \R$. For any fixed $\lambda \in \R$, $\widehat{k_{T,\lambda}}(\lambda) = 1$ for all $T > 0$, while for every $\gamma \in \Lambda_\chi \setminus \{\lambda\}$,
+\[
+  0 \le m_\chi(\gamma)\,\widehat{k_{T,\lambda}}(\gamma) \le \frac{4 m_\chi(\gamma)}{T^2(\gamma - \lambda)^2} \le \frac{4(1 + \delta_\lambda^{-2})}{T^2} \frac{m_\chi(\gamma)}{1 + (\gamma - \lambda)^2}.
+\]
+The local Riemann--von Mangoldt bound gives $O(\log(q(|u|+2)))$ zeros with multiplicities in each unit interval about $u$. The interval $|\gamma-\lambda|<1$ contributes $O(\delta_\lambda^{-2}\log(q(|\lambda|+2)))$; summing the remaining unit intervals with weights $j^{-2}$ gives $O(\log(q(|\lambda|+2)))$, yielding \eqref{eq:m04-fejer-rate} and convergence to $m_\chi(\lambda) \in \Z_{\ge 0}$ for every $\lambda \in \R$.
+
+($\Rightarrow$) Conversely, suppose $\lim_{T \to \infty} \mathfrak{m}_\chi(\lambda; T)$ exists and is finite for all $\lambda \in \R$ (in fact, boundedness at even a single $\lambda \in \R$ suffices). Using $4\sin^2(Tu/2) = 2 - e^{iTu} - e^{-iTu}$ in \eqref{eq:m04-uncond-explicit}, we obtain for every $T > 0$:
+\begin{equation}\label{eq:m04-t2-identity}
+  T^2 \mathfrak{m}_\chi(\lambda; T) = \sum_{\rho = \frac{1}{2} + iz_\rho} m_\chi(\rho)\,\frac{2 - e^{iT(z_\rho - \lambda)} - e^{-iT(z_\rho - \lambda)}}{(z_\rho - \lambda)^2}.
+\end{equation}
+From \eqref{eq:m04-mchi-def} near $T \to 0^+$, $T^2 \mathfrak{m}_\chi(\lambda; T) = O(T\log(1/T))$ is integrable on $[0, 1]$, while $|\mathfrak{m}_\chi(\lambda; T)| = O(1)$ as $T \to \infty$ implies that the Laplace transform
+\begin{equation}\label{eq:m04-laplace}
+  G_\lambda(w) := \int_0^\infty T^2 \mathfrak{m}_\chi(\lambda; T)\,e^{-wT}\,\dif T
+\end{equation}
+converges absolutely and defines a holomorphic function on the entire open right half-plane $\{w \in \C : \re(w) > 0\}$. On the other hand, since $|\im(z_\rho)| < \tfrac{1}{2}$ for all $\rho$ and $\sum_{\rho} m_\chi(\rho)(1+|z_\rho - \lambda|^2)^{-1} < \infty$, Fubini--Tonelli permits term-by-term Laplace integration of \eqref{eq:m04-t2-identity} for all $\re(w) > \tfrac{1}{2}$:
+\begin{equation}\label{eq:m04-laplace-mero}
+  G_\lambda(w) = \sum_{\rho} \frac{m_\chi(\rho)}{(z_\rho - \lambda)^2}\left(\frac{2}{w} - \frac{1}{w - i(z_\rho - \lambda)} - \frac{1}{w + i(z_\rho - \lambda)}\right) = \frac{2}{w} \sum_{\rho} \frac{m_\chi(\rho)}{w^2 + (z_\rho - \lambda)^2},
+\end{equation}
+where the $(z_\rho - \lambda)^2$ denominators cancel identically (including when $z_\rho = \lambda$, where $\int_0^\infty T^2 e^{-wT}\,\dif T = 2/w^3$). Because $\sum_\rho m_\chi(\rho)(1+|z_\rho|^2)^{-1} < \infty$, the right-hand side of \eqref{eq:m04-laplace-mero} converges uniformly on compact subsets of $\C \setminus \{0, \pm i(z_\rho - \lambda)\}$ to a meromorphic function on $\C$. By uniqueness of analytic continuation from $\{\re(w) > \tfrac{1}{2}\}$ to $\{\re(w) > 0\}$, $G_\lambda(w)$ cannot possess any pole with $\re(w) > 0$.
+
+If GRH failed, there would exist a zero $\rho_0 = \tfrac{1}{2} + \eta_0 + i\gamma_0$ with $\eta_0 = \re(\rho_0) - \tfrac{1}{2} > 0$, corresponding to $z_{\rho_0} = \gamma_0 - i\eta_0$. Setting $w_0 := \eta_0 + i(\gamma_0 - \lambda) = +i(z_{\rho_0} - \lambda)$, we have $\re(w_0) = \eta_0 > 0$. For every $\rho$ whose denominator vanishes at $w_0$ (meaning $w_0 = +i(z_\rho - \lambda)$ or $w_0 = -i(z_\rho - \lambda)$), the factorization $w^2 + (z_\rho - \lambda)^2 = (w - w_0)(w + w_0)$ yields the \emph{identical positive-coefficient} residue $+\frac{m_\chi(\rho)}{2w_0}$ regardless of sign, preventing any cancellation:
+\[
+  \operatorname{Res}_{w = w_0} G_\lambda(w) = \frac{2}{w_0} \sum_{\rho:\, w_0^2 + (z_\rho - \lambda)^2 = 0} \frac{m_\chi(\rho)}{2w_0} = \frac{m_\chi(\rho_0) + m_\chi(1 - \rho_0 + 2i\lambda)}{w_0^2} \neq 0.
+\]
+This contradicts holomorphy of $G_\lambda$ on $\{\re(w) > 0\}$, forcing $\re(\rho) = \tfrac{1}{2}$ for every nontrivial zero.
+\end{proof}
+
+\begin{remark}[$C^4_c$ Hann--Fej\'er Acceleration]\label{rem:m04-hann-fejer}
+While $k_{T,\lambda}$ has sharp main-lobe resolution width $\Delta\lambda = \frac{2\pi}{T}$ and $O(T^{-2})$ spectral leakage due to its linear corners, replacing $\psi_{T,\lambda}$ by the $C^1_c$ raised-cosine profile $\phi^{\mathrm{Hann}}_{T,\lambda}(x) := \frac{1}{T}(1 + \cos(\frac{2\pi x}{T}))\mathbf{1}_{[-T/2,T/2]}(x)e^{-i\lambda x}$ yields the $C^4_c([-T,T])$ convolution square
+\begin{equation}\label{eq:m04-hann-kernel}
+  k^{\mathrm{Hann}}_{T,\lambda}(x) = \frac{e^{-i\lambda x}}{T}\left[\left(1 - \frac{|x|}{T}\right)\left(1 + \frac{1}{2}\cos\frac{2\pi|x|}{T}\right) + \frac{3}{4\pi}\sin\frac{2\pi|x|}{T}\right]\mathbf{1}_{\{|x|\le T\}},
+\end{equation}
+whose Fourier transform $\widehat{k^{\mathrm{Hann}}_{T,\lambda}}(\omega) = \bigl(\frac{\sin u}{u}\,\frac{\pi^2}{\pi^2 - u^2}\bigr)^2$ ($u = \frac{T(\omega-\lambda)}{2}$) decays as $O(T^{-6}|\omega-\lambda|^{-6})$, with constants for summed leakage depending on the local zero spacing. The window has a $2\times$ wider main lobe $\frac{4\pi}{T}$.
+\end{remark}
+
+\subsection{Multiplicity-Exact Graded Arithmetic Fock--Weil Construction}\label{subsec:m04-graded-fock}
+
+We now lift the Weil--GNS space $\mathcal{H}_{\mathrm{Weil},\chi}$ to a canonical self-adjoint Hilbert--P\'olya operator $\mathbf{H}_\chi$ whose spectrum and eigenspace dimensions reproduce $m_\chi(\gamma)$ exactly, constructed solely from the prime-side distribution $\Tchi$ without assuming zero simplicity.
+
+By Alp\"oge's GRH / Weil positivity theorem ($\Tchi(h * h^*) \ge 0$ on $C_c^\infty(\R)$), $\Tchi$ is a positive-definite tempered distribution. By the Bochner--Schwartz theorem, there exists a unique nonnegative tempered Radon measure $\mu_\chi^{\mathrm{prime}}$ on $\R$, determined solely by the prime-side functional $\Tchi$, such that
+\begin{equation}\label{eq:m04-bochner-schwartz}
+  \Tchi(h) = \int_{\R} \widehat{h}(\omega)\,\dif\mu_\chi^{\mathrm{prime}}(\omega), \qquad \forall h \in C_c^\infty(\R).
+\end{equation}
+Testing $\Tchi$ against $k_{1,\lambda}$ gives $\widehat{k_{1,\lambda}}(\omega) \ge (2/\pi)^2$ on $[\lambda-1, \lambda+1]$, hence directly from \eqref{eq:m04-mchi-def} at $T=1$ (using only $n=2$ and $\mathcal{A}_\infty$) we obtain $\mu_\chi^{\mathrm{prime}}([\lambda-1, \lambda+1]) \le \frac{\pi^2}{4}\Tchi(k_{1,\lambda}) = O(\log(q(|\lambda|+2)))$, so $\int_{\R}(1+\omega^2)^{-1}\dif\mu_\chi^{\mathrm{prime}}(\omega) < \infty$. Applying Lebesgue's dominated convergence theorem to $\widehat{k_{T,\lambda}}(\omega) \to \mathbf{1}_{\{\lambda\}}(\omega)$ yields purely on the prime side
+\begin{equation}\label{eq:m04-point-mass}
+  \mathfrak{m}_\chi(\lambda) := \lim_{T \to \infty} \mathfrak{m}_\chi(\lambda; T) = \lim_{T \to \infty} \int_{\R} \widehat{k_{T,\lambda}}(\omega)\,\dif\mu_\chi^{\mathrm{prime}}(\omega) = \mu_\chi^{\mathrm{prime}}(\{\lambda\}), \qquad \forall \lambda \in \R,
+\end{equation}
+which coincides with $m_\chi(\lambda) \in \Z_{\ge 0}$ by \eqref{eq:m04-uncond-explicit}. Since $\mathfrak{m}_\chi(\lambda)$ is a pointwise limit of continuous functions $\lambda \mapsto \mathfrak{m}_\chi(\lambda; T)$, every superlevel set $S_\chi^{(r)} := \{\lambda \in \R : \mathfrak{m}_\chi(\lambda) \ge r\}$ ($r \in \Z_{\ge 1}$) is Borel measurable (indeed closed and discrete).
+
+\begin{definition}[Graded Arithmetic Fock--Weil Space and Operator]\label{def:m04-graded-fock}
+For each grade $r \in \Z_{\ge 1}$, cut out the $r$-th level-set Radon measure purely from $\mu_\chi^{\mathrm{prime}}$ by
+\begin{equation}\label{eq:m04-level-measure}
+  \dif\mu_\chi^{(r)}(\lambda) := \mathbf{1}_{\{\mathfrak{m}_\chi(\lambda) \ge r\}}\,\dif\mu_\chi^{\mathrm{prime}}(\lambda).
+\end{equation}
+Let $\mathcal{H}_{\mathrm{Weil},\chi}^{(r)} := L^2(\R, \dif\mu_\chi^{(r)})$ (equivalently, the GNS completion of $C_c^\infty(\R)$ for the projected form $\Tchi^{(r)}(h_1 * h_2^*) := \int_{\R} \widehat{h_1}(\lambda)\overline{\widehat{h_2}(\lambda)}\,\dif\mu_\chi^{(r)}(\lambda)$), equipped with the self-adjoint multiplication operator $(\mathcal{D}_\chi^{(r)} f)(\lambda) := \lambda f(\lambda)$ on $\operatorname{Dom}(\mathcal{D}_\chi^{(r)}) = \{f \in L^2(\R,\dif\mu_\chi^{(r)}) : \lambda f \in L^2(\R,\dif\mu_\chi^{(r)})\}$. Define the \emph{Graded Arithmetic Fock--Weil Hilbert space} and \emph{Hilbert--P\'olya operator} by
+\begin{equation}\label{eq:m04-fock-operator}
+  \widehat{\mathcal{H}}_{\mathrm{HP},\chi} := \bigoplus_{r=1}^\infty \mathcal{H}_{\mathrm{Weil},\chi}^{(r)}, \qquad \mathbf{H}_\chi := \bigoplus_{r=1}^\infty \mathcal{D}_\chi^{(r)},
+\end{equation}
+with $\operatorname{Dom}(\mathbf{H}_\chi) := \bigl\{(f^{(r)})_{r\ge 1} \in \widehat{\mathcal{H}}_{\mathrm{HP},\chi} : f^{(r)} \in \operatorname{Dom}(\mathcal{D}_\chi^{(r)})\;\forall r,\; \sum_{r=1}^\infty \|\mathcal{D}_\chi^{(r)} f^{(r)}\|^2 < \infty\bigr\}$. (Equivalently, $\widehat{\mathcal{H}}_{\mathrm{HP},\chi} = \Pi_\chi(\ell^2(\Z_{\ge 1}) \otimes \mathcal{H}_{\mathrm{Weil},\chi})$ and $\mathbf{H}_\chi = \Pi_\chi(I \otimes \Dchi)\Pi_\chi$ via the commuting prime-defined spectral projection $\Pi_\chi := \bigoplus_{r\ge 1}\mathbf{1}_{\{\mathfrak{m}_\chi \ge r\}}(\Dchi)$.)
+\end{definition}
+
+Note why this graded lift differs fundamentally from ordinary bosonic second quantization $\mathcal{F}(\mathcal{H}_{\mathrm{Weil},\chi})$: symmetric tensor powers $\mathrm{Sym}^r(\mathcal{H}_{\mathrm{Weil},\chi})$ add single-particle eigenvalues $\gamma_{i_1}+\dots+\gamma_{i_r}$, generating spurious sum-frequencies outside $\Lambda_\chi$, whereas the graded level-set flag \eqref{eq:m04-fock-operator} keeps every sector $r \ge 1$ in the single-particle generator $\mathcal{D}_\chi^{(r)}$ and truncates its support purely arithmetically to $\{\mathfrak{m}_\chi \ge r\}$.
+
+\begin{theorem}[Multiplicity-Exact Graded Arithmetic Fock--Weil Theorem]\label{thm:m04-graded-fock-hp}
+Assume Weil positivity $\Tchi(h * h^*) \ge 0$ (as established by Alp\"oge's GRH proof), with \emph{no simplicity hypothesis} on the zeros of $L(s,\chi)$. Then:
+\begin{enumerate}
+  \item $\mathbf{H}_\chi$ is strictly self-adjoint ($\mathbf{H}_\chi = \mathbf{H}_\chi^*$) with compact resolvent $(\mathbf{H}_\chi - iI)^{-1} \in \mathcal{S}_2$ (Hilbert--Schmidt), purely discrete point spectrum ($\sigma_{\mathrm{ac}}(\mathbf{H}_\chi) = \sigma_{\mathrm{sc}}(\mathbf{H}_\chi) = \emptyset$), and
+  \begin{equation}\label{eq:m04-exact-spec}
+    \Spec(\mathbf{H}_\chi) = \Lambda_\chi = \bigl\{ \gamma \in \R : L(\tfrac{1}{2} + i\gamma, \chi) = 0 \bigr\}.
+  \end{equation}
+  \item For every $\gamma \in \R$, the algebraic and geometric multiplicities coincide and equal the exact analytic multiplicity of $L(\frac{1}{2}+i\gamma,\chi)$:
+  \begin{equation}\label{eq:m04-exact-mult}
+    \dim \ker(\mathbf{H}_\chi - \gamma I)^k = \dim \ker(\mathbf{H}_\chi - \gamma I) = m_\chi(\gamma) \qquad \forall k \ge 1.
+  \end{equation}
+  \item For every $h \in C_c^\infty(\R)$ (more generally any Schwartz function with $\widehat{h} \in L^1(\dif\mu_\chi^{\mathrm{prime}})$), $\widehat{h}(\mathbf{H}_\chi)$ is trace-class on $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ and satisfies the exact Hilbert--P\'olya trace formula
+  \begin{equation}\label{eq:m04-trace-formula}
+    \tr_{\widehat{\mathcal{H}}_{\mathrm{HP},\chi}}\!\bigl(\widehat{h}(\mathbf{H}_\chi)\bigr) = \sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)\,\widehat{h}(\gamma) = \Tchi(h).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each $\mathcal{D}_\chi^{(r)}$ is multiplication by the real-valued coordinate $\lambda$ on $L^2(\R, \dif\mu_\chi^{(r)})$, hence is self-adjoint on $\operatorname{Dom}(\mathcal{D}_\chi^{(r)})$. An orthogonal direct sum $\bigoplus_{r\ge 1}\mathcal{D}_\chi^{(r)}$ of self-adjoint operators with the $L^2$-graph domain $\operatorname{Dom}(\mathbf{H}_\chi)$ is self-adjoint: symmetry is immediate, and for any $g = (g^{(r)})_{r\ge 1} \in \widehat{\mathcal{H}}_{\mathrm{HP},\chi}$, setting $f^{(r)} := (\mathcal{D}_\chi^{(r)} \mp iI)^{-1}g^{(r)}$ gives $\|f^{(r)}\|^2 \le \|g^{(r)}\|^2$ and $\|\mathcal{D}_\chi^{(r)} f^{(r)}\|^2 \le \|g^{(r)}\|^2$, so $(\mathbf{H}_\chi \mp iI)\operatorname{Dom}(\mathbf{H}_\chi) = \widehat{\mathcal{H}}_{\mathrm{HP},\chi}$, establishing $\mathbf{H}_\chi = \mathbf{H}_\chi^*$.
+
+By Theorem~\ref{thm:m04-fejer-multiplicity} and \eqref{eq:m04-point-mass}, $\mu_\chi^{\mathrm{prime}} = \sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)\delta_\gamma$ is purely atomic with discrete support $\Lambda_\chi$ and finite integer weights $m_\chi(\gamma) \in \Z_{\ge 1}$. Hence for every $r \ge 1$,
+\[
+  \dif\mu_\chi^{(r)} = \sum_{\gamma \in \Lambda_\chi:\, m_\chi(\gamma) \ge r} m_\chi(\gamma)\,\delta_\gamma,
+\]
+so the normalized vectors $e_\gamma^{(r)} := m_\chi(\gamma)^{-1/2}\,\mathbf{1}_{\{\gamma\}} \in \mathcal{H}_{\mathrm{Weil},\chi}^{(r)}$ (placed in grade $r$ and zero in grades $r' \neq r$) form a complete orthonormal eigenbasis $\{e_\gamma^{(r)} : \gamma \in \Lambda_\chi,\; 1 \le r \le m_\chi(\gamma)\}$ of $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ satisfying $\mathbf{H}_\chi e_\gamma^{(r)} = \gamma e_\gamma^{(r)}$. (Whenever $\sup_\gamma m_\chi(\gamma) = M < \infty$, all layers $r > M$ collapse identically to $\{0\}$.) Because $\{e_\gamma^{(r)}\}$ is a complete orthonormal eigenbasis with eigenvalues $\gamma$ accumulating only at $\pm\infty$, $\sigma_{\mathrm{ac}}(\mathbf{H}_\chi) = \sigma_{\mathrm{sc}}(\mathbf{H}_\chi) = \emptyset$, $\Spec(\mathbf{H}_\chi) = \overline{\Lambda_\chi} = \Lambda_\chi$, and
+\[
+  \|(\mathbf{H}_\chi - iI)^{-1}\|_{\mathcal{S}_2}^2 = \sum_{\gamma \in \Lambda_\chi} \frac{m_\chi(\gamma)}{1 + \gamma^2} < \infty,
+\]
+confirming compact Hilbert--Schmidt resolvent. Self-adjointness rules out nilpotent blocks ($\ker(\mathbf{H}_\chi - \gamma I)^k = \ker(\mathbf{H}_\chi - \gamma I)$), and counting orthonormal basis vectors with eigenvalue $\gamma$ gives
+\[
+  \dim \ker(\mathbf{H}_\chi - \gamma I) = \sum_{r=1}^\infty \mathbf{1}_{\{\mathfrak{m}_\chi(\gamma) \ge r\}} = \mathfrak{m}_\chi(\gamma) = m_\chi(\gamma).
+\]
+Finally, since $\sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)|\widehat{h}(\gamma)| < \infty$ for $h \in C_c^\infty(\R)$ (as $|\widehat{h}(\gamma)| = O((1+|\gamma|)^{-3})$), $\widehat{h}(\mathbf{H}_\chi)$ is trace-class in the eigenbasis $\{e_\gamma^{(r)}\}$ with trace $\sum_{\gamma \in \Lambda_\chi} \sum_{r=1}^{m_\chi(\gamma)} \widehat{h}(\gamma) = \sum_{\gamma \in \Lambda_\chi} m_\chi(\gamma)\widehat{h}(\gamma) = \Tchi(h)$.
+\end{proof}
+
+\subsection{Prime-Only Numerical Experiments and Rank-2 Validation}\label{subsec:m04-numerics}
+
+All prime-only evaluations of $\mathfrak{m}_\chi(\lambda; T)$ were executed in \texttt{fejer\_weil\_multiplicity.py} strictly from prime powers $p^r \le e^T$ and the cancellation-free $x$-space archimedean integral \eqref{eq:m04-mchi-def} (cross-checked against composite Gauss--Legendre quadrature to $< 2.7\times 10^{-15}$ and against frequency-space integration $\mathcal{A}_\infty$ for $k^{\mathrm{Hann}}_{T,\lambda}$ to $2.0\times 10^{-11}$), with reference zeros read only in a separate post-hoc validation phase.
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Prime-only convergence of $\mathfrak{m}_\chi(\lambda; T) = \Tchi(k_{T,\lambda})$ (and $C^4_c$ Hann--Fej\'er companion in parentheses at $T=10.0$) across $T \in \{4,6,8,10\}$ for $\zeta$, $\chi_{-4}$, and complex odd $\chi_5^{(1)}$.}\label{tab:m04-bench-conv}
+\begin{tabular}{@{}llccccc@{}}
+\hline
+Character & Probe $\lambda$ ($m_\chi$) & $T=4.0$ & $T=6.0$ & $T=8.0$ & $T=10.0$ & Hann ($T=10.0$) \\
+\hline
+\texttt{zeta} ($q=1$) & $\gamma_1 \approx 14.134725$ ($1$) & $1.00907$ & $1.00532$ & $1.00167$ & $1.00087$ & $(1.00000)$ \\
+                      & $\gamma_2 \approx 21.022040$ ($1$) & $1.02714$ & $1.00700$ & $1.00215$ & $1.00278$ & $(1.00000)$ \\
+                      & $\lambda = 0.0$ ($0$)              & $0.00439$ & $0.00267$ & $0.00097$ & $0.00124$ & $(0.00000)$ \\
+                      & $\lambda = 10.0$ ($0$)             & $0.01809$ & $0.00351$ & $0.00315$ & $0.00336$ & $(0.00000)$ \\
+                      & $\lambda = 17.5$ ($0$)             & $0.02069$ & $0.01429$ & $0.01100$ & $0.00679$ & $(0.00001)$ \\
+\hline
+\texttt{chi\_m4} ($q=4$) & $\gamma_1 \approx 6.020949$ ($1$)  & $1.02718$ & $1.00752$ & $1.00621$ & $1.00376$ & $(1.00000)$ \\
+                         & $\gamma_2 \approx 10.243770$ ($1$) & $1.03775$ & $1.02026$ & $1.01524$ & $1.00822$ & $(1.00001)$ \\
+                         & $\lambda = 0.0$ ($0$)              & $0.01983$ & $0.01027$ & $0.00550$ & $0.00387$ & $(0.00000)$ \\
+                         & $\lambda = 4.0$ ($0$)              & $0.04967$ & $0.00903$ & $0.01815$ & $0.00616$ & $(0.00004)$ \\
+                         & $\lambda = 10.0$ ($0$, near $\gamma_2$) & $0.95452$ & $0.84273$ & $0.72674$ & $0.59895$ & $(0.82197)$ \\
+                         & $\lambda = 17.5$ ($0$)             & $0.53990$ & $0.10907$ & $0.05388$ & $0.04599$ & $(0.09920)$ \\
+\hline
+\texttt{chi\_5\_1} ($q=5$) & $\gamma_1 \approx +6.183578$ ($1$) & $1.06399$ & $1.01286$ & $1.00479$ & $1.00982$ & $(1.00005)$ \\
+                           & $\gamma_2 \approx +8.457229$ ($1$) & $1.06981$ & $1.01199$ & $1.00766$ & $1.01004$ & $(1.00005)$ \\
+                           & $\gamma_{-1} \approx -4.132904$ ($1$) & $1.02520$ & $1.00665$ & $1.00427$ & $1.00406$ & $(1.00000)$ \\
+                           & $-\gamma_1 \approx -6.183578$ ($0$) & $0.05725$ & $0.00931$ & $0.01986$ & $0.00925$ & $(0.00007)$ \\
+                           & $+|\gamma_{-1}| \approx +4.132904$ ($0$) & $0.06493$ & $0.00733$ & $0.02074$ & $0.00772$ & $(0.00006)$ \\
+                           & $\lambda = 0.0$ ($0$)               & $0.02632$ & $0.00584$ & $0.00525$ & $0.00498$ & $(0.00000)$ \\
+                           & $\lambda = 10.0$ ($0$)              & $0.05387$ & $0.07772$ & $0.01353$ & $0.02346$ & $(0.00066)$ \\
+                           & $\lambda = 17.5$ ($0$, near $\gamma_5$) & $1.01273$ & $1.00079$ & $0.88547$ & $0.82169$ & $(0.91802)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:m04-bench-conv} confirms every theoretical feature of Theorem~\ref{thm:m04-fejer-multiplicity}:
+\begin{itemize}
+  \item For \texttt{chi\_5\_1}, $\mathfrak{m}_{\chi_5^{(1)}}(\lambda; T)$ cleanly separates the true asymmetric spectrum from its reflection: $\gamma_{-1} \approx -4.132904$ converges to $1.00406$ (Hann: $1.00000$) whereas $+4.132904$ drops to $0.00772$ (Hann: $0.00006$), and similarly $+6.183578 \to 1.00982$ vs.\ $-6.183578 \to 0.00925$.
+  \item At fixed probes lying inside the Fej\'er main lobe $\Delta\lambda < \frac{2\pi}{T}$ of a nearby zero---namely $\lambda = 10.0$ for \texttt{chi\_m4} ($0.244$ from $\gamma_2 \approx 10.244$) and $\lambda = 17.5$ for \texttt{chi\_5\_1} ($0.162$ from $\gamma_5 \approx 17.338$)---$\mathfrak{m}_\chi(\lambda; T)$ tracks the exact main-lobe envelope $\bigl(\frac{\sin(T\Delta\lambda/2)}{T\Delta\lambda/2}\bigr)^2$ monotonically downward ($0.955 \to 0.599$ and $1.013 \to 0.822$), while the full scan over $\lambda \in [-10, 26]$ recovers all $3$, $9$, and $11$ zeros of \texttt{zeta}, \texttt{chi\_m4}, and \texttt{chi\_5\_1} inside $[-10, 26]$ purely from primes (with Hann--Fej\'er peak localization accurate to $2.5\times 10^{-7}$ at $\gamma_1(\zeta)$ and $6.7\times 10^{-9}$ at $\gamma_{-1}(\chi_5^{(1)})$).
+\end{itemize}
+
+To verify multiplicity resolution beyond $m_\chi = 1$, Table~\ref{tab:m04-rank2} reports four purely arithmetic multiplicity-$2$ and mixed-multiplicity experiments: (i) $L(s, \chi_{-4})^2$ via doubled prime coefficients $2\Lambda(n)\chi_{-4}(n)$, (ii) $\zeta_{\Q(\sqrt{5})}(s) = \zeta(s)L(s,\chi_5^{\mathrm{real}})$ summed directly over prime ideal norms $\mathfrak{N}(\mathfrak{p})^r \le e^T$ in $\mathcal{O}_{\Q(\sqrt{5})}$ (matching $\mathcal{T}_\zeta + \mathcal{T}_{\chi_5^{\mathrm{real}}}$ to machine precision $<10^{-15}$), (iii) the mixed-multiplicity product $\zeta_{\Q(\sqrt{5})}(s) L(s,\chi_5^{\mathrm{real}}) = \zeta(s)L(s,\chi_5^{\mathrm{real}})^2$ exhibiting both $m=2$ and $m=1$ spectral lines, and (iv) rank-$1$ atomic doubling of the Bochner--Schwartz measure $\mu_{\chi_{-4}}^{\mathrm{prime}}$ at its first prime-localized peak $\hat{\gamma}_1 \approx 6.020950$, isolating $\hat{\gamma}_1$ into grade $r=2$ of $\widehat{\mathcal{H}}_{\mathrm{HP},\chi}$ while keeping $\gamma_2$ solely in grade $r=1$. In addition, a direct prime-ideal scan of the $S_3$ Galois closure $K = \mathrm{Spl}(x^3 - x - 1)$ ($\Delta_K = -23^3$, $\zeta_K(s) = \zeta(s)L(s,\chi_{-23})L(s,\rho_2)^2$) via Frobenius orders mod $p$ records finite-window peaks consistent with simple zeros ($2.8707 \to 1.0004$ Hann at $T=10$) alongside peaks consistent with double zeros of the $2$-dimensional Artin factor $L(s,\rho_2)^2$ ($5.1130 \to 2.0964$ Fej\'er, $5.1000 \to 2.0476$ Hann at $T=10$).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Prime-only rank-$2$ and mixed-multiplicity convergence of $\mathfrak{m}(\lambda; T)$ across $T \in \{4,6,8,10\}$.}\label{tab:m04-rank2}
+\begin{tabular}{@{}llccccc@{}}
+\hline
+Arithmetic Model & Probe $\lambda$ ($m$) & $T=4.0$ & $T=6.0$ & $T=8.0$ & $T=10.0$ & Hann ($T=10.0$) \\
+\hline
+$L(s,\chi_{-4})^2$ & $\gamma_1(\chi_{-4}) \approx 6.020949$ ($2$) & $2.05435$ & $2.01504$ & $2.01241$ & $2.00751$ & $(2.00000)$ \\
+                   & $\gamma_2(\chi_{-4}) \approx 10.243770$ ($2$) & $2.07550$ & $2.04053$ & $2.03047$ & $2.01645$ & $(2.00003)$ \\
+                   & $\lambda = 0.0$ ($0$)                       & $0.03965$ & $0.02053$ & $0.01100$ & $0.00773$ & $(0.00000)$ \\
+\hline
+$\zeta_{\Q(\sqrt{5})}(s)$ (prime ideals) & $\gamma_1(\chi_5^{\mathrm{real}}) \approx 6.648453$ ($1$) & $1.02660$ & $1.00864$ & $1.00648$ & $1.00441$ & $(1.00000)$ \\
+                                         & $\gamma_1(\zeta) \approx 14.134725$ ($1$)                  & $1.11504$ & $1.02818$ & $1.03627$ & $1.01615$ & $(1.00007)$ \\
+\hline
+$\zeta_{\Q(\sqrt{5})}(s)\,L(s,\chi_5^{\mathrm{real}})$ & $\gamma_1(\chi_5^{\mathrm{real}}) \approx 6.648453$ ($2$) & $2.04609$ & $2.01431$ & $2.01024$ & $2.00810$ & $(2.00000)$ \\
+                                                       & $\gamma_2(\chi_5^{\mathrm{real}}) \approx 9.831444$ ($2$) & $2.12631$ & $2.01692$ & $2.02939$ & $2.02273$ & $(2.00014)$ \\
+                                                       & $\gamma_1(\zeta) \approx 14.134725$ ($1$)                  & $1.22102$ & $1.05105$ & $1.07086$ & $1.03143$ & $(1.00015)$ \\
+                                                       & $\gamma_2(\zeta) \approx 21.022040$ ($1$)                  & $1.27827$ & $1.18736$ & $1.12992$ & $1.05272$ & $(1.00193)$ \\
+                                                       & $\lambda = 0.0$ ($0$)                                      & $0.04302$ & $0.02737$ & $0.01517$ & $0.00901$ & $(0.00000)$ \\
+\hline
+$\mu_{\chi_{-4}}^{\mathrm{prime}} + \delta_{\hat{\gamma}_1}$ & $\gamma_1(\chi_{-4})$ (doubled, $2$) & $2.02718$ & $2.00752$ & $2.00621$ & $2.00376$ & $(2.00000)$ \\
+                                                             & $\gamma_2(\chi_{-4})$ (simple, $1$)  & $1.04741$ & $1.02033$ & $1.01824$ & $1.00955$ & $(1.00002)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Finally, testing the prime-extracted Graded Arithmetic Fock--Weil Hamiltonian $\mathbf{H}_{\chi,T} = \bigoplus_{r \ge 1} \operatorname{diag}(\widehat{\Lambda}_\chi^{(r)})$ on an independent Gaussian test function centered at $\lambda_0 = 8.0$ ($\sigma = 1.1$, $T_{\mathrm{supp}} = 8.0$) gives agreement between $\tr(\widehat{h}(\mathbf{H}_{\chi,T}))$ and $\Tchi(h)$ to $1.18\times 10^{-12}$ (\texttt{zeta}), $2.74\times 10^{-6}$ (\texttt{chi\_m4}), and $1.01\times 10^{-4}$ (\texttt{chi\_5\_1}), for this numerical test of \eqref{eq:m04-trace-formula}.

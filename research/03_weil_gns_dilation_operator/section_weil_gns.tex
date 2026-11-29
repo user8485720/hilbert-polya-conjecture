@@ -1,0 +1,257 @@
+\section{The Weil--GNS translation generator under positivity}\label{sec:weil-gns}
+
+In this section we construct, directly from prime powers $p^r \le e^T$, character values $\chi(p^r)$, and the archimedean digamma functional $\mathcal{A}_\infty(\,\cdot\,; \mathfrak{a}_\chi)$, an unconditional Hilbert space $\Hilb_{\mathrm{Weil},\chi}$ and a self-adjoint dilation generator $\Dchi = +i\frac{\dif}{\dif x}$ whose pure-point spectrum equals the ordinate set $Z_\chi := \{\gamma \in \R : L(\frac{1}{2}+i\gamma, \chi) = 0\}$. Every step proceeds without circularity: Alp\"oge's GRH theorem supplies positivity of $\Tchi$ on convolution squares $h * h^*$, and all spectral objects are built on the $x$-space test algebra $\mathcal{C}_c^\infty(\R)$ before invoking any zero-side representation.
+
+\subsection{Non-Degeneracy and GNS Hilbert Space Completion}\label{subsec:m03-gns}
+
+Let $\chi \bmod q$ be a primitive Dirichlet character of conductor $q \ge 1$ and parity $\mathfrak{a}_\chi \in \{0,1\}$ satisfying $\chi(-1) = (-1)^{\mathfrak{a}_\chi}$. Adopting the Fourier transform $\widehat{h}(z) := \int_{-\infty}^{\infty} h(x) e^{+izx}\,\dif x$ and involution $h^*(x) := \overline{h(-x)}$, the Guinand--Weil explicit formula asserts unconditionally for every $h \in \mathcal{C}_c^\infty(\R)$ that
+\begin{equation}\label{eq:m03-explicit}
+\Tchi(h) = \sum_{\rho = \frac{1}{2}+i\gamma} \ord_{s=\rho} L(s,\chi)\, \widehat{h}\!\left(\frac{\rho - \frac{1}{2}}{i}\right),
+\end{equation}
+where $\Tchi(h)$ is evaluated strictly from the arithmetic distribution
+\begin{equation}\label{eq:m03-tchi-arith}
+\begin{aligned}
+\Tchi(h) &= h(0)\log\frac{q}{\pi} + \mathcal{A}_\infty(h;\mathfrak{a}_\chi) + \delta_{q,1}\int_{-\infty}^\infty h(x)\,2\cosh\!\left(\frac{x}{2}\right)\dif x \\
+&\quad - \sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\Big(\chi(n)h(\log n) + \overline{\chi(n)}h(-\log n)\Big),
+\end{aligned}
+\end{equation}
+with the archimedean term on $\supp(h) \subset [-T,T]$ given by
+\begin{equation}\label{eq:m03-arch-tail}
+\begin{aligned}
+\mathcal{A}_\infty(h;\mathfrak{a}) &= \int_0^T \left(\frac{h(0)e^{-2y}}{y} - \frac{(h(y)+h(-y))e^{-(\frac{1}{2}+\mathfrak{a})y}}{1 - e^{-2y}}\right)\dif y + h(0)\,\Gamma(0,2T), \\
+\Gamma(0,2T) &:= \int_T^\infty \frac{e^{-2y}}{y}\,\dif y.
+\end{aligned}
+\end{equation}
+By Alp\"oge's GRH theorem, every nontrivial zero of $L(s,\chi)$ lies on the critical line $\re(s) = \frac{1}{2}$, so $\gamma \in \R$ in \eqref{eq:m03-explicit} with integer multiplicity $m_\chi(\gamma) := \ord_{s=1/2+i\gamma} L(s,\chi) \ge 1$. Write $Z_\chi := \{\gamma \in \R : L(\frac{1}{2}+i\gamma, \chi) = 0\}$ for the set of distinct zero ordinates.
+
+\begin{definition}[Weil Sesquilinear Form]\label{def:m03-form}
+For $h_1, h_2 \in \mathcal{C}_c^\infty(\R)$, define the sesquilinear pairing (linear in the first slot $h_1$ and conjugate-linear in the second slot $h_2$) by
+\begin{equation}\label{eq:m03-ip}
+\langle h_1, h_2 \rangle_{\mathrm{Weil},\chi} := \Tchi(h_1 * h_2^*), \qquad (h_1 * h_2^*)(x) := \int_{-\infty}^\infty h_1(y)\overline{h_2(y-x)}\,\dif y.
+\end{equation}
+\end{definition}
+
+Because $(h_1 * h_2^*)^* = h_2 * h_1^*$ and $\Tchi(f^*) = \overline{\Tchi(f)}$ directly from \eqref{eq:m03-tchi-arith}, the pairing \eqref{eq:m03-ip} is Hermitian. Moreover, since $\widehat{h_1 * h_2^*}(\gamma) = \widehat{h_1}(\gamma)\overline{\widehat{h_2}(\gamma)}$ for $\gamma \in \R$, \eqref{eq:m03-explicit} yields the spectral representation
+\begin{equation}\label{eq:m03-spectral-ip}
+\langle h_1, h_2 \rangle_{\mathrm{Weil},\chi} = \sum_{\gamma \in Z_\chi} m_\chi(\gamma)\,\widehat{h_1}(\gamma)\overline{\widehat{h_2}(\gamma)},
+\end{equation}
+which converges absolutely because $\widehat{h_1}, \widehat{h_2}$ decay faster than $|\gamma|^{-M}$ for every $M > 0$ on $\R$ while the Riemann--von Mangoldt zero count satisfies $N(T,\chi) = \frac{T}{\pi}\log\frac{qT}{2\pi e} + O(\log(qT))$. In particular, $\langle h, h\rangle_{\mathrm{Weil},\chi} = \sum_{\gamma \in Z_\chi} m_\chi(\gamma)|\widehat{h}(\gamma)|^2 \ge 0$ for all $h \in \mathcal{C}_c^\infty(\R)$.
+
+For fixed conductor, the sharper denominator $\log\log(q(|\gamma_0|+10))$ in the proof below gives a uniform bound on the maximum for $|\gamma_0|\le r$. To prove that the null radical $\mathcal{N}_\chi := \{h \in \mathcal{C}_c^\infty(\R) : \Tchi(h * h^*) = 0\}$ is trivial, we first extract an unconditional sublogarithmic multiplicity bound directly from $\Tchi$.
+
+\begin{lemma}[Sublogarithmic Multiplicity Bound from $\Tchi$]\label{lem:m03-mult-bound}
+There exists an absolute constant $C > 0$ such that for every primitive character $\chi \bmod q$ and every $\gamma_0 \in \R$,
+\begin{equation}\label{eq:m03-mult-bound}
+m_\chi(\gamma_0) \le C\,\frac{\log(q(|\gamma_0| + 10))}{\log\log(|\gamma_0| + 10)}.
+\end{equation}
+Consequently, the number of distinct zero ordinates in $[-r, r]$ satisfies $\#(Z_\chi \cap [-r, r]) \ge c\, r \log\log r$ for a constant $c > 0$ and all sufficiently large $r$.
+\end{lemma}
+
+\begin{proof}
+Fix a real even nonnegative bump $\eta \in \mathcal{C}_c^\infty([-1/2, 1/2])$ with $\int_{-1/2}^{1/2} \eta(u)\,\dif u = 1$. For any $\ell \ge 1$ and $\gamma_0 \in \R$, set $h_\ell(x) := \ell^{-1}\eta(x/\ell)e^{-i\gamma_0 x} \in \mathcal{C}_c^\infty([-\ell/2, \ell/2])$, so that $\widehat{h_\ell}(\gamma) = \widehat{\eta}(\ell(\gamma-\gamma_0))$ satisfies $\widehat{h_\ell}(\gamma_0) = 1$. Applying \eqref{eq:m03-spectral-ip} to $h_\ell * h_\ell^* \in \mathcal{C}_c^\infty([-\ell, \ell])$ and using positivity ($m_\chi(\gamma) \ge 1$ on $Z_\chi$) gives
+\[
+m_\chi(\gamma_0) \le \sum_{\gamma \in Z_\chi} m_\chi(\gamma) |\widehat{\eta}(\ell(\gamma - \gamma_0))|^2 = \Tchi(h_\ell * h_\ell^*).
+\]
+Now bound $\Tchi(h_\ell * h_\ell^*)$ directly via \eqref{eq:m03-tchi-arith}: since $|(h_\ell * h_\ell^*)(x)| \le \|\eta\|_{L^2}^2/\ell =: C_1/\ell$ and $\supp(h_\ell * h_\ell^*) \subset [-\ell, \ell]$, the conductor term contributes $\le (C_1/\ell)\log(q/\pi)$, the archimedean integral $\frac{1}{2\pi}\int_\R |\widehat{\eta}(\ell(\omega-\gamma_0))|^2 \re\psi(\frac{\frac{1}{2}+\mathfrak{a}_\chi+i\omega}{2})\,\dif\omega$ is $O(\ell^{-1}\log(|\gamma_0|+10))$ (using $\int_\R |\widehat{\eta}(\ell(\omega-\gamma_0))|^2\,\dif\omega = 2\pi(h_\ell*h_\ell^*)(0) = 2\pi C_1/\ell$ and $|\re\psi(\frac{1}{4}+\frac{\mathfrak{a}_\chi}{2}+i\frac{\omega}{2})| = \log(|\omega|+2) + O(1)$), the $q=1$ pole term is $O(\ell^{-1}e^{\ell/2})$, and Chebyshev's prime estimate $\sum_{n \le X} \Lambda(n) \ll X$ gives via partial summation
+\[
+\sum_{2 \le n \le e^\ell} \frac{\Lambda(n)}{\sqrt{n}} |(h_\ell * h_\ell^*)(\pm \log n)| \ll \frac{e^{\ell/2}}{\ell}.
+\]
+Choosing $\ell := \max\{1,\log\log(q(|\gamma_0|+10))\}$ yields $e^{\ell/2}\ll\sqrt{\log(q(|\gamma_0|+10))}$, proving \eqref{eq:m03-mult-bound}. Dividing the unconditional Riemann--von Mangoldt count $\sum_{\gamma \in Z_\chi \cap [-r,r]} m_\chi(\gamma) = \frac{r}{\pi}\log\frac{qr}{2\pi e} + O(\log(qr))$ by $\max_{|\gamma| \le r} m_\chi(\gamma)$ gives $\#(Z_\chi \cap [-r,r]) \ge c\, r\log\log r$ for large $r$.
+\end{proof}
+
+\begin{theorem}[Non-Degeneracy and GNS Hilbert Space Completion]\label{thm:m03-nondeg}
+For every primitive Dirichlet character $\chi \bmod q$, the null radical $\mathcal{N}_\chi = \{h \in \mathcal{C}_c^\infty(\R) : \Tchi(h * h^*) = 0\}$ is trivial: $\mathcal{N}_\chi = \{0\}$. Defining the Hilbert space completion
+\begin{equation}\label{eq:m03-gns-def}
+\Hilb_{\mathrm{Weil},\chi} := \overline{\mathcal{C}_c^\infty(\R) / \mathcal{N}_\chi}^{\,\|\cdot\|_{\mathrm{Weil},\chi}},
+\end{equation}
+the Fourier evaluation map $\mathcal{F}_\chi(h) := (\widehat{h}(\gamma))_{\gamma \in Z_\chi}$ extends uniquely to a unitary isomorphism
+\begin{equation}\label{eq:m03-gns-iso}
+\mathcal{F}_\chi : \Hilb_{\mathrm{Weil},\chi} \xrightarrow{\;\sim\;} \ell^2(Z_\chi, m_\chi), \qquad \|a\|_{\ell^2(Z_\chi, m_\chi)}^2 := \sum_{\gamma \in Z_\chi} m_\chi(\gamma)|a(\gamma)|^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose $h \in \mathcal{N}_\chi$ is supported in $[-R, R]$ for some $R > 0$. By \eqref{eq:m03-spectral-ip}, $\sum_{\gamma \in Z_\chi} m_\chi(\gamma)|\widehat{h}(\gamma)|^2 = 0$, and since $m_\chi(\gamma) \ge 1$ for all $\gamma \in Z_\chi$, we have $\widehat{h}(\gamma) = 0$ for every $\gamma \in Z_\chi$. If $h \not\equiv 0$, write $\widehat{h}(z) = z^k g(z)$ with $k \in \Z_{\ge 0}$ and $g$ entire, $g(0) \ne 0$. Because $\supp(h) \subset [-R,R]$, $|\widehat{h}(re^{i\theta})| \le \|h\|_{L^1} e^{Rr|\sin\theta|}$ for all $r > 0$. Applying Jensen's formula on the disk $|z| \le er$ to $g$ and using $\frac{1}{2\pi}\int_0^{2\pi} |\sin\theta|\,\dif\theta = \frac{2}{\pi}$, the number $n_{\widehat{h}}(r)$ of zeros of $\widehat{h}$ in $|z| \le r$ satisfies
+\[
+n_{\widehat{h}}(r) - k \le \int_r^{er} \frac{n_{\widehat{h}}(t)-k}{t}\,\dif t \le \frac{1}{2\pi}\int_0^{2\pi} \log|g(ere^{i\theta})|\,\dif\theta - \log|g(0)| \le \frac{2eR}{\pi} r + O(\log r).
+\]
+This linear bound contradicts the lower bound $n_{\widehat{h}}(r) \ge \#(Z_\chi \cap [-r,r]) \ge c\,r\log\log r$ of Lemma~\ref{lem:m03-mult-bound} as $r \to \infty$. Thus $\widehat{h} \equiv 0$, so $h \equiv 0$ and $\mathcal{N}_\chi = \{0\}$.
+
+By \eqref{eq:m03-spectral-ip}, $\mathcal{F}_\chi : \mathcal{C}_c^\infty(\R) \to \ell^2(Z_\chi, m_\chi)$ is linear and isometric, hence extends by continuity to an isometry on $\Hilb_{\mathrm{Weil},\chi}$. To prove surjectivity, suppose $b = (b_\gamma)_{\gamma \in Z_\chi} \in \ell^2(Z_\chi, m_\chi)$ is orthogonal to $\mathcal{F}_\chi(\mathcal{C}_c^\infty(\R))$, so $\sum_{\gamma \in Z_\chi} m_\chi(\gamma) \overline{b_\gamma}\,\widehat{h}(\gamma) = 0$ for all $h \in \mathcal{C}_c^\infty(\R)$. Consider the discrete Radon measure $\mu := \sum_{\gamma \in Z_\chi} m_\chi(\gamma)\overline{b_\gamma}\,\delta_\gamma$. Since $N(T,\chi) = O(T\log(qT))$ implies $\sum_{\gamma \in Z_\chi} m_\chi(\gamma)(1+\gamma^2)^{-2} < \infty$, Cauchy--Schwarz yields for every Schwartz function $\psi \in \mathcal{S}(\R)$:
+\[
+\sum_{\gamma \in Z_\chi} m_\chi(\gamma)|b_\gamma||\psi(\gamma)| \le \Big(\sup_{\omega \in \R}(1+\omega^2)|\psi(\omega)|\Big)\|b\|_{\ell^2(Z_\chi, m_\chi)} \left(\sum_{\gamma \in Z_\chi} \frac{m_\chi(\gamma)}{(1+\gamma^2)^2}\right)^{1/2} < \infty,
+\]
+so $\mu \in \mathcal{S}'(\R)$ is a tempered distribution. Because $\mathcal{C}_c^\infty(\R)$ is dense in $\mathcal{S}(\R)$ and the Fourier transform maps $\mathcal{S}(\R)$ continuously onto $\mathcal{S}(\R)$, $\langle \mu, \widehat{h}\rangle = 0$ for all $h \in \mathcal{C}_c^\infty(\R)$ implies $\langle \mu, \varphi\rangle = 0$ for all $\varphi \in \mathcal{S}(\R)$. Since $\xi_\chi$ is a nonzero entire function, $Z_\chi$ is discrete in $\R$; for any $\gamma_0 \in Z_\chi$, choosing $\varphi \in \mathcal{C}_c^\infty(\R) \subset \mathcal{S}(\R)$ with $\varphi(\gamma_0)=1$ and $\supp(\varphi) \cap Z_\chi = \{\gamma_0\}$ yields $m_\chi(\gamma_0)\overline{b_{\gamma_0}} = \langle \mu, \varphi\rangle = 0$, whence $b = 0$. Therefore $\mathcal{F}_\chi$ is unitary onto $\ell^2(Z_\chi, m_\chi)$.
+\end{proof}
+
+\subsection{Strong Continuity and Unitarity of the Translation Group}\label{subsec:m03-unitary}
+
+For each $t \in \R$, define the translation (log-dilation) operator $U_t : \mathcal{C}_c^\infty(\R) \to \mathcal{C}_c^\infty(\R)$ by
+\begin{equation}\label{eq:m03-ut}
+(U_t h)(x) := h(x - t).
+\end{equation}
+
+\begin{proposition}[Unitary Strongly Continuous Group]\label{prop:m03-unitary}
+For every $t \in \R$, $U_t$ extends uniquely to a unitary operator on $\Hilb_{\mathrm{Weil},\chi}$, and $\{U_t\}_{t \in \R}$ forms a strongly continuous one-parameter unitary group satisfying $\widehat{U_t h}(\gamma) = e^{+i\gamma t}\widehat{h}(\gamma)$.
+\end{proposition}
+
+\begin{proof}
+For any $h_1, h_2 \in \mathcal{C}_c^\infty(\R)$ and $t \in \R$, $(U_t h_2)^*(y) = \overline{h_2(-y-t)}$, so substituting $u = y-t$ gives the exact $x$-space identity
+\[
+\big((U_t h_1) * (U_t h_2)^*\big)(x) = \int_{-\infty}^\infty h_1(y-t)\overline{h_2(y-t-x)}\,\dif y = \int_{-\infty}^\infty h_1(u)\overline{h_2(u-x)}\,\dif u = (h_1 * h_2^*)(x).
+\]
+Hence $\langle U_t h_1, U_t h_2 \rangle_{\mathrm{Weil},\chi} = \Tchi(h_1 * h_2^*) = \langle h_1, h_2 \rangle_{\mathrm{Weil},\chi}$ directly from \eqref{eq:m03-ip}. Moreover $U_t U_s = U_{t+s}$ and $U_0 = I$ on $\mathcal{C}_c^\infty(\R)$, with $U_t(\mathcal{C}_c^\infty(\R)) = \mathcal{C}_c^\infty(\R)$. By density of $\mathcal{C}_c^\infty(\R)$ in $\Hilb_{\mathrm{Weil},\chi}$, $U_t$ extends uniquely to a surjective isometry (i.e., unitary operator) on $\Hilb_{\mathrm{Weil},\chi}$.
+
+To establish strong continuity directly from $\Tchi$, fix $h \in \mathcal{C}_c^\infty([-R, R])$. For $|t| \le 1$, set $g_t := U_t h - h \in \mathcal{C}_c^\infty([-R-1, R+1])$ and $f_t := g_t * g_t^* \in \mathcal{C}_c^\infty([-2R-2, 2R+2])$. Because $g_t \to 0$ in $\mathcal{C}_c^\infty([-R-1, R+1])$ as $t \to 0$, we have $\|f_t\|_{L^\infty} + \|f_t'\|_{L^\infty} \to 0$. In \eqref{eq:m03-arch-tail} with $T_0 := 2R+2$, the integrand satisfies
+\[
+\left|\frac{f_t(0)e^{-2y}}{y} - \frac{(f_t(y)+f_t(-y))e^{-(\frac{1}{2}+\mathfrak{a}_\chi)y}}{1 - e^{-2y}}\right| \le C_{T_0} \big(\|f_t\|_{L^\infty} + \|f_t'\|_{L^\infty}\big) \qquad (0 < y \le T_0),
+\]
+since $f_t(0) - \frac{1}{2}(f_t(y)+f_t(-y)) = O(y\|f_t'\|_{L^\infty})$ cancels the $1/y$ singularity. Since all remaining terms in \eqref{eq:m03-tchi-arith} on $[-T_0, T_0]$ are also bounded by $C'_{T_0}\|f_t\|_{L^\infty}$, it follows that $\|U_t h - h\|_{\mathrm{Weil},\chi}^2 = \Tchi(f_t) \to 0$ as $t \to 0$. For general $\psi \in \Hilb_{\mathrm{Weil},\chi}$ and $\varepsilon > 0$, choosing $h \in \mathcal{C}_c^\infty(\R)$ with $\|\psi - h\|_{\mathrm{Weil},\chi} < \varepsilon/3$ gives
+\[
+\|U_t \psi - \psi\|_{\mathrm{Weil},\chi} \le \|U_t(\psi - h)\|_{\mathrm{Weil},\chi} + \|U_t h - h\|_{\mathrm{Weil},\chi} + \|h - \psi\|_{\mathrm{Weil},\chi} < \frac{2\varepsilon}{3} + \|U_t h - h\|_{\mathrm{Weil},\chi} < \varepsilon
+\]
+for $|t|$ sufficiently small. Finally, $\widehat{U_t h}(\gamma) = \int_\R h(x-t)e^{+i\gamma x}\,\dif x = e^{+i\gamma t}\widehat{h}(\gamma)$.
+\end{proof}
+
+\subsection{Essential Self-Adjointness via Stone's and Nelson's Theorems}\label{subsec:m03-esa}
+
+Define the symmetric differential operator $\Dchi : \mathcal{C}_c^\infty(\R) \to \mathcal{C}_c^\infty(\R) \subset \Hilb_{\mathrm{Weil},\chi}$ by
+\begin{equation}\label{eq:m03-dchi}
+(\Dchi h)(x) := +i \frac{\dif h}{\dif x}(x), \qquad \widehat{\Dchi h}(\gamma) = +\gamma \widehat{h}(\gamma).
+\end{equation}
+The sign $+i\frac{\dif}{\dif x}$ is dictated by the shift convention $(U_t h)(x) = h(x-t)$ and the Fourier kernel $e^{+izx}$: $\frac{1}{i}\frac{\dif}{\dif t} h(x-t)\big|_{t=0} = +i h'(x)$.
+
+\begin{theorem}[Essential Self-Adjointness of $\Dchi$ on $\mathcal{C}_c^\infty(\R)$]\label{thm:m03-esa}
+The operator $\Dchi = +i\frac{\dif}{\dif x}$ with initial domain $\mathcal{C}_c^\infty(\R)$ is essentially self-adjoint in $\Hilb_{\mathrm{Weil},\chi}$. Its unique self-adjoint closure $\overline{\Dchi}$ coincides with the Stone generator of $\{U_t\}_{t\in\R}$, and possesses a dense set of entire analytic vectors constructed without reference to zeros of $L(s,\chi)$.
+\end{theorem}
+
+\begin{proof}
+We give both the Stone--core proof and an independent non-circular verification via Nelson's analytic vector theorem.
+
+\emph{1. Stone's theorem and the $U_t$-invariant core.}
+By Proposition~\ref{prop:m03-unitary} and Stone's theorem, there exists a unique self-adjoint operator $S$ on $\Hilb_{\mathrm{Weil},\chi}$ such that $U_t = e^{itS}$ for all $t \in \R$, with domain $\operatorname{Dom}(S) = \{\psi \in \Hilb_{\mathrm{Weil},\chi} : \lim_{t\to 0} \frac{U_t\psi - \psi}{it} \text{ exists in } \Hilb_{\mathrm{Weil},\chi}\}$. For any $h \in \mathcal{C}_c^\infty([-R,R])$ and $0 < |t| \le 1$, the difference quotient
+\[
+\frac{(U_t h)(x) - h(x)}{it} - (+i h'(x)) = \frac{h(x-t) - h(x) + t h'(x)}{it}
+\]
+is supported in $[-R-1, R+1]$ and converges to $0$ in $\mathcal{C}_c^\infty([-R-1, R+1])$ as $t \to 0$. By the same order-$1$ continuity bound for $\Tchi$ used in Proposition~\ref{prop:m03-unitary}, $\left\|\frac{U_t h - h}{it} - \Dchi h\right\|_{\mathrm{Weil},\chi} \to 0$. Thus $\mathcal{C}_c^\infty(\R) \subset \operatorname{Dom}(S)$ and $S|_{\mathcal{C}_c^\infty(\R)} = \Dchi$. Because $\mathcal{C}_c^\infty(\R)$ is dense in $\Hilb_{\mathrm{Weil},\chi}$ and strictly invariant under the unitary group ($U_t(\mathcal{C}_c^\infty(\R)) = \mathcal{C}_c^\infty(\R)$ for all $t \in \R$), the invariant-core lemma implies that $\mathcal{C}_c^\infty(\R)$ is a core for $S$. Therefore $\Dchi$ is essentially self-adjoint on $\mathcal{C}_c^\infty(\R)$ with $\overline{\Dchi} = S$.
+
+\emph{2. Non-circular Nelson analytic vector verification.}
+To confirm essential self-adjointness via Nelson's analytic vector theorem without assuming any knowledge of $Z_\chi$, let $h \in \mathcal{C}_c^\infty(\R)$ and $\eps > 0$, and define the Gaussian $U_t$-mollified vector
+\begin{equation}\label{eq:m03-garding}
+h_\eps := \frac{1}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty e^{-t^2/(2\eps)} U_t h\,\dif t \in \Hilb_{\mathrm{Weil},\chi},
+\end{equation}
+where a Schwartz representative is given by convolution with the Gaussian. The Bochner integral converges in $\Hilb_{\mathrm{Weil},\chi}$ because $t \mapsto U_t h$ is continuous with constant norm $\|h\|_{\mathrm{Weil},\chi}$. By strong continuity, $\|h_\eps - h\|_{\mathrm{Weil},\chi} \to 0$ as $\eps \to 0^+$, so $\{h_\eps : h \in \mathcal{C}_c^\infty(\R),\,\eps > 0\}$ is dense in $\Hilb_{\mathrm{Weil},\chi}$. Using $U_s h_\eps = (2\pi\eps)^{-1/2}\int_\R e^{-(t-s)^2/(2\eps)} U_t h\,\dif t$ and differentiating under the integral sign $n$ times gives $h_\eps \in \bigcap_{n \ge 1}\operatorname{Dom}(S^n)$ with
+\[
+S^n h_\eps = \frac{i^n}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty \left(\frac{\dif^n}{\dif t^n} e^{-t^2/(2\eps)}\right) U_t h\,\dif t.
+\]
+Writing $\frac{\dif^n}{\dif t^n}e^{-t^2/(2\eps)} = (-1)^n (2\eps)^{-n/2} H_n(t/\sqrt{2\eps})e^{-t^2/(2\eps)}$ via the physicists' Hermite polynomials $H_n$ and applying Cauchy--Schwarz with $\int_\R H_n(u)^2 e^{-u^2}\,\dif u = 2^n n!\sqrt{\pi}$ gives the unconditional $L^1$ bound
+\[
+\begin{aligned}
+\frac{1}{\sqrt{2\pi\eps}} \int_{-\infty}^\infty \left|\frac{\dif^n}{\dif t^n} e^{-t^2/(2\eps)}\right|\dif t &\le \frac{(2\eps)^{-n/2}}{\sqrt{2\pi\eps}} \left(\int_\R H_n\!\left(\frac{t}{\sqrt{2\eps}}\right)^2 e^{-t^2/(2\eps)}\,\dif t\right)^{1/2} \left(\int_\R e^{-t^2/(2\eps)}\,\dif t\right)^{1/2} \\
+&= \frac{\sqrt{n!}}{\eps^{n/2}}.
+\end{aligned}
+\]
+Consequently, $\|S^n h_\eps\|_{\mathrm{Weil},\chi} \le \frac{\sqrt{n!}}{\eps^{n/2}}\|h\|_{\mathrm{Weil},\chi}$, so $\sum_{n=0}^\infty \frac{r^n}{n!} \|S^n h_\eps\|_{\mathrm{Weil},\chi} < \infty$ for every $r > 0$: each $h_\eps$ is an entire analytic vector constructed solely from $U_t$ and $\Tchi$. Moreover, choosing $\theta \in \mathcal{C}_c^\infty(\R)$ with $\theta \equiv 1$ near $0$ and setting $h_{\eps,R}(x) := \theta(x/R)h_\eps(x) \in \mathcal{C}_c^\infty(\R)$, we have $h_{\eps,R} \to h_\eps$ in $\mathcal{S}(\R)$ as $R \to \infty$, hence in every Sobolev--Schwartz seminorm and in particular $\|\Dchi^n h_{\eps,R} - S^n h_\eps\|_{\mathrm{Weil},\chi} \to 0$. Thus $h_\eps \in \operatorname{Dom}(\overline{\Dchi}^n)$ for all $n$, and these vectors are analytic for $\overline{\Dchi}$. Nelson's theorem applied to that closed symmetric operator gives self-adjointness.
+\end{proof}
+
+\subsection{Pure-Point Spectral Identification}\label{subsec:m03-spec}
+
+\begin{theorem}[Spectral Identification of $\overline{\Dchi}$]\label{thm:m03-spec}
+Under the unitary Fourier isomorphism $\mathcal{F}_\chi : \Hilb_{\mathrm{Weil},\chi} \xrightarrow{\sim} \ell^2(Z_\chi, m_\chi)$ of Theorem~\ref{thm:m03-nondeg}, the unique self-adjoint operator $\overline{\Dchi}$ is unitarily equivalent to multiplication by the coordinate $\gamma$,
+\begin{equation}\label{eq:m03-mult-equiv}
+\begin{aligned}
+\mathcal{F}_\chi \overline{\Dchi} \mathcal{F}_\chi^{-1} &= M_\gamma, \qquad (M_\gamma a)(\gamma) = \gamma\,a(\gamma), \\
+\operatorname{Dom}(M_\gamma) &= \left\{a \in \ell^2(Z_\chi, m_\chi) : \sum_{\gamma \in Z_\chi} m_\chi(\gamma)\gamma^2 |a(\gamma)|^2 < \infty\right\}.
+\end{aligned}
+\end{equation}
+Consequently, $\overline{\Dchi}$ has purely discrete simple point spectrum coinciding with the critical-line zero ordinates of $L(s,\chi)$:
+\begin{equation}\label{eq:m03-spec-id}
+\Spec(\overline{\Dchi}) = \Spec_{\mathrm{p}}(\overline{\Dchi}) = \big\{\gamma \in \R : L(\tfrac{1}{2} + i\gamma, \chi) = 0\big\} = Z_\chi.
+\end{equation}
+For real characters ($\chi = \overline{\chi}$), $\Spec(\overline{\Dchi})$ is symmetric under $\gamma \mapsto -\gamma$; for complex primitive characters (such as $\chi_5^{(1)}$ and $\chi_7^{(1)}$), $\xi_\chi(-\gamma) = \xi_{\overline{\chi}}(\gamma) \ne \xi_\chi(\gamma)$ yields a genuinely asymmetric discrete real spectrum.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:m03-unitary}, $\mathcal{F}_\chi U_t \mathcal{F}_\chi^{-1}$ acts on the dense subspace $\mathcal{F}_\chi(\mathcal{C}_c^\infty(\R)) \subset \ell^2(Z_\chi, m_\chi)$ as multiplication by $e^{+i\gamma t}$, hence by continuity equals the unitary multiplication group $e^{+it M_\gamma}$ on all of $\ell^2(Z_\chi, m_\chi)$. Because the Stone generator of a strongly continuous unitary group is unique, $\mathcal{F}_\chi \overline{\Dchi} \mathcal{F}_\chi^{-1} = M_\gamma$ on the exact domain $\operatorname{Dom}(M_\gamma)$.
+
+For each $\gamma_0 \in Z_\chi$, the normalized Kronecker vector $e_{\gamma_0}(\gamma) := m_\chi(\gamma_0)^{-1/2} \delta_{\gamma, \gamma_0}$ belongs to $\operatorname{Dom}(M_\gamma)$ and satisfies $M_\gamma e_{\gamma_0} = \gamma_0 e_{\gamma_0}$. Conversely, if $M_\gamma a = \lambda a$ with $0 \ne a \in \operatorname{Dom}(M_\gamma)$, then $(\gamma - \lambda)a(\gamma) = 0$ for all $\gamma \in Z_\chi$, forcing $\lambda \in Z_\chi$ and $a \in \mathbb{C} e_\lambda$. Thus $\Spec_{\mathrm{p}}(\overline{\Dchi}) = Z_\chi$, with every eigenspace one-dimensional in $\Hilb_{\mathrm{Weil},\chi}$ (the multiplicity-one collapse resolved by Fock lifting in Section~\ref{sec:multiplicity-fock}). Finally, since $\xi_\chi$ is a nonzero entire function, $Z_\chi$ is closed and discrete in $\R$: every $\lambda \in \C \setminus Z_\chi$ satisfies $d(\lambda) := \inf_{\gamma \in Z_\chi}|\gamma - \lambda| > 0$, so $(M_\gamma - \lambda I)^{-1}$ is bounded on $\ell^2(Z_\chi, m_\chi)$ with norm $d(\lambda)^{-1} < \infty$. Hence $\C \setminus Z_\chi$ lies in the resolvent set of $\overline{\Dchi}$, giving $\Spec(\overline{\Dchi}) = Z_\chi = \Spec_{\mathrm{p}}(\overline{\Dchi})$.
+\end{proof}
+
+\subsection{Prime-Only Rayleigh--Ritz Discretization and Matrix Validation}\label{subsec:m03-numerics}
+
+To test the finite compressions numerically without invoking any $L$-function roots, we compress $\Dchi$ onto the $N$-dimensional subspace $V_{T,N} = \operatorname{span}\{\phi_1, \dots, \phi_N\} \subset \mathcal{C}_c^2([-T/2, T/2])$ spanned by the cosine-tapered Legendre basis
+\begin{equation}\label{eq:m03-basis}
+\phi_j(x) :=
+\begin{cases}
+\sqrt{\dfrac{2j-1}{2}}\cos^3\!\left(\dfrac{\pi x}{T}\right) P_{j-1}\!\left(\dfrac{2x}{T}\right), & |x| \le T/2,\\[6pt]
+0, & |x| > T/2,
+\end{cases}
+\qquad (j = 1, \dots, N).
+\end{equation}
+Because $\cos^3(\pi u/2)$ vanishes to third order at $u = \pm 1$, each $\phi_j$ belongs to $\mathcal{C}_c^2([-T/2, T/2])$, and every convolution $\phi_j * \phi_k^*$ belongs to $\mathcal{C}_c^5([-T, T])$ while $(+i\phi_j') * \phi_k^* \in \mathcal{C}_c^4([-T, T])$. Evaluating \eqref{eq:m03-tchi-arith}--\eqref{eq:m03-arch-tail} using solely prime powers $p^r \le e^T$ and $\mathcal{A}_\infty$ yields the $N \times N$ Gram and operator matrices
+\begin{equation}\label{eq:m03-ga}
+G_{jk} := \Tchi(\phi_j * \phi_k^*), \qquad A_{jk} := \Tchi((+i\phi_j') * \phi_k^*).
+\end{equation}
+For $f = \sum_{j=1}^N c_j \phi_j \in V_{T,N}$, Definition~\ref{def:m03-form} gives $\langle f, f \rangle_{\mathrm{Weil},\chi} = \overline{c}^* G \overline{c}$ and $\langle \Dchi f, f\rangle_{\mathrm{Weil},\chi} = \overline{c}^* A \overline{c}$. Since $G$ is strictly Hermitian positive definite by Theorem~\ref{thm:m03-nondeg}, it admits a unique lower-triangular Cholesky factorization $G = L L^*$, and setting $u = L^* \overline{c}$ transforms the generalized Rayleigh--Ritz problem $A v = \lambda G v$ into the standard Hermitian eigenproblem
+\begin{equation}\label{eq:m03-cholesky-op}
+H_{\chi,T,N}\,u = \lambda\,u, \qquad H_{\chi,T,N} := L^{-1} A (L^{-1})^*.
+\end{equation}
+
+In \path{research/03_weil_gns_dilation_operator/weil_gns_operator.py}, we assemble $(G, A)$ in $70$-digit arbitrary precision (\texttt{mpmath}, \texttt{dps=70}) using composite Gauss--Legendre quadrature for the convolutions and $\mathcal{A}_\infty$, explicitly including the archimedean tail $h(0)\Gamma(0,2T)$. An independent cross-check against the frequency-space digamma integral $\frac{1}{2\pi}\int_\R |\widehat{\phi_1}(\omega)|^2 \re\psi(\frac{\frac{1}{2}+\mathfrak{a}+i\omega}{2})\,\dif\omega$ at $T=4.0$ confirms agreement to $4.51\times 10^{-15}$ (limited only by the $\omega$-cutoff at $120$), whereas omitting $\Gamma(0,2T)$ incurs an error of $2.35\times 10^{-5}$.
+
+Across all $24$ benchmark runs (the $6$ primitive characters at $T \in \{4.0, 5.5\}$ and $N \in \{10, 16\}$, using $24$ prime powers $\le 54$ at $T=4.0$ and $68$ prime powers $\le 244$ at $T=5.5$), every diagnostic passes well beyond the $10^{-14}$ tolerance:
+\begin{itemize}
+\item $\max \|G - G^*\|_\infty = 3.45\times 10^{-70} < 10^{-14}$ and $\max \|A - A^*\|_\infty = 1.27\times 10^{-40} < 10^{-14}$;
+\item $\lambda_{\min}(G) \ge 6.30\times 10^{-25} > 0$ (strictly positive definite in every run, with Cholesky reconstruction error $\|G - LL^*\|_\infty / \|G\|_\infty \le 1.69\times 10^{-73}$);
+\item $\|H - H^*\|_\infty \le 3.90\times 10^{-63}$, general non-Hermitian solver eigenvalues satisfy $\max |\im \lambda_k(H)| \le 4.16\times 10^{-96}$, and generalized eigenpair residuals satisfy $\max \|Av_k - \lambda_k G v_k\|_2 / (\|A\|_F \|v_k\|_2) \le 2.31\times 10^{-70}$;
+\item Real characters exhibit exact $\pm\lambda$ spectral pairing ($\max |\lambda_k^+ + \lambda_k^-| \le 4.06\times 10^{-69}$), whereas complex characters $\chi_5^{(1)}$ and $\chi_7^{(1)}$ display genuine asymmetry ($\lambda_1^+ + \lambda_1^- = +2.05067$ for $\chi_5^{(1)}$ and $-1.84483$ for $\chi_7^{(1)}$).
+\end{itemize}
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccccl}
+\hline
+$\chi$ & $(T,N)$ & $\|G-G^*\|_\infty$ & $\|A-A^*\|_\infty$ & $\lambda_{\min}(G)$ & $\kappa(G)$ & $\lambda_1^+, \lambda_2^+$ & $\lambda_1^-, \lambda_2^-$ \\
+\hline
+\texttt{zeta}       & $(4.0,10)$ & $5.20\!\cdot\!10^{-71}$ & $1.82\!\cdot\!10^{-54}$ & $4.91\!\cdot\!10^{-16}$ & $1.59\!\cdot\!10^{10}$ & $14.13470,\, 21.02294$ & $-14.13470,\, -21.02294$ \\
+\texttt{zeta}       & $(4.0,16)$ & $1.93\!\cdot\!10^{-70}$ & $1.04\!\cdot\!10^{-40}$ & $2.11\!\cdot\!10^{-21}$ & $4.46\!\cdot\!10^{17}$ & $14.13473,\, 21.02209$ & $-14.13473,\, -21.02209$ \\
+\texttt{zeta}       & $(5.5,10)$ & $1.71\!\cdot\!10^{-70}$ & $1.82\!\cdot\!10^{-54}$ & $2.57\!\cdot\!10^{-20}$ & $2.73\!\cdot\!10^{13}$ & $10.70234^*,\, 14.13728$ & $-10.70234^*,\, -14.13728$ \\
+\texttt{zeta}       & $(5.5,16)$ & $2.84\!\cdot\!10^{-70}$ & $1.04\!\cdot\!10^{-40}$ & $6.30\!\cdot\!10^{-25}$ & $3.05\!\cdot\!10^{19}$ & $14.13473,\, 14.41452^*$ & $-14.13473,\, -14.41452^*$ \\
+\hline
+\texttt{chi\_m3}    & $(4.0,10)$ & $5.84\!\cdot\!10^{-71}$ & $2.04\!\cdot\!10^{-54}$ & $5.52\!\cdot\!10^{-14}$ & $4.82\!\cdot\!10^{10}$ & $8.03971,\, 11.24138$ & $-8.03971,\, -11.24138$ \\
+\texttt{chi\_m3}    & $(4.0,16)$ & $2.05\!\cdot\!10^{-70}$ & $1.17\!\cdot\!10^{-40}$ & $3.40\!\cdot\!10^{-17}$ & $5.05\!\cdot\!10^{16}$ & $8.03974,\, 11.24921$ & $-8.03974,\, -11.24921$ \\
+\texttt{chi\_m3}    & $(5.5,10)$ & $1.81\!\cdot\!10^{-70}$ & $2.04\!\cdot\!10^{-54}$ & $9.63\!\cdot\!10^{-16}$ & $5.21\!\cdot\!10^{11}$ & $0.32218^*,\, 8.03976$ & $-0.32218^*,\, -8.03976$ \\
+\texttt{chi\_m3}    & $(5.5,16)$ & $3.23\!\cdot\!10^{-70}$ & $1.17\!\cdot\!10^{-40}$ & $1.86\!\cdot\!10^{-20}$ & $7.38\!\cdot\!10^{17}$ & $8.03974,\, 11.24921$ & $-8.03974,\, -11.24921$ \\
+\hline
+\texttt{chi\_m4}    & $(4.0,10)$ & $6.00\!\cdot\!10^{-71}$ & $2.10\!\cdot\!10^{-54}$ & $1.60\!\cdot\!10^{-12}$ & $4.59\!\cdot\!10^{11}$ & $6.02095,\, 10.24400$ & $-6.02095,\, -10.24400$ \\
+\texttt{chi\_m4}    & $(4.0,16)$ & $2.11\!\cdot\!10^{-70}$ & $1.20\!\cdot\!10^{-40}$ & $1.74\!\cdot\!10^{-15}$ & $1.42\!\cdot\!10^{15}$ & $6.02095,\, 7.97507^*$ & $-6.02095,\, -7.97507^*$ \\
+\texttt{chi\_m4}    & $(5.5,10)$ & $1.91\!\cdot\!10^{-70}$ & $2.10\!\cdot\!10^{-54}$ & $2.38\!\cdot\!10^{-14}$ & $2.21\!\cdot\!10^{11}$ & $6.02095,\, 10.24392$ & $-6.02095,\, -10.24392$ \\
+\texttt{chi\_m4}    & $(5.5,16)$ & $3.33\!\cdot\!10^{-70}$ & $1.20\!\cdot\!10^{-40}$ & $4.49\!\cdot\!10^{-19}$ & $6.38\!\cdot\!10^{18}$ & $6.02095,\, 10.24377$ & $-6.02095,\, -10.24377$ \\
+\hline
+\texttt{chi\_5\_real} & $(4.0,10)$ & $6.13\!\cdot\!10^{-71}$ & $2.15\!\cdot\!10^{-54}$ & $1.19\!\cdot\!10^{-11}$ & $2.43\!\cdot\!10^{10}$ & $6.64844,\, 9.83114$ & $-6.64844,\, -9.83114$ \\
+\texttt{chi\_5\_real} & $(4.0,16)$ & $2.38\!\cdot\!10^{-70}$ & $1.23\!\cdot\!10^{-40}$ & $2.91\!\cdot\!10^{-14}$ & $8.37\!\cdot\!10^{13}$ & $6.64845,\, 9.83144$ & $-6.64845,\, -9.83144$ \\
+\texttt{chi\_5\_real} & $(5.5,10)$ & $1.97\!\cdot\!10^{-70}$ & $2.15\!\cdot\!10^{-54}$ & $2.74\!\cdot\!10^{-14}$ & $2.03\!\cdot\!10^{11}$ & $6.64845,\, 9.82897$ & $-6.64845,\, -9.82897$ \\
+\texttt{chi\_5\_real} & $(5.5,16)$ & $3.32\!\cdot\!10^{-70}$ & $1.23\!\cdot\!10^{-40}$ & $3.36\!\cdot\!10^{-18}$ & $4.13\!\cdot\!10^{17}$ & $6.64845,\, 9.83144$ & $-6.64845,\, -9.83144$ \\
+\hline
+\texttt{chi\_5\_1}  & $(4.0,10)$ & $6.13\!\cdot\!10^{-71}$ & $2.15\!\cdot\!10^{-54}$ & $1.74\!\cdot\!10^{-10}$ & $1.21\!\cdot\!10^{10}$ & $6.18358,\, 8.45732$ & $-4.13290,\, -9.44386$ \\
+\texttt{chi\_5\_1}  & $(4.0,16)$ & $2.22\!\cdot\!10^{-70}$ & $1.23\!\cdot\!10^{-40}$ & $3.76\!\cdot\!10^{-14}$ & $7.99\!\cdot\!10^{13}$ & $6.18358,\, 8.45723$ & $-4.13290,\, -9.44293$ \\
+\texttt{chi\_5\_1}  & $(5.5,10)$ & $2.00\!\cdot\!10^{-70}$ & $2.15\!\cdot\!10^{-54}$ & $2.36\!\cdot\!10^{-13}$ & $6.50\!\cdot\!10^{12}$ & $6.18357,\, 8.45679$ & $-4.13290,\, -9.44562$ \\
+\texttt{chi\_5\_1}  & $(5.5,16)$ & $3.32\!\cdot\!10^{-70}$ & $1.23\!\cdot\!10^{-40}$ & $3.20\!\cdot\!10^{-18}$ & $1.46\!\cdot\!10^{18}$ & $6.18358,\, 8.45723$ & $-4.13290,\, -9.44293$ \\
+\hline
+\texttt{chi\_7\_1}  & $(4.0,10)$ & $6.92\!\cdot\!10^{-71}$ & $2.21\!\cdot\!10^{-54}$ & $4.10\!\cdot\!10^{-11}$ & $4.81\!\cdot\!10^{10}$ & $4.35640,\, 8.78704$ & $-6.20124,\, -7.92976$ \\
+\texttt{chi\_7\_1}  & $(4.0,16)$ & $2.38\!\cdot\!10^{-70}$ & $1.27\!\cdot\!10^{-40}$ & $1.19\!\cdot\!10^{-14}$ & $3.01\!\cdot\!10^{14}$ & $4.35640,\, 8.78461$ & $-6.20123,\, -7.92743$ \\
+\texttt{chi\_7\_1}  & $(5.5,10)$ & $1.92\!\cdot\!10^{-70}$ & $2.21\!\cdot\!10^{-54}$ & $5.44\!\cdot\!10^{-13}$ & $1.96\!\cdot\!10^{12}$ & $4.35640,\, 8.78780$ & $-6.20121,\, -7.92749$ \\
+\texttt{chi\_7\_1}  & $(5.5,16)$ & $3.45\!\cdot\!10^{-70}$ & $1.27\!\cdot\!10^{-40}$ & $5.50\!\cdot\!10^{-17}$ & $8.42\!\cdot\!10^{16}$ & $4.35640,\, 8.78556$ & $-6.20123,\, -7.92743$ \\
+\hline
+\end{tabular}
+\caption{Floating-point prime-only Rayleigh--Ritz matrix diagnostics from \texttt{weil\_matrix\_results.json} on the $C_c^2([-T/2,T/2])$ cosine-tapered Legendre basis (\texttt{dps=70}). Asterisks ($^*$) mark transient interior gap eigenvalues (spectral pollution of the indefinite operator $\overline{\Dchi}$) that disappear upon refinement or second-order squaring.}
+\label{tab:m03-rayleigh-ritz}
+\end{table}
+
+\begin{remark}[Rayleigh--Ritz Precision and Indefinite Spectral Pollution]\label{rem:m03-pollution}
+Because $\overline{\Dchi}$ is unbounded both above and below, a finite-dimensional Rayleigh--Ritz compression $H_{\chi,T,N}$ can occasionally exhibit a spurious interior eigenvalue inside a spectral gap at coarse resolution (marked with $^*$ in Table~\ref{tab:m03-rayleigh-ritz}, consistent with Levitin--Shargorodsky spectral pollution for indefinite operators), which clears as $N$ increases or upon compressing the positive operator $\overline{\Dchi}^2$. At $(T,N) = (5.5, 16)$, using only the $68$ prime powers $\le 244$, the lowest positive and negative eigenvalues already recover the leading critical-line ordinates to $9$--$14$ significant digits (e.g., $\lambda_1^+ = 14.1347251476$ for \texttt{zeta}, $\lambda_1^- = -4.13290370521286$ for \texttt{chi\_5\_1}, and $\lambda_1^+ = 4.35640162473629$ for \texttt{chi\_7\_1}).
+\end{remark}

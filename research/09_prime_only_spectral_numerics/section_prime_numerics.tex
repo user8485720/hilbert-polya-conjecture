@@ -1,0 +1,288 @@
+\section{Finite Weil matrices and comparisons with Dirichlet zero ordinates}\label{sec:prime-numerics}
+
+The matrices in this section use a fixed frequency grid, prime powers $p^r\leq e^T$, conductor, parity and the pole correction. The implementation reads reference ordinates after all finite pencils have been diagonalized. Identifying the infinite model with the zero ordinates still uses the positivity argument of Section~\ref{sec:positivity-transfer}.
+
+\subsection{Compactly Supported Hann-Modulated Basis and Analytic Convolutions}\label{subsec:m09-basis}
+
+In accordance with the unified Fourier and generator sign conventions adopted throughout this monograph, we set
+\[
+\widehat{h}(z) := \int_{-\infty}^{\infty} h(x) e^{+izx}\,\dif x,
+\qquad
+h^*(x) := \overline{h(-x)},
+\qquad
+\Dchi := +i\frac{\dif}{\dif x},
+\]
+so that $\widehat{h_1 * h_2^*}(z) = \widehat{h_1}(z)\overline{\widehat{h_2}(\overline{z})}$ for all $z\in\C$ and $\widehat{\Dchi h}(\gamma) = +\gamma\,\widehat{h}(\gamma)$ for $\gamma\in\R$. Fix a prime cutoff $T > 0$, a target frequency half-band $\omega_{\max} > 0$, and an approximation dimension $N \ge 2$ with uniform grid $\omega_j = -\omega_{\max} + (j-1)\Delta\omega$ ($1 \le j \le N$, $\Delta\omega = 2\omega_{\max}/(N-1)$). We define the $C_c^1(\R)$ Hann-modulated exponential basis on $[-T/2, T/2]$ by
+\begin{equation}\label{eq:m09-basis}
+\phi_j(x) := w_T(x)\,e^{-i\omega_j x},
+\qquad
+w_T(x) := \cos^2\!\left(\frac{\pi x}{T}\right)\mathbf{1}_{[-T/2,\,T/2]}(x),
+\end{equation}
+and denote its span by $W_{T,N} := \operatorname{span}\{\phi_1, \dots, \phi_N\} \subset C_c^1([-T/2, T/2])$. Because $w_T(\pm T/2) = w_T'(\pm T/2) = 0$ while $w_T''$ is bounded, every $\phi_j$ belongs to the domain of $\Dchi$, and its Fourier transform
+\begin{equation}\label{eq:m09-hann-ft}
+\widehat{\phi_j}(\gamma) = \widehat{w_T}(\gamma - \omega_j),
+\qquad
+\widehat{w_T}(\xi) = \frac{\sin(\xi T/2)}{\xi}\cdot\frac{1}{1 - (\xi T/(2\pi))^2},
+\end{equation}
+is strictly real-valued on $\R$, satisfies $\widehat{w_T}(0) = T/2$, and decays as $O(T^{-2}|\xi|^{-3})$ for $|\xi|T \gg 1$.
+
+Moreover, every test pair convolution
+\begin{equation}\label{eq:m09-conv-kernels}
+h_{jk}(x) := (\phi_k * \phi_j^*)(x),
+\qquad
+g_{jk}(x) := \big((\Dchi\phi_k) * \phi_j^*\big)(x) = +i\,h_{jk}'(x),
+\qquad
+b_{jk}(x) := \big((\Dchi\phi_k) * (\Dchi\phi_j)^*\big)(x)
+\end{equation}
+is supported in $[-T, T]$ and evaluates in closed form without spatial quadrature error. Expanding $w_T(x) = \sum_{m=-1}^{1} c_m e^{im\alpha x}$ with $\alpha := 2\pi/T$ and $(c_{-1}, c_0, c_1) = (\frac{1}{4}, \frac{1}{2}, \frac{1}{4})$ gives, for $|x| \le T$ and $L(x) := T - |x|$,
+\begin{align}\label{eq:m09-closed-form-h}
+h_{jk}(x) &= L(x)\,e^{-i(\omega_j+\omega_k)x/2} \sum_{m,n=-1}^{1} c_m c_n \, e^{i(m+n)\alpha x/2}\,\operatorname{sinc}_{\mathrm{rad}}\!\left(\frac{L(x)\big((m-n)\alpha - (\omega_k - \omega_j)\big)}{2}\right),
+\end{align}
+where $\operatorname{sinc}_{\mathrm{rad}}(u) := (\sin u)/u$ for $u\ne 0$ and $\operatorname{sinc}_{\mathrm{rad}}(0) := 1$. Analogously, replacing $c_m c_n$ by $(\omega_k - m\alpha) c_m c_n$ yields $g_{jk}(x)$, and replacing $c_m c_n$ by $(\omega_j - n\alpha)(\omega_k - m\alpha) c_m c_n$ yields $b_{jk}(x)$.
+
+For each primitive Dirichlet character $\chi \bmod q$ with parity $\mathfrak{a}_\chi \in \{0, 1\}$, we form the three $N \times N$ purely arithmetic matrices
+\begin{equation}\label{eq:m09-gab}
+(G_{\chi,T})_{jk} := \Tchi(h_{jk}),
+\qquad
+(A_{\chi,T})_{jk} := \Tchi(g_{jk}),
+\qquad
+(B_{\chi,T})_{jk} := \Tchi(b_{jk}),
+\end{equation}
+using the Guinand--Weil functional $\Tchi$ restricted to prime powers $2 \le n = p^r \le \lfloor e^T \rfloor$:
+\begin{enumerate}
+\item \emph{Prime-power sum}: $-\sum_{2 \le n \le e^T} \frac{\Lambda(n)}{\sqrt{n}}\big(\chi(n)f(\log n) + \overline{\chi(n)}f(-\log n)\big)$.
+\item \emph{Archimedean digamma integral}: split $\mathcal{A}_\infty(f; \mathfrak{a}_\chi)$ into $f(0)\big(\Gamma(0,2T) + \int_0^T (\frac{e^{-2y}}{y} - \frac{2e^{-(1/2+\mathfrak{a}_\chi)y}}{1-e^{-2y}})\,\dif y\big)$ (evaluated via adaptive quadrature with a two-term Maclaurin approximation for $y < 10^{-18}$) minus $\int_0^T \frac{e^{-(1/2+\mathfrak{a}_\chi)y}}{1-e^{-2y}}\big(f(y)+f(-y)-2f(0)\big)\,\dif y$ over dyadic subintervals near $y=0$ with piecewise Gauss--Legendre nodes.
+\item \emph{Exact rank-2 pole contribution for $q=1$}: observing $2\cosh(x/2) = e^{x/2} + e^{-x/2}$, we evaluate
+\[
+\int_{-T}^{T} (\phi_k * \phi_j^*)(x)\,2\cosh\!\left(\frac{x}{2}\right)\dif x
+= \widehat{\phi_k}\!\left(-\frac{i}{2}\right)\overline{\widehat{\phi_j}\!\left(+\frac{i}{2}\right)} + \widehat{\phi_k}\!\left(+\frac{i}{2}\right)\overline{\widehat{\phi_j}\!\left(-\frac{i}{2}\right)}
+\]
+analytically via~\eqref{eq:m09-hann-ft} (with factors $\mp \frac{i}{2}$ for $A_{\zeta,T}$ and $-\frac{1}{4}$ for $B_{\zeta,T}$), completely eliminating exponential quadrature cancellation in the $q=1$ pole integral.
+\end{enumerate}
+
+\begin{proposition}[Strict Hermiticity and Gram Positivity]\label{prop:m09-hermitian-pd}
+For every primitive Dirichlet character $\chi \bmod q$, every cutoff $T > 0$, and every linearly independent family of smooth compactly supported tests in the indicated interval (also the piecewise smooth Hann family in the generator domain), the matrices $G_{\chi, T}$, $A_{\chi, T}$, and $B_{\chi, T}$ satisfy $G_{\chi, T}^* = G_{\chi, T}$, $A_{\chi, T}^* = A_{\chi, T}$, $B_{\chi, T}^* = B_{\chi, T}$, and $G_{\chi, T} > 0$ ($\lambda_{\min}(G_{\chi,T}) > 0$). Moreover, for the Hann basis~\eqref{eq:m09-basis}, all three matrices are real symmetric for every $\chi$, including complex asymmetric characters.
+\end{proposition}
+
+\begin{proof}
+By construction of $\Tchi$, $\overline{\Tchi(f)} = \Tchi(f^*)$ term by term on the archimedean integral, the $q=1$ pole term, and the conjugate prime-power pair $\chi(n)f(\log n) + \overline{\chi(n)}f(-\log n)$. Since $(f_1 * f_2^*)^* = f_2 * f_1^*$ and $\big(+i\frac{\dif}{\dif x}(f_1 * f_2^*)\big)^* = +i\frac{\dif}{\dif x}(f_2 * f_1^*)$, Hermiticity $G_{\chi,T}^* = G_{\chi,T}$, $A_{\chi,T}^* = A_{\chi,T}$, and $B_{\chi,T}^* = B_{\chi,T}$ follows immediately. For the Hann basis~\eqref{eq:m09-basis}, $\widehat{\phi_j}(\gamma)\in\R$ on $\R$ implies $h_{jk}(-x) = \overline{h_{jk}(x)}$ and $g_{jk}(-x) = \overline{g_{jk}(x)}$, so each $\Tchi$-pairing is real.
+
+To prove $G_{\chi,T} > 0$, let $c\in\C^N$ satisfy $c^* G_{\chi,T} c = 0$, and set $\phi = \sum_{j=1}^N c_j \phi_j \in C_c^1([-T/2, T/2])$. By the explicit formula and the cited GRH conclusion,
+\[
+0 = c^* G_{\chi,T} c = \Tchi(\phi * \phi^*) = \sum_{\gamma \in \Spec(\Hhp_\chi)} m_\chi(\gamma)\,|\widehat{\phi}(\gamma)|^2,
+\]
+with $m_\chi(\gamma) \ge 1$ everywhere on $\Spec(\Hhp_\chi) \subset \R$. Hence $\widehat{\phi}(\gamma) = 0$ at every nontrivial zero of $L(s,\chi)$. Because $\supp(\phi) \subset [-T/2, T/2]$, $\widehat{\phi}(z)$ is an entire function of exponential type at most $T/2$ bounded on $\R$. By Jensen's formula, any nonzero function of exponential type $\le T/2$ has at most $O(TR)$ zeros in $\{|z| \le R\}$, whereas the distinct-ordinate count is $\gg_\chi R\log\log R$ by Corollary~\ref{cor:m02-weil-positivity}. Therefore $\widehat{\phi} \equiv 0$, so $\phi \equiv 0$, and linear independence of $\{\phi_j\}$ forces $c = 0$.
+\end{proof}
+
+\subsection{Residual bounds and criteria for Ritz convergence}\label{subsec:m09-convergence}
+
+Given $G_{\chi,T} > 0$, we compute the Hermitian Cholesky factorization $G_{\chi,T} = L L^*$, form the whitened Hermitian matrix
+\begin{equation}\label{eq:m09-whitened}
+H_{\chi,T} := L^{-1} A_{\chi,T} (L^{-1})^*,
+\end{equation}
+and solve the Hermitian eigenproblem $H_{\chi,T} v_k = \lambda_k v_k$ ($1 \le k \le N$, $\|v_k\|_2 = 1$). Mapping back to basis coordinates via $c_k := (L^{-1})^* v_k$ normalizes $\psi_k := \sum_{j=1}^N (c_k)_j \phi_j$ to unit $\Hilb_\chi$-norm ($c_k^* G_{\chi,T} c_k = 1$). Because $\Hhp_\chi$ is unbounded both above and below, a finite-dimensional Galerkin compression $P_{W_{T,N}}\Hhp_\chi|_{W_{T,N}}$ can admit isolated spectral-pollution eigenvalues inside spectral gaps whose eigenvectors balance large positive and negative tail frequencies $|\gamma| > \omega_{\max}$. Using only the prime-only matrix $B_{\chi,T}$, we assign to every raw eigenpair $(\lambda_k, c_k)$ its exact Krylov--Bogoliubov residual
+\begin{equation}\label{eq:m09-kb-res}
+\eps_k := \|(\Hhp_\chi - \lambda_k)\psi_k\|_{\Hilb_\chi}
+= \sqrt{c_k^* B_{\chi,T} c_k - \lambda_k^2}.
+\end{equation}
+
+\begin{proposition}[Non-Circular Krylov--Bogoliubov Spectral Certificate]\label{prop:m09-kb-certificate}
+For every eigenpair $(\lambda_k, c_k)$ of $H_{\chi,T}$ normalized by $c_k^* G_{\chi,T} c_k = 1$,
+\[
+\operatorname{dist}\!\big(\lambda_k, \Spec(\Hhp_\chi)\big) \le \eps_k.
+\]
+\end{proposition}
+
+\begin{proof}
+By the spectral resolution $\Hhp_\chi = \bigoplus_{\gamma\in\Spec(\Hhp_\chi)} \gamma\,\mathbf{1}_\gamma$ on $\Hilb_\chi = \ell^2(\Spec(\Hhp_\chi), m_\chi)$,
+\begin{align*}
+\eps_k^2 = \|(\Hhp_\chi - \lambda_k)\psi_k\|_{\Hilb_\chi}^2
+&= \sum_{\gamma\in\Spec(\Hhp_\chi)} m_\chi(\gamma)\,|\gamma - \lambda_k|^2\,|\widehat{\psi_k}(\gamma)|^2 \\
+&\ge \operatorname{dist}\!\big(\lambda_k, \Spec(\Hhp_\chi)\big)^2 \sum_{\gamma\in\Spec(\Hhp_\chi)} m_\chi(\gamma)\,|\widehat{\psi_k}(\gamma)|^2
+= \operatorname{dist}\!\big(\lambda_k, \Spec(\Hhp_\chi)\big)^2. \qedhere
+\end{align*}
+\end{proof}
+
+The stored computations use $\eps_k\leq2$ as a numerical filter. The exact residual inequality is independent of the reference zeros. Floating-point quadrature, conditioning, and diagonalization error require independent bounds to convert any reported interval into a certificate. Even an exact inclusion interval can cover more than one zero.
+
+\begin{theorem}[Galerkin--Rayleigh--Ritz Convergence as $T \to \infty$]\label{thm:m09-ritz-convergence}
+Let $\chi \bmod q$ be a primitive Dirichlet character and let $\gamma_* \in \Spec(\Hhp_\chi)$ be any target critical ordinate of $L(s,\chi)$ with multiplicity $m_\chi(\gamma_*) \ge 1$. For any cutoff $T > 0$ and subspace $W_{T,N}$ as in~\eqref{eq:m09-basis}, let $\psi_T^*(x) := w_T(x)e^{-i\gamma_* x}$ and define the normalized graph-norm approximation residual
+\[
+\eta_{T,N}(\gamma_*) := \inf_{\psi \in W_{T,N}\setminus\{0\}} \frac{\|(\Hhp_\chi - \gamma_*)\psi\|_{\Hilb_\chi}}{\|\psi\|_{\Hilb_\chi}}.
+\]
+Then:
+\begin{enumerate}
+\item[\textup{(a)}] The spectrum of the prime-only matrix $H_{\chi,T}$ satisfies the distance bound for the exact compression
+\begin{equation}\label{eq:m09-ritz-dist}
+\operatorname{dist}\!\big(\gamma_*, \Spec(H_{\chi,T})\big) \le \eta_{T,N}(\gamma_*).
+\end{equation}
+\item[\textup{(b)}] In the infinite-bandwidth limit ($N \to \infty$ with $\omega_{\max} \to \infty$ and $\Delta\omega \to 0$ on $[-T/2, T/2]$), $\limsup_{N\to\infty}\eta_{T,N}(\gamma_*)$ is bounded above by the continuous Hann-window residual $\|(\Hhp_\chi - \gamma_*)\psi_T^*\|_{\Hilb_\chi} / \|\psi_T^*\|_{\Hilb_\chi}$, which satisfies
+\begin{equation}\label{eq:m09-t3-rate}
+\frac{\|(\Hhp_\chi - \gamma_*)\psi_T^*\|_{\Hilb_\chi}}{\|\psi_T^*\|_{\Hilb_\chi}} \le C(\chi, \gamma_*)\,T^{-3}
+\end{equation}
+for a constant $C(\chi, \gamma_*) < \infty$ depending only on $\chi$ and $\gamma_*$. Consequently, $\operatorname{dist}(\gamma_*, \Spec(H_{\chi,T})) \to 0$ in the iterated limit, first refining the grid at fixed $T$ and then sending $T\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(a), let $P_{W}$ be the $\Hilb_\chi$-orthogonal projection onto $W_{T,N}$. By~\eqref{eq:m09-gab} and~\eqref{eq:m09-whitened}, $H_{\chi,T}$ is unitarily equivalent to the self-adjoint compression $H_W := P_W \Hhp_\chi|_{W_{T,N}}$ on $(W_{T,N}, \|\cdot\|_{\Hilb_\chi})$. For any unit vector $\widetilde{\psi} \in W_{T,N}$ ($\|\widetilde{\psi}\|_{\Hilb_\chi} = 1$), applying the finite-dimensional spectral theorem to $H_W$ and using $\|P_W\| \le 1$ yields
+\[
+\operatorname{dist}\!\big(\gamma_*, \Spec(H_{\chi,T})\big)
+= \min_{1 \le k \le N} |\lambda_k - \gamma_*|
+\le \|(H_W - \gamma_*)\widetilde{\psi}\|_{\Hilb_\chi}
+= \|P_W(\Hhp_\chi - \gamma_*)\widetilde{\psi}\|_{\Hilb_\chi}
+\le \|(\Hhp_\chi - \gamma_*)\widetilde{\psi}\|_{\Hilb_\chi}.
+\]
+Taking the infimum over $\widetilde{\psi} \in W_{T,N}$ with $\|\widetilde{\psi}\|_{\Hilb_\chi} = 1$ establishes~\eqref{eq:m09-ritz-dist}.
+
+For part~(b), observe from~\eqref{eq:m09-hann-ft} that $\widehat{\psi_T^*}(\gamma) = \widehat{w_T}(\gamma - \gamma_*)$ satisfies $\widehat{w_T}(0) = T/2$, so
+\[
+\|\psi_T^*\|_{\Hilb_\chi}^2 = \sum_{\gamma \in \Spec(\Hhp_\chi)} m_\chi(\gamma)\,|\widehat{w_T}(\gamma - \gamma_*)|^2 \ge \frac{m_\chi(\gamma_*)}{4}\,T^2.
+\]
+Let $\delta_* := \min_{\gamma \in \Spec(\Hhp_\chi)\setminus\{\gamma_*\}} |\gamma - \gamma_*| > 0$. For every $T > 4\pi/\delta_*$ and $\gamma \ne \gamma_*$, letting $\xi = \gamma - \gamma_*$ gives $|1 - (\xi T/(2\pi))^2| \ge \frac{3}{4}(\xi T/(2\pi))^2$ and hence
+\[
+|\widehat{w_T}(\gamma - \gamma_*)| \le \frac{16\pi^2}{3\,T^2\,|\gamma - \gamma_*|^3}.
+\]
+By the Riemann--von Mangoldt zero-density estimate, $N_\chi(|\gamma|+1) - N_\chi(|\gamma|-1) = O(\log(q(|\gamma|+2)))$, so the series $\sum_{\gamma \ne \gamma_*} m_\chi(\gamma)\,|\gamma - \gamma_*|^{-4}$ converges. Therefore,
+\[
+\|(\Hhp_\chi - \gamma_*)\psi_T^*\|_{\Hilb_\chi}^2
+= \sum_{\gamma \ne \gamma_*} m_\chi(\gamma)\,|\gamma - \gamma_*|^2\,|\widehat{w_T}(\gamma - \gamma_*)|^2
+\le \frac{256\pi^4}{9\,T^4}\sum_{\gamma \ne \gamma_*} \frac{m_\chi(\gamma)}{|\gamma - \gamma_*|^4}
+= O_{\chi,\gamma_*}(T^{-4}).
+\]
+Dividing by $\|\psi_T^*\|_{\Hilb_\chi}^2 \ge \frac{1}{4}m_\chi(\gamma_*)T^2$ and taking square roots yields~\eqref{eq:m09-t3-rate}. At fixed $T$ choose a nearest grid frequency $\omega_j\to\gamma_*$. The transforms $\widehat w_T(\gamma-\omega_j)$ converge pointwise to the target transform and are dominated uniformly for bounded $\omega_j$ by $C_T(1+|\gamma|)^{-3}$. Including the graph weight $1+\gamma^2$ gives a summable majorant against the zero-counting measure. Dominated convergence proves the asserted upper bound on the limsup.
+\end{proof}
+
+\begin{remark}[Scope of the convergence estimate]\label{rem:m09-quadratic}
+The rate above concerns existence of a nearby Ritz value in an iterated limit. The four tabulated cutoffs do not establish an eigenvalue convergence rate, absence of spectral pollution elsewhere, or identification of zero multiplicities.
+\end{remark}
+
+\subsection{Numerical Diagnostics and Prime-Only Eigenvalue Trajectories}\label{subsec:m09-numerics}
+
+The stored values are from Git revision \texttt{796ef78a}. In that run the script used \texttt{prime\_only\_hp\_solver.py} with 36-digit working precision (\texttt{mp.mp.dps = 36}) across the uniform schedule $\omega_{\max} = 25.0$ with $N = 19$ at $T \in \{4.0, 5.5\}$ ($\lfloor e^T \rfloor \in \{54, 244\}$, comprising $24$ and $68$ prime powers) and $N = 21$ at $T \in \{7.0, 8.5\}$ ($\lfloor e^T \rfloor \in \{1096, 4914\}$, comprising $209$ and $698$ prime powers). The reference file contains sign-change samples from direct evaluations of the phase-normalized completion. After selecting by residual, the comparison matches equal ranks separately on each branch; a missing low candidate would shift later matches. Every entry $(j,k)$ of $G_{\chi,T}$ and $A_{\chi,T}$ was assembled independently without mirroring to measure empirical Hermiticity.
+
+Table~\ref{tab:m09-diagnostics} summarizes the Hermiticity errors, Gram minimum eigenvalues $\lambda_{\min}(G_{\chi,T})$, condition numbers $\kappa(G_{\chi,T})$, and lowest positive/negative post-hoc errors across all six benchmark characters and all four cutoffs. Notice that for $\zeta$ ($q=1$), the wide zero-free gap $(-14.13, +14.13)$ produces $\kappa(G_{\zeta,T}) \in [8.1\times 10^{16}, 4.9\times 10^{23}]$, so cancellation and quadrature errors matter. The stored calculations report $\lambda_{\min}(G_{\chi,T}) > 0$ in all 24 runs, with $\|G_{\chi,T} - G_{\chi,T}^*\|_\infty \le 1.9\times 10^{-37}$ and $\|A_{\chi,T} - A_{\chi,T}^*\|_\infty \le 6.5\times 10^{-35}$.
+
+\begin{table}[ht]
+\centering
+\caption{Prime-only matrix diagnostics across all six benchmark characters and prime cutoffs $T \in \{4.0, 5.5, 7.0, 8.5\}$ ($\texttt{mp\_dps}=36$, $\omega_{\max}=25.0$). All 24 runs satisfy $\lambda_{\min}(G_{\chi,T}) > 0$.}
+\label{tab:m09-diagnostics}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\chi$ & $T$ ($\lfloor e^T \rfloor$) & $\|G-G^*\|_\infty$ & $\|A-A^*\|_\infty$ & $\lambda_{\min}(G)$ & $\kappa(G)$ & $\max_{1\le i\le 4}|\lambda_i^{\pm}-\gamma_i^{\pm}|$ \\
+\midrule
+$\zeta$ ($q=1,\mathfrak{a}=0$)
+ & $4.0$ ($54$)   & $9.4\times 10^{-38}$ & $1.9\times 10^{-35}$ & $1.44\times 10^{-19}$ & $2.79\times 10^{19}$ & $1.79\times 10^{-4}$ \\
+ & $5.5$ ($244$)  & $5.3\times 10^{-38}$ & $6.0\times 10^{-35}$ & $9.34\times 10^{-17}$ & $8.10\times 10^{16}$ & $9.17\times 10^{-3}$ \\
+ & $7.0$ ($1096$) & $9.4\times 10^{-38}$ & $3.5\times 10^{-35}$ & $2.50\times 10^{-23}$ & $4.89\times 10^{23}$ & $7.67\times 10^{-4}$ \\
+ & $8.5$ ($4914$) & $9.4\times 10^{-38}$ & $4.7\times 10^{-35}$ & $2.54\times 10^{-19}$ & $7.10\times 10^{19}$ & $1.27\times 10^{-4}$ \\
+\midrule
+$\chi_{-3}$ ($q=3,\mathfrak{a}=1$)
+ & $4.0$ ($54$)   & $1.9\times 10^{-37}$ & $1.7\times 10^{-35}$ & $4.78\times 10^{-13}$ & $1.12\times 10^{13}$ & $1.05\times 10^{-6}$ \\
+ & $5.5$ ($244$)  & $9.4\times 10^{-38}$ & $5.5\times 10^{-35}$ & $1.25\times 10^{-11}$ & $6.04\times 10^{11}$ & $7.50\times 10^{-6}$ \\
+ & $7.0$ ($1096$) & $1.2\times 10^{-37}$ & $4.5\times 10^{-35}$ & $6.91\times 10^{-15}$ & $1.27\times 10^{15}$ & $8.84\times 10^{-9}$ \\
+ & $8.5$ ($4914$) & $1.4\times 10^{-37}$ & $2.6\times 10^{-35}$ & $2.65\times 10^{-14}$ & $4.13\times 10^{14}$ & $4.87\times 10^{-9}$ \\
+\midrule
+$\chi_{-4}$ ($q=4,\mathfrak{a}=1$)
+ & $4.0$ ($54$)   & $1.9\times 10^{-37}$ & $1.8\times 10^{-35}$ & $2.07\times 10^{-9}$  & $2.88\times 10^{9}$  & $1.11\times 10^{-4}$ \\
+ & $5.5$ ($244$)  & $9.4\times 10^{-38}$ & $5.9\times 10^{-35}$ & $2.32\times 10^{-11}$ & $3.13\times 10^{11}$ & $9.25\times 10^{-4}$ \\
+ & $7.0$ ($1096$) & $1.4\times 10^{-37}$ & $4.5\times 10^{-35}$ & $1.38\times 10^{-12}$ & $8.10\times 10^{12}$ & $2.12\times 10^{-7}$ \\
+ & $8.5$ ($4914$) & $1.8\times 10^{-37}$ & $3.6\times 10^{-35}$ & $9.97\times 10^{-12}$ & $1.57\times 10^{12}$ & $3.72\times 10^{-7}$ \\
+\midrule
+$\chi_5^{\mathrm{real}}$ ($q=5,\mathfrak{a}=0$)
+ & $4.0$ ($54$)   & $9.4\times 10^{-38}$ & $1.7\times 10^{-35}$ & $3.92\times 10^{-9}$  & $1.71\times 10^{9}$  & $1.02\times 10^{-5}$ \\
+ & $5.5$ ($244$)  & $4.7\times 10^{-38}$ & $6.4\times 10^{-35}$ & $1.82\times 10^{-9}$  & $4.66\times 10^{9}$  & $1.15\times 10^{-3}$ \\
+ & $7.0$ ($1096$) & $1.4\times 10^{-37}$ & $3.1\times 10^{-35}$ & $3.22\times 10^{-13}$ & $3.85\times 10^{13}$ & $1.23\times 10^{-7}$ \\
+ & $8.5$ ($4914$) & $1.4\times 10^{-37}$ & $4.0\times 10^{-35}$ & $1.04\times 10^{-12}$ & $1.72\times 10^{13}$ & $5.33\times 10^{-8}$ \\
+\midrule
+$\chi_5^{(1)}$ ($q=5,\mathfrak{a}=1$)
+ & $4.0$ ($54$)   & $2.4\times 10^{-38}$ & $2.1\times 10^{-35}$ & $1.62\times 10^{-8}$  & $4.49\times 10^{8}$  & $3.21\times 10^{-4}$ \\
+ & $5.5$ ($244$)  & $1.9\times 10^{-37}$ & $6.5\times 10^{-35}$ & $4.82\times 10^{-9}$  & $2.23\times 10^{9}$  & $2.60\times 10^{-6}$ \\
+ & $7.0$ ($1096$) & $9.4\times 10^{-38}$ & $4.1\times 10^{-35}$ & $1.41\times 10^{-11}$ & $9.93\times 10^{11}$ & $1.41\times 10^{-6}$ \\
+ & $8.5$ ($4914$) & $8.2\times 10^{-38}$ & $3.2\times 10^{-35}$ & $1.91\times 10^{-11}$ & $9.46\times 10^{11}$ & $5.14\times 10^{-7}$ \\
+\midrule
+$\chi_7^{(1)}$ ($q=7,\mathfrak{a}=0$)
+ & $4.0$ ($54$)   & $6.5\times 10^{-38}$ & $2.1\times 10^{-35}$ & $3.15\times 10^{-8}$  & $2.27\times 10^{8}$  & $9.47\times 10^{-3}$ \\
+ & $5.5$ ($244$)  & $9.4\times 10^{-38}$ & $6.5\times 10^{-35}$ & $7.68\times 10^{-9}$  & $1.03\times 10^{9}$  & $1.22\times 10^{-2}$ \\
+ & $7.0$ ($1096$) & $1.9\times 10^{-37}$ & $4.8\times 10^{-35}$ & $7.81\times 10^{-11}$ & $1.65\times 10^{11}$ & $7.07\times 10^{-6}$ \\
+ & $8.5$ ($4914$) & $1.6\times 10^{-37}$ & $4.5\times 10^{-35}$ & $3.98\times 10^{-10}$ & $4.57\times 10^{10}$ & $6.58\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:m09-zeta-chim4} displays the prime-cutoff trajectories of the lowest four positive eigenvalues (which equal $-\lambda_k^-$ by real-character symmetry) for $\zeta$ and $\chi_{-4}$. Remarkably, even with only the $24$ prime powers below $e^{4.0} \approx 54$, the lowest three ordinates of $\zeta$ are already recovered to $8$ significant digits, while at $T = 8.5$ ($698$ prime powers below $4914$), $\lambda_1(\zeta)$ matches $\gamma_1 = 14.1347251417\dots$ to within $8.88\times 10^{-15}$ and the first four ordinates of $\chi_{-4}$ match reference zeros to within $3.72\times 10^{-7}$.
+
+\begin{table}[ht]
+\centering
+\caption{Convergence trajectories of the lowest four positive eigenvalues $\lambda_1^+ < \lambda_2^+ < \lambda_3^+ < \lambda_4^+$ (with $\lambda_k^- = -\lambda_k^+$ by symmetry) for $\zeta$ and $\chi_{-4}$ from \texttt{prime\_eigenvalues.json}, alongside Krylov--Bogoliubov residual bounds $\eps_k$.}
+\label{tab:m09-zeta-chim4}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\chi$ & $T$ & $\lambda_1^+$ ($\eps_1$) & $\lambda_2^+$ ($\eps_2$) & $\lambda_3^+$ ($\eps_3$) & $\lambda_4^+$ ($\eps_4$) \\
+\midrule
+$\zeta$
+ & $4.0$ & $14.13472514$ ($8.1{\times}10^{-7}$) & $21.02203964$ ($2.7{\times}10^{-5}$) & $25.01085759$ ($1.6{\times}10^{-3}$) & $30.42505474$ ($1.7{\times}10^{-1}$) \\
+ & $5.5$ & $14.13472514$ ($2.1{\times}10^{-5}$) & $21.02203965$ ($1.2{\times}10^{-3}$) & $25.01085764$ ($3.1{\times}10^{-3}$) & $30.43404691$ ($1.0{\times}10^{0}$)  \\
+ & $7.0$ & $14.13472514$ ($1.5{\times}10^{-8}$) & $21.02203964$ ($7.0{\times}10^{-7}$) & $25.01085758$ ($4.0{\times}10^{-5}$) & $30.42564306$ ($3.1{\times}10^{-1}$) \\
+ & $8.5$ & $14.13472514$ ($2.3{\times}10^{-6}$) & $21.02203964$ ($4.1{\times}10^{-5}$) & $25.01085758$ ($2.1{\times}10^{-4}$) & $30.42500358$ ($1.7{\times}10^{-1}$) \\
+\cmidrule{2-6}
+ & Ref.  & $14.13472514$ & $21.02203964$ & $25.01085758$ & $30.42487613$ \\
+\midrule
+$\chi_{-4}$
+ & $4.0$ & $6.02094897$ ($4.3{\times}10^{-3}$) & $10.24377308$ ($2.0{\times}10^{-2}$) & $12.98809889$ ($1.0{\times}10^{-2}$) & $16.34271805$ ($9.4{\times}10^{-2}$) \\
+ & $5.5$ & $6.02094892$ ($2.0{\times}10^{-3}$) & $10.24377134$ ($1.1{\times}10^{-2}$) & $12.98810382$ ($2.0{\times}10^{-2}$) & $16.34353217$ ($1.9{\times}10^{-1}$) \\
+ & $7.0$ & $6.02094890$ ($6.1{\times}10^{-5}$) & $10.24377030$ ($1.6{\times}10^{-4}$) & $12.98809801$ ($4.3{\times}10^{-4}$) & $16.34260732$ ($3.6{\times}10^{-3}$) \\
+ & $8.5$ & $6.02094890$ ($1.5{\times}10^{-4}$) & $10.24377030$ ($1.2{\times}10^{-4}$) & $12.98809801$ ($3.8{\times}10^{-4}$) & $16.34260748$ ($5.1{\times}10^{-3}$) \\
+\cmidrule{2-6}
+ & Ref.  & $6.02094890$ & $10.24377030$ & $12.98809801$ & $16.34260710$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, Table~\ref{tab:m09-complex-chars} demonstrates the decisive sign-sensitive test on the complex primitive characters $\chi_5^{(1)}$ ($q=5$, $\mathfrak{a}=1$, $\chi_5^{(1)}(2)=+i$) and $\chi_7^{(1)}$ ($q=7$, $\mathfrak{a}=0$, $\chi_7^{(1)}(3)=e^{2\pi i/3}$). Because the functional equation pairs $L(s,\chi)$ with $L(1-s,\overline{\chi})$ rather than $L(1-s,\chi)$, the spectrum $\Spec(\Hhp_\chi)$ is genuinely asymmetric about $0$. Purely from prime powers weighted by $\chi(p^r)$ and the generator $\Dchi = +i\frac{\dif}{\dif x}$, the prime-only matrix $H_{\chi,T}$ reproduces both branches without sign inversion:
+\begin{itemize}
+\item For $\chi_5^{(1)}$ at $T=8.5$, the lowest positive and negative eigenvalues are $\lambda_1^+ = +6.18357818$ and $\lambda_1^- = -4.13290371$, yielding the asymmetric gap $|\lambda_1^+| - |\lambda_1^-| = 2.05067448$ against the reference value $2.05067449$ (error $1.18\times 10^{-8}$).
+\item For $\chi_7^{(1)}$ at $T=8.5$, the lowest positive and negative eigenvalues are $\lambda_1^+ = +4.35640163$ and $\lambda_1^- = -6.20122938$, yielding $|\lambda_1^+| - |\lambda_1^-| = -1.84482775$ against the reference value $-1.84482842$ (error $6.66\times 10^{-7}$; at $T=7.0$, $-1.84482838$, error $3.58\times 10^{-8}$).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Asymmetric positive ($\lambda_k^+ > 0$) and negative ($\lambda_k^- < 0$) eigenvalue convergence for the complex primitive characters $\chi_5^{(1)}$ and $\chi_7^{(1)}$ from \texttt{prime\_eigenvalues.json}, together with the lowest spectral asymmetry $\Delta_1 := |\lambda_1^+| - |\lambda_1^-|$.}
+\label{tab:m09-complex-chars}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$\chi$ & $T$ (Sign) & $\lambda_1^{\pm}$ & $\lambda_2^{\pm}$ & $\lambda_3^{\pm}$ & $\lambda_4^{\pm}$ & $\Delta_1$ \\
+\midrule
+$\chi_5^{(1)}$
+ & $4.0$ ($+$) & $+6.18357835$ & $+8.45723001$ & $+12.67495290$ & $+14.82502716$ & $+2.05067488$ \\
+ & $4.0$ ($-$) & $-4.13290347$ & $-9.44292819$ & $-11.28279800$ & $-14.11578526$ & \\
+ & $5.5$ ($+$) & $+6.18357820$ & $+8.45722936$ & $+12.67494740$ & $+14.82502755$ & $+2.05067407$ \\
+ & $5.5$ ($-$) & $-4.13290414$ & $-9.44293185$ & $-11.28289660$ & $-14.11546687$ & \\
+ & $7.0$ ($+$) & $+6.18357820$ & $+8.45722918$ & $+12.67494642$ & $+14.82502566$ & $+2.05067449$ \\
+ & $7.0$ ($-$) & $-4.13290371$ & $-9.44293138$ & $-11.28289785$ & $-14.11546491$ & \\
+ & $8.5$ ($+$) & $+6.18357818$ & $+8.45722916$ & $+12.67494641$ & $+14.82502549$ & $+2.05067448$ \\
+ & $8.5$ ($-$) & $-4.13290371$ & $-9.44293113$ & $-11.28289647$ & $-14.11546478$ & \\
+\cmidrule{2-7}
+ & Ref. ($+$)  & $+6.18357820$ & $+8.45722917$ & $+12.67494642$ & $+14.82502557$ & $+2.05067449$ \\
+ & Ref. ($-$)  & $-4.13290371$ & $-9.44293113$ & $-11.28289644$ & $-14.11546427$ & \\
+\midrule
+$\chi_7^{(1)}$
+ & $4.0$ ($+$) & $+4.35640244$ & $+8.78569979$ & $+10.74131412$ & $+12.54201854$ & $-1.84482768$ \\
+ & $4.0$ ($-$) & $-6.20123012$ & $-7.92743289$ & $-11.01048430$ & $-13.83813503$ & \\
+ & $5.5$ ($+$) & $+4.35640347$ & $+8.78556091$ & $+10.73865838$ & $+12.54475381$ & $-1.84483793$ \\
+ & $5.5$ ($-$) & $-6.20124140$ & $-7.92743309$ & $-11.01045576$ & $-13.82996872$ & \\
+ & $7.0$ ($+$) & $+4.35640172$ & $+8.78555761$ & $+10.73612234$ & $+12.53254867$ & $-1.84482838$ \\
+ & $7.0$ ($-$) & $-6.20123011$ & $-7.92743098$ & $-11.01044552$ & $-13.82987497$ & \\
+ & $8.5$ ($+$) & $+4.35640163$ & $+8.78555587$ & $+10.73612005$ & $+12.53254786$ & $-1.84482775$ \\
+ & $8.5$ ($-$) & $-6.20122938$ & $-7.92743078$ & $-11.01044505$ & $-13.82993373$ & \\
+\cmidrule{2-7}
+ & Ref. ($+$)  & $+4.35640162$ & $+8.78555471$ & $+10.73611999$ & $+12.53254782$ & $-1.84482842$ \\
+ & Ref. ($-$)  & $-6.20123004$ & $-7.92743090$ & $-11.01044486$ & $-13.82986790$ & \\
+\bottomrule
+\end{tabular}
+\end{table}

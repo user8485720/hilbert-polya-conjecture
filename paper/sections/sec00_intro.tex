@@ -59,10 +59,9 @@ discarded multipliers have absolute value at most $(1+R^2)^{-1/2}$.
 Thus the diagonal witness has compact resolvent.
 
 The predicate \texttt{IsHilbertPolyaRealization} in
-\path{18_standalone_hilbert_polya/src/Statements.lean} records density,
+\path{lean/src/Statements.lean} records density,
 symmetry, both range conditions, the correspondence for point eigenvalues
-and the eigenspace dimension. The file \path{src/HilbertPolya.lean} in
-that project proves both implications. Its \path{src/Main.lean} supplies
+and the eigenspace dimension. The file \path{lean/src/HilbertPolya.lean} proves both implications. The file \path{lean/src/Main.lean} supplies
 the critical-line result from the bundled \texttt{New.grh} development
 \cite{Alpoge2026,Sernau2026}. This gives the formal existence result for
 zeta and each Dirichlet character. The index set makes its dependence on
@@ -76,13 +75,13 @@ identifying the resulting spectrum and multiplicities. The finite prime
 models illustrate distinct parts of this problem. Table~\ref{tab:monograph-roadmap}
 identifies the missing link for each group of sections. The figure captions
 identify the calculated quantities and the reference data used for comparison.
-The sources for individual panels are listed in \path{13_figures/README.md}.
+The sources for individual panels are listed in \path{research/13_figures/README.md}.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Role of the proposed constructions and numerical work.}
 \label{tab:monograph-roadmap}
-\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}XX@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}XX@{}}
 \toprule
 Sections & Mathematical object & What the target identification needs \\
 \midrule

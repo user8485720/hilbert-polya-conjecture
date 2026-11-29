@@ -1,0 +1,281 @@
+\section{Hermite--Biehler functions from real zero ordinates}\label{sec:de-branges}
+
+In this section we embed every primitive Dirichlet $L$-function $L(s,\chi)$ into the spectral theory of de Branges Hilbert spaces of entire functions. Using the reality normalization $\xi_\chi(z) = \eps(\chi)^{-1/2}\Lambda(\frac{1}{2}+iz,\chi)$ together with Alp\"oge's Generalized Riemann Hypothesis (GRH), we prove that $\xi_\chi$ belongs unconditionally to the Laguerre--P\'olya class $\mathcal{LP}$ for all primitive characters (both real and complex), establish the strict Hermite--Biehler property of $E_\chi(z) = \xi_\chi(z) + i\xi'_\chi(z)$ (and its reduced zero-free companion $E_{\chi,\mathrm{red}}$), and resolve the intrinsic rank-$1$ scalar multiplicity obstruction via a graded de Branges jet-tower.
+
+\subsection{Universal $\xi_\chi$-Reality and the Laguerre--P\'olya Class}
+
+Let $\chi \bmod q$ be a primitive Dirichlet character of conductor $q \ge 1$ and parity $\mathfrak{a}_\chi \in \{0,1\}$ defined by $\chi(-1) = (-1)^{\mathfrak{a}_\chi}$. Following the unified project normalization, set
+\begin{equation}\label{eq:m05-lambda-def}
+\Lambda(s,\chi) := \begin{cases}
+\frac{1}{2}s(s-1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s), & q = 1,\\[4pt]
+\left(\frac{q}{\pi}\right)^{\frac{s+\mathfrak{a}_\chi}{2}}\Gamma\!\left(\frac{s+\mathfrak{a}_\chi}{2}\right)L(s,\chi), & q > 1,
+\end{cases}
+\end{equation}
+and recall the functional equation $\Lambda(s,\chi) = \eps(\chi)\Lambda(1-s,\overline{\chi})$, where $\eps(\chi_0)=1$ for $q=1$ and $\eps(\chi) = \tau(\chi)/(i^{\mathfrak{a}_\chi}\sqrt{q})$ satisfies $|\eps(\chi)| = 1$ for $q > 1$. Fixing once per $\chi$ a square root $u_\chi := \eps(\chi)^{-1/2}$ (with the sign chosen so $\xi_\chi(0) > 0$ whenever $\Lambda(\frac{1}{2},\chi) \ne 0$), the spectral entire function is
+\begin{equation}\label{eq:m05-xi-def}
+\xi_\chi(z) := u_\chi\,\Lambda\!\left(\tfrac{1}{2} + iz, \chi\right), \qquad z \in \C.
+\end{equation}
+For any entire function $f$, define its Schwarz reflection by $f^\#(z) := \overline{f(\overline{z})}$. We say that $f$ belongs to the \emph{Laguerre--P\'olya class} $\mathcal{LP}$ if it is the locally uniform limit on $\C$ of real polynomials having only real zeros (equivalently, by P\'olya's theorem, $f$ has a Hadamard product $c\, z^m e^{-az^2 + bz}\prod_k (1 - z/x_k)e^{z/x_k}$ with $c,b \in \R$, $a \ge 0$, $x_k \in \R\setminus\{0\}$, and $\sum_k x_k^{-2} < \infty$).
+
+\begin{theorem}[Universal $\xi_\chi$-Reality and Laguerre--P\'olya Class]\label{thm:m05-lp-class}
+Let $\chi \bmod q$ be any primitive Dirichlet character (real or complex). Then:
+\begin{enumerate}
+\item[(a)] \textbf{Universal reality:} $\xi_\chi^\#(z) = \xi_\chi(z)$ for all $z \in \C$, and in particular $\xi_\chi(x) \in \R$ for all $x \in \R$. Under compatible branch choices $u_{\overline{\chi}} = \overline{u_\chi}$, one has $\xi_\chi(-z) = \xi_{\overline{\chi}}(z)$; thus $\xi_\chi$ is even when $\chi$ is real, whereas complex $\chi$ have genuinely asymmetric spectra in general.
+\item[(b)] \textbf{Hadamard factorization and $\mathcal{LP}$ membership:} Under Alp\"oge's GRH, $\xi_\chi \in \mathcal{LP}$ is an entire function of order $1$ admitting the locally uniformly convergent Hadamard representation
+\begin{equation}\label{eq:m05-hadamard}
+\xi_\chi(z) = c_\chi z^{m_0} e^{B_\chi z} \prod_{\gamma \ne 0} \left(1 - \frac{z}{\gamma}\right)e^{z/\gamma},
+\end{equation}
+where $m_0 = \ord_{z=0}\xi_\chi(z) \ge 0$, $c_\chi = \lim_{z\to 0} z^{-m_0}\xi_\chi(z) \in \R\setminus\{0\}$, the product runs over the nonzero real zeros $\gamma \in \R\setminus\{0\}$ of $L(\frac{1}{2}+iz,\chi)$ counted with multiplicity $m_\chi(\gamma) \ge 1$ (satisfying $\sum_{\gamma\ne 0} \gamma^{-2} < \infty$), and the linear exponential coefficient $B_\chi$ satisfies $B_\chi \in \R$. When $m_0 = 0$, $B_\chi = \xi'_\chi(0)/\xi_\chi(0)$. Moreover, $B_\chi = 0$ for every real character $\chi$, whereas $B_\chi \ne 0$ in general for complex $\chi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $q=1$, $\Lambda(\overline{s},\chi_0) = \overline{\Lambda(s,\chi_0)}$ on $\re(s) > 1$ and hence on $\C$ by analytic continuation. With $s = \frac{1}{2}+iz$, $\Lambda(1-s,\chi_0) = \Lambda(s,\chi_0)$ yields
+\[
+\xi_{\chi_0}^\#(z) = \overline{\Lambda\!\left(\tfrac{1}{2}+i\overline{z},\chi_0\right)} = \Lambda\!\left(\tfrac{1}{2}-iz,\chi_0\right) = \Lambda\!\left(1-\left(\tfrac{1}{2}+iz\right),\chi_0\right) = \xi_{\chi_0}(z).
+\]
+For $q > 1$, every factor in~\eqref{eq:m05-lambda-def} conjugates on $\re(s) > 1$ to $\overline{\Lambda(\overline{s},\chi)} = \Lambda(s,\overline{\chi})$, which persists on $\C$ since $\Lambda(s,\chi)$ and $\Lambda(s,\overline{\chi})$ are entire. Since $|\eps(\chi)| = 1$, we have $|u_\chi|=1$, hence $\overline{u_\chi} = u_\chi^{-1}$ and $u_\chi^2 = \eps(\chi)^{-1}$. Replacing $s$ by $1-w$ in the functional equation gives $\Lambda(w,\overline{\chi}) = \eps(\chi)^{-1}\Lambda(1-w,\chi)$. Evaluating at $w = \frac{1}{2}-iz = \overline{\frac{1}{2}+i\overline{z}}$ produces
+\[
+\xi_\chi^\#(z) = \overline{u_\chi}\,\overline{\Lambda\!\left(\tfrac{1}{2}+i\overline{z},\chi\right)} = u_\chi^{-1}\Lambda\!\left(\tfrac{1}{2}-iz,\overline{\chi}\right) = u_\chi^{-1}\eps(\chi)^{-1}\Lambda\!\left(\tfrac{1}{2}+iz,\chi\right) = u_\chi\Lambda\!\left(\tfrac{1}{2}+iz,\chi\right) = \xi_\chi(z).
+\]
+Furthermore, $\tau(\overline{\chi}) = \sum_{r\bmod q}\overline{\chi(r)}e^{2\pi i r/q} = \chi(-1)\overline{\tau(\chi)} = (-1)^{\mathfrak{a}_\chi}\overline{\tau(\chi)}$ and $i^{\mathfrak{a}_\chi} = (-1)^{\mathfrak{a}_\chi}\overline{i^{\mathfrak{a}_\chi}}$, so $\eps(\overline{\chi}) = \overline{\eps(\chi)} = \eps(\chi)^{-1}$. Taking $u_{\overline{\chi}} = \overline{u_\chi}$ (forced automatically when $\Lambda(\frac{1}{2},\chi)\ne 0$ since $\xi_\chi(0)=\overline{\xi_{\overline{\chi}}(0)} > 0$) gives
+\[
+\xi_{\overline{\chi}}(z) = \overline{u_\chi}\Lambda\!\left(\tfrac{1}{2}+iz,\overline{\chi}\right) = u_\chi^{-1}\eps(\chi)^{-1}\Lambda\!\left(\tfrac{1}{2}-iz,\chi\right) = u_\chi\Lambda\!\left(\tfrac{1}{2}-iz,\chi\right) = \xi_\chi(-z),
+\]
+proving part~(a).
+
+For part~(b), $\xi_\chi$ is entire, and by Stirling's asymptotic formula for $\Gamma(\frac{s+\mathfrak{a}_\chi}{2})$, standard convexity bounds for $L(s,\chi)$ in vertical strips, and the functional equation, $\log|\xi_\chi(z)| \le C |z|\log(|z|+2)$ for large $|z|$ while $\log|\xi_\chi(iy)| \sim \frac{1}{2}y\log y$ as $y \to +\infty$. Thus $\xi_\chi$ has exact order $1$. By the Hadamard factorization theorem, $\xi_\chi$ admits the representation~\eqref{eq:m05-hadamard} where the zeros $\gamma \ne 0$ of $\xi_\chi$ have exponent of convergence at most $1$, so $\sum_{\gamma\ne 0}|\gamma|^{-2} < \infty$ and the canonical product $P_\chi(z) := \prod_{\gamma\ne 0}(1 - z/\gamma)e^{z/\gamma}$ converges absolutely and locally uniformly on $\C$.
+
+By Alp\"oge's GRH theorem, every zero of $\xi_\chi$ is real: $\gamma \in \R$. Hence each Taylor coefficient of $\xi_\chi$ at $0$ is real, so $c_\chi = \lim_{z\to 0}z^{-m_0}\xi_\chi(z) \in \R\setminus\{0\}$, and every Weierstrass factor satisfies $((1-z/\gamma)e^{z/\gamma})^\# = (1-z/\gamma)e^{z/\gamma}$, giving $P_\chi^\# = P_\chi$. Consequently,
+\[
+e^{\overline{B_\chi}z} = \left(e^{B_\chi z}\right)^\# = \left(\frac{\xi_\chi(z)}{c_\chi z^{m_0} P_\chi(z)}\right)^\# = \frac{\xi_\chi(z)}{c_\chi z^{m_0} P_\chi(z)} = e^{B_\chi z} \qquad (\forall z \in \C),
+\]
+forcing $B_\chi \in \R$. Differentiating $\log(\xi_\chi(z)/z^{m_0})$ at $z=0$ yields $B_\chi = \xi'_\chi(0)/\xi_\chi(0)$ whenever $m_0 = 0$. When $\chi$ is real, part~(a) shows $\xi_\chi(-z) = \xi_\chi(z)$, so $z^{-m_0}\xi_\chi(z)$ is an even nonvanishing function near $0$ (forcing $m_0$ even and $B_\chi = \left.\frac{d}{dz}\log(z^{-m_0}\xi_\chi(z))\right|_{z=0} = 0$). For complex $\chi$, $B_\chi = \im\big(-\Lambda'(\frac{1}{2},\chi)/\Lambda(\frac{1}{2},\chi)\big)$ need not vanish, and indeed $B_\chi \ne 0$ for $\chi_5^{(1)}$ and $\chi_7^{(1)}$ (Table~\ref{tab:m05-summary}).
+
+Finally, given any compact disk $|z| \le R$ and $\eta > 0$, we may choose $M$ large enough that $c_\chi z^{m_0} e^{B_\chi z}\prod_{0 < |\gamma_k| \le M}(1-z/\gamma_k)e^{z/\gamma_k}$ approximates $\xi_\chi(z)$ uniformly within $\eta/2$ on $|z| \le R$, and then choose $N \in \N$ large enough that the real polynomial
+\[
+Q_{M,N}(z) := c_\chi z^{m_0}\left(1 + \frac{B_\chi z}{N}\right)^N \prod_{0 < |\gamma_k| \le M} \left(1 - \frac{z}{\gamma_k}\right)\left(1 + \frac{z}{N\gamma_k}\right)^N
+\]
+approximates that truncated product within $\eta/2$ on $|z| \le R$. Every root of $Q_{M,N}$ lies in $\R$, proving $\xi_\chi \in \mathcal{LP}$.
+\end{proof}
+
+\subsection{Strict Hermite--Biehler Structure Function and Monotone Phase}
+
+We say that an entire function $E$ belongs to the \emph{weak Hermite--Biehler class} $\overline{\mathcal{HB}}$ if $|E^\#(z)| < |E(z)|$ for all $z \in \C_+ := \{z \in \C : \im(z) > 0\}$, and strictly to the \emph{zero-free Hermite--Biehler class} $\mathcal{HB}$ if in addition $E$ has no zeros on $\R$. Define the structure function associated with $\xi_\chi$ by
+\begin{equation}\label{eq:m05-hb-def}
+E_\chi(z) := \xi_\chi(z) + i\xi'_\chi(z).
+\end{equation}
+Since $\xi_\chi^\# = \xi_\chi$, differentiating with respect to $z$ gives $(\xi'_\chi)^\# = \xi'_\chi$, and hence
+\begin{equation}\label{eq:m05-E-sharp}
+E_\chi^\#(z) = \overline{E_\chi(\overline{z})} = \xi_\chi(z) - i\xi'_\chi(z),
+\end{equation}
+yielding the real-entire decomposition $E_\chi(z) = A_\chi(z) - iC_\chi(z)$ with $A_\chi := \xi_\chi$ and $C_\chi := -\xi'_\chi$.
+
+\begin{theorem}[Strict Hermite--Biehler Positivity]\label{thm:m05-strict-hb}
+Let $\chi \bmod q$ be any primitive Dirichlet character. Under Alp\"oge's GRH:
+\begin{enumerate}
+\item[(a)] For every $z \in \C_+$, $\xi_\chi(z) \ne 0$ and
+\begin{equation}\label{eq:m05-hb-positivity}
+\begin{aligned}
+|E_\chi(z)|^2 - |E_\chi^\#(z)|^2 &= -4\im\!\big(\xi'_\chi(z)\overline{\xi_\chi(z)}\big)
+= -4|\xi_\chi(z)|^2 \im\!\left(\frac{\xi'_\chi(z)}{\xi_\chi(z)}\right) \\
+&= 4|\xi_\chi(z)|^2 \sum_{\gamma \in Z(\xi_\chi)} m_\chi(\gamma)\frac{\im(z)}{|z-\gamma|^2} > 0,
+\end{aligned}
+\end{equation}
+where $Z(\xi_\chi) = \{\gamma \in \R : \xi_\chi(\gamma) = 0\}$. Hence $E_\chi \in \overline{\mathcal{HB}}$ unconditionally.
+\item[(b)] For $x \in \R$, $E_\chi(x) = 0$ if and only if $m_\chi(x) \ge 2$. Let $S_\chi := \gcd(\xi_\chi, \xi'_\chi)$ be the canonical real-entire divisor
+\begin{equation}\label{eq:m05-S-divisor}
+S_\chi(z) := z^{\max(0, m_0-1)} \prod_{\substack{\gamma \in Z(\xi_\chi)\setminus\{0\}}} \left[\left(1 - \frac{z}{\gamma}\right)e^{z/\gamma}\right]^{m_\chi(\gamma)-1}.
+\end{equation}
+Then $S_\chi \in \mathcal{LP}$ satisfies $S_\chi^\# = S_\chi$, divides both $\xi_\chi$ and $\xi'_\chi$, and the reduced structure function
+\begin{equation}\label{eq:m05-E-red}
+\begin{gathered}
+E_{\chi,\mathrm{red}}(z) := \frac{E_\chi(z)}{S_\chi(z)} = A_{\chi,\mathrm{red}}(z) - iC_{\chi,\mathrm{red}}(z), \\
+A_{\chi,\mathrm{red}} := \frac{\xi_\chi}{S_\chi},\qquad C_{\chi,\mathrm{red}} := -\frac{\xi'_\chi}{S_\chi},
+\end{gathered}
+\end{equation}
+is entire, zero-free on $\R$, and satisfies $|E_{\chi,\mathrm{red}}^\#(z)| < |E_{\chi,\mathrm{red}}(z)|$ for all $z \in \C_+$, i.e., $E_{\chi,\mathrm{red}} \in \mathcal{HB}$ strictly. In particular, whenever all zeros of $L(\frac{1}{2}+iz,\chi)$ are simple, $S_\chi \equiv 1$ and $E_\chi = E_{\chi,\mathrm{red}} \in \mathcal{HB}$ strictly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using~\eqref{eq:m05-hb-def} and~\eqref{eq:m05-E-sharp}, expanding $|E_\chi|^2 - |E_\chi^\#|^2$ at any $z \in \C$ gives
+\begin{align*}
+|\xi_\chi + i\xi'_\chi|^2 - |\xi_\chi - i\xi'_\chi|^2
+&= \left(|\xi_\chi|^2 + |\xi'_\chi|^2 + i\xi'_\chi\overline{\xi_\chi} - i\xi_\chi\overline{\xi'_\chi}\right)
+ - \left(|\xi_\chi|^2 + |\xi'_\chi|^2 - i\xi'_\chi\overline{\xi_\chi} + i\xi_\chi\overline{\xi'_\chi}\right) \\
+&= 2i\big(\xi'_\chi\overline{\xi_\chi} - \overline{\xi'_\chi\overline{\xi_\chi}}\big) = -4\im\!\big(\xi'_\chi(z)\overline{\xi_\chi(z)}\big).
+\end{align*}
+For $z \in \C_+$, Theorem~\ref{thm:m05-lp-class}(b) guarantees $\xi_\chi(z) \ne 0$, so $\xi'_\chi(z)\overline{\xi_\chi(z)} = |\xi_\chi(z)|^2 \xi'_\chi(z)/\xi_\chi(z)$. Logarithmic differentiation of~\eqref{eq:m05-hadamard} yields
+\begin{equation}\label{eq:m05-logder}
+\frac{\xi'_\chi(z)}{\xi_\chi(z)} = B_\chi + \frac{m_0}{z} + \sum_{\gamma \in Z(\xi_\chi)\setminus\{0\}} m_\chi(\gamma)\left(\frac{1}{z-\gamma} + \frac{1}{\gamma}\right),
+\end{equation}
+converging uniformly on compact subsets of $\C \setminus Z(\xi_\chi)$. Since $B_\chi \in \R$ and every $\gamma \in \R$, taking imaginary parts for $z = x + iy$ with $y > 0$ gives
+\[
+\im\!\left(\frac{\xi'_\chi(z)}{\xi_\chi(z)}\right) = -\sum_{\gamma \in Z(\xi_\chi)} m_\chi(\gamma)\frac{y}{(x-\gamma)^2 + y^2} < 0,
+\]
+strictly negative because $Z(\xi_\chi)$ is nonempty (indeed infinite by Riemann--von Mangoldt). Multiplying by $-4|\xi_\chi(z)|^2$ establishes~\eqref{eq:m05-hb-positivity}, hence $E_\chi \in \overline{\mathcal{HB}}$.
+
+For~(b), since $\xi_\chi(x), \xi'_\chi(x) \in \R$ for $x \in \R$, $E_\chi(x) = \xi_\chi(x) + i\xi'_\chi(x) = 0$ if and only if $\xi_\chi(x) = \xi'_\chi(x) = 0$, i.e.\ $m_\chi(x) \ge 2$. Since $\sum_{\gamma \ne 0}(m_\chi(\gamma)-1)\gamma^{-2} \le \sum_{\gamma \ne 0} m_\chi(\gamma)\gamma^{-2} < \infty$, the Weierstrass product~\eqref{eq:m05-S-divisor} defines an entire function $S_\chi \in \mathcal{LP}$ satisfying $S_\chi^\# = S_\chi$ and $Z(S_\chi) \subset \R$. At any $\gamma \in Z(\xi_\chi)$ of multiplicity $m = m_\chi(\gamma) \ge 1$, $\xi_\chi$ vanishes to order $m$ and $\xi'_\chi$ vanishes to order $m-1$, while $S_\chi$ vanishes to order $m-1$. Writing $\xi_\chi(z) = (z-\gamma)^m g(z)$ with $g(\gamma) \ne 0$ gives
+\[
+E_\chi(z) = (z-\gamma)^{m-1}\Big[(z-\gamma)g(z) + i\big(mg(z) + (z-\gamma)g'(z)\big)\Big],
+\]
+whose bracketed factor evaluates at $z=\gamma$ to $img(\gamma) \ne 0$. Hence $E_{\chi,\mathrm{red}} = E_\chi/S_\chi$ is entire and zero-free on $\R$, with real-entire components $A_{\chi,\mathrm{red}} = \xi_\chi/S_\chi$ and $C_{\chi,\mathrm{red}} = -\xi'_\chi/S_\chi$. Because $S_\chi^\# = S_\chi$ and $S_\chi(z) \ne 0$ on $\C_+$, we have $E_{\chi,\mathrm{red}}^\#(z) = E_\chi^\#(z)/S_\chi(z)$ and therefore $|E_{\chi,\mathrm{red}}^\#(z)/E_{\chi,\mathrm{red}}(z)| = |E_\chi^\#(z)/E_\chi(z)| < 1$ for all $z \in \C_+$. Thus $E_{\chi,\mathrm{red}} \in \mathcal{HB}$ strictly.
+\end{proof}
+
+Associated with $E_{\chi,\mathrm{red}} \in \mathcal{HB}$ is the \emph{de Branges Hilbert space} $\mathcal{H}(E_{\chi,\mathrm{red}})$ of all entire functions $F$ such that $F/E_{\chi,\mathrm{red}}$ and $F^\#/E_{\chi,\mathrm{red}}$ belong to the upper-half-plane Hardy space $H^2(\C_+)$, equipped with the norm
+\[
+\|F\|_{\mathcal{H}(E_{\chi,\mathrm{red}})}^2 := \int_{-\infty}^{\infty} \left|\frac{F(t)}{E_{\chi,\mathrm{red}}(t)}\right|^2 \dif t < \infty.
+\]
+Its reproducing kernel and real-axis phase function satisfy the following monotonicity and zero-characterization properties.
+
+\begin{proposition}[Reproducing Kernel and Monotone de Branges Phase]\label{prop:m05-kernel-phase}
+Assume Alp\"oge's GRH. Then:
+\begin{enumerate}
+\item[(a)] $\mathcal{H}(E_{\chi,\mathrm{red}})$ has reproducing kernel
+\begin{equation}\label{eq:m05-kernel}
+\begin{aligned}
+K_{\chi,\mathrm{red}}(z, w) &= \frac{E_{\chi,\mathrm{red}}(z)\overline{E_{\chi,\mathrm{red}}(w)} - E_{\chi,\mathrm{red}}^\#(z)\overline{E_{\chi,\mathrm{red}}^\#(w)}}{2\pi i(\overline{w} - z)} \\
+&= \frac{K_\chi(z,w)}{S_\chi(z)\overline{S_\chi(w)}},
+\end{aligned}
+\end{equation}
+where $K_\chi(z,w) := \frac{E_\chi(z)\overline{E_\chi(w)} - E_\chi^\#(z)\overline{E_\chi^\#(w)}}{2\pi i(\overline{w}-z)} = \frac{\xi_\chi(z)\overline{\xi'_\chi(w)} - \xi'_\chi(z)\overline{\xi_\chi(w)}}{\pi(z-\overline{w})}$. On the diagonal in $\C_+$,
+\begin{equation}\label{eq:m05-kernel-diag}
+K_\chi(z,z) = \frac{|E_\chi(z)|^2 - |E_\chi^\#(z)|^2}{4\pi\im(z)} > 0, \qquad K_{\chi,\mathrm{red}}(z,z) = \frac{K_\chi(z,z)}{|S_\chi(z)|^2} > 0 \qquad (\forall z \in \C_+).
+\end{equation}
+\item[(b)] Since $E_{\chi,\mathrm{red}}(x) \ne 0$ on $\R$, there is a unique real-analytic continuous phase function $\varphi_{\chi,\mathrm{red}} : \R \to \R$ satisfying $E_{\chi,\mathrm{red}}(x) = |E_{\chi,\mathrm{red}}(x)|e^{-i\varphi_{\chi,\mathrm{red}}(x)}$ (i.e.\ $\varphi_{\chi,\mathrm{red}}(x) = -\arg E_{\chi,\mathrm{red}}(x)$ lifted continuously from $\varphi_{\chi,\mathrm{red}}(0) \in (-\pi,\pi]$; when $S_\chi \equiv 1$, $\varphi_{\chi,\mathrm{red}} = \varphi_\chi$). On $\R \setminus Z(\xi_\chi)$,
+\begin{equation}\label{eq:m05-phi-prime}
+\varphi'_{\chi,\mathrm{red}}(x) = \frac{\xi'_\chi(x)^2 - \xi_\chi(x)\xi''_\chi(x)}{|E_\chi(x)|^2} = \frac{\xi_\chi(x)^2}{|E_\chi(x)|^2}\sum_{\gamma \in Z(\xi_\chi)}\frac{m_\chi(\gamma)}{(x-\gamma)^2} > 0,
+\end{equation}
+and at every $\gamma \in Z(\xi_\chi)$, $\varphi'_{\chi,\mathrm{red}}(\gamma) = 1/m_\chi(\gamma) > 0$. Thus $\varphi_{\chi,\mathrm{red}}$ is strictly increasing on $\R$, and the distinct zeros of $L(\frac{1}{2}+iz,\chi)$ are precisely the phase crossings $\cos\varphi_{\chi,\mathrm{red}}(\gamma) = 0$, equivalently $e^{i\varphi_{\chi,\mathrm{red}}(\gamma)} \in \{+i,-i\}$. Moreover, $K_{\chi,\mathrm{red}}(x,x) = \frac{1}{\pi}|E_{\chi,\mathrm{red}}(x)|^2\varphi'_{\chi,\mathrm{red}}(x) > 0$ for all $x \in \R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is the standard de Branges reproducing kernel identity for $\mathcal{H}(E_{\chi,\mathrm{red}})$ paired with $E_\chi = S_\chi E_{\chi,\mathrm{red}}$ and $S_\chi^\# = S_\chi$, while the algebraic identity $K_\chi(z,w) = \frac{\xi_\chi(z)\overline{\xi'_\chi(w)}-\xi'_\chi(z)\overline{\xi_\chi(w)}}{\pi(z-\overline{w})}$ follows directly from $E_\chi = \xi_\chi + i\xi'_\chi$ and $E_\chi^\# = \xi_\chi - i\xi'_\chi$. Strict positivity on the $\C_+$ diagonal follows from Theorem~\ref{thm:m05-strict-hb}.
+
+For~(b), writing $E_{\chi,\mathrm{red}}(x) = A_{\chi,\mathrm{red}}(x) - iC_{\chi,\mathrm{red}}(x) = |E_{\chi,\mathrm{red}}(x)|e^{-i\varphi_{\chi,\mathrm{red}}(x)}$ on $\R$ gives $A_{\chi,\mathrm{red}}(x) = |E_{\chi,\mathrm{red}}(x)|\cos\varphi_{\chi,\mathrm{red}}(x)$ and $C_{\chi,\mathrm{red}}(x) = |E_{\chi,\mathrm{red}}(x)|\sin\varphi_{\chi,\mathrm{red}}(x)$. Hence $\tan\varphi_{\chi,\mathrm{red}}(x) = C_{\chi,\mathrm{red}}(x)/A_{\chi,\mathrm{red}}(x) = -\xi'_\chi(x)/\xi_\chi(x)$ on $\R \setminus Z(\xi_\chi)$. Differentiating gives
+\[
+\varphi'_{\chi,\mathrm{red}}(x) = \cos^2\varphi_{\chi,\mathrm{red}}(x)\left(-\frac{\xi'_\chi(x)}{\xi_\chi(x)}\right)' = \frac{A_{\chi,\mathrm{red}}(x)^2}{|E_{\chi,\mathrm{red}}(x)|^2} \cdot \frac{\xi'_\chi(x)^2 - \xi_\chi(x)\xi''_\chi(x)}{\xi_\chi(x)^2}.
+\]
+Note that $A_{\chi,\mathrm{red}}^2/|E_{\chi,\mathrm{red}}|^2 = \xi_\chi^2/|E_\chi|^2$ on $\R \setminus Z(\xi_\chi)$, yielding the first equality in~\eqref{eq:m05-phi-prime}, while differentiating~\eqref{eq:m05-logder} gives $-\left(\frac{\xi'_\chi}{\xi_\chi}\right)'(x) = \sum_{\gamma \in Z(\xi_\chi)}\frac{m_\chi(\gamma)}{(x-\gamma)^2} > 0$, yielding the second equality and positivity off $Z(\xi_\chi)$. Near any $\gamma \in Z(\xi_\chi)$ of multiplicity $m = m_\chi(\gamma)$, $A_{\chi,\mathrm{red}}(x) = (x-\gamma)h(x)$ with $h(\gamma)\ne 0$, and $C_{\chi,\mathrm{red}}(x)/A_{\chi,\mathrm{red}}(x) = -\xi'_\chi(x)/\xi_\chi(x) = -m/(x-\gamma) + O(1)$, so $C_{\chi,\mathrm{red}}(\gamma) = -mh(\gamma) = -m A'_{\chi,\mathrm{red}}(\gamma)$. Since $\varphi'_{\chi,\mathrm{red}}(x) = (C'_{\chi,\mathrm{red}}A_{\chi,\mathrm{red}} - A'_{\chi,\mathrm{red}}C_{\chi,\mathrm{red}})/|E_{\chi,\mathrm{red}}|^2$, evaluating at $x = \gamma$ (where $A_{\chi,\mathrm{red}}(\gamma)=0$) gives
+\[
+\varphi'_{\chi,\mathrm{red}}(\gamma) = \frac{-A'_{\chi,\mathrm{red}}(\gamma)C_{\chi,\mathrm{red}}(\gamma)}{C_{\chi,\mathrm{red}}(\gamma)^2} = \frac{m A'_{\chi,\mathrm{red}}(\gamma)^2}{m^2 A'_{\chi,\mathrm{red}}(\gamma)^2} = \frac{1}{m_\chi(\gamma)} > 0.
+\]
+Finally, $A_{\chi,\mathrm{red}}(x) = 0 \iff \xi_\chi(x) = 0 \iff \cos\varphi_{\chi,\mathrm{red}}(x) = 0 \iff e^{i\varphi_{\chi,\mathrm{red}}(x)} \in \{+i,-i\}$, and taking $w \to x \in \R$ in~\eqref{eq:m05-kernel} gives $K_{\chi,\mathrm{red}}(x,x) = \frac{C'_{\chi,\mathrm{red}}(x)A_{\chi,\mathrm{red}}(x) - A'_{\chi,\mathrm{red}}(x)C_{\chi,\mathrm{red}}(x)}{\pi} = \frac{1}{\pi}|E_{\chi,\mathrm{red}}(x)|^2\varphi'_{\chi,\mathrm{red}}(x) > 0$.
+\end{proof}
+
+\subsection{Scalar Canonical Multiplicity Obstruction and Graded Jet-Tower Resolution}
+
+On $\mathcal{H}(E_{\chi,\mathrm{red}})$, consider the multiplication-by-$z$ operator
+\begin{equation}\label{eq:m05-Mz-def}
+\operatorname{Dom}(M_z) := \left\{ F \in \mathcal{H}(E_{\chi,\mathrm{red}}) : zF(z) \in \mathcal{H}(E_{\chi,\mathrm{red}}) \right\}, \qquad (M_z F)(z) := z F(z).
+\end{equation}
+For each boundary phase $\alpha \in [0,\pi)$, define the real-entire function
+\begin{equation}\label{eq:m05-S-alpha}
+\begin{aligned}
+S_\alpha(z) &:= \frac{e^{i\alpha}E_{\chi,\mathrm{red}}(z) + e^{-i\alpha}E_{\chi,\mathrm{red}}^\#(z)}{2} \\
+&= \cos\alpha\,A_{\chi,\mathrm{red}}(z) + \sin\alpha\,C_{\chi,\mathrm{red}}(z).
+\end{aligned}
+\end{equation}
+On $\R$, $S_\alpha(x) = |E_{\chi,\mathrm{red}}(x)|\cos(\varphi_{\chi,\mathrm{red}}(x)-\alpha)$, so at $\alpha = 0$ we have $S_0(z) = A_{\chi,\mathrm{red}}(z) = \xi_\chi(z)/S_\chi(z)$, whose zeros are precisely the distinct real zeros of $L(\frac{1}{2}+iz,\chi)$.
+
+\begin{theorem}[Scalar Canonical Multiplicity Obstruction and Jet-Tower Resolution]\label{thm:m05-canonical-obstruction}
+Assume Alp\"oge's GRH, and let $\chi \bmod q$ be any primitive Dirichlet character. Then:
+\begin{enumerate}
+\item[(a)] \textbf{Deficiency indices $(1,1)$ and phase-$\alpha$ extensions:} The operator $M_z$ on $\mathcal{H}(E_{\chi,\mathrm{red}})$ is closed, densely defined, and symmetric with deficiency indices $(1,1)$. For each $\alpha \in [0,\pi)$, $S_\alpha \notin \mathcal{H}(E_{\chi,\mathrm{red}})$, the reproducing kernels $\{K_{\chi,\mathrm{red}}(\cdot,\lambda) : S_\alpha(\lambda) = 0\}$ form a complete orthogonal basis of $\mathcal{H}(E_{\chi,\mathrm{red}})$, and there is a unique self-adjoint extension $T_{\chi,\alpha}$ of $M_z$ defined on
+\[
+\operatorname{Dom}(T_{\chi,\alpha}) = \left\{F \in \mathcal{H}(E_{\chi,\mathrm{red}}) : \exists\, c_F \in \C \text{ such that } zF(z) - c_F S_\alpha(z) \in \mathcal{H}(E_{\chi,\mathrm{red}})\right\}
+\]
+by $(T_{\chi,\alpha}F)(z) := zF(z) - c_F S_\alpha(z)$, with purely discrete simple spectrum $\Spec(T_{\chi,\alpha}) = \{x \in \R : \cos(\varphi_{\chi,\mathrm{red}}(x) - \alpha) = 0\}$.
+\item[(b)] \textbf{Scalar canonical multiplicity obstruction:} At $\alpha = 0$, $\Spec(T_{\chi,0}) = Z(\xi_\chi)$ realizes every distinct zero $\gamma$ of $L(\frac{1}{2}+iz,\chi)$, but strictly with multiplicity $1$: $\dim\ker(T_{\chi,\alpha}-\lambda I) = 1$ for every $\alpha \in [0,\pi)$ and $\lambda \in \Spec(T_{\chi,\alpha})$. In particular, no scalar de Branges self-adjoint extension (nor any rank-$1$ deficiency-$(1,1)$ canonical system) can witness higher zero multiplicities $m_\chi(\gamma) \ge 2$.
+\item[(c)] \textbf{Unconditional graded jet-tower resolution:} For every jet level $r \ge 1$, $\xi_\chi^{(r-1)} \in \mathcal{LP}$ and $E_\chi^{(r)}(z) := \xi_\chi^{(r-1)}(z) + i\xi_\chi^{(r)}(z)$ has zero-free reduced companion $E_{\chi,\mathrm{red}}^{(r)} := E_\chi^{(r)}/S_\chi^{(r)} \in \mathcal{HB}$ (where $S_\chi^{(r)} := \gcd(\xi_\chi^{(r-1)},\xi_\chi^{(r)})$), carrying a phase-$0$ self-adjoint extension $T_{\chi,0}^{(r)}$ on $\mathcal{H}(E_{\chi,\mathrm{red}}^{(r)})$ with simple spectrum $\Spec(T_{\chi,0}^{(r)}) = Z(\xi_\chi^{(r-1)})$. On the graded de Branges jet-tower
+\[
+\mathcal{H}_\chi^{\mathrm{jet}} := \bigoplus_{r=1}^{\infty} \mathcal{H}\!\left(E_{\chi,\mathrm{red}}^{(r)}\right), \qquad \mathbf{T}_\chi^{\mathrm{jet}} := \bigoplus_{r=1}^{\infty} T_{\chi,0}^{(r)},
+\]
+a point $\gamma \in \R$ is a zero of $L(\frac{1}{2}+iz,\chi)$ of multiplicity $m_\chi(\gamma)$ if and only if $\gamma \in \bigcap_{j=1}^{r}\Spec(T_{\chi,0}^{(j)})$ for $1 \le r \le m_\chi(\gamma)$ and $\gamma \notin \Spec(T_{\chi,0}^{(m_\chi(\gamma)+1)})$. Passing to the spectral-intersection reducing subspaces
+\[
+\mathcal{V}_\chi^{(r)} := \overline{\operatorname{span}}\!\left\{K_{\chi,\mathrm{red}}^{(r)}(\cdot,\gamma) : \gamma \in \bigcap_{j=1}^r \Spec(T_{\chi,0}^{(j)})\right\} \subseteq \mathcal{H}\!\left(E_{\chi,\mathrm{red}}^{(r)}\right),
+\]
+(with $\mathcal{V}_\chi^{(1)} = \mathcal{H}(E_{\chi,\mathrm{red}}^{(1)})$), the restricted self-adjoint operator $\mathbf{H}_\chi^{\mathrm{jet}} := \bigoplus_{r=1}^{\infty} \left.T_{\chi,0}^{(r)}\right|_{\mathcal{V}_\chi^{(r)}}$ on $\mathcal{H}_\chi^{\mathrm{mult}} := \bigoplus_{r=1}^{\infty}\mathcal{V}_\chi^{(r)}$ satisfies
+\[
+\Spec(\mathbf{H}_\chi^{\mathrm{jet}}) = Z(\xi_\chi) \quad\text{and}\quad \dim\ker(\mathbf{H}_\chi^{\mathrm{jet}} - \gamma I) = m_\chi(\gamma) \qquad (\forall \gamma \in Z(\xi_\chi)).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first prove~(a). Symmetry of $M_z$ is immediate from $\int_{\R} t G_1(t)\overline{G_2(t)}|E_{\chi,\mathrm{red}}(t)|^{-2}\dif t = \langle G_1, M_z G_2\rangle$. For any $w \in \C\setminus\R$, if $H = (M_z - w)G$ with $G \in \operatorname{Dom}(M_z)$, then $H \in \mathcal{H}(E_{\chi,\mathrm{red}})$ and $H(w) = 0$. Conversely, if $H \in \mathcal{H}(E_{\chi,\mathrm{red}})$ satisfies $H(w) = 0$, then $G(z) := H(z)/(z-w)$ is entire and belongs to $\mathcal{H}(E_{\chi,\mathrm{red}})$: on $\R$, $|t-w| \ge |\im(w)| > 0$ gives $G/E_{\chi,\mathrm{red}} \in L^2(\R)$, while on $\C_+$ any $f \in H^2(\C_+)$ vanishing at a point $z_0 \in \C_+$ factors as $f(z) = \frac{z-z_0}{z-\overline{z_0}}\tilde{f}(z)$ with $\tilde{f} \in H^2(\C_+)$ (and $(z-z_0)^{-1}$ is bounded analytic on $\C_+$ when $z_0 \in \C_-$), so both $G/E_{\chi,\mathrm{red}}$ and $G^\#/E_{\chi,\mathrm{red}}$ remain in $H^2(\C_+)$. Thus $(z-w)G = H \in \mathcal{H}(E_{\chi,\mathrm{red}})$ implies $G \in \operatorname{Dom}(M_z)$, proving
+\[
+\operatorname{Ran}(M_z - w) = \{H \in \mathcal{H}(E_{\chi,\mathrm{red}}) : H(w) = 0\} = \{K_{\chi,\mathrm{red}}(\cdot, w)\}^\perp \qquad (\forall w \in \C\setminus\R).
+\]
+Since $K_{\chi,\mathrm{red}}(\cdot, w) \ne 0$ by~\eqref{eq:m05-kernel-diag} (and similarly in $\C_-$ since $K_{\chi,\mathrm{red}}(w,w) = \frac{|E_{\chi,\mathrm{red}}^\#(w)|^2 - |E_{\chi,\mathrm{red}}(w)|^2}{4\pi|\im(w)|} > 0$), $\operatorname{Ran}(M_z - w)$ is closed of codimension $1$ for all $w \in \C\setminus\R$; in particular $M_z$ is closed.
+
+Next we show $\operatorname{Dom}(M_z)$ is dense. Let $F \in \operatorname{Dom}(M_z)^\perp$. For any $w_1,w_2,w_3 \in \C_+$ and any $\mu_1,\mu_2,\mu_3 \in \C$ satisfying $\sum_{j=1}^3 \mu_j E_{\chi,\mathrm{red}}(w_j) = \sum_{j=1}^3 \mu_j E_{\chi,\mathrm{red}}^\#(w_j) = 0$, equation~\eqref{eq:m05-kernel} gives
+\[
+z \sum_{j=1}^3 \overline{\mu_j} K_{\chi,\mathrm{red}}(z,w_j) = \sum_{j=1}^3 \overline{\mu_j w_j} K_{\chi,\mathrm{red}}(z,w_j) \in \mathcal{H}(E_{\chi,\mathrm{red}}),
+\]
+so $G := \sum_{j=1}^3 \overline{\mu_j} K_{\chi,\mathrm{red}}(\cdot,w_j) \in \operatorname{Dom}(M_z)$. Hence $0 = \langle G, F \rangle$ implies $\sum_{j=1}^3 \overline{\mu_j F(w_j)} = 0$, i.e.\ $\sum_{j=1}^3 \mu_j F(w_j) = 0$. Choosing two points $w_1,w_2 \in \C_+$ with $E_{\chi,\mathrm{red}}^\#(w_1)/E_{\chi,\mathrm{red}}(w_1) \ne E_{\chi,\mathrm{red}}^\#(w_2)/E_{\chi,\mathrm{red}}(w_2)$ (guaranteed since $E_{\chi,\mathrm{red}}^\#/E_{\chi,\mathrm{red}}$ is nonconstant: its modulus is $<1$ on $\C_+$ and $=1$ on $\R$) and varying $w_3 = z \in \C_+$ shows that $F(z) = c_1 A_{\chi,\mathrm{red}}(z) + c_2 C_{\chi,\mathrm{red}}(z)$ for some $c_1,c_2 \in \C$ (extending to $\C$ by analytic continuation).
+
+Suppose for contradiction that such a nontrivial $F = c_1 A_{\chi,\mathrm{red}} + c_2 C_{\chi,\mathrm{red}}$ lies in $\mathcal{H}(E_{\chi,\mathrm{red}})$. By Cauchy--Schwarz against the reproducing kernel on $z = iy$ ($y > 0$),
+\begin{equation}\label{eq:m05-iy-bound}
+\left|\frac{F(iy)}{E_{\chi,\mathrm{red}}(iy)}\right| \le \|F\|_{\mathcal{H}(E_{\chi,\mathrm{red}})} \frac{\sqrt{K_{\chi,\mathrm{red}}(iy,iy)}}{|E_{\chi,\mathrm{red}}(iy)|} \le \frac{\|F\|_{\mathcal{H}(E_{\chi,\mathrm{red}})}}{\sqrt{4\pi y}} = O(y^{-1/2}) \qquad (y \to +\infty).
+\end{equation}
+On the other hand, by the functional equation $\Lambda(\frac{1}{2}-y,\chi) = \eps(\chi)\Lambda(\frac{1}{2}+y,\overline{\chi})$ and Stirling's formula for $\psi(\frac{\frac{1}{2}+\mathfrak{a}_\chi+y}{2}) = \log\frac{y}{2} + O(y^{-1})$ (since $L(\frac{1}{2}+y,\overline{\chi}) = 1 + O(2^{-y})$ as $y \to +\infty$), differentiating with respect to $z = iy$ ($\frac{\dif}{\dif z} = -i\frac{\dif}{\dif y}$) yields
+\begin{equation}\label{eq:m05-iy-logder}
+w_1(y) := \frac{\xi'_\chi(iy)}{\xi_\chi(iy)} = -i\left(\frac{1}{2}\log\frac{qy}{2\pi} + O(y^{-1})\right) \qquad (y \to +\infty).
+\end{equation}
+The common divisor $S_\chi(iy)$ cancels in the ratio:
+\[
+\frac{F(iy)}{E_{\chi,\mathrm{red}}(iy)} = \frac{c_1 - c_2 w_1(y)}{1 + i w_1(y)} = \begin{cases}
+i c_2 + O((\log y)^{-1}) & \text{if } c_2 \ne 0,\\[4pt]
+\dfrac{c_1}{\frac{1}{2}\log(qy/(2\pi)) + O(1)} & \text{if } c_2 = 0,\; c_1 \ne 0.
+\end{cases}
+\]
+Neither asymptotic satisfies $O(y^{-1/2})$, contradicting~\eqref{eq:m05-iy-bound}. Therefore $\operatorname{span}\{A_{\chi,\mathrm{red}}, C_{\chi,\mathrm{red}}\} \cap \mathcal{H}(E_{\chi,\mathrm{red}}) = \{0\}$, so $\operatorname{Dom}(M_z)$ is dense in $\mathcal{H}(E_{\chi,\mathrm{red}})$ and $M_z$ has deficiency indices $(1,1)$.
+
+In particular, $S_\alpha \notin \mathcal{H}(E_{\chi,\mathrm{red}})$ for every $\alpha \in [0,\pi)$. By de Branges's orthogonal basis theorem (directly: at any zero $\lambda$ of $S_\alpha$, $E_{\chi,\mathrm{red}}(\lambda) = -e^{-2i\alpha}\overline{E_{\chi,\mathrm{red}}(\lambda)}$, which makes $K_{\chi,\mathrm{red}}(\lambda_n,\lambda_m)=0$ in~\eqref{eq:m05-kernel} for $\lambda_n\ne\lambda_m$, while $S_\alpha \notin \mathcal{H}(E_{\chi,\mathrm{red}})$ prevents any nonzero function in $\mathcal{H}(E_{\chi,\mathrm{red}})$ from vanishing on all zeros of $S_\alpha$), $\{K_{\chi,\mathrm{red}}(\cdot,\lambda) : S_\alpha(\lambda) = 0\}$ is a complete orthogonal basis of $\mathcal{H}(E_{\chi,\mathrm{red}})$. Moreover,~\eqref{eq:m05-kernel} gives
+\[
+z K_{\chi,\mathrm{red}}(z,\lambda) - \lambda K_{\chi,\mathrm{red}}(z,\lambda) = \frac{i e^{-i\alpha}\overline{E_{\chi,\mathrm{red}}(\lambda)}}{\pi}\,S_\alpha(z) \qquad (\forall \lambda \text{ with } S_\alpha(\lambda)=0),
+\]
+showing that $K_{\chi,\mathrm{red}}(\cdot,\lambda) \in \operatorname{Dom}(T_{\chi,\alpha})$ is an eigenfunction of $T_{\chi,\alpha}$ with eigenvalue $\lambda$ and that $T_{\chi,\alpha}$ is the unique self-adjoint extension matching $\lambda K_{\chi,\mathrm{red}}(\cdot,\lambda)$ on this complete orthogonal basis (and extending $M_z$, since $c_F$ is unique by $S_\alpha \notin \mathcal{H}(E_{\chi,\mathrm{red}})$). Its spectrum is precisely $\{x \in \R : S_\alpha(x) = 0\} = \{x \in \R : \cos(\varphi_{\chi,\mathrm{red}}(x)-\alpha) = 0\}$. This completes~(a).
+
+For~(b), any eigenfunction $F \in \ker(T_{\chi,\alpha}-\lambda I)$ satisfies $zF(z) - c_F S_\alpha(z) = \lambda F(z)$, hence $F(z) = c_F \frac{S_\alpha(z)}{z-\lambda}$ is uniquely determined up to the single scalar $c_F \in \C$. Thus $\dim\ker(T_{\chi,\alpha}-\lambda I) = 1$. At $\alpha = 0$, $S_0 = A_{\chi,\mathrm{red}} = \xi_\chi/S_\chi$, so $\Spec(T_{\chi,0}) = Z(\xi_\chi)$ with uniform multiplicity $1$.
+
+For~(c), since $\xi_\chi \in \mathcal{LP}$ is a locally uniform limit of real polynomials with only real zeros, Rolle's theorem and Weierstrass's theorem imply inductively that every derivative $\xi_\chi^{(r-1)}$ ($r \ge 1$) lies in $\mathcal{LP}$; none is constant because $\xi_\chi$ has order $1$ and infinitely many zeros. Writing $w_r(y) := \xi_\chi^{(r)}(iy)/\xi_\chi^{(r-1)}(iy)$ and differentiating $\xi_\chi^{(r-1)}(iy) = w_{r-1}(y)\xi_\chi^{(r-2)}(iy)$ recursively with respect to $z = iy$ ($\frac{\dif}{\dif z} = -i\frac{\dif}{\dif y}$) from the analytic asymptotic~\eqref{eq:m05-iy-logder} (whose $O(y^{-1})$ remainder comes from $\psi(\frac{\frac{1}{2}+\mathfrak{a}_\chi+y}{2}) - \log\frac{y}{2}$ and $L'/L(\frac{1}{2}+y,\overline{\chi})$, and therefore differentiates to $O(y^{-2})$) gives
+\[
+w_{r}(y) = w_{r-1}(y) - i\frac{w'_{r-1}(y)}{w_{r-1}(y)} = -i\left(\frac{1}{2}\log\frac{qy}{2\pi} + O(y^{-1})\right) \qquad (\forall r \ge 1),
+\]
+so every layer $r \ge 1$ satisfies the same imaginary-axis growth obstruction~\eqref{eq:m05-iy-logder}. Applying Theorem~\ref{thm:m05-strict-hb} and parts~(a)--(b) to $\xi_\chi^{(r-1)}$ instead of $\xi_\chi$ shows that $E_{\chi,\mathrm{red}}^{(r)} \in \mathcal{HB}$ and that $T_{\chi,0}^{(r)}$ is self-adjoint on $\mathcal{H}(E_{\chi,\mathrm{red}}^{(r)})$ with simple spectrum $\Spec(T_{\chi,0}^{(r)}) = Z(\xi_\chi^{(r-1)})$. Since $\xi_\chi$ vanishes to order $m_\chi(\gamma)$ at $\gamma \in \R$ if and only if $\xi_\chi(\gamma) = \xi'_\chi(\gamma) = \cdots = \xi_\chi^{(m_\chi(\gamma)-1)}(\gamma) = 0$ and $\xi_\chi^{(m_\chi(\gamma))}(\gamma) \ne 0$, we obtain
+\[
+\gamma \in \bigcap_{j=1}^{r}\Spec(T_{\chi,0}^{(j)}) \iff m_\chi(\gamma) \ge r.
+\]
+Each $\mathcal{V}_\chi^{(r)}$ is the closed span of a subset of the complete orthogonal eigenbasis $\{K_{\chi,\mathrm{red}}^{(r)}(\cdot,\lambda) : \lambda \in Z(\xi_\chi^{(r-1)})\}$ of $T_{\chi,0}^{(r)}$, hence is a reducing subspace for $T_{\chi,0}^{(r)}$. Consequently $\mathbf{H}_\chi^{\mathrm{jet}} = \bigoplus_{r \ge 1} T_{\chi,0}^{(r)}|_{\mathcal{V}_\chi^{(r)}}$ is self-adjoint, has spectrum $\bigcup_{r \ge 1} \bigcap_{j=1}^r \Spec(T_{\chi,0}^{(j)}) = \Spec(T_{\chi,0}^{(1)}) = Z(\xi_\chi)$ (eliminating all auxiliary Rolle critical points for $r \ge 2$), and has total spectral multiplicity at $\gamma \in Z(\xi_\chi)$ equal to $\sum_{r=1}^{\infty}\mathbf{1}_{\{m_\chi(\gamma) \ge r\}} = m_\chi(\gamma)$.
+\end{proof}
+
+\subsection{High-Precision Numerical Verification}
+
+Using analytical differentiation of $\Lambda(\frac{1}{2}+iz,\chi)$ via Hurwitz zeta derivatives and polygamma functions at $50$-digit working precision (\texttt{mp.dps = 50} in \texttt{de\_branges\_hb.py}, outputting \texttt{hb\_phase\_results.json} under \path{research/05_hermite_biehler_de_branges/}), we sampled the identities associated with Theorems~\ref{thm:m05-lp-class}--\ref{thm:m05-canonical-obstruction} and Proposition~\ref{prop:m05-kernel-phase} across all five benchmark characters: $\zeta$ ($q=1,\mathfrak{a}=0$), $\chi_{-3}$ ($q=3,\mathfrak{a}=1$), $\chi_{-4}$ ($q=4,\mathfrak{a}=1$), the complex odd character $\chi_5^{(1)}$ ($q=5,\mathfrak{a}=1$), and the complex even cubic character $\chi_7^{(1)}$ ($q=7,\mathfrak{a}=0$). Across the $\C_+$ grid $x \in [-15,25]$ ($\Delta x = 0.5$) and $y \in \{0.05, 0.25, 1.0, 3.0\}$ ($324$ points per character), $E_\chi^\#(z) = \overline{E_\chi(\overline{z})}$ matches $\xi_\chi(z) - i\xi'_\chi(z)$ to within $5.22\times 10^{-51}$, the Hermite--Biehler positivity identity~\eqref{eq:m05-hb-positivity} holds with maximum relative discrepancy $4.80\times 10^{-49}$, and both $K_\chi(z,z) > 0$ and $1 - |E_\chi^\#(z)/E_\chi(z)|^2 > 0$ hold strictly at every grid point.
+
+Along the real axis $x \in [-15,25]$ ($\Delta x = 0.2$, $201$ points), $\xi_\chi$, $\xi'_\chi$, and $\xi''_\chi$ remain strictly real (imaginary parts $\le 1.21\times 10^{-49}$), $\varphi'_\chi(x)$ in~\eqref{eq:m05-phi-prime} is strictly positive at the sampled points (agreeing with $4$-point central finite differences of the unwrapped phase to within $3.45\times 10^{-38}$), and the detected phase crossings $\cos\varphi_\chi(\gamma)=0$ locate candidate simple zeros of $\xi_\chi$ with $|\xi_\chi(\gamma)| < 5\times 10^{-52}$, $\varphi'_\chi(\gamma) = 1$ to within $4.4\times 10^{-48}$, and agreement to within $1.85\times 10^{-48}$ against a second sign scan using the same completed $L$-function evaluator. In addition, the $r=2$ jet-tower structure function $E_\chi^{(2)}(z) = \xi'_\chi(z)+i\xi''_\chi(z)$ passed strict Hermite--Biehler positivity checks at sampled points in $\C_+$. Table~\ref{tab:m05-summary} summarizes the verified numerical diagnostics.
+
+The numerical tables reproduce archived results from revision \texttt{796ef78a}. The accompanying JSON records the original file checksum and the scope of these calculations.
+
+\begin{table}[htbp]
+\centering
+\caption{50-digit numerical verification of $\xi_\chi$-reality, Hadamard exponent $B_\chi = \xi'_\chi(0)/\xi_\chi(0)$, strict Hermite--Biehler positivity on $x\in[-15,25],\, y\in\{0.05,0.25,1.0,3.0\}$, reproducing kernel minima, and phase-crossing zeros on $x\in[-15,25]$.}\label{tab:m05-summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\hline
+Character & $B_\chi$ & $\min_{\C_+}(1 - |E_\chi^\#/E_\chi|^2)$ & $\min_{\C_+} K_\chi(z,z)$ & $\varphi'_\chi(x)$ range & Zeros & $\max|\Delta\gamma|$ \\
+\hline
+$\zeta$ ($q{=}1, \mathfrak{a}{=}0$) & $0$ & $9.199\times 10^{-3}$ & $5.165\times 10^{-13}$ & $[0.0462, 1.7627]$ & $3$ & $2.52\times 10^{-49}$ \\
+$\chi_{-3}$ ($q{=}3, \mathfrak{a}{=}1$) & $0$ & $2.243\times 10^{-2}$ & $3.438\times 10^{-16}$ & $[0.1134, 2.8506]$ & $8$ & $3.50\times 10^{-49}$ \\
+$\chi_{-4}$ ($q{=}4, \mathfrak{a}{=}1$) & $0$ & $3.072\times 10^{-2}$ & $8.169\times 10^{-16}$ & $[0.1560, 3.7419]$ & $10$ & $3.55\times 10^{-49}$ \\
+$\chi_5^{(1)}$ ($q{=}5, \mathfrak{a}{=}1$) & $+0.09073076$ & $3.782\times 10^{-2}$ & $2.344\times 10^{-16}$ & $[0.1926, 6.7845]$ & $12$ & $1.85\times 10^{-48}$ \\
+$\chi_7^{(1)}$ ($q{=}7, \mathfrak{a}{=}0$) & $-0.07411792$ & $4.007\times 10^{-2}$ & $2.572\times 10^{-16}$ & $[0.2045, 4.7843]$ & $13$ & $4.47\times 10^{-49}$ \\
+\hline
+\end{tabular}
+\end{table}
+
