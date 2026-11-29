@@ -122,6 +122,100 @@ $$
 The fixed-degree assertion follows from $A_{p,j}\sim (\sqrt w/2)\Gamma(p-1/2)j^{1/2-p}$ and $\psi(j+1/2)\sim\log j$, including $p=1$.
 
 
+## Positivity on intervals at arbitrarily large slopes
+
+Keep $w=961/4$. There is an open set of slopes $\mathcal C\subset(1,\infty)$ of positive lower asymptotic density and constants $0<k_1<k_2$ with the following property. For $p\ge1$, $c=j/p\in\mathcal C$ and $S=\sqrt{wc}$,
+$$
+ d_{p-1,j}>0 \quad\text{if}\quad
+ p\le k_1 S^2\log^2 S \quad\text{or}\quad p\ge k_2 S^2\log^2 S .
+$$
+In particular there are open intervals at arbitrarily large slopes on which all sufficiently high rows are strictly positive. Positive lower density means $\liminf_{Y\to\infty}|\mathcal C\cap[1,Y]|/Y>0$, with length in the slope variable. On these intervals the remaining degrees lie within a fixed factor of $S^2\log^2 S$. The proof uses unconditional spacing and density estimates for ordinary zeta. It does not give every slope below any one of these intervals.
+
+### Counting separated ordinates
+
+Let $N(X)$ count all nontrivial zeros of positive ordinate at most $X$, with multiplicity. Set $h=2\pi/(6\log X)$, $e=1/200$ and $b=1/100$. The intermediate count in Lamzouri's proof of Proposition 2.1 gives a set of $d$ simple critical-line ordinates, each separated by more than $2h$ from every other simple critical-line ordinate through $X$, with
+$$
+ d-r-q\ \ge\ (A-o(1))N(X),\qquad
+ A=\tfrac52-\tfrac32\left(\tfrac12+\tfrac1{\sqrt2}\cot(1/\sqrt2)\right)>0.5087 .
+$$
+Here $r$ counts distinct repeated critical-line ordinates and $q$ counts distinct off-line pairs reflected across the line in the upper half-plane through $X$. Specifically, use the set in (2.8), the inequality immediately following (2.28) in version 2, and Lemma 3.1 with $\tau=1/6$ as justified in §3.1. Lemma 3.2 gives Conrey's bound $\sum_{0<\gamma\le X,\,\beta>1/2}(\beta-1/2)\le(0.0806+o(1))X$, counting multiplicities. These estimates concern zeta itself. [Lamzouri, §§2.1, 3.1 and 3.3](https://arxiv.org/html/2610.26841v2)
+
+For each off-line pair at ordinate $\gamma$ with $\delta=|\beta-1/2|$, remove centers within $(1+e)\delta+bh$ of $\gamma$. Spacing bounds the number removed by $1+b+(1+e)\delta/h$ per distinct pair. Also remove centers within $bh$ of a repeated real ordinate, at most one per such ordinate. Since $q\le N(X)/2$ and $N(X)\sim X\log X/(2\pi)$, the surviving fraction is at least
+$$
+ A-b/2-6(1+e)\,0.0806-o(1)>0.0176-o(1).
+$$
+Retain only $X/500<t_0<X-2$. The zero count discards at most $(0.002+o(1))N(X)$ further centers. For each remaining $t_0$ take the closed interval $I_0=[t_0-bh/4,t_0+bh/4]$. It contains exactly one zero ordinate, the simple zero at $t_0$. Every off-line pair, including those above $X$, satisfies
+$$
+ d_0=|\gamma-t_0|>(1+e)\delta+bh . \tag{6}
+$$
+For pairs above $X$ this follows from $t_0<X-2$ and $\delta\le1/2$.
+
+There is already an exact consequence for the primes. For each of these fixed intervals, with $A_Y(v)=\sum_{n\le e^{3Y}}\Lambda(n)n^{-1/2}e^{-(\log n)^2/(4Y)}\cos(v\log n)$,
+$$
+ \lim_{Y\to\infty} Y^{-1/2}\int_{I_0}|A_Y(v)|^2\,dv
+     =\pi\sqrt{\pi/2}.
+$$
+Indeed (6) puts every off-line ordinate farther than $\delta$ from the interval, with a positive margin. In the Gaussian explicit formula only the one interior real zero contributes to the normalized limit. The remaining real zeros have positive distance from the interval, the gamma term is bounded on it, and the unit-interval zero count controls the tails. Here $Y$ tends to infinity after fixing $I_0$. [Gaussian explicit formula and normalization](gaussian_prime_pairs.md#proof-of-the-growth-formula)
+
+### Magnitude and sign of a single contribution
+
+For $S\in I_0$ write $c=S^2/w$, $y(z)=w/(w+z^2)$ and $H_S(z)=|y(z)|\,|1-y(z)|^c$. The positive term from $t_0$ equals $H_S(t_0)^p$. There are constants $\kappa>0$ and $q_0<1$, independent of the center and degree, such that for every off-line mode $z=\gamma-i\delta$ and large $X$,
+$$
+ \frac{H_S(z)}{H_S(t_0)}
+ \le
+ \begin{cases}
+  \exp[-\kappa(d_0^2+h^2)/S^2],&S/2\le\gamma\le2S,\\
+  q_0,&\text{otherwise}.
+ \end{cases} \tag{7}
+$$
+To check this, set $L(v)=\log H_S(v)$ on the positive real axis and $u=\sqrt{\gamma^2+\delta^2}$. Direct differentiation and the modulus identity (5) give
+$$
+ L'(v)=\frac{2(S^2-v^2)}{v(w+v^2)},\qquad
+ \log H_S(z)=L(u)-\frac{1+c}{2}\log\left(1-\frac{4w\delta^2}{(w+u^2)^2}\right).
+$$
+For bounded $|\gamma-S|$, Taylor expansion at $S$ gives $L(S)+2[\delta^2-(\gamma-S)^2]/(w+S^2)$ with error $O((|\gamma-S|+\delta)^3/S^3)$. This also follows by expanding the analytic logarithm of $y(z)(1-y(z))^c$ at $S$, where its first derivative vanishes. Subtract the corresponding expression for $t_0$. By (6),
+$$
+ (\gamma-S)^2-(t_0-S)^2-\delta^2
+ \ge d_0^2-\tfrac12 bh\,d_0-\frac{(d_0-bh)^2}{(1+e)^2}
+ \gg_e d_0^2+(bh)^2 .
+$$
+For the last inequality divide by $d_0^2$ and minimize the concave quadratic in $bh/d_0\in[0,1]$ at its endpoints. The Taylor error is smaller uniformly, even when $d_0$ tends to zero.
+
+Throughout $S/2\le\gamma\le2S$, integration of $L'$ gives $L(S)-L(u)\gg(u-S)^2/S^2$, while the logarithmic correction is $O(\delta^2/S^2)$. This proves (7) for $|\gamma-S|$ above a sufficiently large fixed constant as well. For $\gamma>2S$ the real loss is bounded below by a positive constant and the correction is $O(S^{-2})$. For $\gamma<S/2$ and $u$ above a large fixed constant, integration of $L'$ from $u$ to $3u/2$ gives a loss $\gg S^2/u^2$, compared with a correction $O_w(S^2\delta^2/u^4)$. On the remaining compact set $|1-y(z)|$ is uniformly below 1 because $w>1/2$, whereas $H_S(t_0)\asymp S^{-2}$. This proves the second line of (7).
+
+Write $H=S/\sqrt p$ for the frequency width. For a comparable ordinate $S/2\le\gamma\le2S$, a negative real part also requires
+$$
+ d_0\delta\ \ge c_0 H^2 \tag{8}
+$$
+for an absolute $c_0>0$ at this fixed $w$. Indeed the logarithmic derivative in the complex variable is $2(S^2-z^2)/(z(w+z^2))$. Integrating it vertically from $\gamma$ to $\gamma-i\delta$ bounds the absolute phase of the $p$th power by $O(p\delta(|\gamma-S|+\delta)/S^2)$. Equation (6) bounds this by $O(d_0\delta/H^2)$. A negative real part requires absolute phase at least $\pi/2$.
+
+### Degrees above and below the spacing scale
+
+All estimates below are relative to the positive contribution $H_S(t_0)^p$. The noncomparable ordinates cost $O(S^2 q_0^{p-1})$ by (7), since $\sum|y(z)|<\infty$ and $|1-y(z)|<1$. This tends to zero uniformly for $p\ge S^2$. For $p\le S^2$ the direct prime estimate at the start of this note already gives positivity for large $X$. Indeed $j=pS^2/w\ge p^2/w$, which lies in its uniform range as $p\to\infty$, and its fixed-degree statement handles the finitely many smaller $p$.
+
+First take $p\ge K S^2\log^2 X$, with $K\ge1$. For comparable off-line ordinates (7) bounds their total modulus relative to the positive term by
+$$
+ e^{-c_1 K}\sum_{0<\gamma\le3X}\exp[-c_2(\gamma-t_0)^2\log^2 X].
+$$
+The constants absorb $h\log X=\pi/3$. The sum over the separated centers of the last Gaussian is $O(1)$ for each $\gamma$. Summing first over centers therefore costs $O(N(X))$, counting zeros with multiplicity. By choosing $K$ large, fewer than $0.002N(X)$ centers can have the displayed bound above $1/2$. The same selection works for every $S\in I_0$ and all those degrees.
+
+For the other range let $p\ge S^2$ and $H\ge M/\log X$. By (7) and (8), any comparable mode with negative real part costs at most
+$$
+ \exp[-c_3 d_0/\delta]\,
+ \mathbf1_{\{d_0\delta\ge c_0 M^2/\log^2 X\}} .
+$$
+Summing this bound over separated centers for one zero gives
+$O((1+\delta\log X)\exp[-c_4 M^2/(\delta\log X)^2])$. To see this, retain half the exponential to impose the distance cutoff and sum the other half over intervals of length $2h$. Selberg's ordinary zeta density theorem gives at most $O(N(X)e^{-c_5 m})$ zeros through $3X$ with $\delta\log X\ge m$ for $m\ge1$, using reflection for the left half of the strip. The total for $0<\delta\log X<1$ is $O(N(X)e^{-c_4M^2})$. Grouping the rest into unit bins and summing the convergent exponential majorant shows that the total over all zeros and centers is $o_{M\to\infty}(1)N(X)$ uniformly for large $X$. Choose $M$ large and discard fewer than $0.002N(X)$ centers to make the negative contribution at most $1/2$ on every remaining interval. Adding the negligible noncomparable tail leaves a strictly positive sum. [Selberg's density bound and an explicit version by Simonič](https://arxiv.org/abs/1910.08274)
+
+More than $0.01N(X)$ centers remain for all sufficiently large $X$. Their disjoint intervals have length $bh/2$ and total length $\gg X$. Mapping their interiors by $S\mapsto S^2/w$ gives total slope measure $\gg X^2/w$, since $S\gg X$ there. Take their union over large $X$ (integer $X$ suffices). This proves the lower density assertion by taking $X$ just below $\sqrt{wY}$. Finally $\log S/\log X\to1$ uniformly on these intervals, so the two degree bounds give the asserted constants $k_1,k_2$. The method leaves both the intervening degrees on these intervals and the slopes outside them unresolved.
+
+The middle band resolves horizontal and vertical distances of order $h$. To see precisely what separation alone permits, set $S=t_0$, take $p h^2/S^2\to\lambda>0$ and use $j$ nearest to $pS^2/w$. For a mode $z=t_0+h(u-iv)$ with fixed $u,v$, the analytic Taylor expansion used in (7) gives
+$$
+ \frac{y(z)^p(1-y(z))^j}{y(t_0)^p(1-y(t_0))^j}
+       \longrightarrow \exp[-2\lambda(u-iv)^2].
+$$
+Rounding $j$ changes the ratio by $1+o(1)$. For example, one real center and one formal conjugate pair with $u=1.02$, $v=1$ meet (6), since $1.02>1+e+b$. At $\lambda=\pi/(4u)$ their combined normalized contribution tends to $1-2\exp[-\pi(u-1/u)/2]<0$. This three-mode calculation concerns the separation inequality. Whether the other zeta modes or additional arithmetic restrictions force a positive sum in the middle band remains open.
+
 ## What a verified finite height gives at all degrees
 
 At $w=961/4$, set $U=3\cdot10^{12}$ and $B=U^2/w$. The following two regions also have $d_{p-1,j}>0$:

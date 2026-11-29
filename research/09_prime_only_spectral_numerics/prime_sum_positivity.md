@@ -214,3 +214,21 @@ $$
 For the proof, extend $d$ to all positive integers. Möbius inversion makes the integral exactly $x^z\widehat W(z)$. To subtract $d\le U$, put $S(y)=\sum_{\ell\ge1}W(\ell/y)$. For each such $d$ the integral over $0<v<\infty$ of $v^{z-1}S(x/(dv))$ equals $(x/d)^z\zeta(z)\widehat W(z)$, first for $\Re z>1$ by summation and then by analytic continuation. The integral is entire by (7) as $v\downarrow0$ and vanishing for $v>2x/d$. For $v\le U$, $x/(dv)\ge(\log x)^4$, so the sum of all lower-end errors is $O_{A,z,W}(x^{-A})$.
 
 At any zero $\rho$ in the strip the multiplier in (9) is exactly 1. This holds at the certified critical-line zeros as well. Consequently, iterating the balanced identity on a hypothetical off-line oscillation would preserve its leading coefficient. A proof by this route still needs cancellation specific to the signed Möbius and prime factors in (6).
+
+### Square-root normalization on separated frequency intervals
+
+The [spacing estimate for ordinary zeta](prime_positivity_region.md#positivity-on-intervals-at-arbitrarily-large-slopes) gives a partial evaluation of the signed bilinear sum at arbitrarily high frequencies. Use one of its closed intervals $I_0$ with center $t_0$, half-length $bh/4$ and single simple critical-line zero. Set $\lambda=2/(bh)$ and fix $u_*>0$ large enough that (6) holds for $x\ge e^{u_*}$. For $Y\to\infty$, uniformly in $\tau\in I_0$,
+$$
+ \begin{aligned}
+ &\frac{1}{\sqrt{4\pi\lambda Y}}\int_{u_*}^\infty B_W(e^u)
+     e^{-(1/2+i\tau)u-(u-Y)^2/(4\lambda Y)}\,du\\
+ &\qquad=-\widehat W(1/2+it_0)\,
+     e^{i(t_0-\tau)Y-\lambda(t_0-\tau)^2Y}
+        +O_{I_0,W}(e^{-c_{I_0}Y})
+ \end{aligned}
+$$
+for some $c_{I_0}>0$. At the center the average converges to the nonzero coefficient of its critical-line zero. The smoothing is in $\log x$ and the normalization removes the factor $\sqrt x$.
+
+Indeed the ordinary explicit formula and (6) give
+$B_W(e^u)=-\sum_\rho\widehat W(\rho)e^{\rho u}+O_W(e^{-u})$ for large $u$. The pole at 1 is removed by $\widehat W(1)=0$, and the trivial zeros contribute $O_W(e^{-2u})$ since the lower support endpoint of $W$ is $1/2$. The zero coefficients are absolutely summable by vertical decay. Put $\delta=\Re\rho-1/2$. For $\delta<-1/(8\lambda)$ split the integral at $Y/2$. The Gaussian tail on the left and $e^{\delta u}$ on the right give an exponentially small bound. For the remaining zeros, extending the integral to the whole real axis costs an exponentially small error uniformly in $\rho$. Indeed, on $u\le u_*$ the exponent is at most $-Y/(4\lambda)+(\delta+1/(2\lambda))u$, and the linear coefficient is bounded away from zero. The transform of each remaining mode then has modulus
+$\exp\{Y[\delta+\lambda(\delta^2-(\Im\rho-\tau)^2)]\}$. For off-line zeros, (6) of the spacing proof gives $|\Im\rho-\tau|\ge|\delta|+3bh/4$, making this exponent uniformly negative after division by $Y$. Negative ordinates also satisfy the distance bound since $I_0$ lies at large positive height. For every other critical-line zero there is a positive distance from $I_0$. The mode at $t_0$ gives the displayed main term. The error from the explicit formula is exponentially small by the same split at $Y/2$. This evaluation controls a smoothed signed sum on the stated intervals. A one-sided bound for $B_W(x)$ on all sufficiently large scales remains unproved.

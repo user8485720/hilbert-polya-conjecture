@@ -86,6 +86,8 @@ In each mesh interval the count of residual real zeros, with multiplicity, is ev
 
 Uniformly on $[1,117]$, all other zeros in (2) contribute $O(e^{-cX})$ to $K_X$ for some $c>0$. For nonreal zeros use the strict gap above $117.5$ supplied by the displayed rational inequality and $|\delta|\le1/2$. The other real zeros have positive distance from the interval by discreteness and nonvanishing at its endpoints. The zero count controls the tails. The pole term decays uniformly and $\sqrt X G_X$ is bounded. Each of the 37 interior real Gaussians contributes $\pi\sqrt{\pi/2}$ to the limit in (3), since its squared integral is asymptotic to $\sqrt{\pi/(2X)}$ before the $\pi X$ factor in (2). Distinct Gaussians have exponentially small overlaps. The bounded remainder has vanishing contribution after division by $\sqrt X$, by Cauchy–Schwarz.
 
+There are also intervals of unbounded height and positive total density on which the normalized integral tends to $\pi\sqrt{\pi/2}$, the contribution of one simple critical-line zero. [Spacing argument and local prime mean square](prime_positivity_region.md#counting-separated-ordinates)
+
 The local growth formula explains why this precise estimate does not propagate automatically to the next frequency band. A conjugate pair at ordinate $\gamma$ has positive local exponential rate only within distance $|\delta|$ of that ordinate.
 
 ## How much cancellation follows from the primes?
