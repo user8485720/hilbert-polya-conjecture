@@ -217,3 +217,37 @@ $$
  E_X\ll\exp\!\left(\frac X2-\frac{c'X}{\log(2+X)}\right).
 $$
 Both estimates use the classical zero-free region for ordinary zeta. In (5) the upper bound still permits $\Delta=1/2$. Proving the one-sided subexponential estimate would require additional cancellation in the centered prime sums. [Classical zero-free region, Theorem 9.1](https://people.maths.ox.ac.uk/greenbj/papers/primenumbers.pdf#page=57)
+
+### What a positive divisor square counts
+
+One way to seek the upper bound for $Q_k$ is to majorize the primes by a positive quadratic form in divisibility indicators. There is a quantitative obstruction for this Gaussian weight even if the quadratic form is optimized against the exact integers. Write $X=e^{2\sqrt k}$, $R=\sqrt X$ and $w_k(n)=(\log n)n^{-1/2}f_k(\log n)$. For arbitrary vectors $v_d$ in a real or complex Hilbert space indexed by $1\le d\le R$, with $\|v_1\|\ge1$, put
+$$
+ J(n)=\left\|\sum_{d\mid n,\,d\le R}v_d\right\|^2.
+$$
+This includes every positive semidefinite quadratic form in these indicators, normalized to majorize 1 at primes above $R$. For all sufficiently large $k$, with an absolute implied constant,
+$$
+ \sum_{2\le n\le e^{4\sqrt k}} w_k(n)J(n)
+   -\sum_{p\le e^{4\sqrt k}}w_k(p)\ \gg\ \frac{\sqrt X}{(\log X)^2}. \tag{9}
+$$
+To see the excess, take primes $p$ in $P=[0.70R,0.75R]$ and primes $q$ in $V=[1.10R,1.20R]$. Both sets have size comparable to $R/\log R$ by the prime number theorem. For $p\in P,\ q\in V$ the divisor vector at $pq$ is $v_1+v_p$. For distinct $p,p'\in P$ it is $v_1+v_p+v_{p'}$. All products are below $X$ and have $w_k(n)\gg X^{-1/2}$ by Stirling's formula at $\log n=2\sqrt k+O(1)$. Averaging each family and using convexity gives, with $v$ the mean of $v_p$ over $P$,
+$$
+ \|v_1+v\|^2+\|v_1+2v\|^2
+ =5\|v+3v_1/5\|^2+\|v_1\|^2/5\ \ge 1/5 .
+$$
+These distinct semiprimes alone give the lower bound in (9). Primes above $R$ are already counted with weight at least one. Dropping the primes below $R$ costs $O(e^{-c k})$ from the Gaussian bound on $f_k$ for $\log p\le\sqrt k$. The direct prime number theorem estimate above gives $|Q_k|=o(\sqrt X/(\log X)^2)$. Thus this extra weight also exceeds the permitted error after subtraction of the continuous main term.
+
+For fixed $0<\eta<1$, (9) also holds with divisors up to $D\le X^{1-\eta}$ whenever $\sum_{d\le D}\|v_d\|/d\le(\log X)^b$ for a fixed $b$. To prove this extension, put $V(n)=\sum_{d\mid n,d\le D}v_d$, let $\lambda(n)=(-1)^{\Omega(n)}$ be the Liouville function, and restrict to $I=[X,2X]$. On $I$, $w_k(n)\asymp X^{-1/2}$ and $|w'_k(n)|\ll X^{-3/2}$ for the real-variable extension. Complete multiplicativity and partial summation using $\sum_{m\le y}\lambda(m)\ll_A y/(\log y)^A$ give
+$$
+ \left\|\sum_{n\in I} w_k(n)\lambda(n)V(n)\right\|
+ \ll_{A,\eta}\sqrt X(\log X)^{-A}\sum_{d\le D}\|v_d\|/d .
+$$
+Here $X/d\ge X^\eta$ for each inner sum. The prime terms have the common vector $-v_1$ and total scalar weight $\asymp\sqrt X/\log X$. The composite terms must cancel them up to a smaller error. Since $\sum_{n\in I}w_k(n)\ll\sqrt X$, Cauchy–Schwarz gives composite weight $\sum_{n\in I,\,n\ {\rm composite}} w_k(n)\|V(n)\|^2\gg\sqrt X/(\log X)^2$. Outside $I$ all primes above $D$ are counted, and the possible loss from primes below $D$ is $O_\eta(e^{-c_\eta k})$. The Liouville estimate used here is unconditional. [Humphries, *The Distribution of Weighted Sums of the Liouville Function*, Theorem 2.1](https://discovery.ucl.ac.uk/id/eprint/1569441/1/Humphries_the_distribution_of_weighted_sums_of_the_liouville.pdf)
+
+The arithmetic sign that distinguishes these semiprimes appears in an exact identity. For $n\ge2$ set
+$$
+ L(n)=\sum_{d\mid n,\,d\le\sqrt n}\mu(d)
+              \left(1-\frac{2\log d}{\log n}\right).
+ \qquad
+ \mathbf1_{\{n\ {\rm prime}\}}=\frac{\mu(n)^2-\mu(n)}2\,L(n)^2 .
+$$
+For squarefree $n$ with $\mu(n)=-1$, pair each divisor $d$ with $n/d$ in $-\sum_{d\mid n}\mu(d)\log d=\Lambda(n)$. Since $\mu(n/d)=-\mu(d)$ this gives $L(n)=\Lambda(n)/\log n$. For all other $n$ the parity factor vanishes. The identity removes the semiprimes exactly. Estimating the resulting signed divisor-square average to the required precision remains open.

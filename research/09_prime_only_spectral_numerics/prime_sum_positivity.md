@@ -153,3 +153,64 @@ $$
 \int_0^\infty e^{u/2}|f(u)|\,du\ \ge\ \pi\,4^{-k}(1-\delta^2/w)^{-k}.
 $$
 This integral is the continuous contribution to the total-variation estimate, since $d\psi$ is atomic and $dx$ is continuous. The signed remainder in (4) is what allows the proof to retain cancellation.
+
+## A balanced bilinear sum for every slope
+
+There is a fixed smooth real window $W$, supported in $[1/2,2]$, for which one centered bilinear sum suffices. Write $\psi(v)=\sum_{n\le v}\Lambda(n)$, let $\mu$ denote the Möbius function, and take $U=\sqrt{x}/(\log x)^2$ for large real $x$. Define
+$$
+ B_W(x)=\sum_{\ell\le 2x/U^2}
+    \sum_{U<d\le 2x/(\ell U)}\mu(d)
+       \int_{(U,\infty)} W(\ell d v/x)\,d(\psi(v)-v).
+$$
+The arithmetic factors $d,v$ both lie between $\sqrt x/(\log x)^2$ and $2\sqrt x(\log x)^2$. For every fixed $A>0$,
+$$
+ \sum_{n\ge1}\Lambda(n)W(n/x)=B_W(x)+O_{A,W}(x^{-A}). \tag{6}
+$$
+An upper bound $B_W(x)\le K_\epsilon x^{1/2+\epsilon}$ for every $\epsilon>0$ would prove positivity for every fixed slope. Equation (6) removes the unbalanced sums to arbitrary power accuracy using only integer divisor identities and Poisson summation.
+
+### Choosing a window that detects every zero
+
+Set $a_j=6\log 2/(\pi^2j^2)$ for $j\ge1$. Let $b$ be the density of a sum of independent random variables uniform on $[-a_j,a_j]$. Their total support is $[-\log2,\log2]$. Put $D=t\,d/dt$ and $W(t)=(1+D)^2 b(\log t)$. Its Mellin transform is
+$$
+ \widehat W(s)=\int_0^\infty W(t)t^{s-1}dt
+       =(1-s)^2\prod_{j\ge1}\frac{\sinh(a_j s)}{a_j s}.
+$$
+The product converges locally uniformly, and $\sum_j a_j^2<\infty$ makes it nonzero wherever no factor vanishes. Thus $\widehat W$ has a double zero at 1 and is nonzero throughout $0<\Re s<1$. In particular both $\int W(t)dt$ and $\int W(t)\log t\,dt$ vanish.
+
+The window satisfies $\|W^{(m)}\|_\infty\le C^{m+1}(m!)^2$. Indeed, differentiating each of the first $m$ uniform densities once costs at most $\prod_{j\le m}a_j^{-1}$ in total variation. The next density has sup norm $(2a_{m+1})^{-1}$ and convolution with one more makes the derivative continuous. This gives the stated derivative growth for $b$. Composition with $\log t$ on $[1/2,2]$, multiplication by an analytic function there, and two further derivatives preserve the bound after increasing $C$ (by the chain and product rules). Integrating the Fourier transform by parts $m$ times and choosing $m$ proportional to $\sqrt{|\xi|}$ gives $|\mathcal F W(\xi)|\ll e^{-c\sqrt{|\xi|}}$. The same estimate holds for $W(t)\log t$ and $H(t)=t^{-1}\int_t^\infty W(v)\,dv$. The first vanishing moment makes $H$ compactly supported in $[1/2,2]$, and integration by parts gives $\int H=\int W(t)\log t\,dt=0$. Thus for any $F$ of these three types, Poisson summation gives
+$$
+ \sum_{m\ge1} F(m/y)=O_W(y e^{-c\sqrt y})\qquad(y\ge1). \tag{7}
+$$
+
+To verify the one-sided implication, the Mellin integral of the left side of (6) against $x^{-s-1}dx$ on $(0,\infty)$ equals $-\widehat W(s)\zeta'(s)/\zeta(s)$ for $\Re s>1$. The double zero at 1 removes the pole, and the alternating eta series excludes real zeros in $(1/2,1)$. If the proposed upper bound holds, subtract the prime sum from $K x^{1/2+\epsilon}$ on $[1,\infty)$, increasing $K$ to make the difference nonnegative. Its Mellin integral has no real singularity to the right of $1/2+\epsilon$. Landau's theorem as in §2 then forces absolute convergence throughout that half-plane. The part of the original integral below 1 is entire since the prime sum vanishes near 0. Every nontrivial zero in that half-plane would give a pole with nonzero residue, since $\widehat W$ is nonzero there in the open strip. Letting $\epsilon\downarrow0$ and reflecting proves RH and hence the moment signs. Conversely, on RH the ordinary explicit formula gives $|\sum\Lambda(n)W(n/x)|\ll_W\sqrt x$, since $\widehat W$ decays faster than any power on vertical lines and the pole main term vanishes. Prime powers of order at least two contribute $O_W(\sqrt x)$ by Chebyshev's bound.
+
+### Cancellation of the terms with a short divisor
+
+Subscripts on arithmetic functions indicate truncation at $U$, $1(n)=1$, and $*$ is Dirichlet convolution. From $\Lambda*1=\log$ and $\mu*1=\mathbf1_{n=1}$ one obtains Vaughan's identity
+$$
+ \Lambda=\Lambda_{\le U}+\mu_{\le U}*\log
+       -\mu_{\le U}*\Lambda_{\le U}*1+\mu_{>U}*\Lambda_{>U}*1.
+$$
+The first term is outside the support for large $x$. In the second term use (7) on $W(m/y)\log m$ by splitting $\log m=\log y+\log(m/y)$. In the third use (7) on $W(m/y)$ with $y=x/(d h)\ge x/U^2=(\log x)^4$. Both totals are $O_{A,W}(x^{-A})$ since the number and sizes of the coefficients grow at most polynomially and $e^{-c(\log x)^2}$ beats every inverse power. [Vaughan, *Estimates for sums over primes*, §17.2](https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf)
+
+It remains to center the fourth term. Replacing its prime measure above $U$ by $dv$ gives
+$$
+ U\sum_{d>U}\mu(d)\sum_{\ell\ge1}H(\ell dU/x).
+$$
+Extending $d$ to all positive integers gives $U H(U/x)=0$ by Möbius inversion. For the terms $d\le U$, use (7) for $H$ at $y=x/(dU)\ge(\log x)^4$. The entire continuous contribution is $O_{A,W}(x^{-A})$. This proves (6), including the correction from the moving lower endpoint.
+
+### What the remaining sum measures
+
+Write $M(t)=\sum_{n\le t}\mu(n)$, $R(t)=\psi(t)-t$, $Z=2x/U$, and $\eta_F=\sup_{U\le t\le Z}|F(t)|/t$. Integration by parts in each variable in $B_W$ gives the unconditional bound
+$$
+ |B_W(x)|\ll_W x\big(1+\log(2x/U^2)\big)^2\,\eta_M\eta_R. \tag{8}
+$$
+Indeed the two cumulative factors are $M(s)-M(U)$ and $R(t)-R(U)$, bounded by $2s\eta_M$ and $2t\eta_R$. The mixed derivative of $W(\ell st/x)$ is $(\ell/x)[W'(z)+zW''(z)]$ with $z=\ell st/x$. Integrating $st\ell/x$ on the support with $s,t>U$ costs $O_W((x/\ell)\log(2x/(\ell U^2)))$. Summing in $\ell$ proves (8). This retains a saving from each arithmetic factor. If the only available estimates on both factors are of size $t^\theta$, the bound at $x$ still has exponent $\theta$, up to powers of $\log x$.
+
+The action on an oscillation explains this last difficulty more precisely. Replace $d(\psi(v)-v)$ in $B_W$ by $v^{z-1}dv$ for fixed $0<\Re z<1$, and call the resulting value $T_x(z)$. With $M_U(z)=\sum_{d\le U}\mu(d)d^{-z}$,
+$$
+ T_x(z)=x^z\widehat W(z)\big[1-\zeta(z)M_U(z)\big]+O_{A,z,W}(x^{-A}). \tag{9}
+$$
+For the proof, extend $d$ to all positive integers. Möbius inversion makes the integral exactly $x^z\widehat W(z)$. To subtract $d\le U$, put $S(y)=\sum_{\ell\ge1}W(\ell/y)$. For each such $d$ the integral over $0<v<\infty$ of $v^{z-1}S(x/(dv))$ equals $(x/d)^z\zeta(z)\widehat W(z)$, first for $\Re z>1$ by summation and then by analytic continuation. The integral is entire by (7) as $v\downarrow0$ and vanishing for $v>2x/d$. For $v\le U$, $x/(dv)\ge(\log x)^4$, so the sum of all lower-end errors is $O_{A,z,W}(x^{-A})$.
+
+At any zero $\rho$ in the strip the multiplier in (9) is exactly 1. This holds at the certified critical-line zeros as well. Consequently, iterating the balanced identity on a hypothetical off-line oscillation would preserve its leading coefficient. A proof by this route still needs cancellation specific to the signed Möbius and prime factors in (6).

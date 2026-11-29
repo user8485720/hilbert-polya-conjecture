@@ -213,7 +213,7 @@ Fix any finite $C>0$, put $D_c=\max_y |y|\,|1-y|^c$, and let $p=n+1$. There are 
 $$
  \max_{0\le \ell\le L} w\,d_{p-1,j+\ell}\ \ge\ \eta D_{j/p}^{\,p}.
 $$
-Thus every block of $L+1$ consecutive entries contained in a sufficiently high row of the cone has a positive entry. The width is independent of the degree. For $C>40$ this conclusion allows negative entries between positive ones.
+Thus every block of $L+1$ consecutive entries contained in a sufficiently high row of the cone has a positive entry. The width is independent of the degree. For $C>55$ this conclusion allows negative entries between positive ones.
 
 To prove this, write $u_y=1-y$. The [Euler enclosures](#the-angular-bound-and-the-first-two-modes) and the critical strip give $0<|y|<0.546$, $|u_y|<1$ and $\sum_y|y|<\infty$. Indeed $2\Re y>|y|^2$ follows from the argument bound. One known real mode $a$ gives $D_c\ge d_*=a(1-a)^C>0$. Retain the finite set $S$ of distinct modes with $|y|\ge d_*/2$. Uniformly in $c=j/p\in[0,C]$ and every integer $\ell\ge0$,
 $$
